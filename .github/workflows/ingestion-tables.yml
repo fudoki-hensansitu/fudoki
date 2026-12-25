@@ -24,6 +24,7 @@ jobs:
       shards: ${{ steps.plan.outputs.shards }}
       indexes: ${{ steps.plan.outputs.indexes }}
       put: ${{ steps.plan.outputs.put }}
+      observation: ${{ steps.plan.outputs.observation }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,6 +42,7 @@ jobs:
           jq -r --argjson put "$PUT" '
             "shards=\(.shards | tojson)",
             "indexes=\(.shards | keys | tojson)",
+            "observation=\(.observation)",
             "put=\($put and .gate_changes == [])"' "$RUNNER_TEMP/plan.json" >> "$GITHUB_OUTPUT"
           jq -r '"変換する管理 JSON: \(.missing)",
             (if .gate_changes == [] then empty else "検査のコードが変わったので R2 に置かない: \(.gate_changes | join(", "))" end)' \
@@ -65,8 +67,8 @@ jobs:
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: pipeline/.cache/generic-observation
-          key: generic-observation-${{ hashFiles('mise.toml') }}-${{ github.run_id }}
-          restore-keys: generic-observation-${{ hashFiles('mise.toml') }}-
+          key: generic-observation-${{ needs.plan.outputs.observation }}-${{ github.run_id }}
+          restore-keys: generic-observation-${{ needs.plan.outputs.observation }}-
       - run: touch "$RUNNER_TEMP/restored"
       - working-directory: pipeline
         env:
@@ -119,8 +121,8 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: pipeline/.cache/generic-observation
-          key: generic-observation-${{ hashFiles('mise.toml') }}-${{ github.run_id }}
-          restore-keys: generic-observation-${{ hashFiles('mise.toml') }}-
+          key: generic-observation-${{ needs.plan.outputs.observation }}-${{ github.run_id }}
+          restore-keys: generic-observation-${{ needs.plan.outputs.observation }}-
       - if: steps.observed.outputs.files != '0'
         run: |
           mkdir -p pipeline/.cache/generic-observation
@@ -130,12 +132,12 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: pipeline/.cache/generic-observation
-          key: generic-observation-${{ hashFiles('mise.toml') }}-${{ github.run_id }}
+          key: generic-observation-${{ needs.plan.outputs.observation }}-${{ github.run_id }}
       - if: ${{ steps.save.outcome == 'success' && github.ref == 'refs/heads/main' }}
         env:
           GH_TOKEN: ${{ github.token }}
           STARTED: ${{ steps.observed.outputs.started }}
-          KEEP: generic-observation-${{ hashFiles('mise.toml') }}-${{ github.run_id }}
+          KEEP: generic-observation-${{ needs.plan.outputs.observation }}-${{ github.run_id }}
         run: |
           gh cache list --repo "${{ github.repository }}" --key generic-observation- --ref refs/heads/main --limit 100 --json key,createdAt \
             --jq ".[] | select(.createdAt < \"$STARTED\") | .key" |

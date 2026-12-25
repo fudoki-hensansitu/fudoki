@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from functools import lru_cache
 import re
 import unicodedata
 
@@ -18,9 +19,12 @@ def is_fiscal_year_notation(text: object) -> bool:
 
 
 def parse_amount(value: object) -> int | None:
-    if value is None:
-        return None
-    text = unicodedata.normalize('NFKC', str(value))
+    return None if value is None else _parsed(str(value))
+
+
+@lru_cache(maxsize=2 ** 16)
+def _parsed(value: str) -> int | None:
+    text = unicodedata.normalize('NFKC', value)
     text = re.sub(r'\s+', '', text).replace('−', '-').removeprefix('円').removesuffix('円')
     for opening, closing in _BRACKETS:
         if text.startswith(opening) and text.endswith(closing):

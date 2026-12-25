@@ -46,7 +46,7 @@ describe('REST の API キーと無料枠', () => {
       expect(res.status).toBe(400)
       expect(await statusOf(res)).toBe('INVALID_ARGUMENT')
     }
-    expect(platform.keys).toEqual([])
+    expect(platform.counts).toEqual([])
     expect(touched).toEqual([])
   })
 
@@ -65,7 +65,7 @@ describe('REST の API キーと無料枠', () => {
       expect(res.headers.get('RateLimit-Policy')).toBe(`"free";q=1000;w=${31 * 86400}`)
       expect(res.headers.get('RateLimit')).toStartWith(`"free";r=${left};t=`)
     }
-    expect(platform.keys).toEqual([TEST_API_KEY, TEST_API_KEY])
+    expect(platform.counts).toEqual(Array(2).fill({ apiKey: TEST_API_KEY, surface: 'rest' }))
     expect(platform.refunds).toEqual([])
   })
 
@@ -102,7 +102,7 @@ describe('REST の API キーと無料枠', () => {
     const healthy = db
     db = { ...healthy, prepare: (sql) => (sql.includes('FROM control') ? healthy.prepare(sql) : (() => { throw new Error('D1 down') })()) }
     let refunds = 0
-    const broken: UsageRpc = { countCall: platform.countCall, refundCall: async () => (refunds++, Promise.reject(new Error('down'))) }
+    const broken: UsageRpc = { ...platform, refundCall: async () => (refunds++, Promise.reject(new Error('down'))) }
     expect((await send('/v1/jurisdictions', undefined, { PLATFORM: broken })).status).toBe(500)
     expect(refunds).toBe(1)
     errors.mockRestore()
@@ -116,7 +116,7 @@ describe('REST の API キーと無料枠', () => {
     const stopped = testDb()
     stopped.sqlite.exec(`UPDATE control SET value = 'off' WHERE key = 'serving'`)
     expect((await send('/v1/jurisdictions', undefined, { DB: stopped.db })).status).toBe(503)
-    expect(platform.keys).toEqual([])
+    expect(platform.counts).toEqual([])
   })
 
   describe('platform に確かめられないときは 503 で止め、検索しない', () => {
@@ -125,7 +125,7 @@ describe('REST の API キーと無料枠', () => {
     const ok = { code: 'OK', call, quota }
     const answers: [string, UsageRpc | undefined][] = [
       ['binding が無い', undefined],
-      ['例外', { countCall: () => Promise.reject(new Error('down')), refundCall: async () => {} }],
+      ['例外', { ...platformStub(), countCall: () => Promise.reject(new Error('down')) }],
       ...(
         [
           ['UNAVAILABLE', { code: 'UNAVAILABLE' }],
@@ -136,7 +136,7 @@ describe('REST の API キーと無料枠', () => {
           ['日付の形が違う resetTime', { ...ok, quota: { ...quota, resetTime: '2027-01-01' } }],
           ['ありえない月の resetTime', { ...ok, quota: { ...quota, resetTime: '2027-13-01T00:00:00+09:00' } }],
         ] as [string, unknown][]
-      ).map(([name, answer]): [string, UsageRpc] => [name, { countCall: async () => answer, refundCall: async () => {} }]),
+      ).map(([name, answer]): [string, UsageRpc] => [name, { ...platformStub(), countCall: async () => answer }]),
     ]
     test.each(answers)('%s', async (_name, rpc) => {
       const errors = spyOn(console, 'error').mockImplementation(() => {})
@@ -152,7 +152,7 @@ describe('REST の API キーと無料枠', () => {
       const errors = spyOn(console, 'error').mockImplementation(() => {})
       jest.useFakeTimers()
       const asked = Promise.withResolvers<void>()
-      const response = send('/v1/jurisdictions', undefined, { PLATFORM: { countCall: () => (asked.resolve(), new Promise(() => {})), refundCall: async () => {} } })
+      const response = send('/v1/jurisdictions', undefined, { PLATFORM: { ...platformStub(), countCall: () => (asked.resolve(), new Promise(() => {})) } })
       await asked.promise
       jest.advanceTimersByTime(PLATFORM_TIMEOUT_MS)
       expect((await response).status).toBe(503)
@@ -162,16 +162,11 @@ describe('REST の API キーと無料枠', () => {
     })
   })
 
-  test('/v1/ の外（/health・/openapi.json・/・MCP・web の内部の口）は platform に聞かない', async () => {
+  test('/v1/ の外（/health・/openapi.json・/・web の内部の口）は platform に聞かない', async () => {
     for (const path of ['/health', '/openapi.json', '/']) expect((await send(path, {})).status, path).toBe(200)
-    const mcp = await send('/mcp', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
-      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} }),
-    })
-    expect(mcp.status).toBe(200)
     expect((await callWebOp({ DB: testDb().db, ASSEMBLY_DB: testAssemblyDb().db }, 'list_jurisdictions', {})).ok).toBe(true)
-    expect(platform.keys).toEqual([])
+    expect(platform.counts).toEqual([])
+    expect(platform.verified).toEqual([])
   })
 
   test('GA4 には組織 ID を鍵つきの hash にして送る', async () => {

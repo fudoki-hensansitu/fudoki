@@ -7,13 +7,13 @@
 
 **自治体のデータを AI に繋ぐ。**
 
-風土記は、自治体ごとに形の違うデータを集めて整理し、AI から参照しやすい形で配るプロダクトです。予算・決算・事業評価・議会を、出典つきで検索できます。
+自治体ごとにばらばらのデータを、AI が読める形に。予算・決算・事業評価・議会を、出典つきで調べられます。
 
 自治体の資料は PDF や CSV で公開されていて、機械で引くのも、市や年をまたいで比べるのも難しいままです。風土記は、それを事業の単位まで**全国同じ形**の記録に整え、MCP と REST で配ります。同じ記録で作った web アプリが[まちの家計簿](https://fudoki.dev/fiscal)です。
 
 ## QuickStart
 
-MCP に対応した AI に `https://api.fudoki.dev/mcp` を登録します。認証は要りません。Claude Code なら次のとおり。
+MCP に対応した AI に `https://api.fudoki.dev/mcp` を登録します。初めてつなぐと Google のログインが開きます。Claude Code なら次のとおり登録し、`/mcp` からログインします。
 
 ```bash
 claude mcp add --transport http fudoki https://api.fudoki.dev/mcp

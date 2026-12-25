@@ -17,6 +17,7 @@ import re
 import subprocess
 import tarfile
 import tempfile
+import time
 
 from ingestion import archive, r2
 from ingestion.fiscal import manifest
@@ -32,7 +33,8 @@ GATES = (Path(__file__).resolve(), ASSEMBLY)
 WORKFLOWS = re.compile(r'^\.github/(workflows/(ingestion-tables|ingestion-store-check)\.yml|actions/)')
 NOT_CONTENT = frozenset(PIPELINE / 'ingestion' / name for name in (
     'fiscal/manifest.py', 'fiscal/storage.py', 'fiscal/conservation.py', 'lib/imports.py', 'lib/digit_recheck.py'))
-MAX_SHARDS = 12
+SCANNED = frozenset(f'fiscal/layouts/{name}/convert.py' for name in ('generic_scan', 'settlement_statement'))
+MAX_SHARDS = 16
 MANIFESTS_PER_SHARD = 8
 MAX_JOBS = 4
 WORKER_MEMORY = 1536 * 2 ** 20
@@ -201,16 +203,21 @@ def convert_one(path: Path, upload: bool) -> str | None:
         return f'{type(error).__name__}: {error}'
 
 
-def convert_group(paths: list[Path], upload: bool) -> list[tuple[Path, str | None]]:
-    return [(path, convert_one(path, upload)) for path in paths]
+def convert_group(paths: list[Path], upload: bool) -> list[tuple[Path, str | None, float]]:
+    found = []
+    for path in paths:
+        started = time.monotonic()
+        reason = convert_one(path, upload)
+        found.append((path, reason, time.monotonic() - started))
+    return found
 
 
 def convert_all(paths: list[Path], *, upload: bool) -> dict:
     failed = {}
     with ProcessPoolExecutor(max_workers=jobs(), mp_context=multiprocessing.get_context('spawn')) as pool:
         for finished in pool.map(convert_group, groups(paths), [upload] * len(paths)):
-            for path, reason in finished:
-                print(f'{relative(path)}: {reason or "変換した"}', flush=True)
+            for path, reason, seconds in finished:
+                print(f'{relative(path)}: {reason or "変換した"}（{seconds:.0f}秒）', flush=True)
                 if reason is not None:
                     failed[relative(path)] = reason
                     escaped = reason.replace('%', '%25').replace('\n', '%0A')
@@ -221,7 +228,7 @@ def convert_all(paths: list[Path], *, upload: bool) -> dict:
 def jobs() -> int:
     cpus = len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else os.cpu_count() or 1
     memory = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES')
-    return max(1, min(MAX_JOBS, cpus - 1, memory // WORKER_MEMORY))
+    return max(1, min(MAX_JOBS, cpus, memory // WORKER_MEMORY))
 
 
 def groups(paths: list[Path]) -> list[list[Path]]:
@@ -229,7 +236,8 @@ def groups(paths: list[Path]) -> list[list[Path]]:
     found: list[list[Path]] = []
     for path in paths:
         group = [path]
-        shas = {item['sha256'] for conversion in json.loads(path.read_text())['conversions'] for item in conversion['inputs']}
+        shas = {item['sha256'] for conversion in json.loads(path.read_text())['conversions']
+                if conversion['converter'] not in SCANNED for item in conversion['inputs']}
         for other in {id(owner[sha]): owner[sha] for sha in shas if sha in owner}.values():
             group = other + group
             found.remove(other)
@@ -257,13 +265,15 @@ def gate_changes(changed: list[str]) -> list[str]:
 
 
 def plan(since: str | None) -> dict:
+    from ingestion.generic import observations
+
     found = names(manifest.paths())
     stored = r2.listing(PREFIX, manifest.BUCKET)
     missing = [PIPELINE / path for path, name in found.items() if name is not None and f'{PREFIX}{name}.tar' not in stored]
     changed = [] if since is None else subprocess.run(
         ['git', 'diff', '--name-only', since, 'HEAD'], cwd=PIPELINE.parent, check=True, capture_output=True, text=True).stdout.splitlines()
     return {'missing': len(missing), 'shards': [[relative(path) for path in shard] for shard in shards(missing)],
-            'gate_changes': gate_changes(changed)}
+            'observation': observations.code(), 'gate_changes': gate_changes(changed)}
 
 
 def main() -> None:

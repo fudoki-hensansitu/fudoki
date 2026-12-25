@@ -2,7 +2,7 @@ from dataclasses import replace
 
 import numpy as np
 
-from ingestion.lib import pdf_rules
+from ingestion.lib import page_image, pdf_rules
 
 SCOPE = 'document'
 OPTIONS = {'const': True}
@@ -16,7 +16,7 @@ def added(pdf, detected: pdf_rules.PageRules, dark: int) -> pdf_rules.PageRules:
     long = [v for v in detected.vertical if v.end - v.start >= REACH * detected.height]
     if not long:
         return detected
-    image = pdf_rules.render(pdf, detected.page)
+    image = page_image.render(pdf, detected.page)
     scale = pdf_rules.DPI / 72
     top, bottom = min(v.start for v in long), max(v.end for v in long)
     positions = sorted({round(v.position, 1) for v in long})

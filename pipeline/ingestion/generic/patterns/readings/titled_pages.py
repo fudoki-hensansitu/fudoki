@@ -8,6 +8,7 @@ import unicodedata
 from pathlib import Path
 
 from ingestion.fiscal.manifest import sha_file
+from ingestion.generic import observations
 from ingestion.generic.observe import Page, Word, observe
 from ingestion.generic.reading import Reading
 from ingestion.lib.node_tables import AMOUNT_COLUMNS, NODE_COLUMNS, write_coverage_words
@@ -261,7 +262,7 @@ class Reader(Reading):
         numbers_ = [p for first, last in (options.get('pages') or scope['pages'])
                     for p in range(first, last + 1)]
         observed = [Page(p.number, p.width, p.height, [piece for w in p.words for piece in split_tabs(w)], p.rules)
-                    for p in observe(Path(source['path']), numbers_)]
+                    for p in observe(Path(source['path']), numbers_, observations.words(source, numbers_))]
         folder = Path(destination)
         table_id = options['table_id']
         built = self.build(observed, table_id)

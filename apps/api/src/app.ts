@@ -4,17 +4,31 @@ import { HTTPException } from 'hono/http-exception'
 import { routePath } from 'hono/route'
 import type { Context } from 'hono'
 import { clientName, sendApiCall, type ApiCall } from './api-analytics'
-import { invalidKey, requireApiKey } from './auth'
-import { exceededBody, freeTierHeaders, freeTierOf, jstDay, retryAfter, type Quota, type Take } from './free-tier'
+import { credentialInQuery, invalidKey, requireApiKey } from './auth'
+import { exceededBody, freeTierHeaders, jstDay, retryAfter, type Quota } from './free-tier'
 import iconSvg from './favicon.svg?raw'
+import {
+  accessTokenOf,
+  jsonRpcError,
+  loginRequired,
+  loginRequiredResult,
+  loginUnverifiable,
+  mcpLoginOf,
+  PLATFORM_RETRY_SECONDS,
+  PROTECTED_RESOURCE_PATHS,
+  protectedResourceMetadata,
+  TOOL_META,
+  UNVERIFIABLE_MESSAGE,
+  type McpLogin,
+} from './mcp-auth'
 import { apiRoutes } from './rest'
 import type { Env } from './env'
 import { ApiError, errorBody, invalid, type ErrorReason } from './shared/domain'
-import { callerKey, MAX_BODY_BYTES, validationHook, withExclusiveUnions, withNamedEnums, type AppEnv } from './shared/http'
+import { MAX_BODY_BYTES, validationHook, withExclusiveUnions, withNamedEnums, type AppEnv } from './shared/http'
 import { unavailableReason } from './shared/repository/serving'
 import type { Ctx, Tool } from './shared/usecase'
 import { tools } from './tools'
-import { countCall, refundCall } from './usage'
+import { countCall, refundCall, verifyAccessToken, type Call, type CountCallResponse } from './usage'
 
 export { tools }
 
@@ -61,6 +75,14 @@ export function parseJsonRejectingProto(text: string): unknown {
   }
 }
 
+const readJsonOrNull = async (req: Request): Promise<unknown> => {
+  try {
+    return parseJsonRejectingProto(await readLimitedText(req))
+  } catch {
+    return null
+  }
+}
+
 const HTTP_REASONS: Record<number, ErrorReason> = {
   400: 'INVALID_INPUT',
   404: 'ROUTE_NOT_FOUND',
@@ -70,11 +92,9 @@ const HTTP_REASONS: Record<number, ErrorReason> = {
   415: 'UNSUPPORTED_MEDIA_TYPE',
 }
 
-const jsonRpcError = (code: number, message: string) => ({ jsonrpc: '2.0', error: { code, message }, id: null })
-
 export const OPENAPI_CONFIG = {
   openapi: '3.1.0',
-  info: { title: '風土記', version: '1.0.0', description: '自治体ごとに形の違うデータを集めて整理し、AI から参照しやすい形で配る風土記の API。予算・決算・事業評価・議会を、出典つきで検索できます。' },
+  info: { title: '風土記', version: '1.0.0', description: '風土記の API。自治体ごとにばらばらのデータを、AI が読める形に。予算・決算・事業評価・議会を、出典つきで調べられます。' },
   servers: [{ url: 'https://api.fudoki.dev' }],
   security: [{ apiKey: [] }],
 }
@@ -83,9 +103,15 @@ export const openApiDocument = (app: Pick<OpenAPIHono, 'getOpenAPI31Document'>) 
 
 preloadSchemas()
 
-type ToolResultListener = (isError: boolean) => void
+interface Meter {
+  login: McpLogin
+  count(): Promise<CountCallResponse>
+  refund(call: Call): void
+}
 
-function mcpServer(ctx: Ctx, onToolResult?: ToolResultListener): McpServer {
+const errorResult = (body: ReturnType<typeof errorBody>) => ({ isError: true, content: [{ type: 'text' as const, text: JSON.stringify(body) }] })
+
+function mcpServer(ctx: Ctx, meter: Meter): McpServer {
   const server = new McpServer(
     {
       name: 'fudoki-api',
@@ -94,20 +120,22 @@ function mcpServer(ctx: Ctx, onToolResult?: ToolResultListener): McpServer {
       icons: [{ src: MCP_ICON_SRC, mimeType: 'image/svg+xml', sizes: ['any'] }],
     },
     {
-      instructions: '風土記 collects and organizes the data that each Japanese municipality publishes in its own format, and distributes it in a form that is easy for AI to reference. It provides read-only search of Japanese municipal expenditure budgets and settlements, project evaluation sheets, projects followed across years and municipal council minutes. Use it for questions about municipal spending, project evaluations, how a project changed over the years or what was said in a council meeting.',
+      instructions: '風土記 puts the data that each Japanese municipality publishes in its own format into a form AI can read. It provides read-only search of Japanese municipal expenditure budgets and settlements, project evaluation sheets, projects followed across years and municipal council minutes. Use it for questions about municipal spending, project evaluations, how a project changed over the years or what was said in a council meeting.',
       capabilities: { tools: { listChanged: false } },
     }
   )
   const toolResult = async (op: Tool, args: Record<string, unknown>) => {
+    const counted = await meter.count()
+    if (counted.code === 'UNAUTHENTICATED') return loginRequiredResult(meter.login)
+    if (counted.code === 'UNAVAILABLE') return errorResult(errorBody('API_KEY_UNVERIFIABLE', UNVERIFIABLE_MESSAGE, { retrySeconds: PLATFORM_RETRY_SECONDS }))
+    if (counted.code === 'RESOURCE_EXHAUSTED') return errorResult(exceededBody(counted.quota, Date.now()))
     try {
       const out = await op.run(ctx, args)
-      onToolResult?.(false)
       return { content: [{ type: 'text' as const, text: JSON.stringify(out) }], structuredContent: out as Record<string, unknown> }
     } catch (e) {
-      onToolResult?.(true)
+      meter.refund(counted.call)
       if (!(e instanceof ApiError)) console.error(e)
-      const body = e instanceof ApiError ? errorBody(e.reason, e.message, e.extras) : errorBody('INTERNAL_ERROR', '内部エラー')
-      return { isError: true, content: [{ type: 'text' as const, text: JSON.stringify(body) }] }
+      return errorResult(e instanceof ApiError ? errorBody(e.reason, e.message, e.extras) : errorBody('INTERNAL_ERROR', '内部エラー'))
     }
   }
   const annotations = (title: string) => ({ title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false })
@@ -120,6 +148,7 @@ function mcpServer(ctx: Ctx, onToolResult?: ToolResultListener): McpServer {
         inputSchema: op.input,
         outputSchema: op.output,
         annotations: annotations(op.title),
+        _meta: TOOL_META,
       },
       (args: Record<string, unknown>) => toolResult(op, args)
     )
@@ -127,12 +156,12 @@ function mcpServer(ctx: Ctx, onToolResult?: ToolResultListener): McpServer {
   return server
 }
 
-export async function mcpResponse(ctx: Ctx, raw: Request, body: unknown, onToolResult?: ToolResultListener): Promise<Response> {
+async function mcpResponse(ctx: Ctx, raw: Request, body: unknown, meter: Meter): Promise<Response> {
   const json = (value: unknown, status: number) => new Response(JSON.stringify(value), { status, headers: { 'Content-Type': 'application/json' } })
   if (Array.isArray(body)) return json(jsonRpcError(-32600, 'JSON-RPC の batch は受け付けません。要求を1つずつ送ってください'), 400)
   if ((body as { method?: unknown } | null)?.method === 'subscriptions/listen')
     return json({ ...jsonRpcError(-32601, 'subscriptions/listen は受け付けません'), id: (body as { id?: unknown }).id ?? null }, 400)
-  const handler = createMcpHandler(() => mcpServer(ctx, onToolResult), {
+  const handler = createMcpHandler(() => mcpServer(ctx, meter), {
     legacy: 'stateless',
     responseMode: 'auto',
     maxRequestBodySize: MAX_BODY_BYTES,
@@ -153,17 +182,20 @@ function setHeaders(c: Context, headers: Record<string, string>) {
   for (const [name, value] of Object.entries(headers)) c.res.headers.set(name, value)
 }
 
-type RootEnv = AppEnv & { Bindings: Env; Variables: { apiKey: string; onToolResult?: ToolResultListener } }
+type RootEnv = AppEnv & { Bindings: Env; Variables: { apiKey: string; mcp: { login: McpLogin; accessToken: string; organizationId: string } } }
 
-function recordCall(c: Context<RootEnv>, now: number, call: Pick<ApiCall, 'surface' | 'endpoint' | 'client' | 'exceeded' | 'caller'>) {
+function recordCall(c: Context<RootEnv>, now: number, call: Omit<ApiCall, 'country' | 'day'>): Promise<void> {
   const country = (c.req.raw as { cf?: { country?: unknown } }).cf?.country
-  waitUntil(
-    c,
-    sendApiCall(
-      { ...call, status: c.res.status, country: typeof country === 'string' ? country : undefined, day: jstDay(now).day },
-      { apiSecret: c.env.GA_API_SECRET, callerKey: c.env.API_CALLER_KEY }
-    )
+  return sendApiCall(
+    { ...call, country: typeof country === 'string' ? country : undefined, day: jstDay(now).day },
+    { apiSecret: c.env.GA_API_SECRET, callerKey: c.env.API_CALLER_KEY }
   )
+}
+
+function watchEnd(res: Response): { res: Response; ended: Promise<void> } {
+  if (!res.body) return { res, ended: Promise.resolve() }
+  const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>()
+  return { res: new Response(readable, res), ended: res.body.pipeTo(writable).catch(() => {}) }
 }
 
 export function createApp() {
@@ -183,6 +215,11 @@ export function createApp() {
 
   app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /\n'))
 
+  app.on('GET', PROTECTED_RESOURCE_PATHS, (c) => {
+    const login = mcpLoginOf(c.env)
+    return login ? c.json(protectedResourceMetadata(login)) : loginUnverifiable(null)
+  })
+
   app.use('/v1/*', requireApiKey)
 
   app.use('*', async (c, next) => {
@@ -191,6 +228,22 @@ export function createApp() {
     if (reason) return c.json(errorBody('SERVICE_SUSPENDED', reason), 503, { 'Cache-Control': 'no-store' })
     c.set('ctx', { db: c.env.DB, assembly: c.env.ASSEMBLY_DB })
     await next()
+  })
+
+  app.use('/mcp', async (c, next) => {
+    if (credentialInQuery(c)) return c.json(jsonRpcError(-32600, 'token は query に付けず、Authorization: Bearer <token> の header で送ってください'), 400)
+    const login = mcpLoginOf(c.env)
+    if (!login) {
+      console.error('MCP_RESOURCE か MCP_AUTHORIZATION_SERVER が無い')
+      return loginUnverifiable(await readJsonOrNull(c.req.raw))
+    }
+    const given = accessTokenOf(c.req.header('authorization'))
+    if ('refused' in given) return loginRequired(login, given.refused, await readJsonOrNull(c.req.raw))
+    const verified = await verifyAccessToken(c.env.PLATFORM, given.token)
+    if (verified.code === 'UNAUTHENTICATED') return loginRequired(login, 'invalid', await readJsonOrNull(c.req.raw))
+    if (verified.code === 'UNAVAILABLE') return loginUnverifiable(await readJsonOrNull(c.req.raw))
+    c.set('mcp', { login, accessToken: given.token, organizationId: verified.organizationId })
+    return next()
   })
 
   app.use('*', async (c, next) => {
@@ -212,11 +265,11 @@ export function createApp() {
 
   app.use('/v1/*', async (c, next) => {
     const now = Date.now()
-    const counted = await countCall(c.env.PLATFORM, c.get('apiKey'))
+    const counted = await countCall(c.env.PLATFORM, { apiKey: c.get('apiKey'), surface: 'rest' })
     if (counted.code === 'UNAUTHENTICATED') return invalidKey(c)
     if (counted.code === 'UNAVAILABLE')
-      return c.json(errorBody('API_KEY_UNVERIFIABLE', 'API キーと無料枠を確かめられませんでした。時間をおいて試してください', { retrySeconds: 30 }), 503, { 'Retry-After': '30' })
-    const quota: Quota = { window: 'month', limit: counted.quota.limit, used: counted.quota.used, resetAt: counted.quota.resetTime }
+      return c.json(errorBody('API_KEY_UNVERIFIABLE', 'API キーと無料枠を確かめられませんでした。時間をおいて試してください', { retrySeconds: PLATFORM_RETRY_SECONDS }), 503, { 'Retry-After': String(PLATFORM_RETRY_SECONDS) })
+    const quota: Quota = { ...counted.quota }
     if (counted.code === 'RESOURCE_EXHAUSTED') {
       c.res = c.json(exceededBody(quota, now), 429, retryAfter(quota, now))
     } else {
@@ -228,51 +281,17 @@ export function createApp() {
     }
     setHeaders(c, freeTierHeaders(quota, now))
     const route = routePath(c, -1)
-    recordCall(c, now, {
-      surface: 'rest',
-      endpoint: route && !route.endsWith('*') ? route : 'unmatched',
-      client: clientName(null, c.req.header('User-Agent') ?? ''),
-      exceeded: counted.code === 'RESOURCE_EXHAUSTED',
-      caller: counted.code === 'OK' ? counted.call.organizationId : counted.organizationId,
-    })
-  })
-
-  app.post('/mcp', async (c, next) => {
-    const body = c.get('json') as { method?: unknown; params?: { name?: unknown }; id?: unknown } | null
-    const method = typeof body?.method === 'string' ? body.method : null
-    const counted = method === 'tools/call'
-    const now = Date.now()
-    const ip = callerKey(c.req.header('CF-Connecting-IP') ?? '')
-    const tier = counted ? freeTierOf(c.env.FREE_TIER) : undefined
-    let take: Take | undefined
-    try {
-      take = await tier?.reserve(ip)
-    } catch (e) {
-      console.error(e)
-    }
-    const quota: Quota | undefined = take && { window: 'day', limit: take.limit, used: take.ok ? take.used + 1 : take.used, resetAt: take.resetAt }
-    if (quota && !take?.ok) {
-      const text = JSON.stringify(exceededBody(quota, now))
-      c.res = c.json({ jsonrpc: '2.0', id: body?.id ?? null, result: { resultType: 'complete', isError: true, content: [{ type: 'text', text }] } }, 200, retryAfter(quota, now))
-    } else {
-      let billed = false
-      if (tier)
-        c.set('onToolResult', (isError) => {
-          if (isError) return
-          billed = true
-          waitUntil(c, tier.commit(ip, take?.hold).catch((e) => console.error(e)))
-        })
-      await next()
-      if (tier && take?.hold && !billed) waitUntil(c, tier.release(ip, take.hold).catch((e) => console.error(e)))
-    }
-    if (quota) setHeaders(c, freeTierHeaders(quota, now))
-    recordCall(c, now, {
-      surface: 'mcp',
-      endpoint: counted && typeof body?.params?.name === 'string' ? body.params.name : (method ?? 'invalid'),
-      client: clientName(body, c.req.header('User-Agent') ?? ''),
-      exceeded: take?.ok === false,
-      caller: ip,
-    })
+    waitUntil(
+      c,
+      recordCall(c, now, {
+        surface: 'rest',
+        endpoint: route && !route.endsWith('*') ? route : 'unmatched',
+        status: c.res.status,
+        client: clientName(null, c.req.header('User-Agent') ?? ''),
+        exceeded: counted.code === 'RESOURCE_EXHAUSTED',
+        caller: counted.code === 'OK' ? counted.call.organizationId : counted.organizationId,
+      })
+    )
   })
 
   app.get('/', (c) => {
@@ -308,11 +327,35 @@ export function createApp() {
   let openApiJson: string | undefined
   app.get('/openapi.json', (c) => c.body((openApiJson ??= JSON.stringify(openApiDocument(app))), 200, { 'Content-Type': 'application/json' }))
 
-  app.all('/mcp', async (c) => {
-    if (c.req.method !== 'POST')
-      return c.json(errorBody('METHOD_NOT_ALLOWED', 'MCP は POST だけを受け付けます'), 405, { Allow: 'POST' })
-    return mcpResponse(c.get('ctx'), c.req.raw, c.get('json'), c.get('onToolResult'))
+  app.post('/mcp', async (c) => {
+    const now = Date.now()
+    const { login, accessToken, organizationId } = c.get('mcp')
+    const body = c.get('json') as { method?: unknown; params?: { name?: unknown } } | null
+    const method = typeof body?.method === 'string' ? body.method : 'invalid'
+    let exceeded = false
+    const answer = await mcpResponse(c.get('ctx'), c.req.raw, body, {
+      login,
+      async count() {
+        const counted = await countCall(c.env.PLATFORM, { accessToken, surface: 'mcp' })
+        exceeded = counted.code === 'RESOURCE_EXHAUSTED'
+        return counted
+      },
+      refund: (call) => waitUntil(c, refundCall(c.env.PLATFORM, call)),
+    })
+    const { res, ended } = watchEnd(answer)
+    const record = () =>
+      recordCall(c, now, {
+        surface: 'mcp',
+        endpoint: method === 'tools/call' && typeof body?.params?.name === 'string' ? body.params.name : method,
+        status: res.status,
+        client: clientName(body, c.req.header('User-Agent') ?? ''),
+        exceeded,
+        caller: organizationId,
+      })
+    waitUntil(c, ended.then(record))
+    return res
   })
+  app.all('/mcp', (c) => c.json(errorBody('METHOD_NOT_ALLOWED', 'MCP は POST だけを受け付けます'), 405, { Allow: 'POST' }))
 
   app.notFound((c) => c.json(errorBody('ROUTE_NOT_FOUND', '存在しないパスです'), 404))
 

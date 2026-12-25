@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
-import { createApp, tools } from './app'
-import { charId, insertJurisdiction, testAssemblyDb, testDb } from './testing'
+import { tools } from './app'
+import { authedApp, charId, insertJurisdiction, testAssemblyDb, testDb } from './testing'
 import { assemblyTools } from './assembly/usecase'
 import { evaluationTools } from './evaluation/usecase'
 import { expenditureTools } from './expenditure/usecase'
@@ -55,7 +55,7 @@ test('アシスタントの tool は公開の /mcp の tool と同じ名前・�
   const { env } = setup()
   const body = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} })
   const init = { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': '2025-06-18' }, body }
-  const pub = ((await rpcBody(await createApp().fetch(new Request('https://api.fudoki.dev/mcp', init), env))) as { result: { tools: { name: string; description: string; inputSchema: unknown }[] } }).result.tools
+  const pub = ((await rpcBody(await authedApp().fetch(new Request('https://api.fudoki.dev/mcp', init), env))) as { result: { tools: { name: string; description: string; inputSchema: unknown }[] } }).result.tools
   const defs = assistantTools()
   const byName = new Map(defs.map((d) => [d.name, d]))
   expect(defs.map((d) => d.name).sort()).toEqual(pub.map((t) => t.name).sort())

@@ -1356,12 +1356,13 @@ def join_last_lines(items_: list[Item], depth_of, amount_depth) -> list[Item]:
 
 def owner(amount: list[Glyph], band: Band, ordered: list[Group], found: dict[int, list[Item]],
           roles: tuple[str, ...] = ('node', 'repeat', 'total'), *, ocr: bool = False, next_row: bool = False,
-          name_line: dict | None = None) -> Item | None:
+          name_line: dict | None = None, middles: dict[int, float] | None = None) -> Item | None:
     if band.lift:
         amount = [replace(g, y0=g.y0 + band.lift, y1=g.y1 + band.lift) for g in amount]
         band = replace(band, rows=[r + band.lift for r in band.rows], body_top=band.body_top + band.lift,
                        body_bottom=band.body_bottom + band.lift, lift=0.0)
-    item = _owner(amount, band, ordered, found, roles, ocr=ocr, next_row=next_row, name_line=name_line)
+    item = _owner(amount, band, ordered, found, roles, ocr=ocr, next_row=next_row, name_line=name_line,
+                  middles={} if middles is None else middles)
     if item is None or item.role != 'repeat' or not band.rows:
         return item
     digits = [g for g in amount if g.text not in ('△', '▲')] or amount
@@ -1375,7 +1376,17 @@ def owner(amount: list[Glyph], band: Band, ordered: list[Group], found: dict[int
 
 def _owner(amount: list[Glyph], band: Band, ordered: list[Group], found: dict[int, list[Item]],
            roles: tuple[str, ...] = ('node', 'repeat', 'total'), *, ocr: bool = False, next_row: bool = False,
-           name_line: dict | None = None) -> Item | None:
+           name_line: dict | None = None, middles: dict[int, float]) -> Item | None:
+    def centre(line: list[Glyph]) -> float:
+        if (middle := middles.get(id(line))) is None:
+            middle = middles[id(line)] = sum((g.y0 + g.y1) / 2 for g in line) / len(line)
+        return middle
+
+    def anchor(item: Item) -> float:
+        if (middle := middles.get(id(item))) is None:
+            middle = middles[id(item)] = item.anchor
+        return middle
+
     digits = [g for g in amount if g.text not in ('△', '▲')] or amount
     y = sum((g.y0 + g.y1) / 2 for g in digits) / len(digits)
     reach = .6 * max(g.y1 - g.y0 for g in digits)
@@ -1388,30 +1399,29 @@ def _owner(amount: list[Glyph], band: Band, ordered: list[Group], found: dict[in
         return item
     for group in left:
         same_line = [i for i in found[id(group)] if i.role in roles
-                     and abs(i.anchor - y) <= line_limit(i.lines[0])]
+                     and abs(anchor(i) - y) <= line_limit(i.lines[0])]
         if same_line:
-            return max(same_line, key=lambda i: (i.level or 0, -abs(i.anchor - y)))
-    centre = lambda line: sum((g.y0 + g.y1) / 2 for g in line) / len(line)
+            return max(same_line, key=lambda i: (i.level or 0, -abs(anchor(i) - y)))
     for group in left:
         same_line = [i for i in found[id(group)] if i.role in roles
                      and any(line and abs(centre(line) - y) <= line_limit(line) for line in i.lines)]
         if same_line:
-            return max(same_line, key=lambda i: (i.level or 0, -abs(i.anchor - y)))
+            return max(same_line, key=lambda i: (i.level or 0, -abs(anchor(i) - y)))
     top, bottom = _cell(band, y)
     if bottom - top > 80:
         top, bottom = y - 4, y + 4
     for group in left:
-        candidates = [i for i in found[id(group)] if top - .5 <= i.anchor <= bottom + .5 and i.role in roles]
+        candidates = [i for i in found[id(group)] if top - .5 <= anchor(i) <= bottom + .5 and i.role in roles]
         candidates = [i for i in candidates if i.role != 'repeat'] or candidates
         if candidates:
-            return max(candidates, key=lambda i: (i.level or 0, -abs(i.anchor - y)))
+            return max(candidates, key=lambda i: (i.level or 0, -abs(anchor(i) - y)))
     span = lambda i: (min(g.y0 for g in i.lines[0]), max(g.y1 for g in i.lines[-1]))
     for group in left:
         spanning = [i for i in found[id(group)] if i.role in roles and len(i.lines) > 1 and i.lines[0] and i.lines[-1]
                     and span(i)[0] <= y <= span(i)[1]
                     and not any(span(i)[0] < rule < span(i)[1] for rule in band.rows)]
         if spanning:
-            return max(spanning, key=lambda i: (i.level or 0, -abs(i.anchor - y)))
+            return max(spanning, key=lambda i: (i.level or 0, -abs(anchor(i) - y)))
     height = max(g.y1 - g.y0 for g in digits)
     for group in left:
         above = [i for i in found[id(group)] if i.role in roles and i.lines and i.lines[-1]
@@ -1930,6 +1940,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 elif kind:
                     unowned.append({'kind': 'unreadable amount', 'page': line[0].page, 'text': normalize(text(line))})
                 found[id(subject)].insert(0, title)
+        middles: dict[int, float] = {}
         for band in logical.bands:
             if band.kind != 'amount':
                 continue
@@ -1937,14 +1948,14 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 money = [g for g in line if is_amount(g.text)]
                 if not money:
                     continue
-                target = owner(money, band, ordered, found, roles=(*owners, 'note'), name_line=name_lines)
+                target = owner(money, band, ordered, found, roles=(*owners, 'note'), name_line=name_lines, middles=middles)
                 if target is not None:
                     column_amount_items.add(id(target))
                 if target is not None and target.role == 'note':
                     target.role = 'node'
                 if layout:
                     note_target = owner(money, band, ordered, found, roles=('node', 'repeat', 'total', 'note', 'annotation'),
-                                        name_line=name_lines)
+                                        name_line=name_lines, middles=middles)
                     prefixes = note_prefixes(layout.get(note_target.group.axis, {})) if note_target is not None else ()
                     if note_target is not None and normalize(text(note_target.lines[0])).startswith(prefixes):
                         column_amount_items.add(id(note_target))
@@ -2496,6 +2507,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 drop_carried_round(carried.pop(header_))
             for header_ in [h for h in paid_last if h not in present]:
                 del paid_last[header_]
+            middles = {}
             for band in logical.bands:
                 if band.kind != 'amount':
                     continue
@@ -2581,7 +2593,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                                 unpaid_rounds.extend(stacked_label)
                             stacked = (word, cell) if '／'.join(band.header) in stacking or SUPPLEMENT_ROUND.fullmatch(word) else None
                             stacked_label = line
-                            stacked_owner = owner(line, band, ordered, found, owners, ocr=logical.ocr, name_line=name_lines)
+                            stacked_owner = owner(line, band, ordered, found, owners, ocr=logical.ocr, name_line=name_lines, middles=middles)
                             unpaid = stacked is not None
                         continue
                     if sign is not None and money[0].y0 - sign.y0 < 14 and not money[0].text.startswith(('△', '▲')):
@@ -2591,7 +2603,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     if not is_amount(candidate):
                         unowned.append({'kind': 'unreadable amount', 'page': money[0].page, 'text': candidate}); continue
                     target = owner(money, band, ordered, found, owners, ocr=logical.ocr, next_row=amounts_next_row,
-                                   name_line=name_lines)
+                                   name_line=name_lines, middles=middles)
                     if (target is not None and target.group.subject and target.code is None and unpaid and band.rows
                             and stacked_owner is not None and stacked_owner is not target and stacked_owner.group.subject
                             and stacked[1] == _cell(band, sum((g.y0 + g.y1) / 2 for g in money) / len(money))

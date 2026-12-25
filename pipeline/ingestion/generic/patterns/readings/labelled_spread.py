@@ -8,6 +8,7 @@ import unicodedata
 from pathlib import Path
 
 from ingestion.fiscal.manifest import sha_file
+from ingestion.generic import observations
 from ingestion.generic.observe import Page, Rule, Word, merge_rules, observe
 from ingestion.generic.reading import Reading
 from ingestion.lib.node_tables import AMOUNT_COLUMNS, NODE_COLUMNS, write_coverage_words
@@ -167,7 +168,7 @@ class Reader(Reading):
             [p for first, last in scopes[0]['pages'] for p in range(first, last + 1)]
         pdf = Path(source['path'])
         observed = []
-        for page in observe(pdf, numbers_):
+        for page in observe(pdf, numbers_, observations.words(source, numbers_)):
             rules = merge_rules([*page.rules, *path_rules(pdf, page.number)])
             observed.append(Page(page.number, page.width, page.height, [w for w in page.words if w.text.strip()], rules))
         folder = Path(destination)

@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { SYNCED_TABLES } from './shared/repository/columns'
 import type { Db, Statement } from './shared/repository/db'
 import { forgetServing } from './shared/repository/serving'
-import type { Call, UsageRpc } from './usage'
+import type { Call, CountCallRequest, UsageRpc } from './usage'
 
 class SqliteStatement implements Statement {
   constructor(
@@ -123,24 +123,32 @@ export function insertCoverage(
 }
 
 export const TEST_API_KEY = 'sk_test_valid'
+export const TEST_ACCESS_TOKEN = `eyJ.${'t'.repeat(2000)}.sig`
 export const TEST_ORGANIZATION_ID = 'org_test'
+export const TEST_MCP_ENV = { MCP_RESOURCE: 'https://api.fudoki.dev/mcp', MCP_AUTHORIZATION_SERVER: 'https://example.authkit.app' }
 
 export const TEST_RESET_AT = '2027-01-01T00:00:00+09:00'
 
 export function platformStub({ used = 0, limit = 1000 } = {}) {
-  const keys: string[] = []
+  const counts: CountCallRequest[] = []
+  const verified: string[] = []
   const refunds: Call[] = []
   const quota = () => ({ limit, used, resetTime: TEST_RESET_AT })
   return {
-    keys,
+    counts,
+    verified,
     refunds,
     used: () => used,
-    async countCall({ apiKey }: { apiKey: string }) {
-      keys.push(apiKey)
-      if (apiKey !== TEST_API_KEY) return { code: 'UNAUTHENTICATED' }
+    async countCall(request: CountCallRequest) {
+      counts.push(request)
+      if ('apiKey' in request ? request.apiKey !== TEST_API_KEY : request.accessToken !== TEST_ACCESS_TOKEN) return { code: 'UNAUTHENTICATED' }
       if (used >= limit) return { code: 'RESOURCE_EXHAUSTED', organizationId: TEST_ORGANIZATION_ID, quota: quota() }
       used += 1
-      return { code: 'OK', call: { organizationId: TEST_ORGANIZATION_ID, day: '2026-12-24', surface: 'rest' }, quota: quota() }
+      return { code: 'OK', call: { organizationId: TEST_ORGANIZATION_ID, day: '2026-12-24', surface: request.surface }, quota: quota() }
+    },
+    async verifyAccessToken({ accessToken }: { accessToken: string }) {
+      verified.push(accessToken)
+      return accessToken === TEST_ACCESS_TOKEN ? { code: 'OK', organizationId: TEST_ORGANIZATION_ID } : { code: 'UNAUTHENTICATED' }
     },
     async refundCall(call: Call) {
       refunds.push(call)
@@ -151,14 +159,14 @@ export function platformStub({ used = 0, limit = 1000 } = {}) {
 
 export function authedApp() {
   const app = createApp()
-  const platform = platformStub({ limit: Number.MAX_SAFE_INTEGER })
-  const withKey = (init: RequestInit = {}) => {
+  const env = { PLATFORM: platformStub({ limit: Number.MAX_SAFE_INTEGER }), ...TEST_MCP_ENV }
+  const withCredential = (path: string, init: RequestInit = {}) => {
     const headers = new Headers(init.headers)
-    if (!headers.has('authorization')) headers.set('authorization', `Bearer ${TEST_API_KEY}`)
+    if (!headers.has('authorization')) headers.set('authorization', `Bearer ${path === '/mcp' ? TEST_ACCESS_TOKEN : TEST_API_KEY}`)
     return { ...init, headers }
   }
   return {
-    request: (path: string, init?: RequestInit, env: object = {}, executionCtx?: object) => app.request(path, withKey(init), { PLATFORM: platform, ...env }, executionCtx as never),
-    fetch: (req: Request, env: object = {}) => app.fetch(new Request(req, withKey({ headers: req.headers })), { PLATFORM: platform, ...env }),
+    request: (path: string, init?: RequestInit, given: object = {}, executionCtx?: object) => app.request(path, withCredential(path, init), { ...env, ...given }, executionCtx as never),
+    fetch: (req: Request, given: object = {}) => app.fetch(new Request(req, withCredential(new URL(req.url).pathname, { headers: req.headers })), { ...env, ...given }),
   }
 }

@@ -10,7 +10,7 @@ sidebar:
     [ChatGPT の plugin ディレクトリの風土記](https://chatgpt.com/plugins/plugin_asdk_app_6ad87dc03a608191a13bba05310ea5d9)を開きます。Plugins で「風土記」と検索しても見つかります。
   </Step>
   <Step title="インストールする">
-    「＋」を押して入れます。認証は要りません。
+    「＋」を押して入れます。Google のログインが開くので、ログインして接続を許可します。
   </Step>
   <Step title="会話で頼む">
     新しい会話でそのまま頼むか、`@` から風土記を選びます。
@@ -22,5 +22,5 @@ sidebar:
 MCP の接続に加えて、歳出を比べるときの手順（skill `compare-expenditure`）も入ります。同じ plugin は ChatGPT デスクトップアプリの [Codex](/codex) でも使えます。
 
 :::note[ディレクトリの plugin を使えないとき]
-ワークスペースの管理者が公開 plugin を止めている場合は、Plugins の「＋」から「Add custom MCP server」を選び、Server URL に `https://api.fudoki.dev/mcp`、Authentication に No authentication を入れて自分用に追加します。
+ワークスペースの管理者が公開 plugin を止めている場合は、Plugins の「＋」から「Add custom MCP server」を選び、Server URL に `https://api.fudoki.dev/mcp`、Authentication に OAuth を選んで自分用に追加します。
 :::
