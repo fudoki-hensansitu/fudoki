@@ -59,6 +59,18 @@ def check_tree(nodes: list[dict], amounts: list[dict], document_kind: str = 'set
                 result[phase, unit] = result.get((phase, unit), 0) + value
         return result
 
+    target = 'executed' if document_kind == 'settlement' else 'approved'
+    axes = {node['axis_header'] for node in nodes if node.get('level_header') is None}
+    for key, printed in values.items():
+        node = by_key[key]
+        if node.get('level_header') is None:
+            continue
+        held = [header for header, _ in printed
+                if amount_phase(header, document_kind, node['axis_header'], node['level_header']) == target]
+        left = [header for header in held if header.split('／')[0] in axes]
+        if 0 < len(left) < len(held):
+            issues += [f'内訳の金額が科目に残る: p{node["physical_page"]} {node["name_text"]!r} {header}' for header in left]
+
     evaluating = set()
 
     @cache

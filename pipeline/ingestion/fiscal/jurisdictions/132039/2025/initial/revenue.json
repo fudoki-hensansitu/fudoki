@@ -138,7 +138,6 @@
             "bracketed_counts": true,
             "code_gap_wraps": true,
             "code_run_into_name": true,
-            "counted_cities": true,
             "department_heading_slack": true,
             "header_characters": true,
             "letter_spaced_lines": true,
