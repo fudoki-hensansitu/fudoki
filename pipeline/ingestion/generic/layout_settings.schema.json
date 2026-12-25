@@ -170,6 +170,12 @@
             "propertyNames": {"minLength": 1},
             "additionalProperties": {"type": "string", "minLength": 1}
           },
+          "note_runs": {
+            "type": "object",
+            "propertyNames": {"minLength": 1},
+            "additionalProperties": {"type": "string", "minLength": 1},
+            "description": "注記の見出しのあとの行も同じ種類の注記にする（見出しの名前→種類）。見出しのあとは次の注記まで注記の列が続き、見開きをまたいでも続く。いわき市 R8 当初予算の説明欄の（特定財源の説明）の行がこれに当たる。財源の説明の行は目の金額の内訳ではなく、目の和には入らない。"
+          },
           "plain_names": {"type": "array", "items": {"type": "string", "minLength": 2}},
           "amount_brackets": {"type": "boolean"},
           "indent_chars": {"type": "integer", "minimum": 1},
