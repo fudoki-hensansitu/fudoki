@@ -268,6 +268,26 @@ def check() -> None:
     print(subprocess.run(['bun', 'source_selection/archive.ts'], cwd=PIPELINE, check=True, capture_output=True, text=True).stdout[:3000])
 
 
+def adopt() -> None:
+    """選んでいない候補の原本と、作業中のセッションが古い名前で置いた OCR も、新しい名前に写す。"""
+    objects = s3.listing()
+    held = {item['etag'] for item in objects if item['key'].startswith(('origins/', 'ocr/'))}
+    for item in objects:
+        key = item['key']
+        origin = key.startswith(('fiscal/source-selection/', 'inputs/origin/'))
+        if item['etag'] in held or not (origin or OCR.match(key)) or key.startswith('ocr/'):
+            continue
+        body = s3.request('GET', key)[0]
+        if origin:
+            target = f'origins/{sha(body)}.{"pdf" if body[:1024].find(b"%PDF-") >= 0 else "csv"}'
+        else:
+            stem = key.removesuffix('.run.json').removesuffix('.json.gz')
+            observation = sha(gzip.decompress(s3.request('GET', stem + '.json.gz')[0]))
+            target = f'ocr/{observation}{".run.json" if key.endswith(".run.json") else ".json.gz"}'
+        s3.request('PUT', target, body=body)
+        print('写した', key, '→', target, len(body))
+
+
 def leftover() -> None:
     """古い名前の物と、索引から引かれない中身。新しい側に同じ中身があるか（etag=MD5）で分ける。"""
     objects = s3.listing()
@@ -312,9 +332,12 @@ def leftover() -> None:
     text = '\n'.join(json.dumps(row, ensure_ascii=False) for row in rows) + '\n'
     (OUT / 'leftover.jsonl').write_text(text)
     print('leftover.jsonl sha256', sha(text.encode()))
+    data = base64.b64encode(gzip.compress(text.encode(), 9)).decode()
+    for start in range(0, len(data), 8000):
+        print('LIST', data[start:start + 8000])
 
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     for name in sys.argv[1:]:
-        {'inventory': inventory, 'copy': copy, 'show': show, 'delete': delete, 'check': check, 'leftover': leftover}[name]()
+        {'inventory': inventory, 'copy': copy, 'show': show, 'delete': delete, 'check': check, 'leftover': leftover, 'adopt': adopt}[name]()
