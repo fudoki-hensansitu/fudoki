@@ -2765,7 +2765,9 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     for item in placed:
         if not item.group.subject or item.key is None or len(item.lines) < 2:
             continue
-        centres = sorted(sum((g.y0 + g.y1) / 2 for g in line) / len(line) for line in item.lines if line)
+        rows = [item.lines[0]] + [line for line in item.lines[1:]
+                                   if re.match(r'[（(].*?[）)]', normalize(text(line)))]
+        centres = sorted(sum((g.y0 + g.y1) / 2 for g in line) / len(line) for line in rows if line)
         clustered: list[float] = []
         for centre in centres:
             if not clustered or centre - clustered[-1] > 6:

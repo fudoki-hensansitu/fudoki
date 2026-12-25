@@ -139,7 +139,8 @@
                     },
                     "quirks": {
                         "glued_subject_codes": true,
-                        "codeless_name_levels": true
+                        "codeless_name_levels": true,
+                        "sibling_depth": true
                     }
                 },
                 "pages": [
