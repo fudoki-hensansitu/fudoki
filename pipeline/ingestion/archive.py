@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
+import io
 import json
-from pathlib import Path
 import subprocess
+import tarfile
 import tempfile
 
 from ingestion import r2
@@ -36,21 +36,34 @@ def index_key(name: str) -> str:
 
 
 def put(name: str, files: dict[str, bytes]) -> None:
-    index = {file: hashlib.sha256(data).hexdigest() for file, data in files.items()}
-    contents = {index[file]: data for file, data in files.items()}
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        list(pool.map(lambda sha: upload(OBJECTS + sha, contents[sha]), contents))
-    upload(index_key(name), json.dumps(index, ensure_ascii=False, sort_keys=True).encode())
+    data = pack(files)
+    sha256 = hashlib.sha256(data).hexdigest()
+    upload(OBJECTS + sha256, data)
+    upload(index_key(name), json.dumps({'sha256': sha256}).encode())
 
 
 def get(name: str) -> dict[str, bytes] | None:
-    listed = download(index_key(name))
-    if listed is None:
+    index = download(index_key(name))
+    if index is None:
         return None
-    index = json.loads(listed)
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        files = dict(zip(index, pool.map(lambda sha: download(OBJECTS + sha), index.values())))
-    for file, data in files.items():
-        if data is None or hashlib.sha256(data).hexdigest() != index[file]:
-            raise ValueError(f'{index_key(name)} の {file} の中身が無いか、sha256 が違う')
-    return files
+    sha256 = json.loads(index)['sha256']
+    data = download(OBJECTS + sha256)
+    if data is None or hashlib.sha256(data).hexdigest() != sha256:
+        raise ValueError(f'{index_key(name)} の中身が無いか、sha256 が違う')
+    return unpack(data)
+
+
+def pack(files: dict[str, bytes]) -> bytes:
+    stream = io.BytesIO()
+    with tarfile.open(fileobj=stream, mode='w') as tar:
+        for name, data in sorted(files.items()):
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            info.mode = 0o644
+            tar.addfile(info, io.BytesIO(data))
+    return stream.getvalue()
+
+
+def unpack(data: bytes) -> dict[str, bytes]:
+    with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+        return {member.name: file.read() for member in tar if (file := tar.extractfile(member)) is not None}

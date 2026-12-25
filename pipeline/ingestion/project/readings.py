@@ -36,15 +36,15 @@ def by_jurisdiction(sources: list[dict]) -> dict[str, list[dict]]:
 
 def restore(sources: list[dict]) -> None:
     for jurisdiction, declared in by_jurisdiction(sources).items():
-        wanted = {path.name: path for path in files(declared)}
         if all(run.reading_cache(source).is_file() for source in declared):
             continue
-        for file, data in (archive.get(key(jurisdiction, declared)) or {}).items():
-            if (path := wanted.get(file)) is not None:
-                path.parent.mkdir(parents=True, exist_ok=True)
-                temporary = path.with_name(f'.{file}.{os.getpid()}.tmp')
-                temporary.write_bytes(data)
-                os.replace(temporary, path)
+        wanted = files(declared)
+        for place, data in (archive.get(key(jurisdiction, declared)) or {}).items():
+            path = wanted[int(place)]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            temporary = path.with_name(f'.{path.name}.{os.getpid()}.tmp')
+            temporary.write_bytes(data)
+            os.replace(temporary, path)
 
 
 def save() -> list[str]:
@@ -54,7 +54,7 @@ def save() -> list[str]:
         name = key(jurisdiction, declared)
         if archive.index_key(name) in stored or not all(run.reading_cache(source).is_file() for source in declared):
             continue
-        archive.put(name, {path.name: path.read_bytes() for path in files(declared) if path.is_file()})
+        archive.put(name, {str(place): path.read_bytes() for place, path in enumerate(files(declared)) if path.is_file()})
         saved.append(jurisdiction)
     return saved
 

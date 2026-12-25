@@ -9,7 +9,6 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from functools import cache
 import hashlib
-import io
 import json
 import multiprocessing
 import os
@@ -26,7 +25,6 @@ from ingestion.lib import imports, poppler
 from ingestion.paths import CACHE, PIPELINE
 
 PREFIX = 'tables/'
-SET = 'tables.tar'
 SETS = CACHE / 'tables'
 INDEX = 'tables.json'
 MUPDF = PIPELINE / 'mupdf.version'
@@ -116,8 +114,8 @@ def restore(document: dict, name: str, *, remote: bool = False) -> bool:
         stored = archive.get(PREFIX + name)
         if stored is None:
             return False
-        with tarfile.open(fileobj=io.BytesIO(stored[SET])) as tar:
-            tar.extractall(directory, filter='data')
+        for file, data in stored.items():
+            (Path(directory) / file).write_bytes(data)
         return place(document, Path(directory), destination)
 
 
@@ -189,20 +187,8 @@ def keep(document: dict, converted: dict) -> str:
     return name
 
 
-def pack(directory: Path) -> bytes:
-    stream = io.BytesIO()
-    with tarfile.open(fileobj=stream, mode='w') as tar:
-        for path in sorted(directory.iterdir()):
-            info = tarfile.TarInfo(path.name)
-            info.size = path.stat().st_size
-            info.mode = 0o644
-            with path.open('rb') as file:
-                tar.addfile(info, file)
-    return stream.getvalue()
-
-
 def put(name: str) -> None:
-    archive.put(PREFIX + name, {SET: pack(SETS / name)})
+    archive.put(PREFIX + name, {path.name: path.read_bytes() for path in (SETS / name).iterdir()})
 
 
 def convert_one(path: Path, upload: bool) -> str | None:
