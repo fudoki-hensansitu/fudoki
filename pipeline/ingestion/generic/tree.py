@@ -637,6 +637,22 @@ def round_heading(line: list[Glyph]) -> list[Glyph]:
     return []
 
 
+def stacked_heading(line: list[Glyph]) -> list[Glyph]:
+    for end in range(len(line), 0, -1):
+        if STACKED_KIND.fullmatch(normalize(text(line[:end]))) and any(
+                is_amount(g.text) for g in line[end:]):
+            return line[:end]
+    return []
+
+
+def amount_kind_heading(line: list[Glyph]) -> list[Glyph]:
+    for end in range(len(line), 0, -1):
+        if is_amount_kind(normalize(text(line[:end]))) and any(
+                is_amount(g.text) for g in line[end:]):
+            return line[:end]
+    return []
+
+
 def _signed_amounts(words: list[Glyph]) -> list[Glyph]:
     numbers = [w for w in words if is_amount(w.text) and not w.text.startswith(('△', '▲'))]
     joined: dict[int, Glyph] = {}
@@ -775,11 +791,19 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     beside = (lambda line: parting.module.beside(column_amounts, line)) if parting is not None else (lambda line: frozenset())
     result: list[Item] = []
     band_of = lambda g: next(b for b in group.bands if b.x0 <= (g.x0 + g.x1) / 2 <= b.x1 or b is group.bands[-1])
+    union_rows = sorted({r for b in group.bands for r in b.rows})
+
+    def _union_cell(y: float) -> tuple[float, float]:
+        above = [r for r in union_rows if r <= y + .5]
+        below = [r for r in union_rows if r > y + .5]
+        return (above[-1] if above else group.bands[0].body_top,
+                below[0] if below else group.bands[0].body_bottom)
+
     cells: dict[tuple, list[int]] = defaultdict(list)
     for index, (label, money, code, name) in enumerate(entries):
         anchor = label[0] if label else money[0][0]
         y = (anchor.y0 + anchor.y1) / 2
-        cells[_cell(band_of(anchor), y)].append(index)
+        cells[_union_cell(y)].append(index)
     marks = tuple((settings or {}).get('marks') or ())
     breaks = quirk(settings, 'blank_line_breaks')
 
@@ -956,7 +980,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                         or bracketed
                         or (reaches and not ends_transfer(previous.name) and (abs(label[0].x0 - previous.indent) <= 3
                                          or abs(label[0].x0 - _name_start(previous)) <= 3 + float(settings.get('name_start_slack', 0)))))
-                   and _cell(band_of(label[0]), label[0].y0) == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
+                   and _union_cell(label[0].y0) == _union_cell(previous.lines[-1][0].y0))
         wrapped = wrapped or (previous is not None and code is None and bool(label) and bool(money) and previous.code is not None
                               and not previous.amounts and label[0].x0 >= previous.lines[0][0].x0 - left_slack
                               and closes_parts(entries, index, previous, remainder))
@@ -969,7 +993,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                               and not beside(label)
                               and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
                               and not (headings is not None and headings.module.indented_under(label, previous))
-                              and _cell(band_of(label[0]), label[0].y0) == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
+                              and _union_cell(label[0].y0) == _union_cell(previous.lines[-1][0].y0))
         wrapped = wrapped or (tails is not None and tails.module.continues(
             previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
         if wrapped and opened_department is None and not bracketed_subject:
@@ -2360,13 +2384,15 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
         digit_set = quirk(document, 'digit_set_codes')
         joined = quirk(document, 'joined_repeated_codes')
         codeless_items = document_quirk('codeless_column_items')
-        for _, _, item in events:
+        for event_index, (_, _, item) in enumerate(events):
             above = detail_groups.get(item.group.axis)
             detail_groups[item.group.axis] = item.group
             if above is not None and above is not item.group and above.closing_department is not None:
                 opened_departments[item.group.axis] = above.closing_department
             if item.opened_department is not None:
                 opened_departments[item.group.axis] = item.opened_department
+            if row is None and stack:
+                row = (stack[-1], *subject_row(stack[-1], logical))
             if not item.group.subject and item.role in ('node', 'note') and row is not None \
                     and (row[0].depth < subject_depth or item.code is None) and id(item) not in numbered_names \
                     and row[1] - .5 <= item.anchor <= row[2] + .5 \
@@ -2680,6 +2706,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     printed.update({id(new): old for new, old in zip(cut, line)})
                     line = cut
                     heading = round_heading(line)
+                    if not heading and '／'.join(band.header) in stacking:
+                        heading = stacked_heading(line) or amount_kind_heading(line)
                     money = [g for g in line[len(heading):] if is_amount(g.text) or re.fullmatch(r'[0-9,△▲\-]+', g.text)]
                     if heading and money:
                         if unpaid and SUPPLEMENT_ROUND.fullmatch(stacked[0]):
@@ -2750,6 +2778,10 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     elif carry is not None:
                         drop_carried_round(carry)
                     carry = None
+                    if (target is None and stacked is not None
+                            and _cell(band, money[0].y0)[0] == band.body_top
+                            and (last := paid_last.get('／'.join(band.header))) is not None):
+                        target = last
                     if target is not None and target.role == 'total':
                         notes.append({'kind': 'total amount', 'page': money[0].page, 'text': candidate,
                                       'header': '／'.join(band.header), 'unit': logical.unit_of('／'.join(band.header)), 'label': target.name,
@@ -2773,11 +2805,15 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                                 and 0 < sum((g.y0 + g.y1) / 2 for g in money) / len(money) - waiting[1] <= 2.2 * (money[0].y1 - money[0].y0):
                             kind = waiting[0]
                         waiting = None
+                        if kind is None and not word and is_amount_kind(band.header[-1]):
+                            kind = band.header[-1]
                         if kind is None:
                             unowned.append({'kind': 'amount without kind', 'page': money[0].page, 'text': candidate,
                                             'header': header})
+                            previous = (target, _cell(band, sum((g.y0 + g.y1) / 2 for g in money) / len(money)))
                             continue
-                        header = '／'.join((band.header if band.inline_free else band.header[:-1]) + (kind,))
+                        header = '／'.join(band.header) if kind == band.header[-1] else \
+                            '／'.join((band.header if band.inline_free else band.header[:-1]) + (kind,))
                     if band.lines:
                         index = stacked_lines[target.key]
                         name = target.lines[0][0] if target.lines and target.lines[0] else None
@@ -2801,7 +2837,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     if unpaid and stacked[1] != _cell(band, y) and SUPPLEMENT_ROUND.fullmatch(stacked[0]):
                         unpaid_rounds.extend(stacked_label)
                         unpaid = False
-                    if stacked is not None and stacked[1] == _cell(band, y):
+                    if stacked is not None and stacked[1] == _cell(band, y) \
+                            and not header.endswith(f'／{stacked[0]}'):
                         header = f'{header}／{stacked[0]}'
                         unpaid = False
                         if SUPPLEMENT_ROUND.fullmatch(stacked[0]):

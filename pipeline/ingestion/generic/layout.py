@@ -18,6 +18,7 @@ TITLE = re.compile(r'^(?:第?([0-9]+)款|[(（]款[)）]([0-9]+))([^(（0-9]+)')
 REPEATED_HEADER = .6
 UNIT = re.compile(r'単位\s*[:：]?\s*(百万円|千円|円)')
 UNIT_CELL = re.compile(r'^[(（]?(百万円|千円|円)[)）]?$')
+PAREN_LABEL = re.compile(r'^[（(][^()（）]+[)）]$')
 HEADER_UNIT = re.compile(r'[(（](?:百万円|千円|円)[)）]$')
 FOLIO = re.compile(r'[-－―][0-9]+[-－―]')
 
@@ -672,6 +673,8 @@ def classify(per_page: list[tuple[Page, list[Band], list[Word]]], columns: dict 
                     else:
                         kinds.add('code')
                 counts = stats[band.header]
+                if kinds == {'text'} and PAREN_LABEL.fullmatch(normalize(text(line))):
+                    continue
                 counts['lines'] += 1
                 amounted = 'grouped' in kinds or ('zero' in kinds and zero_kinds is not None)
                 if len(band.header) > 1 and 'text' in kinds and amounted and inline_kind(band, line):
