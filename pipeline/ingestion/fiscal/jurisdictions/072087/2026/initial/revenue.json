@@ -1,0 +1,79 @@
+{
+    "schema_version": 2,
+    "target": {
+        "jurisdiction": "072087",
+        "fiscal_year": 2026,
+        "document_kind": "initial"
+    },
+    "direction": "revenue",
+    "conversions": [
+        {
+            "id": "general-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "inputs": [
+                {
+                    "sha256": "61cc835325330b2d7e99d8fcd471b9413ae0a4153447f0eca8a899404e0f2119"
+                }
+            ],
+            "options": {
+                "account": "一般会計",
+                "table_id": "general-revenue",
+                "workflow": {
+                    "layout": {
+                        "pattern": "facing_pages",
+                        "options": {
+                            "columns": {
+                                "本年度": {
+                                    "kind": "amount",
+                                    "heading": "本年度"
+                                },
+                                "前年度": {
+                                    "kind": "amount",
+                                    "heading": "前年度"
+                                },
+                                "比較": {
+                                    "kind": "amount"
+                                },
+                                "説明": {
+                                    "excluded": {
+                                        "kind": "歳入の説明",
+                                        "reason": "歳入の説明は節の金額の注記（収入の内容・積算根拠など）で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "indent",
+                            "codes": "right"
+                        },
+                        "breakdown": {
+                            "節": {
+                                "pattern": "shape"
+                            }
+                        }
+                    },
+                    "quirks": {
+                        "glued_subject_codes": true
+                    }
+                },
+                "pages": [
+                    [
+                        18,
+                        95
+                    ]
+                ],
+                "excluded_boxes": []
+            },
+            "expected_tables": [
+                {
+                    "table_id": "general-revenue"
+                }
+            ]
+        }
+    ]
+}
