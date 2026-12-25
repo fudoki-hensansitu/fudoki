@@ -135,6 +135,16 @@
         }
       }
     },
+    "excerpt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["axis", "basis"],
+      "properties": {
+        "axis": {"type": "string", "minLength": 1},
+        "basis": {"type": "string", "minLength": 10}
+      },
+      "description": "この方向の表は、出典がその軸の内訳の一部だけを印字する抜粋である（須賀川市 R8 当初予算の歳出の説明：事業の下の（委託料）などの内訳の行に金額が印字されていない）。その軸の不一致のうち子の和が親より小さいものは、子の和が親に届かないことを宣言したずれとして扱う。子の和が親より大きい不一致には効かない。reading の workflow の excerpt と同じ仕組みで、そちらがあるときはそちらが先になる。"
+    },
     "text_layer": {
       "type": "object",
       "additionalProperties": false,
