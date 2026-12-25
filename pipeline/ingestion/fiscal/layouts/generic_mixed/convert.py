@@ -17,7 +17,8 @@ def convert(inputs: list[dict], destination: Path, options: dict) -> dict:
     unread = [(issue['kind'], issue['page'], issue['box']) for issue in table.built.unowned if issue['kind'] in OCR_GATES]
     if unread:
         raise ValueError(f'OCR pages have amounts left unread: {unread}')
-    notes = settle([node for node in table.nodes if node['physical_page'] in table.ocr_pages], [])
+    notes = settle([node for node in table.nodes if node['physical_page'] in table.ocr_pages],
+                   options.get('printed_names', ()))
     table.observed[:] = [respell_numbered(page) if page.number in table.ocr_pages else page for page in table.observed]
     written = write_files(destination, options['table_id'], table)
     written[options['table_id']]['notes'].extend(notes)

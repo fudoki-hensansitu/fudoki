@@ -23,6 +23,19 @@
       "type": "string",
       "description": "会計名（既定: 一般会計）。備考から会計標を除くために使う"
     },
+    "printed_names": {
+      "description": "形の似た字の検査（lookalike_checks.py）が OCR の頁で疑うが、原画で印字どおりと確かめた名称。疑われない名称を宣言すると止める。",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 10}
+        },
+        "required": ["name", "reason"]
+      }
+    },
     "name_corrections": {
       "type": "array",
       "description": "OCR で読む頁（字を線で描いた頁）の名称の誤読を、原画で確かめて直す（generic_scan と同じ形）",

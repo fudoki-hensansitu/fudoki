@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "generic_text の設定に足すもの。残りは generic_text/options.schema.json で決まる。",
+  "properties": {
+    "printed_names": {
+      "description": "形の似た字の検査（lookalike_checks.py）が OCR の頁で疑うが、原画で印字どおりと確かめた名称。疑われない名称を宣言すると止める。",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 10}
+        },
+        "required": ["name", "reason"]
+      }
+    }
+  }
+}

@@ -7,9 +7,8 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 from ingestion.lib.conversion import ConversionContext, write_conversion
-from ingestion.lib.lookalike_checks import check_names
 from ingestion.lib.node_tables import AMOUNT_POSITION_SUFFIXES, amount_position_fields, write_coverage_words
-from ingestion.lib.ocr_lookalikes import read_as_printed, receipt_notes
+from ingestion.lib.ocr_lookalikes import read_as_printed, receipt_notes, settle
 from ingestion.lib.parquet import ParquetColumn
 from ingestion.generic.reading import Reading
 
@@ -588,8 +587,11 @@ class Reader(Reading):
                 {'款項目合計の印字行': parents}, ensure_ascii=False, indent=2) + '\n')
             columns = self.DETAIL_COLUMNS
             meta = self.detail_metadata(columns, account)
-        check_names([{'physical_page': row['物理頁'], 'name_text': text} for row in rows if row['物理頁'] in read
-                     for key, text in row.items() if key.endswith('名称')], [])
+        named = [(row, key, {'physical_page': page, 'name_text': row[key]}) for row in rows for key in row if key.endswith('名称')
+                 if (page := row.get(key.removesuffix('名称') + '物理頁') or row['物理頁']) in read]
+        ocr_notes += settle([cell for _, _, cell in named], options.get('printed_names', ()))
+        for row, key, cell in named:
+            row[key] = cell['name_text']
         output = write_conversion(destination / (table_id + '.parquet'),
                                   [{key: row.get(key) for key in columns} for row in rows],
                                   columns=self.table_columns(columns),
