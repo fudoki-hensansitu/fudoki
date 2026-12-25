@@ -2124,8 +2124,11 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     tail.hint = kind_of(head.name, words=True)
                     break
     note_run_states: dict[str, dict] = {}
+    subject_starts: tuple[float, ...] = ()
     for logical, ordered, found in all_items:
         for state in note_run_states.values():
+            if (state.get('subject') or 0) != len(subject_starts):
+                state['kind'] = None
             state['subject'] = None
         subject_starts = tuple(sorted({subject_row(i, logical)[0] for g in ordered if g.subject
                                        for i in found[id(g)] if i.role == 'node'}))
