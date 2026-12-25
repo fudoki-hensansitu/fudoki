@@ -1,8 +1,9 @@
 import { tools } from './src/tools'
 
-const VERSION = '0.16.2'
+const VERSION = '0.16.3'
 
 const RELEASE_NOTES = [
+  '0.16.3: 説明の冒頭の紹介文を、風土記のトップページと同じ短い2文にした。tool と skill の動きは変わらない。',
   '0.16.2: 説明の冒頭の紹介文を、データを集めて整理し、配ることが伝わる文にした。tool と skill の動きは変わらない。',
   '0.16.1: 説明の冒頭を、風土記のトップページと同じ紹介文にした。tool と skill の動きは変わらない。',
   '0.16.0: 検索と事業評価の件数の fiscal_year を、3年以内（max - min が2以下）にした。4年以上を見るときは、3年ずつに分けて呼ぶ。',
@@ -126,8 +127,8 @@ function check() {
 }
 
 const author = { name: '風土記', email: 'support@fudoki.dev' }
-const INTRO_EN = '風土記 collects and organizes the data that each Japanese municipality publishes in its own format, and distributes it in a form that is easy for AI to reference. Search budgets, settlements, project evaluations and councils, with sources.'
-const INTRO_JA = '風土記は、自治体ごとに形の違うデータを集めて整理し、AI から参照しやすい形で配るプロダクトです。予算・決算・事業評価・議会を、出典つきで検索できます。'
+const INTRO_EN = '風土記 puts the data that each Japanese municipality publishes in its own format into a form AI can read. Look up budgets, settlements, project evaluations and councils, with sources.'
+const INTRO_JA = '自治体ごとにばらばらのデータを、AI が読める形に。予算・決算・事業評価・議会を、出典つきで調べられます。'
 const descriptionEn = [INTRO_EN, ...FEATURES.map((f) => f.en)].join(' ')
 const descriptionJa = [INTRO_JA, ...FEATURES.map((f) => f.ja)].join('')
 
