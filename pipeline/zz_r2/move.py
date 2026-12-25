@@ -268,7 +268,43 @@ def check() -> None:
     print(subprocess.run(['bun', 'source_selection/archive.ts'], cwd=PIPELINE, check=True, capture_output=True, text=True).stdout[:3000])
 
 
+def leftover() -> None:
+    """古い名前の物と、索引から引かれない中身。新しい側に同じ中身があるか（etag=MD5）で分ける。"""
+    objects = s3.listing()
+    new = [item for item in objects if item['key'].startswith(('origins/', 'ocr/', 'derived/'))]
+    held = {item['etag']: item['key'] for item in new}
+    with ThreadPoolExecutor(24) as pool:
+        indexes = [item['key'] for item in new if item['key'].startswith('derived/index/')]
+        listed = {f'derived/objects/{json.loads(body[0])["sha256"]}' for body in pool.map(lambda key: s3.request('GET', key), indexes)}
+    assert listed <= {item['key'] for item in new}, '索引の指す中身が無い'
+    rows = []
+    for item in objects:
+        key = item['key']
+        if key.startswith(('origins/', 'ocr/', 'derived/index/')) or key in listed:
+            continue
+        if key.startswith('derived/objects/'):
+            kind = 'derived/objects 索引なし'
+        else:
+            kind = next((name for name, prefix in {'表': TABLES, '評価の読み取り': READINGS, 'OCR': 'project/ocr/', '原本': 'fiscal/source-selection/',
+                                                   'inputs': 'inputs/'}.items() if key.startswith(prefix)), 'OCR' if '/ocr/' in key else 'その他')
+        rows.append({'kind': kind, 'same': held.get(item['etag'], '') if not key.startswith('derived/') else '', **item})
+    counts = collections.defaultdict(lambda: [0, 0, ''])
+    for row in rows:
+        total = counts[row['kind'], '同じ中身が新しい側にある' if row['same'] else '新しい側に無い']
+        total[0] += 1
+        total[1] += row['size']
+        total[2] = max(total[2], row['modified'])
+    for (kind, state), (count, size, last) in sorted(counts.items()):
+        print(f'{kind} / {state}: {count}個 {size / 1e6:.1f}MB 最後 {last}')
+        if state == '新しい側に無い':
+            print('   例', [(row['key'], row['modified'][:16]) for row in sorted(rows, key=lambda r: r['modified'], reverse=True) if row['kind'] == kind and not row['same']][:6])
+    print('古い側の合計', len(rows), sum(row['size'] for row in rows), '残る側', len(objects) - len(rows), sum(i['size'] for i in objects) - sum(row['size'] for row in rows))
+    text = '\n'.join(json.dumps(row, ensure_ascii=False) for row in rows) + '\n'
+    (OUT / 'leftover.jsonl').write_text(text)
+    print('leftover.jsonl sha256', sha(text.encode()))
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     for name in sys.argv[1:]:
-        {'inventory': inventory, 'copy': copy, 'show': show, 'delete': delete, 'check': check}[name]()
+        {'inventory': inventory, 'copy': copy, 'show': show, 'delete': delete, 'check': check, 'leftover': leftover}[name]()
