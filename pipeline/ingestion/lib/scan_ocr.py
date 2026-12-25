@@ -429,6 +429,135 @@ def split_merged_lines(path: Path, page: dict, config: PaddleConfig) -> None:
             for k, (text, (a, b, c, d)) in enumerate(zip(read, parts))]})
 
 
+INK_LEVEL = 200
+SPACED_GAP = .35
+KEPT_GAP = .2
+STACKED_LINES = 1.5
+CODE_WIDTH = 1.2
+APART = .7
+
+
+def _runs_of(filled: np.ndarray, gap: int = 1) -> list[tuple[int, int]]:
+    runs: list[tuple[int, int]] = []
+    for index in np.flatnonzero(filled).tolist():
+        if runs and index - runs[-1][1] < gap:
+            runs[-1] = (runs[-1][0], index + 1)
+        else:
+            runs.append((index, index + 1))
+    return runs
+
+
+def tightened(line: np.ndarray, height: int) -> np.ndarray:
+    runs = _runs_of((line < INK_LEVEL).any(axis=0))
+    kept = np.full((line.shape[0], max(1, round(height * KEPT_GAP))), 255, dtype=line.dtype)
+    parts: list[np.ndarray] = []
+    for index, (start, end) in enumerate(runs):
+        if index:
+            before = runs[index - 1][1]
+            parts.append(kept if start - before > height * SPACED_GAP else line[:, before:start])
+        parts.append(line[:, start:end])
+    return np.pad(np.hstack(parts), 4, constant_values=255) if parts else line
+
+
+def ink_lines(ink: np.ndarray, usual: float) -> list[tuple[int, int, int, int, bool]]:
+    found, codes = [], []
+    for top, bottom in _runs_of(ink.any(axis=1), 2):
+        if bottom - top < .4 * usual:
+            continue
+        block = ink[top:bottom]
+        cuts = []
+        if bottom - top > STACKED_LINES * usual:
+            columns = _runs_of(block.any(axis=0), 2)
+            for (_, last), (name, _) in zip(columns, columns[1:]):
+                if last - columns[0][0] > CODE_WIDTH * usual:
+                    break
+                rest = [r for r in _runs_of(block[:, last:].any(axis=1), 2) if r[1] - r[0] >= .4 * usual]
+                if len(rest) > 1 and max(b - a for a, b in rest) <= STACKED_LINES * usual:
+                    cuts.append((name - last, last, name, rest))
+        if not cuts:
+            found.append((top, bottom, 0, ink.shape[1], True))
+            continue
+        _, last, name, rest = max(cuts, key=lambda cut: cut[0])
+        rows, before = (np.flatnonzero(block[:, :last].any(axis=axis)) for axis in (1, 0))
+        codes.append((top + int(rows[0]), top + int(rows[-1]) + 1, int(before[0]), name, False))
+        found.extend((top + a, top + b, last, ink.shape[1], False) for a, b in rest)
+    lines = []
+    for top, bottom, x0, x1, alone in found:
+        columns = np.flatnonzero(ink[top:bottom, x0:x1].any(axis=0))
+        lines.append((top, bottom, x0 + int(columns[0]), x0 + int(columns[-1]) + 1, alone))
+    return sorted([*lines, *codes])
+
+
+def parted(ink: np.ndarray, line: tuple[int, int, int, int, bool]) -> list[tuple[int, int, int, int, bool]]:
+    top, bottom, left, right, _ = line
+    return [(top, bottom, left + x0, left + x1, False)
+            for x0, x1 in _runs_of(ink[top:bottom, left:right].any(axis=0), max(2, round(APART * (bottom - top))))]
+
+
+def numbered_parts(text: str, ink: np.ndarray, box: tuple[int, int, int, int]) -> list[tuple[str, tuple[int, int, int, int]]]:
+    numbered = re.fullmatch(r"([0-9]{1,2})([^0-9,，.].*)", text)
+    runs = _runs_of(ink.any(axis=0))
+    if numbered is None or len(runs) <= len(numbered[1]):
+        return [(text, box)]
+    x0, y0, x1, y1 = box
+    name = x0 + runs[len(numbered[1])][0]
+    return [(numbered[1], (x0, y0, name, y1)), (numbered[2], (name, y0, x1, y1))]
+
+
+def on_lines(middle: float, lines: Sequence[tuple[float, float]], slack: float = 1.0) -> bool:
+    return any(top - slack <= middle <= bottom + slack for top, bottom in lines)
+
+
+def read_ink_lines(path: Path, page: dict, config: PaddleConfig, regions: Sequence[Mapping]) -> list[list[float]]:
+    number, read_areas = page["page_number"], []
+    rules = pdf_rules.detect(path, number, dark=INK_LEVEL)
+    clean, scale = _whitened(path, number, config.dpi), config.dpi / 72
+    for region in regions:
+        x0, _, x1, _ = (v * rules.width for v in region["bbox_normalized"])
+        columns = [r for r in rules.vertical if x0 - 4 <= r.position <= x1 + 4]
+        if len({round(r.position / 8) for r in columns}) < 2:
+            continue
+        left, right = min(r.position for r in columns), max(r.position for r in columns)
+        top, bottom = min(r.start for r in columns), max(r.end for r in columns)
+        edges = [[r for r in columns if abs(r.position - x) < 3] for x in (left, right)]
+        ruled = lambda y: all(any(r.covers(y) for r in edge) for edge in edges)
+        a, b, c, d = (round(v * scale) for v in (top, bottom, left + 1.2, right - 1.2))
+        window = _without_specks(clean[a:b, c:d])
+        ink = window < INK_LEVEL
+        heights = sorted(y1 - y0 for y0, y1 in _runs_of(ink[:, ink.shape[1] // 3:].any(axis=1), 2) if y1 - y0 >= 5 * scale)
+        if not heights:
+            continue
+        usual = heights[len(heights) // 2]
+        printed = [part for line in ink_lines(ink, usual) for part in (parted(ink, line) if region.get("apart") else [line])]
+        lines = [line for line in printed if ruled((2 * a + line[0] + line[1]) / 2 / scale)]
+        with tempfile.TemporaryDirectory() as tmp:
+            files = []
+            for index, (y0, y1, l, r, _) in enumerate(lines):
+                files.append(Path(tmp) / f"{index}.png")
+                _png(np.ascontiguousarray(tightened(window[y0:y1, l:r], usual)), files[-1])
+            texts = ["".join(t.split()) for t in paddle_ocr.recognize_crops(files, config)]
+        rows = [((a + line[0]) / scale, (a + line[1]) / scale) for line in lines]
+        gone = superseded(page)
+        inside = [o["id"] for other in page["regions"] for o in other["observations"]
+                  if o["kind"] == "region" and o.get("bbox_pdf_pt") and o["id"] not in gone
+                  and min(right, o["bbox_pdf_pt"][2]) - max(left, o["bbox_pdf_pt"][0]) > 3
+                  and on_lines((o["bbox_pdf_pt"][1] + o["bbox_pdf_pt"][3]) / 2, rows)]
+        read = [part for text, (y0, y1, l, r, alone) in zip(texts, lines) if text
+                for part in (numbered_parts(text, ink[y0:y1, l:r], (l, y0, r, y1)) if alone else [(text, (l, y0, r, y1))])]
+        page["regions"].append({"id": f"ink-lines-{region['id']}", "engine": config.recognition_model_name, "supersedes": inside,
+                                "observations": [
+            {"id": f"p{number}:ink-lines-{region['id']}:r{k}", "kind": "region", "parent_id": None, "raw_text": text,
+             "bbox_pdf_pt": [round(v / scale, 1) for v in (c + l, a + y0, c + r, a + y1)], "bbox_status": "available"}
+            for k, (text, (l, y0, r, y1)) in enumerate(read)]})
+        page.setdefault("unread_ink", []).extend(
+            [round(v / scale, 1) for v in (c + l, a + y0, c + r, a + y1)] for text, (y0, y1, l, r, _) in zip(texts, lines) if not text)
+        if not page["unread_ink"]:
+            del page["unread_ink"]
+        read_areas.extend([left, max(x.start, y.start), right, min(x.end, y.end)] for x in edges[0] for y in edges[1]
+                          if max(x.start, y.start) < min(x.end, y.end))
+    return read_areas
+
+
 SEAM_COVER_PT = 2.0
 
 
@@ -510,28 +639,32 @@ def _read_lines(path: Path, number: int, config: PaddleConfig, page: dict, rest:
 def supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[str, str], *,
                vlm_fallback: bool = True, ink_dark: int = pdf_rules.DARK, unit_marks: bool = False,
                merged_lines: bool = False, rule_steps: bool = False, dashed: bool = False,
-               letterspaced_names: bool = False, clean_digits: bool = False) -> dict:
+               letterspaced_names: bool = False, line_regions: Sequence[Mapping] = (),
+               clean_digits: bool = False) -> dict:
     return settle_seams(_supplement(path, page, config, previous, vlm_fallback=vlm_fallback, ink_dark=ink_dark,
                                     unit_marks=unit_marks, merged_lines=merged_lines, rule_steps=rule_steps,
-                                    dashed=dashed, letterspaced_names=letterspaced_names, clean_digits=clean_digits))
+                                    dashed=dashed, letterspaced_names=letterspaced_names, line_regions=line_regions,
+                                    clean_digits=clean_digits))
 
 
 def _supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[str, str], *,
                 vlm_fallback: bool = True, ink_dark: int = pdf_rules.DARK, unit_marks: bool = False,
                 merged_lines: bool = False, rule_steps: bool = False, dashed: bool = False,
-                letterspaced_names: bool = False, clean_digits: bool = False) -> dict:
+                letterspaced_names: bool = False, line_regions: Sequence[Mapping] = (),
+                clean_digits: bool = False) -> dict:
     number = page["page_number"]
     split_unit_stacks(path, page, config)
+    read_areas = read_ink_lines(path, page, config, line_regions) if line_regions else []
     if unit_marks:
         reread_unit_marks(path, page, config)
     if merged_lines:
         split_merged_lines(path, page, config)
-    rules = pdf_rules.detect(path, number)
+    rules = pdf_rules.detect(path, number, dark=INK_LEVEL if line_regions else pdf_rules.DARK)
     image = pdf_rules.render(path, number)
     dark, scale = image < ink_dark, rules.width / image.shape[1]
     dashes = dashed_rules(dark, scale) if dashed else None
-    missed = (lambda: _without_dashes(missed_ink(dark, scale, _boxes(page), dashes), page)) if ink_dark != pdf_rules.DARK \
-        else (lambda: missed_ink(dark, scale, _boxes(page), dashes))
+    missed = (lambda: _without_dashes(missed_ink(dark, scale, _boxes(page) + read_areas, dashes), page)) if ink_dark != pdf_rules.DARK \
+        else (lambda: missed_ink(dark, scale, _boxes(page) + read_areas, dashes))
     if rule_steps:
         unstepped = missed
         missed = lambda: _without_rule_steps(unstepped(), rules)
@@ -575,7 +708,7 @@ def _supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[
         rest = ink_areas(missed(), rules)
     if not vlm_fallback:
         if rest:
-            page['unread_ink'] = [[round(v, 1) for v in area] for area in rest]
+            page['unread_ink'] = page.get('unread_ink', []) + [[round(v, 1) for v in area] for area in rest]
         return page
     keys = [_key(number, area) for area in rest]
     lines = {key: _line(area, rules) for area, key in zip(rest, keys)}
@@ -604,7 +737,7 @@ def _supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[
              "bbox_pdf_pt": [round(v, 1) for v in area], "bbox_status": "available"}]})
     page["regions"].extend(added)
     if unread:
-        page["unread_ink"] = unread
+        page["unread_ink"] = page.get("unread_ink", []) + unread
     if failed:
         page["vlm_failed"] = failed
     return page
@@ -740,6 +873,7 @@ def acquire(path: Path, request: Mapping, previous: Mapping | None = None) -> tu
                           ink_dark=request.get('ink_dark', pdf_rules.DARK), unit_marks=bool(request.get('unit_marks')),
                           rule_steps=bool(request.get('rule_steps')), dashed=bool(request.get('dashed_rules')),
                           merged_lines=bool(request.get('merged_lines')), letterspaced_names=bool(request.get('letterspaced_names')),
+                          line_regions=request.get('ink_lines', ()),
                           clean_digits=bool(request.get('clean_digits')))
                        for page in result["pages"]]
     observation = {"schema_version": 1, "request": dict(request), "vlm": _vlm_identity(),
