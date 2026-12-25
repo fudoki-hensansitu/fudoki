@@ -45,7 +45,17 @@
               }
             }
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p33-short-stay",
+            "page": 33,
+            "code": "36",
+            "observed_name": "要支援家庭を対象としたシヨテイ事業費",
+            "corrected_name": "要支援家庭を対象としたショートステイ事業費",
+            "reason": "原画33頁の節の欄は「36 要支援家庭を対象としたショートステイ事業費」。"
+          }
+        ]
       },
       "expected_tables": [
         {
