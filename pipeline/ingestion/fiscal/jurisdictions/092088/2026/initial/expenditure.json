@@ -1952,6 +1952,26 @@
                         "kind": "\u8ca1\u6e90\u5185\u8a33",
                         "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u306e\u91d1\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
                     }
+                ],
+                "name_corrections": [
+                    {
+                        "id": "national-health-insurance-initial-p206-abolished-moku",
+                        "page": 206,
+                        "code": null,
+                        "observed_name": ".\u50b7\u75c5\u624b\u5f53\u91d1\u8cbb",
+                        "corrected_name": "\u25cb\u50b7\u75c5\u624b\u5f53\u91d1\u8cbb",
+                        "reason": "\u5370\u5b57\u306f\u300c\u25cb\uff0e\u50b7\u75c5\u624b\u5f53\u91d1\u8cbb\u300d\uff08\u5ec3\u76ee\uff09\u3060\u304c\u3001\u25cb\u304c\u843d\u3061\u3066\u70b9\u3060\u3051\u6b8b\u3063\u3066\u8aad\u307e\u308c\u305f\u3002\u756a\u53f7\u306e\u7121\u3044\u76ee\u306f\u540d\u524d\u304b\u3089\u516c\u958b ID \u3092\u4f5c\u308b\u305f\u3081\u3001\u516c\u958b\u524d\u306b\u76f4\u3059\u3002",
+                        "y": 444.893
+                    },
+                    {
+                        "id": "national-health-insurance-initial-p206-abolished-ko",
+                        "page": 206,
+                        "code": null,
+                        "observed_name": ".\u50b7\u75c5\u624b\u5f53\u91d1",
+                        "corrected_name": "\u25cb\u50b7\u75c5\u624b\u5f53\u91d1",
+                        "reason": "\u5370\u5b57\u306f\u300c\u25cb\uff0e\u50b7\u75c5\u624b\u5f53\u91d1\u300d\uff08\u5ec3\u9805\uff09\u3060\u304c\u3001\u25cb\u304c\u843d\u3061\u3066\u70b9\u3060\u3051\u6b8b\u3063\u3066\u8aad\u307e\u308c\u305f\u3002\u756a\u53f7\u306e\u7121\u3044\u9805\u306f\u540d\u524d\u304b\u3089\u516c\u958b ID \u3092\u4f5c\u308b\u305f\u3081\u3001\u516c\u958b\u524d\u306b\u76f4\u3059\u3002",
+                        "y": 461.331
+                    }
                 ]
             },
             "expected_tables": [
