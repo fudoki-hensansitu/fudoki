@@ -510,16 +510,16 @@ def _read_lines(path: Path, number: int, config: PaddleConfig, page: dict, rest:
 def supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[str, str], *,
                vlm_fallback: bool = True, ink_dark: int = pdf_rules.DARK, unit_marks: bool = False,
                merged_lines: bool = False, rule_steps: bool = False, dashed: bool = False,
-               letterspaced_names: bool = False) -> dict:
+               letterspaced_names: bool = False, clean_digits: bool = False) -> dict:
     return settle_seams(_supplement(path, page, config, previous, vlm_fallback=vlm_fallback, ink_dark=ink_dark,
                                     unit_marks=unit_marks, merged_lines=merged_lines, rule_steps=rule_steps,
-                                    dashed=dashed, letterspaced_names=letterspaced_names))
+                                    dashed=dashed, letterspaced_names=letterspaced_names, clean_digits=clean_digits))
 
 
 def _supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[str, str], *,
                 vlm_fallback: bool = True, ink_dark: int = pdf_rules.DARK, unit_marks: bool = False,
                 merged_lines: bool = False, rule_steps: bool = False, dashed: bool = False,
-                letterspaced_names: bool = False) -> dict:
+                letterspaced_names: bool = False, clean_digits: bool = False) -> dict:
     number = page["page_number"]
     split_unit_stacks(path, page, config)
     if unit_marks:
@@ -567,6 +567,8 @@ def _supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[
     if letterspaced_names:
         _join_overlapping_rereads(page)
     _read_zeros(path, number, config, page, missed())
+    if clean_digits:
+        _read_zeros(path, number, config, page, _clean_marks(path, number, config, page, dashed), dashed, "clean")
     rest = ink_areas(missed(), rules)
     if letterspaced_names and rest:
         _read_lines(path, number, config, page, rest, rules, dashed)
@@ -627,11 +629,16 @@ def _zero_shaped(mark: Sequence[float]) -> bool:
     return 1.0 <= mark[2] - mark[0] <= 6.5 and 3.5 <= mark[3] - mark[1] <= 9.0
 
 
-def _read_zeros(path: Path, number: int, config: PaddleConfig, page: dict, marks: Sequence[Sequence[float]]) -> None:
+def _clean_marks(path: Path, number: int, config: PaddleConfig, page: dict, dashed: bool) -> list[tuple[float, ...]]:
+    return missed_ink(_whitened(path, number, config.dpi, dashed) < pdf_rules.DARK, 72 / config.dpi, _boxes(page))
+
+
+def _read_zeros(path: Path, number: int, config: PaddleConfig, page: dict, marks: Sequence[Sequence[float]],
+                dashed: bool = False, prefix: str = "digit") -> None:
     shaped = [m for m in marks if _zero_shaped(m)]
     if not shaped:
         return
-    clean = _whitened(path, number, config.dpi)
+    clean = _whitened(path, number, config.dpi, dashed)
     scale = config.dpi / 72
     with tempfile.TemporaryDirectory() as tmp:
         files = []
@@ -644,8 +651,8 @@ def _read_zeros(path: Path, number: int, config: PaddleConfig, page: dict, marks
     for index, (mark, text) in enumerate(zip(shaped, texts)):
         text = "".join(text.split())
         if re.fullmatch(r"[0-9]", text):
-            page["regions"].append({"id": f"digit-{index}", "engine": "PP-OCRv6_small_rec", "observations": [
-                {"id": f"p{number}:digit-{index}:r0", "kind": "region", "parent_id": None, "raw_text": text,
+            page["regions"].append({"id": f"{prefix}-{index}", "engine": "PP-OCRv6_small_rec", "observations": [
+                {"id": f"p{number}:{prefix}-{index}:r0", "kind": "region", "parent_id": None, "raw_text": text,
                  "bbox_pdf_pt": [round(v, 1) for v in mark], "bbox_status": "available"}]})
 
 
@@ -731,7 +738,8 @@ def acquire(path: Path, request: Mapping, previous: Mapping | None = None) -> tu
     result["pages"] = [supplement(path, page, config, pinned, vlm_fallback=request.get('vlm_fallback', True),
                           ink_dark=request.get('ink_dark', pdf_rules.DARK), unit_marks=bool(request.get('unit_marks')),
                           rule_steps=bool(request.get('rule_steps')), dashed=bool(request.get('dashed_rules')),
-                          merged_lines=bool(request.get('merged_lines')), letterspaced_names=bool(request.get('letterspaced_names')))
+                          merged_lines=bool(request.get('merged_lines')), letterspaced_names=bool(request.get('letterspaced_names')),
+                          clean_digits=bool(request.get('clean_digits')))
                        for page in result["pages"]]
     observation = {"schema_version": 1, "request": dict(request), "vlm": _vlm_identity(),
                    "origin": {k: result["origin"][k] for k in ("sha256", "bytes")},

@@ -200,6 +200,10 @@
               "const": true,
               "description": "The scan draws vertical dashed rules (調布市, between the levels of the 款・項・目 codes). Their dashes are not missed ink and are whitened where missed ink is read again, so the digit beside them is read alone."
             },
+            "clean_digits": {
+              "const": true,
+              "description": "After the other re-reads, look again for single digits on the page with its rules (and, with `dashed_rules`, its dashes) whitened, and read each one no reading covers. For a scan that prints a lone 0 in most cells beside a column rule, where the rule's broken edge joins the 0 and hides it (福岡県 R5 決算). Omission leaves the observation as the engine read it."
+            },
             "rule_steps": {
               "const": true,
               "description": "A skewed low-resolution scan breaks its rules into stair steps too short to count as rules. Marks that lie along a detected rule and are thinner than a digit are not missed ink."
