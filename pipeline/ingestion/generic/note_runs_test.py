@@ -22,9 +22,13 @@ SETTINGS = {'note_kinds': {'（特定財源の内訳）': '財源内訳'},
 def spreads(calls):
     state: dict = {}
     out = []
-    for items, starts in calls:
+    starts: tuple[float, ...] = ()
+    for items, next_starts in calls:
+        if (state.get('subject') or 0) != len(starts):
+            state['kind'] = None
         state['subject'] = None
-        out.append(apply_layout(items, SETTINGS, set(), starts, run_state=state))
+        out.append(apply_layout(items, SETTINGS, set(), next_starts, run_state=state))
+        starts = next_starts
     return out
 
 
@@ -38,13 +42,21 @@ class NoteRunAcrossSubjectsTest(unittest.TestCase):
         self.assertEqual([i.hint for i in result], ['財源内訳', '財源内訳', None])
 
     def test_a_run_carries_only_before_the_first_subject_of_the_next_spread(self):
-        head = item('（特定財源の説明）', 130.0, indent=60.0)
-        funding = item('○○○負担金', 154.0, amount=True)
+        head = item('（特定財源の説明）', 210.0, indent=60.0)
+        funding = item('○○○負担金', 234.0, amount=True)
         carried = item('○○○補助金', 150.0, amount=True)
         project = item('○事業費', 310.0, amount=True)
         _, second = spreads([([head, funding], (120.0, 200.0)),
                              ([carried, project], (300.0,))])
         self.assertEqual([i.role for i in second], ['annotation', 'node'])
+
+    def test_a_run_ends_when_its_subject_is_not_the_last_of_the_spread(self):
+        head = item('（特定財源の説明）', 130.0, indent=60.0)
+        funding = item('○○○負担金', 154.0, amount=True)
+        project = item('○事業費', 150.0, amount=True)
+        _, second = spreads([([head, funding], (120.0, 200.0)),
+                             ([project], (300.0,))])
+        self.assertEqual([i.role for i in second], ['node'])
 
     def test_a_note_heading_ends_the_run(self):
         head = item('（特定財源の説明）', 130.0, indent=60.0)
