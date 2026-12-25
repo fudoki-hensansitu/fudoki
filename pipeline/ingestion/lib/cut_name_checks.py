@@ -7,9 +7,9 @@ from ingestion.generic.layout import normalize
 
 def cut_names(nodes: list[dict], amounts: list[dict]) -> list[dict]:
     priced = {amount['node_key'] for amount in amounts}
-    owned = priced | {node.get('parent_node_key') for node in nodes}
-    pages, ends = defaultdict(list), defaultdict(float)
+    children, pages, ends = defaultdict(set), defaultdict(list), defaultdict(float)
     for node in nodes:
+        children[node.get('parent_node_key')].add(node['node_key'])
         if node.get('x0') is None or node.get('physical_page') is None:
             continue
         pages[node['physical_page']].append(node)
@@ -22,7 +22,7 @@ def cut_names(nodes: list[dict], amounts: list[dict]) -> list[dict]:
             if node['node_key'] not in priced or normalize(node.get('code_text') or '') or node['axis_header'] == '注記':
                 continue
             above = _above(rows[:index], node)
-            if above is None or above['node_key'] in owned:
+            if above is None or above['node_key'] in priced or children[above['node_key']] - {node['node_key']}:
                 continue
             numbered = bool(normalize(above.get('code_text') or ''))
             height = min(node['y1'] - node['y0'], above['y1'] - above['y0'])
