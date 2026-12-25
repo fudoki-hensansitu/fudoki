@@ -6,6 +6,361 @@
     {
       "target": {
         "jurisdiction": "400009",
+        "fiscal_year": 2022,
+        "document_kind": "settlement"
+      },
+      "status": "selected",
+      "title": "令和４年度歳入歳出決算事項別明細書",
+      "landing_url": "https://www.pref.fukuoka.lg.jp/contents/jikoubetumeisaisyo04.html",
+      "inspected_at": "2026-12-25T16:33:46+00:00",
+      "files": [
+        {
+          "download_url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/208119.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "7dae227ed6cc61253b7ad4b7ab1c13e669a6ac357fd9f8d286051f5797c3bded",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 16,
+                  "end": 81
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/208123.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "ecba32c7e208d767e8c3bd78cff44a0ad1b713b65b380592ebbfa87a50b6fc6f",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 4,
+                  "end": 249
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/208124.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "4960de879852c89642ebe3a717bab4df46df371d486c0eeb28a09a4a6f04e71e",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 1,
+                  "end": 172
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/208125.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "3ad5a8ce7d3cbeb549f6a3551d08142357d1848ec99bc3421a9b77f55f6ed825",
+          "scope": [
+            {
+              "account": "財政調整基金特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 14,
+                  "end": 15
+                }
+              ]
+            },
+            {
+              "account": "財政調整基金特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 12,
+                  "end": 13
+                }
+              ]
+            },
+            {
+              "account": "公債管理特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 19
+                }
+              ]
+            },
+            {
+              "account": "公債管理特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 16,
+                  "end": 17
+                }
+              ]
+            },
+            {
+              "account": "市町村振興基金特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 22,
+                  "end": 23
+                }
+              ]
+            },
+            {
+              "account": "市町村振興基金特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 20,
+                  "end": 21
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 30,
+                  "end": 41
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 24,
+                  "end": 29
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 46,
+                  "end": 47
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 42,
+                  "end": 45
+                }
+              ]
+            },
+            {
+              "account": "災害救助基金特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 50,
+                  "end": 51
+                }
+              ]
+            },
+            {
+              "account": "災害救助基金特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 48,
+                  "end": 49
+                }
+              ]
+            },
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 54,
+                  "end": 55
+                }
+              ]
+            },
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 52,
+                  "end": 53
+                }
+              ]
+            },
+            {
+              "account": "県営林造成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 60,
+                  "end": 63
+                }
+              ]
+            },
+            {
+              "account": "県営林造成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 56,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "林業改善資金助成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 66,
+                  "end": 67
+                }
+              ]
+            },
+            {
+              "account": "林業改善資金助成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 64,
+                  "end": 65
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 70,
+                  "end": 71
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 68,
+                  "end": 69
+                }
+              ]
+            },
+            {
+              "account": "小規模企業者等設備導入資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 74,
+                  "end": 77
+                }
+              ]
+            },
+            {
+              "account": "小規模企業者等設備導入資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 72,
+                  "end": 73
+                }
+              ]
+            },
+            {
+              "account": "公共用地先行取得事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 80,
+                  "end": 81
+                }
+              ]
+            },
+            {
+              "account": "公共用地先行取得事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 78,
+                  "end": 79
+                }
+              ]
+            },
+            {
+              "account": "県営埠頭施設整備運営事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 86,
+                  "end": 91
+                }
+              ]
+            },
+            {
+              "account": "県営埠頭施設整備運営事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 82,
+                  "end": 85
+                }
+              ]
+            },
+            {
+              "account": "住宅管理特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 96,
+                  "end": 101
+                }
+              ]
+            },
+            {
+              "account": "住宅管理特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 92,
+                  "end": 95
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "400009",
         "fiscal_year": 2023,
         "document_kind": "settlement"
       },
@@ -672,6 +1027,1317 @@
                 {
                   "start": 303,
                   "end": 304
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "400009",
+        "fiscal_year": 2024,
+        "document_kind": "initial"
+      },
+      "status": "selected",
+      "title": "令和６年度予算に関する説明書",
+      "landing_url": "https://www.pref.fukuoka.lg.jp/contents/yosanngiann.html",
+      "inspected_at": "2026-12-25T13:01:08+00:00",
+      "files": [
+        {
+          "download_url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/216571.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "9a866c410e1c0124fec8d39f7810c279c57187d707685b47ec83d150a4a78ae5",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 123,
+                  "end": 126
+                },
+                {
+                  "start": 129,
+                  "end": 167
+                },
+                {
+                  "start": 171,
+                  "end": 199
+                },
+                {
+                  "start": 203,
+                  "end": 209
+                },
+                {
+                  "start": 213,
+                  "end": 247
+                },
+                {
+                  "start": 251,
+                  "end": 289
+                },
+                {
+                  "start": 293,
+                  "end": 306
+                },
+                {
+                  "start": 309,
+                  "end": 340
+                },
+                {
+                  "start": 343,
+                  "end": 351
+                },
+                {
+                  "start": 355,
+                  "end": 398
+                },
+                {
+                  "start": 401,
+                  "end": 406
+                },
+                {
+                  "start": 409,
+                  "end": 409
+                },
+                {
+                  "start": 413,
+                  "end": 413
+                },
+                {
+                  "start": 417,
+                  "end": 417
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 19,
+                  "end": 24
+                },
+                {
+                  "start": 27,
+                  "end": 27
+                },
+                {
+                  "start": 31,
+                  "end": 32
+                },
+                {
+                  "start": 35,
+                  "end": 35
+                },
+                {
+                  "start": 39,
+                  "end": 39
+                },
+                {
+                  "start": 43,
+                  "end": 43
+                },
+                {
+                  "start": 47,
+                  "end": 48
+                },
+                {
+                  "start": 51,
+                  "end": 58
+                },
+                {
+                  "start": 61,
+                  "end": 73
+                },
+                {
+                  "start": 77,
+                  "end": 79
+                },
+                {
+                  "start": 83,
+                  "end": 83
+                },
+                {
+                  "start": 87,
+                  "end": 89
+                },
+                {
+                  "start": 93,
+                  "end": 93
+                },
+                {
+                  "start": 97,
+                  "end": 110
+                },
+                {
+                  "start": 113,
+                  "end": 118
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/216565.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "a68b6c533f06c5aaa57afbe3206bcaa69241ff56e199e1608ba1000b9dc0bbc7",
+          "scope": [
+            {
+              "account": "財政調整基金特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 6
+                }
+              ]
+            },
+            {
+              "account": "財政調整基金特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 6
+                }
+              ]
+            },
+            {
+              "account": "公債管理特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 9,
+                  "end": 10
+                }
+              ]
+            },
+            {
+              "account": "公債管理特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 8,
+                  "end": 9
+                }
+              ]
+            },
+            {
+              "account": "市町村振興基金特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 13,
+                  "end": 13
+                }
+              ]
+            },
+            {
+              "account": "市町村振興基金特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 12,
+                  "end": 12
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 22,
+                  "end": 29
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 21
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 43,
+                  "end": 43
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 41,
+                  "end": 42
+                }
+              ]
+            },
+            {
+              "account": "災害救助基金特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 46,
+                  "end": 46
+                }
+              ]
+            },
+            {
+              "account": "災害救助基金特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 46,
+                  "end": 46
+                }
+              ]
+            },
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 49,
+                  "end": 50
+                }
+              ]
+            },
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 48,
+                  "end": 49
+                }
+              ]
+            },
+            {
+              "account": "県営林造成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 58,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "県営林造成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 55,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "林業改善資金助成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 73,
+                  "end": 74
+                }
+              ]
+            },
+            {
+              "account": "林業改善資金助成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 72,
+                  "end": 73
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 77,
+                  "end": 78
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 76,
+                  "end": 77
+                }
+              ]
+            },
+            {
+              "account": "小規模企業者等設備導入資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 82,
+                  "end": 84
+                }
+              ]
+            },
+            {
+              "account": "小規模企業者等設備導入資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 81,
+                  "end": 82
+                }
+              ]
+            },
+            {
+              "account": "公共用地先行取得事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 90,
+                  "end": 90
+                }
+              ]
+            },
+            {
+              "account": "公共用地先行取得事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 90,
+                  "end": 90
+                }
+              ]
+            },
+            {
+              "account": "県営埠頭施設整備運営事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 97,
+                  "end": 100
+                }
+              ]
+            },
+            {
+              "account": "県営埠頭施設整備運営事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 93,
+                  "end": 97
+                }
+              ]
+            },
+            {
+              "account": "住宅管理特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 115,
+                  "end": 118
+                }
+              ]
+            },
+            {
+              "account": "住宅管理特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 113,
+                  "end": 115
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "400009",
+        "fiscal_year": 2025,
+        "document_kind": "initial"
+      },
+      "status": "selected",
+      "title": "令和７年度予算に関する説明書",
+      "landing_url": "https://www.pref.fukuoka.lg.jp/contents/yosanngiann.html",
+      "inspected_at": "2026-12-25T14:04:50+00:00",
+      "files": [
+        {
+          "download_url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/259281.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "526def03afdedd360e96ca73f1105a16f9d1026633544d7edd4be4507a2d3ce1",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 125,
+                  "end": 128
+                },
+                {
+                  "start": 131,
+                  "end": 171
+                },
+                {
+                  "start": 175,
+                  "end": 204
+                },
+                {
+                  "start": 207,
+                  "end": 213
+                },
+                {
+                  "start": 217,
+                  "end": 251
+                },
+                {
+                  "start": 255,
+                  "end": 292
+                },
+                {
+                  "start": 295,
+                  "end": 309
+                },
+                {
+                  "start": 313,
+                  "end": 344
+                },
+                {
+                  "start": 347,
+                  "end": 355
+                },
+                {
+                  "start": 359,
+                  "end": 403
+                },
+                {
+                  "start": 407,
+                  "end": 411
+                },
+                {
+                  "start": 415,
+                  "end": 415
+                },
+                {
+                  "start": 419,
+                  "end": 419
+                },
+                {
+                  "start": 423,
+                  "end": 423
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 19,
+                  "end": 24
+                },
+                {
+                  "start": 27,
+                  "end": 27
+                },
+                {
+                  "start": 31,
+                  "end": 32
+                },
+                {
+                  "start": 35,
+                  "end": 35
+                },
+                {
+                  "start": 39,
+                  "end": 39
+                },
+                {
+                  "start": 43,
+                  "end": 43
+                },
+                {
+                  "start": 47,
+                  "end": 48
+                },
+                {
+                  "start": 51,
+                  "end": 58
+                },
+                {
+                  "start": 61,
+                  "end": 73
+                },
+                {
+                  "start": 77,
+                  "end": 79
+                },
+                {
+                  "start": 83,
+                  "end": 83
+                },
+                {
+                  "start": 87,
+                  "end": 89
+                },
+                {
+                  "start": 93,
+                  "end": 93
+                },
+                {
+                  "start": 97,
+                  "end": 109
+                },
+                {
+                  "start": 113,
+                  "end": 119
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/259282.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "17d3970162fc07edbcab7e5191d5cd65575338d3d9b2c11098f223441d6dd3d3",
+          "scope": [
+            {
+              "account": "財政調整基金特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 6
+                }
+              ]
+            },
+            {
+              "account": "財政調整基金特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 6
+                }
+              ]
+            },
+            {
+              "account": "公債管理特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 9,
+                  "end": 10
+                }
+              ]
+            },
+            {
+              "account": "公債管理特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 8,
+                  "end": 9
+                }
+              ]
+            },
+            {
+              "account": "市町村振興基金特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 13,
+                  "end": 13
+                }
+              ]
+            },
+            {
+              "account": "市町村振興基金特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 12,
+                  "end": 12
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 22,
+                  "end": 29
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 21
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 43,
+                  "end": 43
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 41,
+                  "end": 42
+                }
+              ]
+            },
+            {
+              "account": "災害救助基金特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 46,
+                  "end": 46
+                }
+              ]
+            },
+            {
+              "account": "災害救助基金特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 46,
+                  "end": 46
+                }
+              ]
+            },
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 49,
+                  "end": 50
+                }
+              ]
+            },
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 48,
+                  "end": 49
+                }
+              ]
+            },
+            {
+              "account": "県営林造成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "県営林造成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 55,
+                  "end": 57
+                }
+              ]
+            },
+            {
+              "account": "林業改善資金助成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 73,
+                  "end": 74
+                }
+              ]
+            },
+            {
+              "account": "林業改善資金助成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 72,
+                  "end": 73
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 77,
+                  "end": 78
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 76,
+                  "end": 77
+                }
+              ]
+            },
+            {
+              "account": "小規模企業者等設備導入資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 82,
+                  "end": 84
+                }
+              ]
+            },
+            {
+              "account": "小規模企業者等設備導入資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 81,
+                  "end": 82
+                }
+              ]
+            },
+            {
+              "account": "公共用地先行取得事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 90,
+                  "end": 90
+                }
+              ]
+            },
+            {
+              "account": "公共用地先行取得事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 90,
+                  "end": 90
+                }
+              ]
+            },
+            {
+              "account": "県営埠頭施設整備運営事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 97,
+                  "end": 100
+                }
+              ]
+            },
+            {
+              "account": "県営埠頭施設整備運営事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 93,
+                  "end": 97
+                }
+              ]
+            },
+            {
+              "account": "住宅管理特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 115,
+                  "end": 118
+                }
+              ]
+            },
+            {
+              "account": "住宅管理特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 113,
+                  "end": 115
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "400009",
+        "fiscal_year": 2026,
+        "document_kind": "initial"
+      },
+      "status": "selected",
+      "title": "令和８年度予算に関する説明書（議案その１）",
+      "landing_url": "https://www.pref.fukuoka.lg.jp/contents/yosanngiann.html",
+      "inspected_at": "2026-12-25T14:11:57+00:00",
+      "files": [
+        {
+          "download_url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/281298.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "c48e3e10bb5c19dc96c470fdf5e14e3316efedaba344e99ec66d66a1d5e5bcfc",
+          "scope": [
+            {
+              "account": "一般会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 125,
+                  "end": 128
+                },
+                {
+                  "start": 131,
+                  "end": 173
+                },
+                {
+                  "start": 177,
+                  "end": 205
+                },
+                {
+                  "start": 209,
+                  "end": 215
+                },
+                {
+                  "start": 219,
+                  "end": 251
+                },
+                {
+                  "start": 255,
+                  "end": 293
+                },
+                {
+                  "start": 297,
+                  "end": 310
+                },
+                {
+                  "start": 313,
+                  "end": 344
+                },
+                {
+                  "start": 347,
+                  "end": 354
+                },
+                {
+                  "start": 357,
+                  "end": 399
+                },
+                {
+                  "start": 403,
+                  "end": 408
+                },
+                {
+                  "start": 411,
+                  "end": 411
+                },
+                {
+                  "start": 415,
+                  "end": 415
+                },
+                {
+                  "start": 419,
+                  "end": 419
+                }
+              ]
+            },
+            {
+              "account": "一般会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 19,
+                  "end": 24
+                },
+                {
+                  "start": 27,
+                  "end": 27
+                },
+                {
+                  "start": 31,
+                  "end": 32
+                },
+                {
+                  "start": 35,
+                  "end": 35
+                },
+                {
+                  "start": 39,
+                  "end": 39
+                },
+                {
+                  "start": 43,
+                  "end": 43
+                },
+                {
+                  "start": 47,
+                  "end": 48
+                },
+                {
+                  "start": 51,
+                  "end": 58
+                },
+                {
+                  "start": 61,
+                  "end": 73
+                },
+                {
+                  "start": 77,
+                  "end": 79
+                },
+                {
+                  "start": 83,
+                  "end": 83
+                },
+                {
+                  "start": 87,
+                  "end": 90
+                },
+                {
+                  "start": 93,
+                  "end": 93
+                },
+                {
+                  "start": 97,
+                  "end": 110
+                },
+                {
+                  "start": 113,
+                  "end": 119
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/281299.pdf",
+          "format": "pdf",
+          "pdf_type": "scan",
+          "sha256": "ddfdb27c3fd58c3f542d77d6e37d1644a1c2eadc5bab8dfed8ece0a3667d6c12",
+          "scope": [
+            {
+              "account": "財政調整基金特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 6
+                }
+              ]
+            },
+            {
+              "account": "財政調整基金特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 6
+                }
+              ]
+            },
+            {
+              "account": "公債管理特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 9,
+                  "end": 10
+                }
+              ]
+            },
+            {
+              "account": "公債管理特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 8,
+                  "end": 9
+                }
+              ]
+            },
+            {
+              "account": "市町村振興基金特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 13,
+                  "end": 13
+                }
+              ]
+            },
+            {
+              "account": "市町村振興基金特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 12,
+                  "end": 12
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 22,
+                  "end": 30
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 22
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 45,
+                  "end": 45
+                }
+              ]
+            },
+            {
+              "account": "母子父子寡婦福祉資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 43,
+                  "end": 44
+                }
+              ]
+            },
+            {
+              "account": "災害救助基金特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 48,
+                  "end": 48
+                }
+              ]
+            },
+            {
+              "account": "災害救助基金特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 48,
+                  "end": 48
+                }
+              ]
+            },
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 51,
+                  "end": 52
+                }
+              ]
+            },
+            {
+              "account": "就農支援資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 50,
+                  "end": 51
+                }
+              ]
+            },
+            {
+              "account": "県営林造成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 59,
+                  "end": 61
+                }
+              ]
+            },
+            {
+              "account": "県営林造成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 57,
+                  "end": 59
+                }
+              ]
+            },
+            {
+              "account": "林業改善資金助成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 75,
+                  "end": 75
+                }
+              ]
+            },
+            {
+              "account": "林業改善資金助成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 74,
+                  "end": 75
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 79,
+                  "end": 80
+                }
+              ]
+            },
+            {
+              "account": "沿岸漁業改善資金助成事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 78,
+                  "end": 79
+                }
+              ]
+            },
+            {
+              "account": "小規模企業者等設備導入資金貸付事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 84,
+                  "end": 86
+                }
+              ]
+            },
+            {
+              "account": "小規模企業者等設備導入資金貸付事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 83,
+                  "end": 84
+                }
+              ]
+            },
+            {
+              "account": "公共用地先行取得事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 92,
+                  "end": 92
+                }
+              ]
+            },
+            {
+              "account": "公共用地先行取得事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 92,
+                  "end": 92
+                }
+              ]
+            },
+            {
+              "account": "県営埠頭施設整備運営事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 99,
+                  "end": 102
+                }
+              ]
+            },
+            {
+              "account": "県営埠頭施設整備運営事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 95,
+                  "end": 98
+                }
+              ]
+            },
+            {
+              "account": "住宅管理特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 117,
+                  "end": 119
+                }
+              ]
+            },
+            {
+              "account": "住宅管理特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 115,
+                  "end": 116
                 }
               ]
             }

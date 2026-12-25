@@ -374,7 +374,17 @@
             "rule_ink": true,
             "shifted_right_pages": true
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p8-moku-2",
+            "page": 8,
+            "code": "2",
+            "observed_name": "入雑",
+            "corrected_name": "雑入",
+            "reason": "目の名前を字の間を空けて1行に印字し、字の高さがわずかに違うため、字の順を入れ替えて読んだ。原典の描画で印字を確認した。"
+          }
+        ]
       },
       "ocr_inputs": [
         {

@@ -542,7 +542,17 @@
               "code_digits": 1
             }
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p10-moku-1",
+            "page": 10,
+            "code": "1",
+            "observed_name": "入雑",
+            "corrected_name": "雑入",
+            "reason": "目の名前を字の間を空けて1行に印字し、字の高さがわずかに違うため、字の順を入れ替えて読んだ。原典の描画で印字を確認した。"
+          }
+        ]
       },
       "ocr_inputs": [
         {

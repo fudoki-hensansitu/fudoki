@@ -15,6 +15,9 @@ SKEWED_REACH = 2
 
 PREFIXED = re.compile(r'^(?:[(（](款|項)[)）]|(款|項)(?=[0-9]))([0-9]+)[.．]?([^\d.．].*)$')
 SUFFIXED = re.compile(r'^第?([0-9]+)(款|項)(\D.*)$')
+ABOLISHED_TITLE = re.compile(r'^[(（]([^()（）]+)[)）]\s*廃(款|項|目)$')
+ABOLISHED_MARK = re.compile(r'^廃[款項目]$')
+PAREN_NAME = re.compile(r'^[(（][^()（）]+[)）]$')
 PAGE_INDEX = re.compile(r'^款[0-9]+項[0-9]+目[0-9]*$')
 
 
@@ -74,10 +77,13 @@ def drop_units(words: list[Glyph]) -> list[Glyph]:
     return result
 
 
-def title(name: list[Glyph]) -> tuple[str, str, str] | None:
+def title(name: list[Glyph]) -> tuple[str, str | None, str] | None:
     value = normalize(text(name))
     if PAGE_INDEX.match(value):
         return None
+    match = ABOLISHED_TITLE.match(value)
+    if match:
+        return match.group(2), None, match.group(1)
     match = PREFIXED.match(value)
     if match:
         return match.group(1) or match.group(2), match.group(3), match.group(4)
@@ -127,7 +133,7 @@ def title_segments(parts: list[list[Glyph]]) -> list[list[list[Glyph]]]:
         parts = glued.module.split(parts)
     bare = document_quirk('unnumbered_titles')
     skipping_unit = False
-    for run in parts:
+    for index, run in enumerate(parts):
         shown = normalize(text(run))
         if skipping_unit:
             skipping_unit = not shown.endswith(('）', ')'))
@@ -136,7 +142,9 @@ def title_segments(parts: list[list[Glyph]]) -> list[list[list[Glyph]]]:
             skipping_unit = not shown.endswith(('）', ')'))
             continue
         opens = MARK.match(shown) or (bare is not None and bare.module.opens(shown))
-        if not segments or (opens and any(c in '款項' for part in segments[-1] for c in text(part))):
+        abolished = PAREN_NAME.match(shown) and index + 1 < len(parts) \
+            and ABOLISHED_MARK.match(normalize(text(parts[index + 1])))
+        if not segments or ((opens or abolished) and any(c in '款項' for part in segments[-1] for c in text(part))):
             segments.append([run])
         else:
             segments[-1].append(run)
