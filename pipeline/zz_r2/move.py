@@ -6,13 +6,12 @@ import collections
 from concurrent.futures import ThreadPoolExecutor
 import gzip
 import hashlib
-import io
 import json
 from pathlib import Path
 import re
 import sys
-import tarfile
 
+from ingestion import archive
 from ingestion.fiscal import manifest, tables
 from ingestion.paths import PIPELINE
 from ingestion.project import readings, run
@@ -124,7 +123,7 @@ def inventory() -> None:
 
 def copy() -> None:
     objects = {item['key']: item for item in s3.listing()}
-    present = {key for key in objects if key.startswith(('origins/', 'ocr/', 'derived/'))}
+    present = {key: item['etag'] for key, item in objects.items() if key.startswith(('origins/', 'ocr/', 'derived/'))}
     jobs: dict[str, tuple[str, str]] = {}
     for key, (content, extension) in ledger().items():
         jobs.setdefault(f'origins/{content}.{extension}', (key, content))
@@ -159,32 +158,31 @@ def copy() -> None:
         return None
 
     def derived(source: str, index: str, files) -> str | None:
-        if index in present or source not in objects:
+        if source not in objects:
             return None if index in present else f'元が無い: {source}'
-        body = s3.request('GET', source)[0]
-        contents = {}
-        for name, data in files(body).items():
-            contents[name] = sha(data)
-            if f'derived/objects/{contents[name]}' not in present:
-                s3.request('PUT', f'derived/objects/{contents[name]}', body=data)
-        s3.request('PUT', index, body=json.dumps(contents, sort_keys=True).encode(), headers={'Content-Type': 'application/json'})
+        data = files(s3.request('GET', source)[0])
+        listed = json.dumps({'sha256': sha(data)}).encode()
+        if f'derived/objects/{sha(data)}' not in present:
+            s3.request('PUT', f'derived/objects/{sha(data)}', body=data)
+        if present.get(index) != hashlib.md5(listed).hexdigest():
+            s3.request('PUT', index, body=listed, headers={'Content-Type': 'application/json'})
         return None
 
-    def members(body: bytes) -> dict[str, bytes]:
-        with tarfile.open(fileobj=io.BytesIO(body)) as tar:
-            return {member.name: tar.extractfile(member).read() for member in tar.getmembers()}
+    def placed(body: bytes, order: list[str]) -> bytes:
+        return archive.pack({str(order.index(name)): data for name, data in archive.unpack(body).items()})
 
     found = tables.names(manifest.paths())
     sets = {f'{TABLES}{name}.tar': f'derived/index/tables/{name}.json' for name in found.values() if name}
-    sheets = {f'{READINGS}{(name := readings.key(jurisdiction, declared).rsplit("/", 1)[-1].removesuffix(".tar"))}.tar': f'derived/index/project-readings/{name}.json'
-              for jurisdiction, declared in readings.by_jurisdiction(run.sheet_sources(run.origins()['sheets'])).items()}
+    declared_sheets = readings.by_jurisdiction(run.sheet_sources(run.origins()['sheets']))
+    sheets = {f'{READINGS}{(name := readings.key(jurisdiction, declared).rsplit("/", 1)[-1].removesuffix(".tar"))}.tar': (f'derived/index/project-readings/{name}.json', [path.name for path in readings.files(declared)])
+              for jurisdiction, declared in declared_sheets.items()}
     with ThreadPoolExecutor(24) as pool:
         results = {
             '原本・OCR': list(pool.map(lambda job: verified(job[0], *job[1]), [i for i in jobs.items() if i[0] not in optional])),
             '開いている PR などの OCR': list(pool.map(lambda job: verified(job[0], *job[1]), [i for i in jobs.items() if i[0] in optional])),
             'OCR の記録': list(pool.map(lambda job: plain(*job), records.items())),
-            '表': list(pool.map(lambda job: derived(*job, lambda body: {'tables.tar': body}), sets.items())),
-            '評価の読み取り': list(pool.map(lambda job: derived(*job, members), sheets.items())),
+            '表': list(pool.map(lambda job: derived(*job, lambda body: body), sets.items())),
+            '評価の読み取り': list(pool.map(lambda job: derived(job[0], job[1][0], lambda body: placed(body, job[1][1])), sheets.items())),
         }
     for name, reasons in results.items():
         failed = [reason for reason in reasons if reason]

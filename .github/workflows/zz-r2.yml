@@ -32,7 +32,7 @@ jobs:
           github-token: ${{ github.token }}
           path: pipeline/.build/zz-r2/approved
       - working-directory: pipeline
-        run: uv run python -m zz_r2.$(cat zz_r2/command)
+        run: uv run python -u -m zz_r2.$(cat zz_r2/command)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - if: ${{ !cancelled() }}
