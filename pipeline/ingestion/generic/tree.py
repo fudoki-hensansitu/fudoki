@@ -17,6 +17,7 @@ from ingestion.generic.layout import (SIGNS, SUBJECT_LEVELS, UNIT_CELL, Band, Gl
 
 OPENS_ITEM = re.compile(r'(?![0-9,]+人$|[0-9]+号線)[0-9]|[〇○●◎□■◇◆]')
 BRACKETED = re.compile(r'[(（][^()（）]*[)）]')
+FUNDING_NOTE = re.compile(r'(?:特財|特定財源|財源)[:：]')
 SETSU_NAME = re.compile(
     r'(?:報酬|給料|職員手当等|共済費|災害補償費|恩給及び退職年金|報償費|旅費|交際費|需用費|役務費|委託料|使用料及び賃借料|工事請負費|原材料費'
     r'|公有財産購入費|備品購入費|負担金、?補助及び交付金|扶助費|貸付金|補償、?補填及び賠償金|償還金、?利子及び割引料|投資及び出資金|積立金|寄附金'
@@ -669,14 +670,25 @@ class PricedRows:
     def wraps(self, item: Item | None, label: list[Glyph], money: list[list[Glyph]], code: str | None, slack: float) -> bool:
         shown = normalize(text(label))
         if (item is None or not item.lines or item.decided or code is not None or not label or not money
-                or OPENS_ITEM.match(shown) or shown.startswith('・') and not unclosed(item.name)
+                or OPENS_ITEM.match(shown) or shown.startswith('・') and not unclosed(item.name) or FUNDING_NOTE.match(shown)
                 or ABOLISHED.fullmatch(shown) or ends_transfer(item.name) or SETSU_NAME.fullmatch(item.name)):
             return False
         last = item.lines[-1][0]
-        slack += (last.y1 - last.y0) * (1.5 if item.code is not None else 1 if unclosed(item.name) else .5)
+        slack += (last.y1 - last.y0) * (1 if item.code is not None or unclosed(item.name) else .5) + (3 if item.code is not None else 0)
         return (self.follows(item, label)
                 and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + slack
                 and (item.code is not None and BRACKETED.fullmatch(shown) is not None or self.expects_amount(item)))
+
+
+def heads_list(following, start: float, child: float) -> bool:
+    for label, money, code in following:
+        if not label:
+            continue
+        if code is None and money and abs(label[0].x0 - child) <= 3:
+            return True
+        if label[0].x0 <= start + 3:
+            return False
+    return False
 
 
 def amount_below(item: Item | None, label: list[Glyph], following: tuple | None) -> list[list[Glyph]]:
@@ -693,13 +705,20 @@ def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str
         for group in column_groups(logical):
             if group.subject:
                 continue
+            settings = (layout or {}).get(group.axis) or {}
+            rows = []
             for line in lines([w for band in group.bands for w in band.words]):
-                settings = (layout or {}).get(group.axis) or {}
                 label, money = _split_line(line, bool(settings.get('amount_brackets')), bool(settings.get('bare_amounts')))
-                shown = normalize(text(label))
-                if not label or UNIT_CELL.match(shown) or BRACKETED.fullmatch(shown):
+                if label and not UNIT_CELL.match(normalize(text(label))):
+                    rows.append((label, money, _split_code(normalize(text(label)))[0]))
+            for index, (label, money, code) in enumerate(rows):
+                if BRACKETED.fullmatch(normalize(text(label))):
                     continue
-                found[group.axis].rows.append((_split_code(shown)[0] is not None, label[0].x0 - group.x0, bool(money)))
+                below = rows[index + 1] if index + 1 < len(rows) else None
+                if (code is not None and not money and below is not None and below[1] and below[2] is None
+                        and not heads_list(rows[index + 2:], label[0].x0, below[0][0].x0)):
+                    continue
+                found[group.axis].rows.append((code is not None, label[0].x0 - group.x0, bool(money)))
                 if money:
                     found[group.axis].end = max(found[group.axis].end, max(g.x1 for g in label))
     return found
@@ -1001,6 +1020,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                               and priced.wraps(previous, label, money or amount_below(
                                   previous, label, entries[index + 1] if index + 1 < len(entries) else None),
                                   code, float(settings.get('name_start_slack', 0)))
+                              and not (previous.code is not None and not bracketed and heads_list(
+                                  (entry[:3] for entry in entries[index + (1 if money else 2):]), previous.lines[0][0].x0, label[0].x0))
                               and (previous.code is not None or _cell(band_of(label[0]), label[0].y0)
                                    == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
                               and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))

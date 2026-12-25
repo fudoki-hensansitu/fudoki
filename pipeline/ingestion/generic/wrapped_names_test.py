@@ -82,6 +82,21 @@ class AmountOnTheSecondLineTest(unittest.TestCase):
         self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))],
                          ['都市計画道路3・4・8号線整備に要する経費'])
 
+    def test_a_numbered_heading_over_a_list_keeps_its_rows_apart(self):
+        words = [glyph('01', 60.0, 100.0), glyph('加算事業', 72.0, 100.0), glyph('生活扶助', 72.0, 112.0), glyph('9,653', 260.0, 112.0, 4.0),
+                 glyph('医療扶助', 72.0, 124.0), glyph('1,000', 260.0, 124.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))],
+                         ['加算事業', '生活扶助', '医療扶助'])
+
+    def test_a_funding_note_beside_the_amount_is_no_name(self):
+        words = [glyph('10', 60.0, 100.0), glyph('会計年度任用職員の人件費', 72.0, 100.0), glyph('特財：国庫支出金', 80.0, 112.0),
+                 glyph('220,985', 260.0, 112.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        self.assertEqual(items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))[0].name, '会計年度任用職員の人件費')
+
     def test_a_complete_setsu_name_does_not_go_on(self):
         self.assertEqual(self.names('1', '報酬', 10), ['報酬', '費(課)', '報酬'])
 
