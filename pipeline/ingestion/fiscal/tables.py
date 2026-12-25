@@ -17,6 +17,7 @@ import re
 import subprocess
 import tarfile
 import tempfile
+import time
 
 from ingestion import archive, r2
 from ingestion.fiscal import manifest
@@ -202,16 +203,21 @@ def convert_one(path: Path, upload: bool) -> str | None:
         return f'{type(error).__name__}: {error}'
 
 
-def convert_group(paths: list[Path], upload: bool) -> list[tuple[Path, str | None]]:
-    return [(path, convert_one(path, upload)) for path in paths]
+def convert_group(paths: list[Path], upload: bool) -> list[tuple[Path, str | None, float]]:
+    found = []
+    for path in paths:
+        started = time.monotonic()
+        reason = convert_one(path, upload)
+        found.append((path, reason, time.monotonic() - started))
+    return found
 
 
 def convert_all(paths: list[Path], *, upload: bool) -> dict:
     failed = {}
     with ProcessPoolExecutor(max_workers=jobs(), mp_context=multiprocessing.get_context('spawn')) as pool:
         for finished in pool.map(convert_group, groups(paths), [upload] * len(paths)):
-            for path, reason in finished:
-                print(f'{relative(path)}: {reason or "変換した"}', flush=True)
+            for path, reason, seconds in finished:
+                print(f'{relative(path)}: {reason or "変換した"}（{seconds:.0f}秒）', flush=True)
                 if reason is not None:
                     failed[relative(path)] = reason
                     escaped = reason.replace('%', '%25').replace('\n', '%0A')

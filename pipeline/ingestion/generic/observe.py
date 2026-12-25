@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from bisect import bisect_left, bisect_right
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 import json
@@ -47,12 +48,16 @@ OPENING = '（〔【「『［｛'
 
 def rule_glyphs(items: list[Word], chars: list | None = None) -> tuple[list[Word], list[Rule]]:
     kept, rules = [], []
+    middle = lambda char: (char['top'] + char['bottom']) / 2
+    order = sorted(range(len(chars or ())), key=lambda index: middle(chars[index])) if chars else []
+    heights = [middle(chars[index]) for index in order] if chars else []
     for word in items:
         if not any('\u2500' <= c <= '\u257f' for c in word.text):
             kept.append(word)
             continue
-        inside = sorted((c for c in chars or () if word.x0 - .5 <= (c['x0'] + c['x1']) / 2 <= word.x1 + .5
-                         and word.y0 - 1 <= (c['top'] + c['bottom']) / 2 <= word.y1 + 1), key=lambda c: c['x0'])
+        level = sorted(order[bisect_left(heights, word.y0 - 1):bisect_right(heights, word.y1 + 1)])
+        inside = sorted((c for c in (chars[index] for index in level) if word.x0 - .5 <= (c['x0'] + c['x1']) / 2 <= word.x1 + .5),
+                        key=lambda c: c['x0']) if chars else []
         if [c['text'] for c in inside] == list(word.text):
             boxes = [(c['x0'], c['x1']) for c in inside]
         else:
@@ -342,7 +347,7 @@ def observe(pdf: Path, pages: list[int], cache: Path | None = None,
             return [Page(p['number'], p['width'], p['height'], [Word(*w) for w in p['words']],
                          [Rule(*r) for r in p['rules']]) for p in data['observed']]
     import pdfplumber
-    from ingestion.generic.page_graphics import drawn
+    from ingestion.generic.page_graphics import drawn, letters
     result = []
     first, last = min(pages), max(pages)
     poppler = words(pdf, first, last, character_map)
@@ -353,7 +358,7 @@ def observe(pdf: Path, pages: list[int], cache: Path | None = None,
             items = drop_hidden_copies(pdf, number, width, items)
             items = covered_by_notes(page, items, [note for note in stamped_notes or () if note['page'] == number])
             framed = any('\u2500' <= c <= '\u257f' for word in items for c in word.text)
-            items, glyph_rules = rule_glyphs(items, page.chars if framed else ())
+            items, glyph_rules = rule_glyphs(items, letters(page) if framed else ())
             result.append(Page(number, width, height, items,
                                merge_rules(_to_poppler(page, _segments(drawn(page), pdf)) + glyph_rules)))
             page.close()
