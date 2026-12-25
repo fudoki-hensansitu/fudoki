@@ -93,6 +93,7 @@ class Reader(Reading):
         if sha_file(source['path']) != source['sha256']:
             raise ValueError('Original SHA differs')
         profile = self.profile
+        printed_account = profile.get('account_printed', options['account'])
         scopes = [s for s in source['scope'] if s['account'] == options['account']]
         pages = [p for s in scopes for first, last in s['pages'] for p in range(first, last + 1)]
         if pages != [profile['page']]:
@@ -179,7 +180,7 @@ class Reader(Reading):
         for row in rows:
             label_words, values, account_words = cells(row, f'row at y\'={row[0]["up"][1]:.1f}')
             label_ids.update(id(w) for w in label_words)
-            if account_words and self.key(self.read(account_words)) != self.key(options['account']):
+            if account_words and self.key(self.read(account_words)) != self.key(printed_account):
                 raise ValueError(f'The account differs: {self.read(account_words)!r}')
             printed = self.read(label_words)
             sub = SUB.match(self.key(printed))

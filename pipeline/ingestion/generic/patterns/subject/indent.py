@@ -18,6 +18,11 @@ def select(bands):
                 index += 1
                 subject_bands.append(bands[index])
             break
+    if subject_bands:
+        following = bands.index(subject_bands[-1]) + 1
+        if (following < len(bands) and bands[following].kind == 'label'
+                and bands[following].header and bands[following].header[-1] == '項目名'):
+            subject_bands.append(bands[following])
     return subject_bands, "indent", None
 
 
