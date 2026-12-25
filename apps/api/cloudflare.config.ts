@@ -22,6 +22,7 @@ export default defineConfig({
       FREE_TIER: bindings.durableObject({ worker: 'fudoki-api', exportName: 'FreeTierCounter' }),
       PLATFORM: bindings.worker({ worker: 'platform', exportName: 'Usage' }),
       MCP_RESOURCE: bindings.text('https://api.fudoki.dev/mcp'),
+      MCP_AUTHORIZATION_SERVER: bindings.text('https://courteous-moth-08.authkit.app'),
     },
   },
 })
