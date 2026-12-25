@@ -63,6 +63,14 @@ class AmountOnTheSecondLineTest(unittest.TestCase):
     def test_a_numbered_name_without_its_usual_amount_goes_on(self):
         self.assertEqual(self.names('4', '活用支援事業', 9), ['活用支援事業費(課)', '報酬'])
 
+    def test_the_second_line_may_open_with_a_dot_inside_a_bracket(self):
+        words = [glyph('12.', 60.0, 100.0, 5.0), glyph('報酬（スクール・サポート', 75.0, 100.0), glyph('・スタッフ）', 75.0, 112.0),
+                 glyph('553', 260.0, 112.0, 4.0)]
+        held = group(words)
+        rows = [(True, 60.0 - held.x0, True)] * 10
+        self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 176.0))],
+                         ['報酬(スクール・サポート・スタッフ)'])
+
     def test_a_numbered_heading_among_headings_keeps_the_next_row_apart(self):
         self.assertEqual(self.names('4', '活用支援事業', 5), ['活用支援事業', '費(課)', '報酬'])
 

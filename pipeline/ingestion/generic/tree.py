@@ -656,12 +656,12 @@ class PricedRows:
 
     def wraps(self, item: Item | None, label: list[Glyph], money: list[list[Glyph]], code: str | None, slack: float) -> bool:
         if (item is None or not item.lines or item.amounts or item.decided or code is not None or not label or not money
-                or re.match(r'[0-9〇○●◎□■◇◆・]', normalize(label[0].text)) or ABOLISHED.fullmatch(normalize(text(label)))
+                or re.match(r'[0-9〇○●◎□■◇◆]' if unclosed(item.name) else r'[0-9〇○●◎□■◇◆・]', normalize(label[0].text)) or ABOLISHED.fullmatch(normalize(text(label)))
                 or ends_transfer(item.name)):
             return False
         last = item.lines[-1][0]
-        return (label[0].page == last.page and 0 < label[0].y0 - last.y0 <= 2 * (last.y1 - last.y0)
-                and (abs(label[0].x0 - item.indent) <= 3 or abs(label[0].x0 - _name_start(item)) <= 3 + slack)
+        return (label[0].page == last.page and 0 < label[0].y0 - last.y0 <= 2 * max(g.y1 - g.y0 for g in item.lines[-1])
+                and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + 3 + slack
                 and self.expects_amount(item))
 
 
@@ -971,9 +971,9 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         wrapped = wrapped or (tails is not None and tails.module.continues(
             previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
         wrapped = wrapped or (priced is not None and not closed and not marked and not beside(label)
+                              and priced.wraps(previous, label, money, code, float(settings.get('name_start_slack', 0)))
                               and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
-                              and not (headings is not None and headings.module.indented_under(label, previous))
-                              and priced.wraps(previous, label, money, code, float(settings.get('name_start_slack', 0))))
+                              and not (headings is not None and headings.module.indented_under(label, previous)))
         if wrapped and opened_department is None and not bracketed_subject:
             previous.lines.append(label)
             previous.name += normalize(text(label))

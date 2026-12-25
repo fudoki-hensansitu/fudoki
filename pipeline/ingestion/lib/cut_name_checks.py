@@ -19,7 +19,7 @@ def cut_names(nodes: list[dict], amounts: list[dict]) -> list[dict]:
     for page, rows in pages.items():
         rows.sort(key=lambda node: node['y0'])
         for index, node in enumerate(rows):
-            if node['node_key'] not in priced or normalize(node.get('code_text') or ''):
+            if node['node_key'] not in priced or normalize(node.get('code_text') or '') or node['axis_header'] == '注記':
                 continue
             above = _above(rows[:index], node)
             if above is None or above['node_key'] in owned:
