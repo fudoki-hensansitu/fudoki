@@ -18,6 +18,7 @@ TITLE = re.compile(r'^(?:第?([0-9]+)款|[(（]款[)）]([0-9]+))([^(（0-9]+)')
 REPEATED_HEADER = .6
 UNIT = re.compile(r'単位\s*[:：]?\s*(百万円|千円|円)')
 UNIT_CELL = re.compile(r'^[(（]?(百万円|千円|円)[)）]?$')
+PAREN_LABEL = re.compile(r'^[（(][^()（）]+[)）]$')
 HEADER_UNIT = re.compile(r'[(（](?:百万円|千円|円)[)）]$')
 FOLIO = re.compile(r'[-－―][0-9]+[-－―]')
 
@@ -645,6 +646,12 @@ def inline_kind(band: Band, line: list[Glyph]) -> bool:
     return bool(names) and all(kind_heading(w, band.header[-1]) is not None for w in names)
 
 
+def paren_kind_marker(line: str) -> bool:
+    if not PAREN_LABEL.fullmatch(line):
+        return False
+    return any(line[1:-1].startswith(heading) for heading in kind_headings())
+
+
 def classify(per_page: list[tuple[Page, list[Band], list[Word]]], columns: dict | None = None,
              ocr_pages: frozenset = frozenset()) -> None:
     stats: dict[tuple, dict[str, int]] = defaultdict(lambda: defaultdict(int))
@@ -672,6 +679,8 @@ def classify(per_page: list[tuple[Page, list[Band], list[Word]]], columns: dict 
                     else:
                         kinds.add('code')
                 counts = stats[band.header]
+                if kinds == {'text'} and paren_kind_marker(normalize(text(line))):
+                    continue
                 counts['lines'] += 1
                 amounted = 'grouped' in kinds or ('zero' in kinds and zero_kinds is not None)
                 if len(band.header) > 1 and 'text' in kinds and amounted and inline_kind(band, line):
