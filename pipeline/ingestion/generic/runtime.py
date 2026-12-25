@@ -32,7 +32,7 @@ def page_titles(pages) -> dict[int, str | None]:
 
 
 def image_rules(pdf: Path, page: Page, staircase: bool = False, dark: int | None = None) -> Page:
-    from ingestion.generic.scan import short_rows
+    from ingestion.generic.scan_rules import short_rows
     from ingestion.lib import pdf_rules
     detected = short_rows(pdf, pdf_rules.detect(pdf, page.number, dark=dark or pdf_rules.DARK), staircase=staircase)
     rules = [Rule(r.position, r.start, r.position, r.end) for r in detected.vertical]

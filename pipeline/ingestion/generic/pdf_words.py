@@ -9,6 +9,8 @@ import tempfile
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 
+from ingestion.lib.page_image import render
+
 
 @dataclass(frozen=True)
 class Word:
@@ -69,12 +71,7 @@ def drop_hidden_copies(pdf: Path, number: int, width: float, items: list[Word]) 
                     pairs.append((a, b))
     if sum(not FIGURE.fullmatch(items[a].text) for a, _ in pairs) < COPIED_TEXT_SHARE * len(pairs):
         return items
-    import numpy as np
-    from PIL import Image
-    with tempfile.TemporaryDirectory() as directory:
-        subprocess.run(['pdftoppm', '-f', str(number), '-l', str(number), '-r', '144', '-gray', '-png', str(pdf),
-                        str(Path(directory) / 'page')], check=True)
-        image = np.array(Image.open(next(Path(directory).glob('page*.png'))).convert('L'))
+    image = render(pdf, number, cropped=False)
     scale = image.shape[1] / width
 
     def ink(word: Word) -> float:

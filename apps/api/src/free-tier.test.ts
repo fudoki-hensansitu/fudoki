@@ -1,11 +1,9 @@
 import { beforeEach, describe, expect, spyOn, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import { gaPayload, sendApiCall } from './api-analytics'
-import { exceededBody, freeTierHeaders, FreeTierCounter, HOLD_MS, jstDay, LEDGER_RETRY_MS, type CounterNamespace } from './free-tier'
-import { callerKey } from './shared/http'
+import { exceededBody, freeTierHeaders, FreeTierCounter, HOLD_MS, jstDay, LEDGER_RETRY_MS } from './free-tier'
 import type { Db } from './shared/repository/db'
-import { charId, testDb } from './testing'
-import { createApp } from './app'
+import { testDb } from './testing'
 
 function fakeState() {
   const map = new Map<string, unknown>()
@@ -48,19 +46,12 @@ const check = async (counter: FreeTierCounter, limit: number) => {
 }
 const commit = (counter: FreeTierCounter, hold?: string) => post(counter, 'commit', { hold })
 
-describe('数える単位と日', () => {
+describe('数える日', () => {
   test('日は日本時間の0時で替わる', () => {
     const before = Date.UTC(2026, 11, 8, 14, 59, 59)
     const after = Date.UTC(2026, 11, 8, 15, 0, 0)
     expect(jstDay(after).day).toBe(jstDay(before).day + 1)
     expect(jstDay(before).resetAt).toBe(after)
-  })
-
-  test('IPv6 は /64 を1つの呼び出し元にし、IPv4 はそのまま', () => {
-    expect(callerKey('2001:db8:1:2:aaaa::1')).toBe(callerKey('2001:0db8:0001:0002:ffff:1:2:3'))
-    expect(callerKey('2001:db8:1:2::1')).not.toBe(callerKey('2001:db8:1:3::1'))
-    expect(callerKey('203.0.113.7')).toBe('203.0.113.7')
-    expect(callerKey('')).toBe('unknown')
   })
 })
 
@@ -163,10 +154,10 @@ describe('日の替わり', () => {
 
 describe('使い切ったときの応答', () => {
   test('月の枠は、その月の長さと、翌月1日の日本時間の0時までの秒数を返す', () => {
-    const quota = { window: 'month' as const, limit: 1500, used: 1500, resetAt: Date.parse('2027-03-01T00:00:00+09:00') }
+    const quota = { limit: 1500, used: 1500, resetTime: Date.parse('2027-03-01T00:00:00+09:00') }
     const now = Date.parse('2027-02-28T23:00:00+09:00')
     expect(freeTierHeaders(quota, now)).toEqual({ 'RateLimit-Policy': `"free";q=1500;w=${28 * 86400}`, RateLimit: '"free";r=0;t=3600' })
-    expect(freeTierHeaders({ ...quota, used: 1, resetAt: Date.parse('2027-01-01T00:00:00+09:00') }, now)['RateLimit-Policy']).toBe(`"free";q=1500;w=${31 * 86400}`)
+    expect(freeTierHeaders({ ...quota, used: 1, resetTime: Date.parse('2027-01-01T00:00:00+09:00') }, now)['RateLimit-Policy']).toBe(`"free";q=1500;w=${31 * 86400}`)
     expect(exceededBody(quota, now)).toEqual({
       error: {
         code: 429,
@@ -191,75 +182,6 @@ describe('使い切ったときの応答', () => {
         ],
       },
     })
-  })
-})
-
-describe('MCP の無料枠', () => {
-  let db: Db
-  let state: ReturnType<typeof fakeState>
-  let names: string[]
-  let pending: Promise<unknown>[]
-  const app = createApp()
-  const executionCtx = { waitUntil: (p: Promise<unknown>) => void pending.push(p), passThroughOnException() {}, props: {} }
-  const namespace = (): CounterNamespace => {
-    const counter = new FreeTierCounter(state.state)
-    return { idFromName: (name) => (names.push(name), name), get: () => ({ fetch: (r) => counter.fetch(r) }) }
-  }
-  const key = () => `count:${jstDay(Date.now()).day}:ip`
-  const used = () => (state.map.get(key()) as { count: number } | undefined)?.count ?? 0
-  const MCP_HEADERS = { 'CF-Connecting-IP': '203.0.113.7', 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' }
-  const mcp = async (body: unknown, env: object = { FREE_TIER: namespace() }) => {
-    const res = await app.request('/mcp', { method: 'POST', headers: MCP_HEADERS, body: JSON.stringify(body) }, { DB: db, ...env }, executionCtx as never)
-    const text = await res.text()
-    await Promise.all(pending)
-    pending = []
-    return { status: res.status, headers: res.headers, body: JSON.parse(/^data: (.*)$/m.exec(text)?.[1] ?? text) }
-  }
-  const call = (name: string, args: object, env?: object) => mcp({ jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name, arguments: args } }, env)
-
-  beforeEach(() => {
-    ;({ db } = testDb())
-    state = fakeState()
-    names = []
-    pending = []
-  })
-
-  test('匿名のまま IP ごとに数え、isError でない tools/call だけを数える', async () => {
-    expect((await mcp({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} })).status).toBe(200)
-    expect(names).toEqual([])
-    const bad = await call('get_expenditure_subject', { subject_id: charId('f') })
-    expect(bad.body.result.isError).toBe(true)
-    expect(used()).toBe(0)
-    const ok = await call('list_jurisdictions', {})
-    expect(ok.body.result.isError).toBeUndefined()
-    expect(ok.headers.get('RateLimit-Policy')).toBe('"free";q=200;w=86400')
-    expect(ok.headers.get('RateLimit')).toStartWith('"free";r=199;')
-    expect(used()).toBe(1)
-    expect(names.every((n) => n === '203.0.113.7')).toBe(true)
-  })
-
-  test('枠を超えたら AI が読める tool のエラーで返し、数えない', async () => {
-    state.map.set(key(), { day: jstDay(Date.now()).day, count: 200, ledger: null })
-    const res = await call('list_jurisdictions', {})
-    expect(res.status).toBe(200)
-    expect(Number(res.headers.get('Retry-After'))).toBeGreaterThan(0)
-    expect(res.body.id).toBe(7)
-    expect(res.body.result.isError).toBe(true)
-    const error = JSON.parse(res.body.result.content[0].text).error
-    expect(error.status).toBe('RESOURCE_EXHAUSTED')
-    expect(error.details[0].metadata.window).toBe('day')
-    expect(error.message).toStartWith('風土記の無料枠（1つの IP から1日 200 回）を使い切りました。日本時間の0時（')
-    expect(error.message).toEndWith('追加で使う場合は support@fudoki.dev へ連絡してください。')
-    expect(used()).toBe(200)
-    expect(res.body.result.resultType).toBe('complete')
-  })
-
-  test('binding が無い・数えるのに失敗したときは通す', async () => {
-    expect((await call('list_jurisdictions', {}, {})).body.result.isError).toBeUndefined()
-    const errors = spyOn(console, 'error').mockImplementation(() => {})
-    const broken: CounterNamespace = { idFromName: (n) => n, get: () => ({ fetch: async () => new Response('', { status: 500 }) }) }
-    expect((await call('list_jurisdictions', {}, { FREE_TIER: broken })).body.result.isError).toBeUndefined()
-    errors.mockRestore()
   })
 })
 

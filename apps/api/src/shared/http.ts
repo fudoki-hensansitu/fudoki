@@ -104,21 +104,3 @@ export function withExclusiveUnions<T extends { components?: { schemas?: Record<
   }
   return { ...doc, components: { ...doc.components, schemas } }
 }
-
-function ipv6Groups(ip: string): string[] | null {
-  const [head, tail, ...rest] = ip.split('::')
-  if (rest.length > 0) return null
-  const left = head ? head.split(':') : []
-  const right = tail ? tail.split(':') : []
-  const fill = tail === undefined ? 0 : 8 - left.length - right.length
-  if (fill < 0) return null
-  const groups = [...left, ...Array<string>(fill).fill('0'), ...right]
-  return groups.length === 8 && groups.every((g) => /^[0-9a-f]{1,4}$/i.test(g)) ? groups.map((g) => g.toLowerCase().padStart(4, '0')) : null
-}
-
-export function callerKey(ip: string): string {
-  if (!ip) return 'unknown'
-  if (!ip.includes(':')) return ip
-  const groups = ipv6Groups(ip)
-  return groups ? `${groups.slice(0, 4).join(':')}::/64` : ip
-}

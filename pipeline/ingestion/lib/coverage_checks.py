@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from functools import lru_cache
 import math
 import re
 import time
@@ -8,12 +9,17 @@ import unicodedata
 
 from shared.amount import number
 from ingestion.lib.node_tables import (
-    DOCUMENT_NUMBER, NON_AMOUNT_WORD, _contains, _coverage_word, _document_notation, _exclusion_hit,
+    DOCUMENT_NUMBER, NON_AMOUNT_WORD, ByTop, _contains, _coverage_word, _document_notation, _exclusion_hit,
     _notation_context, _word_key, validate_exclusions)
 
 
 def _word_digits(text):
-    return re.sub(r'[^0-9]', '', unicodedata.normalize('NFKC', str(text)))
+    return _digits(str(text))
+
+
+@lru_cache(maxsize=2 ** 16)
+def _digits(text):
+    return re.sub(r'[^0-9]', '', unicodedata.normalize('NFKC', text))
 
 
 TOTAL_LABELS = frozenset({'歳出合計', '歳出総計', '歳入合計', '歳入総計'})
@@ -63,6 +69,22 @@ def _amount_shaped(key):
     return bool(re.search(r'[0-9]+(?:,[0-9]+)+|[0-9,]+円|(?<![0-9])[△▲\-－―—][0-9]', key))
 
 
+def _printed_sums(row):
+    items = sorted(row, key=lambda item: item[0][0])
+    if any(box[2] < earlier[2] for (earlier, _), (box, _) in zip(items, items[1:])):
+        return None
+    found = set()
+    for start in range(len(items)):
+        joined = ''
+        for index in range(start, len(items)):
+            if index > start and items[index][0][0] - items[index - 1][0][2] > 12:
+                break
+            joined += items[index][1]
+            if (value := number(joined)) is not None:
+                found.add(value)
+    return found
+
+
 def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_baselines):
     baselines = defaultdict(list)
     total_labels = defaultdict(list)
@@ -80,6 +102,10 @@ def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_ba
             box, text = part, glued[1]
         if (page, round(box[1])) in candidate_baselines and re.fullmatch(r'[0-9,△▲\-－―—]+', _word_key(text)):
             baselines[page, round(box[1])].append((box, text))
+
+    labels_by_page = defaultdict(list)
+    for (page, y), labels in total_labels.items():
+        labels_by_page[page].append((y, labels))
 
     def labels_on(page, y):
         return [box for offset in range(-4, 3) for box in total_labels.get((page, y + offset), ())
@@ -131,11 +157,12 @@ def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_ba
                 groups.extend(((*identity[:-2], 'page', page, *identity[-2:]), values)
                               for page, values in pages.items())
         for identity, amounts in siblings.items():
-            for page in {a['physical_page'] for a in amounts}:
-                values = [a for a in amounts if a['physical_page'] == page]
+            by_page = defaultdict(list)
+            for amount in amounts:
+                by_page[amount['physical_page']].append(amount)
+            for page, values in by_page.items():
                 left = min(a['x0'] for a in values)
-                stops = sorted(y for (p, y), labels in total_labels.items()
-                               if p == page and any(b[2] <= left for b in labels))
+                stops = sorted(y for y, labels in labels_by_page.get(page, ()) if any(b[2] <= left for b in labels))
                 previous = float('-inf')
                 for stop in stops:
                     segment = [a for a in values if previous < a['y0'] < stop]
@@ -159,12 +186,12 @@ def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_ba
             if parent_prints:
                 left = min(left, min(a['x0'] for a in parent_prints))
                 right = max(right, max(a['x1'] for a in parent_prints))
+            first = {}
+            for amount in amounts:
+                if (top := nodes[amount['node_key']]['y0']) is not None:
+                    first[amount['physical_page']] = min(first.get(amount['physical_page'], top), top)
             totals.append((identity, expected,
-                           max((a['physical_page'], a['y1']) for a in amounts), left, right, len(amounts),
-                           {p:min(nodes[a['node_key']]['y0'] for a in amounts
-                                   if a['physical_page'] == p and nodes[a['node_key']]['y0'] is not None)
-                            for p in {a['physical_page'] for a in amounts}
-                            if any(a['physical_page'] == p and nodes[a['node_key']]['y0'] is not None for a in amounts)}))
+                           max((a['physical_page'], a['y1']) for a in amounts), left, right, len(amounts), first))
         named_lines = defaultdict(list)
         for raw in words:
             p, b, text = _coverage_word(raw)
@@ -172,11 +199,17 @@ def _verified_total_boxes(words, tables, amount_columns, tolerance, candidate_ba
         balance_cache = {(identity[0], expected, identity[-1]):
                          any(number(a['amount_text']) == expected for a in parent_amounts[identity[0], identity[-1]])
                          for identity, expected, *_ in totals}
+        by_expected = defaultdict(list)
+        for index, total in enumerate(totals):
+            by_expected[total[1]].append(index)
         matched_rows = []
         established = defaultdict(list)
         for (page, y), row in baselines.items():
             matches = defaultdict(list)
-            for identity, expected, last, left, right, sibling_count, first in totals:
+            printed_sums = _printed_sums(row)
+            chosen = range(len(totals)) if printed_sums is None else sorted(
+                index for value in printed_sums for index in by_expected.get(value, ()))
+            for identity, expected, last, left, right, sibling_count, first in (totals[index] for index in chosen):
                 leading = first is not None and page in first and 0 < first[page] - y <= 30
                 after = (page, y) > last
                 parent_balance = balance_cache[identity[0], expected, identity[-1]]
@@ -267,16 +300,35 @@ def _continued_subject_boxes(words, control_tables, tolerance):
             page_codes[page] = {text:[(box, parts) for box, parts in values
                                      if len(parts) > 1 or tuple(box) not in fragments or tuple(box) in whole]
                                 for text, values in numeric.items()}
+    code_words = {page: ByTop((box, text) for box, text in printed
+                              if text and _word_digits(text) and not _amount_shaped(text))
+                  for page, printed in by_page.items()}
     matched = set()
     for table in control_tables:
         nodes = {n['node_key']: n for n in table.nodes}
         code_columns = defaultdict(set)
         for node in table.nodes:
-            if node['level_header'] not in ('款', '項', '目') or node['x0'] is None:
+            if node['level_header'] not in ('款', '項', '目') or node['x0'] is None or node['physical_page'] not in code_words:
                 continue
-            for box, text in by_page.get(node['physical_page'], ()):
-                if text and _word_digits(text) and not _amount_shaped(text) and _word_key(str(node['code_text'] or '') + str(node['name_text'] or '')).startswith(text) and abs(box[0] - node['x0']) <= tolerance and node['y0'] - tolerance <= box[1] <= node['y1'] + tolerance:
+            for box, text in code_words[node['physical_page']].between(node['y0'] - tolerance, node['y1'] + tolerance):
+                if _word_key(str(node['code_text'] or '') + str(node['name_text'] or '')).startswith(text) and abs(box[0] - node['x0']) <= tolerance and node['y0'] - tolerance <= box[1] <= node['y1'] + tolerance:
                     code_columns[node['level_header']].add(round(box[0], 1))
+        in_columns = {}
+
+        def printed_codes(page, level, code):
+            if (page, level, code) not in in_columns:
+                in_columns[page, level, code] = [
+                    (box, parts) for box, parts in page_codes[page].get(code, ())
+                    if any(abs(box[0] - x) <= max(tolerance, (box[2] - box[0]) / 2) for x in code_columns[level])]
+            return in_columns[page, level, code]
+        headed = {}
+
+        def under_headers(code):
+            if code not in headed:
+                headed[code] = [(page, first, parts) for page, headers in page_headers.items()
+                                for first, parts in printed_codes(page, '款', code)
+                                if any(0 < first[1] - header[1] <= 6 * (header[3] - header[1]) for header, _ in headers)]
+            return headed[code]
         for moku in table.nodes:
             if moku['level_header'] != '目':
                 continue
@@ -287,21 +339,15 @@ def _continued_subject_boxes(words, control_tables, tolerance):
             if [n['level_header'] for n in chain] != ['款', '項', '目'] or any(
                     n['code_text'] is None or n['x0'] is None for n in chain):
                 continue
-            for page, headers in page_headers.items():
-                candidates = [[(box, parts) for box, parts in page_codes[page].get(_word_key(n['code_text']), ())
-                               if any(abs(box[0] - x) <= max(tolerance, (box[2] - box[0]) / 2)
-                                      for x in code_columns[n['level_header']])] for n in chain]
-                for first, first_parts in candidates[0]:
-                    if not any(0 < first[1] - header[1] <= 6 * (header[3] - header[1])
-                               for header, _ in headers):
-                        continue
-                    row = list(first_parts)
-                    for column in candidates[1:]:
-                        hits = [(box, parts) for box, parts in column if abs(box[1] - first[1]) <= 2]
-                        if len(hits) != 1:
-                            break
-                        row.extend(hits[0][1])
-                    matched.update((page, tuple(box)) for box in row)
+            for page, first, first_parts in under_headers(_word_key(chain[0]['code_text'])):
+                row = list(first_parts)
+                for node in chain[1:]:
+                    hits = [parts for box, parts in printed_codes(page, node['level_header'], _word_key(node['code_text']))
+                            if abs(box[1] - first[1]) <= 2]
+                    if len(hits) != 1:
+                        break
+                    row.extend(hits[0])
+                matched.update((page, tuple(box)) for box in row)
     return matched
 
 
@@ -338,6 +384,13 @@ def _apply_recheck(normalized, words, amount_columns, recheck):
             'hinted': sum(p is not None for p in hints)}
 
 
+def _by_top(entries):
+    by_page = defaultdict(list)
+    for box, entry, page in entries:
+        by_page[page].append((box, entry))
+    return {page: ByTop(found) for page, found in by_page.items()}
+
+
 def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_columns=(), control_tables=(),
                          recheck=None):
     started = time.perf_counter()
@@ -360,9 +413,7 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
                                'digits': digits, 'key': _word_key(text), 'covered': None})
     positioned = [a for a in tables.amounts
                   if a['physical_page'] is not None and None not in (a['x0'], a['y0'], a['x1'], a['y1'])]
-    positioned_by_page = defaultdict(list)
-    for a in positioned:
-        positioned_by_page[a['physical_page']].append(a)
+    amounts_on = _by_top(((a['x0'], a['y0'], a['x1'], a['y1']), a, a['physical_page']) for a in positioned)
     bands, bands_from = [], 'rows'
     if amount_columns:
         bands_from = 'columns'
@@ -398,25 +449,26 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
                        for left, right, heights in paged.get(word['page'], ()))
         return any(left - tolerance <= center <= right + tolerance for left, right in bands)
 
-    words_by_page = defaultdict(list)
-    for w in normalized:
-        words_by_page[w['page']].append(w)
+    words_on = _by_top((w['bbox'], w, w['page']) for w in normalized)
+    nothing = ByTop(())
     for amount in positioned:
         box = (amount['x0'], amount['y0'], amount['x1'], amount['y1'])
         inside = sorted(
-            (w for w in words_by_page.get(amount['physical_page'], [])
+            (w for _, w in words_on.get(amount['physical_page'], nothing).between(box[1] - tolerance, box[3] + tolerance)
              if w['covered'] is None and _contains(box, w['bbox'], tolerance)),
             key=lambda w: (w['bbox'][1], w['bbox'][0]))
         for w in inside:
             w['covered'] = 'amount'
     for amount in positioned:
         box = (amount['x0'], amount['y0'], amount['x1'], amount['y1'])
-        parts = sorted((w for w in words_by_page.get(amount['physical_page'], ())
+        printed = words_on.get(amount['physical_page'], nothing)
+        parts = sorted((w for _, w in printed.between(box[1] - printed.tallest, box[3])
                         if w['bbox'][0] < box[2] + tolerance and box[0] - tolerance < w['bbox'][2]
                         and min(box[3], w['bbox'][3]) - max(box[1], w['bbox'][1])
                         >= min(box[3] - box[1], w['bbox'][3] - w['bbox'][1]) / 2),
                        key=lambda w: (w['bbox'][0], w['bbox'][1]))
-        if parts and ''.join(w['digits'] for w in parts) == _word_digits(amount['amount_text']):
+        if any(w['covered'] is None for w in parts) \
+                and ''.join(w['digits'] for w in parts) == _word_digits(amount['amount_text']):
             for word in parts:
                 if word['covered'] is None:
                     word['covered'] = 'amount_fragments'
@@ -424,19 +476,18 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
         if word['covered'] is not None:
             continue
         parts = sorted(
-            (a for a in positioned_by_page.get(word['page'], [])
+            (a for _, a in amounts_on.get(word['page'], nothing).between(word['bbox'][1] - tolerance, word['bbox'][3] + tolerance)
              if _contains(tuple(word['bbox']), (a['x0'], a['y0'], a['x1'], a['y1']), tolerance)),
             key=lambda a: (a['x0'], a['y0']))
         if len(parts) >= 2 and ''.join(_word_digits(a['amount_text']) for a in parts) == word['digits']:
             word['covered'] = 'split_amount'
-    boxed_by_page = defaultdict(list)
-    for n in tables.nodes:
-        if n['physical_page'] is not None and None not in (n['x0'], n['y0'], n['x1'], n['y1']):
-            boxed_by_page[n['physical_page']].append(n)
+    nodes_on = _by_top(((n['x0'], n['y0'], n['x1'], n['y1']), n, n['physical_page']) for n in tables.nodes
+                       if n['physical_page'] is not None and None not in (n['x0'], n['y0'], n['x1'], n['y1']))
     for word in normalized:
         if word['covered'] is not None:
             continue
-        for node in boxed_by_page.get(word['page'], []):
+        printed = nodes_on.get(word['page'], nothing)
+        for _, node in printed.between(word['bbox'][1] - printed.tallest - tolerance, word['bbox'][1] + tolerance):
             if not _contains((node['x0'], node['y0'], node['x1'], node['y1']), word['bbox'], tolerance):
                 continue
             code = _word_key(str(node.get('code_text') or ''))
@@ -447,10 +498,11 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
                     or key in _level_marks(code, node.get('level_header')))):
                 word['covered'] = 'label'
                 break
+    excluded_on = {page: [entry for _, entry in entries] for page, entries in exclusions_by_page.items()}
     for word in normalized:
         if word['covered'] is None:
             candidates = exclusions_by_page.get(word['page'], ())
-            hit = _exclusion_hit(word, [entry for _, entry in candidates], tolerance)
+            hit = _exclusion_hit(word, excluded_on.get(word['page'], ()), tolerance)
             if hit is not None:
                 word['covered'] = 'excluded'
                 exclusion_counts[candidates[hit][0]] += 1
@@ -520,19 +572,14 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
                     and box[0] - 5 <= word['bbox'][2] <= box[2] + tolerance):
                 word['covered'] = 'non_amount'
                 break
-    by_baseline = defaultdict(list)
-    for word in words:
-        try:
-            page, box, text = _coverage_word(word)
-        except (KeyError, TypeError, ValueError):
-            continue
-        if isinstance(page, int):
-            by_baseline[(page, round(box[1]))].append((box, _word_key(text)))
-    total_baselines = {key for key, line in merged_lines.items()
-                       if any(label in ''.join(text for _, text in sorted(line)) for label in TOTAL_LABELS)}
+    total_baselines = defaultdict(list)
+    for (page, y), line in merged_lines.items():
+        printed = ''.join(text for _, text in sorted(line))
+        if any(label in printed for label in TOTAL_LABELS):
+            total_baselines[page].append(y)
     for word in normalized:
         if word['covered'] is None and isinstance(word['page'], int) \
-                and any(p == word['page'] and abs(y - word['bbox'][1]) <= 2 for p, y in total_baselines):
+                and any(abs(y - word['bbox'][1]) <= 2 for y in total_baselines.get(word['page'], ())):
             word['covered'] = 'total'
     total_boxes = _verified_total_boxes(
         words, control_tables or (tables,), amount_columns, tolerance,

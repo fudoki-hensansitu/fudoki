@@ -1,6 +1,6 @@
 # 風土記(fudoki)
 
-風土記は、自治体ごとに形の違うデータを集めて整理し、AI から参照しやすい形で配るプロダクトです。予算・決算・事業評価・議会を、出典つきで検索できます。このpluginは、歳出を事業の単位で検索し、比較の条件と出典を確かめる手順も持ちます。たとえば「中野区の2025年度決算一般会計の目を金額の大きい順に3件見せて」と頼めます。接続先は既存の `https://api.fudoki.dev/mcp` で、認証とローカルMCPプログラムは不要です。
+自治体ごとにばらばらのデータを、AI が読める形に。予算・決算・事業評価・議会を、出典つきで調べられます。このpluginは、歳出を事業の単位で検索し、比較の条件と出典を確かめる手順も持ちます。たとえば「中野区の2025年度決算一般会計の目を金額の大きい順に3件見せて」と頼めます。接続先は既存の `https://api.fudoki.dev/mcp` で、ローカルMCPプログラムは不要です。初めてつなぐとGoogleのログインが開きます。
 
 ## QuickStart
 
@@ -14,7 +14,7 @@ API・MCP・UIはURLの先で更新されます。skillや接続設定はplugin�
 
 不具合・データ訂正は [GitHub Issues](https://github.com/fudoki-hensansitu/fudoki/issues)、非公開の相談は [support@fudoki.dev](mailto:support@fudoki.dev) で受け付けます。
 
-For reviewers: This plugin searches Japanese municipal expenditure through a remote, read-only MCP endpoint. It bundles one comparison skill (with a reference for project evaluation sheets), checks coverage and accounting scope, and links amounts to original documents. Evaluation sheets are returned as structured rows with the source document and page. It does not provide individual transactions or write operations.
+For reviewers: This plugin searches Japanese municipal expenditure through a remote, read-only MCP endpoint that requires signing in with a Google account. It bundles one comparison skill (with a reference for project evaluation sheets), checks coverage and accounting scope, and links amounts to original documents. Evaluation sheets are returned as structured rows with the source document and page. It does not provide individual transactions or write operations.
 
 ## License
 
