@@ -429,36 +429,12 @@ def split_merged_lines(path: Path, page: dict, config: PaddleConfig) -> None:
             for k, (text, (a, b, c, d)) in enumerate(zip(read, parts))]})
 
 
-HEAD_COUNT = re.compile(r"(.*[^0-9,，.\s])\s*([0-9]{1,5}人)")
-
-
-def split_head_counts(page: dict) -> None:
-    number, gone = page["page_number"], superseded(page)
-    found = []
-    for region in page["regions"]:
-        for o in region["observations"]:
-            matched = HEAD_COUNT.fullmatch(o["raw_text"].strip()) if o["kind"] == "region" and o["id"] not in gone else None
-            words = sorted((c for c in region["observations"] if c.get("parent_id") == o["id"] and c["kind"] == "word"
-                            and c.get("bbox_pdf_pt")), key=lambda c: c["bbox_pdf_pt"][0])
-            digits = next((k for k, c in enumerate(words) if k and c["raw_text"].strip() == matched[2][:-1]), None) if matched else None
-            if digits is None:
-                continue
-            before, first = words[digits - 1]["bbox_pdf_pt"], words[digits]["bbox_pdf_pt"]
-            if first[0] - before[2] < .4 * (first[3] - first[1]):
-                continue
-            x0, y0, x1, y1 = o["bbox_pdf_pt"]
-            found.append((o["id"], ((matched[1], [x0, y0, before[2], y1]), (matched[2], [first[0], y0, x1, y1]))))
-    for index, (origin, parts) in enumerate(found):
-        page["regions"].append({"id": f"head-counts-{index}", "engine": "split", "supersedes": [origin], "observations": [
-            {"id": f"p{number}:head-counts-{index}:r{k}", "kind": "region", "parent_id": None, "raw_text": text,
-             "bbox_pdf_pt": box, "bbox_status": "available"} for k, (text, box) in enumerate(parts)]})
-
-
 INK_LEVEL = 200
 SPACED_GAP = .35
 KEPT_GAP = .2
 STACKED_LINES = 1.5
 CODE_WIDTH = 1.2
+APART = .7
 
 
 def _runs_of(filled: np.ndarray, gap: int = 1) -> list[tuple[int, int]]:
@@ -512,6 +488,12 @@ def ink_lines(ink: np.ndarray, usual: float) -> list[tuple[int, int, int, int, b
     return sorted([*lines, *codes])
 
 
+def parted(ink: np.ndarray, line: tuple[int, int, int, int, bool]) -> list[tuple[int, int, int, int, bool]]:
+    top, bottom, left, right, _ = line
+    return [(top, bottom, left + x0, left + x1, False)
+            for x0, x1 in _runs_of(ink[top:bottom, left:right].any(axis=0), max(2, round(APART * (bottom - top))))]
+
+
 def numbered_parts(text: str, ink: np.ndarray, box: tuple[int, int, int, int]) -> list[tuple[str, tuple[int, int, int, int]]]:
     numbered = re.fullmatch(r"([0-9]{1,2})([^0-9,，.].*)", text)
     runs = _runs_of(ink.any(axis=0))
@@ -542,7 +524,8 @@ def read_ink_lines(path: Path, page: dict, config: PaddleConfig, regions: Sequen
         if not heights:
             continue
         usual = heights[len(heights) // 2]
-        lines = [line for line in ink_lines(ink, usual) if ruled((2 * a + line[0] + line[1]) / 2 / scale)]
+        printed = [part for line in ink_lines(ink, usual) for part in (parted(ink, line) if region.get("apart") else [line])]
+        lines = [line for line in printed if ruled((2 * a + line[0] + line[1]) / 2 / scale)]
         with tempfile.TemporaryDirectory() as tmp:
             files = []
             for index, (y0, y1, l, r, _) in enumerate(lines):
@@ -651,22 +634,19 @@ def _read_lines(path: Path, number: int, config: PaddleConfig, page: dict, rest:
 def supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[str, str], *,
                vlm_fallback: bool = True, ink_dark: int = pdf_rules.DARK, unit_marks: bool = False,
                merged_lines: bool = False, rule_steps: bool = False, dashed: bool = False,
-               letterspaced_names: bool = False, line_regions: Sequence[Mapping] = (), head_counts: bool = False) -> dict:
+               letterspaced_names: bool = False, line_regions: Sequence[Mapping] = ()) -> dict:
     return settle_seams(_supplement(path, page, config, previous, vlm_fallback=vlm_fallback, ink_dark=ink_dark,
                                     unit_marks=unit_marks, merged_lines=merged_lines, rule_steps=rule_steps,
-                                    dashed=dashed, letterspaced_names=letterspaced_names, line_regions=line_regions,
-                                    head_counts=head_counts))
+                                    dashed=dashed, letterspaced_names=letterspaced_names, line_regions=line_regions))
 
 
 def _supplement(path: Path, page: dict, config: PaddleConfig, previous: Mapping[str, str], *,
                 vlm_fallback: bool = True, ink_dark: int = pdf_rules.DARK, unit_marks: bool = False,
                 merged_lines: bool = False, rule_steps: bool = False, dashed: bool = False,
-                letterspaced_names: bool = False, line_regions: Sequence[Mapping] = (), head_counts: bool = False) -> dict:
+                letterspaced_names: bool = False, line_regions: Sequence[Mapping] = ()) -> dict:
     number = page["page_number"]
     split_unit_stacks(path, page, config)
     read_areas = read_ink_lines(path, page, config, line_regions) if line_regions else []
-    if head_counts:
-        split_head_counts(page)
     if unit_marks:
         reread_unit_marks(path, page, config)
     if merged_lines:
@@ -877,8 +857,7 @@ def acquire(path: Path, request: Mapping, previous: Mapping | None = None) -> tu
                           ink_dark=request.get('ink_dark', pdf_rules.DARK), unit_marks=bool(request.get('unit_marks')),
                           rule_steps=bool(request.get('rule_steps')), dashed=bool(request.get('dashed_rules')),
                           merged_lines=bool(request.get('merged_lines')), letterspaced_names=bool(request.get('letterspaced_names')),
-                          line_regions=request.get('ink_lines', ()),
-                          head_counts=bool(request.get('head_counts')))
+                          line_regions=request.get('ink_lines', ()))
                        for page in result["pages"]]
     observation = {"schema_version": 1, "request": dict(request), "vlm": _vlm_identity(),
                    "origin": {k: result["origin"][k] for k in ("sha256", "bytes")},

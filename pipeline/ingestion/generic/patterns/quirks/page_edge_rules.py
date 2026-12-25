@@ -2,17 +2,26 @@ from dataclasses import replace
 
 SCOPE = 'document'
 OPTIONS = {'oneOf': [{'const': True}, {'type': 'number', 'exclusiveMinimum': 0}, {
-    'type': 'object', 'additionalProperties': False, 'required': ['tables'],
-    'properties': {'tables': {
-        'type': 'array', 'minItems': 1,
-        'description': 'The band of rows whose rules are read on a page that stacks two tables of different columns '
-                       '(福岡県の特別会計の予算: the end of 歳入 above the start of 歳出).',
-        'items': {'type': 'object', 'additionalProperties': False, 'required': ['page', 'y_range'], 'properties': {
-            'page': {'type': 'integer', 'minimum': 1},
-            'y_range': {'type': 'array', 'minItems': 2, 'maxItems': 2, 'items': {'type': 'number', 'minimum': 0}}}}}}}]}
+    'type': 'object', 'additionalProperties': False, 'minProperties': 1,
+    'properties': {
+        'tables': {
+            'type': 'array', 'minItems': 1,
+            'description': 'The band of rows whose rules are read on a page that stacks two tables of different columns '
+                           '(福岡県の特別会計の予算: the end of 歳入 above the start of 歳出).',
+            'items': {'type': 'object', 'additionalProperties': False, 'required': ['page', 'y_range'], 'properties': {
+                'page': {'type': 'integer', 'minimum': 1},
+                'y_range': {'type': 'array', 'minItems': 2, 'maxItems': 2, 'items': {'type': 'number', 'minimum': 0}}}}},
+        'indents': {
+            'type': 'array', 'minItems': 2, 'maxItems': 2, 'items': {'type': 'number', 'minimum': 0},
+            'description': 'Where the page draws a short rule that only sets 細節 in from 節 (福岡県の予算). '
+                           'It parts no columns: the number of a 節 is printed across its line.'}}}]}
 EDGE = 2.0
 SLACK = 2.0
 TAB = 100.0
+
+
+def without_indents(found, indents):
+    return replace(found, vertical=tuple(r for r in found.vertical if not indents[0] <= r.position <= indents[1]))
 
 
 def within(found, tables):
@@ -27,7 +36,8 @@ def within(found, tables):
 
 def dropped(found, tall=TAB):
     if isinstance(tall, dict):
-        return within(found, tall['tables'])
+        found = within(found, tall.get('tables', ()))
+        return without_indents(found, tall['indents']) if 'indents' in tall else found
     vertical = [r for r in found.vertical if not (r.start < EDGE and r.end > found.height - EDGE)]
     horizontal = [r for r in found.horizontal if EDGE < r.position < found.height - EDGE]
     long = [r.position for r in vertical if r.end - r.start >= .5 * found.height]

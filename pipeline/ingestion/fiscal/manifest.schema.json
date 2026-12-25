@@ -215,6 +215,10 @@
                     },
                     "minItems": 4,
                     "maxItems": 4
+                  },
+                  "apart": {
+                    "const": true,
+                    "description": "Read what is printed apart on one line as readings of their own (福岡県の説明 `○職員費　54人　433,974`), for a column that is not letterspaced."
                   }
                 },
                 "required": [
@@ -224,10 +228,6 @@
               },
               "minItems": 1,
               "description": "Ruled columns the recognizer reads line by line without the detector. `bbox_normalized` holds one column with the two rules beside it. Each printed line is cut at the blank rows, its wide gaps are closed, and it is read whole; a number centred beside two or three lines is read on its own. These readings replace the detector's inside the column. For a scan whose letterspaced two-line names the detector boxes down instead of across, or whose △ it joins to the next column; omission leaves the observation as the engine read it."
-            },
-            "head_counts": {
-              "const": true,
-              "description": "Split a number of people printed apart from a name on the same line (福岡県の説明 `職員費　54人`) into a reading of its own, so the declaration can drop it. The text stays as read; omission leaves the observation as the engine read it."
             },
             "dashed_rules": {
               "const": true,

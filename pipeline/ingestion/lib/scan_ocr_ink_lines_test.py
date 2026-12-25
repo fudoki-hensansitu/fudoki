@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from ingestion.lib.scan_ocr import ink_lines, numbered_parts, split_head_counts
+from ingestion.lib.scan_ocr import ink_lines, numbered_parts, parted
 
 
 def printed(*marks, height=120, width=300):
@@ -10,10 +10,6 @@ def printed(*marks, height=120, width=300):
     for y0, y1, x0, x1 in marks:
         ink[y0:y1, x0:x1] = True
     return ink
-
-
-def word(name, text, x0, x1):
-    return {'id': name, 'kind': 'word', 'parent_id': 'r', 'raw_text': text, 'bbox_pdf_pt': [x0, 0, x1, 9]}
 
 
 class InkLines(unittest.TestCase):
@@ -29,20 +25,9 @@ class InkLines(unittest.TestCase):
         self.assertEqual(numbered_parts('11役', ink, (0, 0, 90, 30)), [('11', (0, 0, 60, 30)), ('役', (60, 0, 90, 30))])
         self.assertEqual(numbered_parts('11,507', ink, (0, 0, 90, 30)), [('11,507', (0, 0, 90, 30))])
 
-
-class HeadCounts(unittest.TestCase):
-    def split(self, text, words):
-        page = {'page_number': 1, 'regions': [{'id': 'a', 'observations': [
-            {'id': 'r', 'kind': 'region', 'parent_id': None, 'raw_text': text, 'bbox_pdf_pt': [0, 0, 70, 9]}, *words]}]}
-        split_head_counts(page)
-        return [o['raw_text'] for region in page['regions'][1:] for o in region['observations']]
-
-    def test_a_count_printed_apart_is_split(self):
-        self.assertEqual(self.split('職員費54人', [word('a', '職員費', 0, 27), word('b', '54', 40, 48), word('c', '人', 49, 58)]),
-                         ['職員費', '54人'])
-
-    def test_a_count_inside_a_name_is_kept(self):
-        self.assertEqual(self.split('定員54人', [word('a', '定員', 0, 18), word('b', '54', 19, 27), word('c', '人', 28, 37)]), [])
+    def test_what_is_printed_apart_on_a_line_is_read_apart(self):
+        ink = printed((10, 40, 20, 50), (10, 40, 54, 84), (10, 40, 120, 150), (10, 40, 260, 290))
+        self.assertEqual([line[2:4] for line in parted(ink, (10, 40, 20, 290, True))], [(20, 84), (120, 150), (260, 290)])
 
 
 if __name__ == '__main__':
