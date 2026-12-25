@@ -511,12 +511,13 @@ def scanned_chars(source: dict, options: dict) -> tuple[list[Char], dict[int, tu
     from ingestion.generic.patterns import building
     from ingestion.generic.scan import read_pages
     from ingestion.generic.workflow import effective_settings
+    from ingestion.lib.ocr_lookalikes import read_as_printed
     with building(options.get('workflow')):
         selected = scope_pages(source, options['account'], options.get('pages'))
         settings = effective_settings(source, options, text_pdf=False)
         printed = source.pop('read_pages', None) or read_pages(source, options, settings, selected)[0]
     chars = [char for page in printed for word in page.words
-             for char in chars_of(page.number, (word.x0, word.y0, word.x1, word.y1), word.text)]
+             for char in chars_of(page.number, (word.x0, word.y0, word.x1, word.y1), read_as_printed(word.text))]
     return chars, {page.number: (page.width, page.height) for page in printed}, sorted(selected)
 
 
@@ -524,6 +525,7 @@ def statement_chars(source: dict, options: dict) -> tuple[list[Char], dict[int, 
     import gzip
     import json
     from ingestion.fiscal.layouts.settlement_statement.convert import corrected, ocr_boxes
+    from ingestion.lib.ocr_lookalikes import read_as_printed
     from ingestion.lib.pdf_rules import detect
     pages = [p for first, last in source['scope'][0]['pages'] for p in range(first, last + 1)]
     chars, sizes = [], {}
@@ -538,7 +540,7 @@ def statement_chars(source: dict, options: dict) -> tuple[list[Char], dict[int, 
             sizes[number] = (rules.width, rules.height)
             for box in ocr_boxes(observation, page, tuple(rule.position for rule in rules.vertical), changed):
                 for piece in box.parts or (box,):
-                    chars.extend(chars_of(number, (piece.x0, piece.y0, piece.x1, piece.y1), piece.text))
+                    chars.extend(chars_of(number, (piece.x0, piece.y0, piece.x1, piece.y1), read_as_printed(piece.text)))
     return chars, sizes, pages
 
 

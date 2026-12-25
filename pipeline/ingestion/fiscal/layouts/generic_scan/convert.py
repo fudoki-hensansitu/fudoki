@@ -2,6 +2,7 @@ from pathlib import Path
 
 from ingestion.generic.convert import write_files
 from ingestion.generic.scan import build_table
+from ingestion.lib import lookalike_checks, ocr_lookalikes
 
 
 def observation_bound_corrections(options: dict) -> list[dict]:
@@ -38,4 +39,8 @@ def convert(inputs: list[dict], destination: Path, options: dict) -> dict:
                          f'{len(table.built.unowned)}/{len(table.unresolved)}: {options["table_id"]} '
                          f'{table.built.unowned[:3]} {table.unresolved[:3]}')
     table.built.notes.extend(observation_bound_corrections(options))
-    return write_files(destination, options['table_id'], table)
+    changed = ocr_lookalikes.correct(table.nodes)
+    lookalike_checks.check_names(table.nodes, options.get('printed_names', ()))
+    written = write_files(destination, options['table_id'], table)
+    written[options['table_id']]['notes'].extend(ocr_lookalikes.receipt_notes(changed))
+    return written
