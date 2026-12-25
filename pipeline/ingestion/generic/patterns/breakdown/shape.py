@@ -10,6 +10,8 @@ def shape_depth(item: Item, indent_depth: int, order: list[str], open_items: lis
         last = next((p for p in reversed(open_items) if p is not None), None)
         if last is not None and item.indent > last.indent + 2:
             return len(open_items) + 1
+        if last is not None and abs(item.indent - last.indent) <= 2 and last.depth is not None:
+            return last.depth
         return indent_depth
     if anchors is not None and item.lines and item.lines[0]:
         first = item.lines[0][0]

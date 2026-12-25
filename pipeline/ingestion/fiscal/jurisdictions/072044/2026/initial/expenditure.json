@@ -123,8 +123,10 @@
                                         "繰入金": "財源内訳",
                                         "交通安全対策特別交付金": "財源内訳",
                                         "寄附金": "財源内訳",
-                                        "（特定財源の説明）": "財源内訳",
                                         "（特定財源の内訳）": "財源内訳"
+                                    },
+                                    "note_runs": {
+                                        "（特定財源の説明）": "財源内訳"
                                     }
                                 },
                                 "quirks": {
@@ -136,7 +138,8 @@
                         }
                     },
                     "quirks": {
-                        "glued_subject_codes": true
+                        "glued_subject_codes": true,
+                        "codeless_name_levels": true
                     }
                 },
                 "pages": [

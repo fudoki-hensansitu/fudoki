@@ -587,3 +587,7 @@ priority,rule_id,applies_to,match_fund,match_account_kind,match_kan,match_kou,ma
 1741,kind-fallback-prefectural-wharf,,,県営埠頭,,,,,,,assigned,04.5.2,retained,目,,県営埠頭の整備・運営の目を水運 04.5.2 に分類する（fukuoka-2024-17 と同じ）。公債費の目は先の規則が受ける（例: 400009 福岡県）。,false
 1742,kind-x-prefectural-housing-deposit,,,県営住宅,,,,県営住宅敷金管理費,eq,,unclassifiable,,retained,目,,県営住宅の敷金の管理は預り金の受払いで、機能別の経費ではない（kind-fallback-metropolitan-housing-deposit と同じ。例: 400009 福岡県）。,false
 1743,kind-fallback-prefectural-housing,,,県営住宅,,,,,,,assigned,06.1,retained,目,,県営住宅の管理の特別会計の目を住宅開発 06.1 に分類する（kind-fallback-municipal-housing と同じ。例: 400009 福岡県）。,false
+1744,iwaki-2026-01,072044,一般会計,,衛生費,上水道費,,上水道施設費,eq,,assigned,06.3,retained,目,,いわき市 上水道の施設を給水に分類する。檜原村の上水道施設費（hinohara-2024-02）と同じ扱い。名称からの判断。,true
+1745,iwaki-2026-02,072044,一般会計,,衛生費,保健衛生費,,飲料水供給施設整備費,eq,,assigned,06.3,retained,目,,いわき市 飲料水供給施設の整備を給水に分類する。名称からの判断。,true
+1746,iwaki-2026-03,072044,一般会計,,衛生費,保健衛生費,,保健師設置費,eq,,assigned,07.4,retained,目,,いわき市 保健師の設置を公衆衛生サービスに分類する。檜原村の保健師設置費（hinohara-2024-01）と同じ扱い。名称からの判断。,true
+1747,iwaki-2026-04,072044,一般会計,,(諸支出金),(普通財産取得費),,(土地取得費),eq,,assigned,01.3.3,retained,目,,いわき市 廃止された（諸支出金）の（普通財産取得費）の項に属する（土地取得費）の目を財産管理（01.3.3 その他一般サービス）に置く。諸支出金の普通財産取得費の規則（vocab-property-acquisition）と同じ扱いだが、廃止の款・項・目の名前が括弧付きのためその規則に当たらない。取得した土地の用途で機能が変わる境界のため暫定とする。,true

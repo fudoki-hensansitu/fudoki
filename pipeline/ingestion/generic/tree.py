@@ -863,7 +863,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                 and not (amount_brackets and money) and not whole.startswith(note_prefixes(settings))
                 and not (bracket_heading is not None and not money and bracket_heading.module.heads(entries, index))
                 and not bracketed_subject
-                and not ABOLISHED.fullmatch(whole)):
+                and not ABOLISHED.fullmatch(whole)
+                and (not group.subject or abs(label[0].x0 - previous.indent) <= 3)):
             previous.lines.append(label + [g for run in money for g in run])
             previous.name += whole
             continue
@@ -1085,7 +1086,8 @@ def join_transfer_tails(items_: list[Item], layout: dict | None) -> list[Item]:
 
 
 def note_prefixes(settings: dict) -> tuple[str, ...]:
-    return tuple(normalize(prefix) for prefix in [*settings.get('notes', []), *settings.get('note_kinds', {})])
+    return tuple(normalize(prefix) for prefix in [*settings.get('notes', []), *settings.get('note_kinds', {}),
+                                                  *settings.get('note_runs', {})])
 
 
 def is_plain_name(layout: dict | None, item: Item) -> bool:
@@ -1639,12 +1641,13 @@ def _value(item: Item) -> int | None:
 
 
 def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int],
-                 subject_starts: tuple[float, ...] = ()) -> list[Item]:
+                 subject_starts: tuple[float, ...] = (), run_state: dict | None = None) -> list[Item]:
     result = []
     marks = settings.get('marks', {})
     ordered_marks = sorted(marks, key=lambda mark: (-len(normalize(mark)), mark))
     shapes = {'1': 'number', '(1)': 'paren', 'ア': 'kana', '①': 'circled'}
     note_kinds = {normalize(prefix): kind for prefix, kind in settings.get('note_kinds', {}).items()}
+    note_runs = {normalize(prefix): kind for prefix, kind in settings.get('note_runs', {}).items()}
     prefixes = note_prefixes(settings)
     rows = quirk(settings, 'rows')
     spaced = document_quirk('letter_spaced_lines')
@@ -1696,8 +1699,19 @@ def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int
         if (not note and (bare := quirk(settings, 'unnumbered_notes')) is not None and item.role in ('node', 'note')
                 and id(item) not in column_amount_items and bare.module.note(item, mark, result[-1] if result else None)):
             note, item.hint = True, bare.module.KIND
+        run_head = next((kind for prefix, kind in note_runs.items() if raw.startswith(prefix)), None)
+        if run_state is not None:
+            if run_head is not None:
+                note = True
+                run_state['kind'] = run_head
+            elif note:
+                run_state['kind'] = None
+            elif run_state.get('kind') is not None:
+                note, item.hint = True, run_state['kind']
         if note:
             item.hint = whole_names.get(raw) or next((kind for prefix, kind in note_kinds.items() if raw.startswith(prefix)), item.hint)
+            if run_head is not None:
+                item.hint = run_head
             if id(item) in column_amount_items:
                 raise ValueError(f'Configured note carries separate-column money: p{item.page} {item.name!r}')
             item.role = 'annotation'
@@ -2068,6 +2082,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 if head is not None and head.code is None and not head.amounts and 0 <= head.page - tail.page <= 2:
                     tail.hint = kind_of(head.name, words=True)
                     break
+    note_run_states: dict[str, dict] = {}
     for logical, ordered, found in all_items:
         subject_starts = tuple(sorted({subject_row(i, logical)[0] for g in ordered if g.subject
                                        for i in found[id(g)] if i.role == 'node'}))
@@ -2079,7 +2094,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     found[id(group)] = rows_from.module.with_empty_rows(found[id(group)], group, logical, rows_from.value)
                 if layout and group.axis in layout:
                     found[id(group)] = apply_layout(found[id(group)], layout[group.axis], column_amount_items,
-                                                   subject_starts)
+                                                   subject_starts,
+                                                   run_state=note_run_states.setdefault(group.axis, {}))
                 note_breakdown(found[id(group)], subject_starts,
                                1 if (layout or {}).get(group.axis, {}).get('single_part_notes') else 2)
     tails: dict[str, Item] = {}
@@ -2745,7 +2761,18 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     repeated_amounts = repeated_parent_rows(nodes, amounts, unowned, unowned_runs)
     if (cells := document_quirk('repeated_breakdown_cells')) is not None:
         repeated_amounts += cells.module.take(nodes, amounts)
-    return Built(nodes, _dedupe(amounts, unowned), unowned, notes, marked, skipped, repeated_codes, repeated_amounts, unpaid_rounds)
+    multi_row = {}
+    for item in placed:
+        if not item.group.subject or item.key is None or len(item.lines) < 2:
+            continue
+        centres = sorted(sum((g.y0 + g.y1) / 2 for g in line) / len(line) for line in item.lines if line)
+        clustered: list[float] = []
+        for centre in centres:
+            if not clustered or centre - clustered[-1] > 6:
+                clustered.append(centre)
+        if len(clustered) > 1:
+            multi_row[item.key] = clustered
+    return Built(nodes, _dedupe(amounts, unowned, multi_row), unowned, notes, marked, skipped, repeated_codes, repeated_amounts, unpaid_rounds)
 
 
 def nest_by_rows(nodes: list[dict], placed: list[Item], layout: dict | None) -> None:
@@ -2879,12 +2906,39 @@ def _amount(key: str, header: str, run: list[Glyph], unit: str | None) -> dict:
             'unit_text': unit, 'physical_page': run[0].page, 'x0': x0, 'y0': y0, 'x1': x1, 'y1': y1}
 
 
-def _dedupe(amounts: list[dict], unowned: list[dict]) -> list[dict]:
+def _summed_amount_text(value: int) -> str:
+    return ('△' if value < 0 else '') + f'{abs(value):,}'
+
+
+def _dedupe(amounts: list[dict], unowned: list[dict],
+            multi_row: dict[str, list[float]] | None = None) -> list[dict]:
     seen: dict[tuple, dict] = {}
+    summed_rows: dict[tuple, set[int]] = {}
     for amount in amounts:
         identity = (amount['node_key'], amount['header_path'])
         if identity in seen:
             if normalize(seen[identity]['amount_text']) != normalize(amount['amount_text']):
+                centres = (multi_row or {}).get(identity[0]) or []
+                rows = summed_rows.setdefault(identity, set())
+                new_y = (amount['y0'] + amount['y1']) / 2
+                new_row = next((i for i, centre in enumerate(centres) if abs(new_y - centre) <= 6), None)
+                summable = new_row is not None and new_row not in rows
+                if summable and not rows:
+                    kept_y = (seen[identity]['y0'] + seen[identity]['y1']) / 2
+                    kept_row = next((i for i, centre in enumerate(centres) if abs(kept_y - centre) <= 6), None)
+                    summable = kept_row is not None and kept_row != new_row
+                    if summable:
+                        rows.add(kept_row)
+                if (summable and seen[identity]['physical_page'] == amount['physical_page']
+                        and (kept := number(seen[identity]['amount_text'])) is not None
+                        and (added := number(amount['amount_text'])) is not None):
+                    rows.add(new_row)
+                    seen[identity]['amount_text'] = _summed_amount_text(kept + added)
+                    seen[identity]['x0'] = min(seen[identity]['x0'], amount['x0'])
+                    seen[identity]['y0'] = min(seen[identity]['y0'], amount['y0'])
+                    seen[identity]['x1'] = max(seen[identity]['x1'], amount['x1'])
+                    seen[identity]['y1'] = max(seen[identity]['y1'], amount['y1'])
+                    continue
                 unowned.append({'kind': 'conflicting amount', 'page': amount['physical_page'],
                                 'text': f"{seen[identity]['amount_text']} / {amount['amount_text']}",
                                 'header': amount['header_path'],
