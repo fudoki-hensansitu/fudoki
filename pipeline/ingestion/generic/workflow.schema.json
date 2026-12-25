@@ -39,6 +39,9 @@
                 },
                 "text_layer": {
                   "type": "object"
+                },
+                "excerpt": {
+                  "type": "object"
                 }
               }
             }
