@@ -863,8 +863,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                 and not (amount_brackets and money) and not whole.startswith(note_prefixes(settings))
                 and not (bracket_heading is not None and not money and bracket_heading.module.heads(entries, index))
                 and not bracketed_subject
-                and not ABOLISHED.fullmatch(whole)
-                and (not group.subject or abs(label[0].x0 - previous.indent) <= 3)):
+                and not ABOLISHED.fullmatch(whole)):
             previous.lines.append(label + [g for run in money for g in run])
             previous.name += whole
             continue
@@ -1704,10 +1703,20 @@ def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int
             if run_head is not None:
                 note = True
                 run_state['kind'] = run_head
+                run_state['subject'] = bisect_right(subject_starts, item.anchor)
             elif note:
                 run_state['kind'] = None
             elif run_state.get('kind') is not None:
-                note, item.hint = True, run_state['kind']
+                if run_state.get('subject') is None:
+                    if bisect_right(subject_starts, item.anchor) == 0:
+                        note, item.hint = True, run_state['kind']
+                        run_state['subject'] = 0
+                    else:
+                        run_state['kind'] = None
+                elif bisect_right(subject_starts, item.anchor) == run_state.get('subject'):
+                    note, item.hint = True, run_state['kind']
+                else:
+                    run_state['kind'] = None
         if note:
             item.hint = whole_names.get(raw) or next((kind for prefix, kind in note_kinds.items() if raw.startswith(prefix)), item.hint)
             if run_head is not None:
@@ -2084,6 +2093,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     break
     note_run_states: dict[str, dict] = {}
     for logical, ordered, found in all_items:
+        for state in note_run_states.values():
+            state['subject'] = None
         subject_starts = tuple(sorted({subject_row(i, logical)[0] for g in ordered if g.subject
                                        for i in found[id(g)] if i.role == 'node'}))
         for group in ordered:
@@ -2761,20 +2772,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     repeated_amounts = repeated_parent_rows(nodes, amounts, unowned, unowned_runs)
     if (cells := document_quirk('repeated_breakdown_cells')) is not None:
         repeated_amounts += cells.module.take(nodes, amounts)
-    multi_row = {}
-    for item in placed:
-        if not item.group.subject or item.key is None or len(item.lines) < 2:
-            continue
-        rows = [item.lines[0]] + [line for line in item.lines[1:]
-                                   if re.match(r'[（(].*?[）)]', normalize(text(line)))]
-        centres = sorted(sum((g.y0 + g.y1) / 2 for g in line) / len(line) for line in rows if line)
-        clustered: list[float] = []
-        for centre in centres:
-            if not clustered or centre - clustered[-1] > 6:
-                clustered.append(centre)
-        if len(clustered) > 1:
-            multi_row[item.key] = clustered
-    return Built(nodes, _dedupe(amounts, unowned, multi_row), unowned, notes, marked, skipped, repeated_codes, repeated_amounts, unpaid_rounds)
+    return Built(nodes, _dedupe(amounts, unowned), unowned, notes, marked, skipped, repeated_codes, repeated_amounts, unpaid_rounds)
 
 
 def nest_by_rows(nodes: list[dict], placed: list[Item], layout: dict | None) -> None:
@@ -2908,39 +2906,12 @@ def _amount(key: str, header: str, run: list[Glyph], unit: str | None) -> dict:
             'unit_text': unit, 'physical_page': run[0].page, 'x0': x0, 'y0': y0, 'x1': x1, 'y1': y1}
 
 
-def _summed_amount_text(value: int) -> str:
-    return ('△' if value < 0 else '') + f'{abs(value):,}'
-
-
-def _dedupe(amounts: list[dict], unowned: list[dict],
-            multi_row: dict[str, list[float]] | None = None) -> list[dict]:
+def _dedupe(amounts: list[dict], unowned: list[dict]) -> list[dict]:
     seen: dict[tuple, dict] = {}
-    summed_rows: dict[tuple, set[int]] = {}
     for amount in amounts:
         identity = (amount['node_key'], amount['header_path'])
         if identity in seen:
             if normalize(seen[identity]['amount_text']) != normalize(amount['amount_text']):
-                centres = (multi_row or {}).get(identity[0]) or []
-                rows = summed_rows.setdefault(identity, set())
-                new_y = (amount['y0'] + amount['y1']) / 2
-                new_row = next((i for i, centre in enumerate(centres) if abs(new_y - centre) <= 6), None)
-                summable = new_row is not None and new_row not in rows
-                if summable and not rows:
-                    kept_y = (seen[identity]['y0'] + seen[identity]['y1']) / 2
-                    kept_row = next((i for i, centre in enumerate(centres) if abs(kept_y - centre) <= 6), None)
-                    summable = kept_row is not None and kept_row != new_row
-                    if summable:
-                        rows.add(kept_row)
-                if (summable and seen[identity]['physical_page'] == amount['physical_page']
-                        and (kept := number(seen[identity]['amount_text'])) is not None
-                        and (added := number(amount['amount_text'])) is not None):
-                    rows.add(new_row)
-                    seen[identity]['amount_text'] = _summed_amount_text(kept + added)
-                    seen[identity]['x0'] = min(seen[identity]['x0'], amount['x0'])
-                    seen[identity]['y0'] = min(seen[identity]['y0'], amount['y0'])
-                    seen[identity]['x1'] = max(seen[identity]['x1'], amount['x1'])
-                    seen[identity]['y1'] = max(seen[identity]['y1'], amount['y1'])
-                    continue
                 unowned.append({'kind': 'conflicting amount', 'page': amount['physical_page'],
                                 'text': f"{seen[identity]['amount_text']} / {amount['amount_text']}",
                                 'header': amount['header_path'],
