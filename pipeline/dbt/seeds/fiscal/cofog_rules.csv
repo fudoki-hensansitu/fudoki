@@ -588,3 +588,5 @@ priority,rule_id,applies_to,match_fund,match_account_kind,match_kan,match_kou,ma
 1742,kind-x-prefectural-housing-deposit,,,県営住宅,,,,県営住宅敷金管理費,eq,,unclassifiable,,retained,目,,県営住宅の敷金の管理は預り金の受払いで、機能別の経費ではない（kind-fallback-metropolitan-housing-deposit と同じ。例: 400009 福岡県）。,false
 1743,kind-fallback-prefectural-housing,,,県営住宅,,,,,,,assigned,06.1,retained,目,,県営住宅の管理の特別会計の目を住宅開発 06.1 に分類する（kind-fallback-municipal-housing と同じ。例: 400009 福岡県）。,false
 1744,kitakata-2026-01,072087,一般会計,,衛生費,保健衛生費,,水道事業費,eq,,assigned,06.3,retained,目,,喜多方市 衛生費・保健衛生費の目「水道事業費」（上水道事業費・給水施設等事業費を内容とする）を水供給 06.3 に分類する。名称からの判断。,true
+1745,sukagawa-2026-01,072079,一般会計,,諸支出金,普通財産取得費(単位千円),,,eq,,assigned,01.3.3,retained,目,,須賀川市 普通財産取得費の項に属する目を財産管理（01.3.3 その他一般サービス）に置く。vocab-property-acquisition と同じ扱い。項名に（単位千円）が付くため vocab 規則が当たらない。取得した土地の用途で機能が変わる境界のため暫定とする。,true
+1746,sukagawa-2026-02,072079,一般会計,,災害復旧費,土木施設災害復旧費(単位千円),,土木施設災害復旧費,eq,,unclassifiable,,retained,目,,須賀川市 土木施設（道路・河川など）の災害復旧は、対象の施設が名称から特定できず機能を決められない。捨てずに分類不能とする。vocab-disaster-civil と同じ扱い。項名に（単位千円）が付くため vocab 規則が当たらない。,false
