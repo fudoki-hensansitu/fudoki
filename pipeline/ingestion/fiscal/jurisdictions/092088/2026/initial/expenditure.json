@@ -1955,21 +1955,21 @@
                 ],
                 "name_corrections": [
                     {
-                        "id": "national-health-insurance-initial-p206-abolished-moku",
+                        "id": "national-health-insurance-initial-p206-abolished-ko",
                         "page": 206,
                         "code": null,
                         "observed_name": ".\u50b7\u75c5\u624b\u5f53\u91d1\u8cbb",
                         "corrected_name": "\u25cb\u50b7\u75c5\u624b\u5f53\u91d1\u8cbb",
-                        "reason": "\u5370\u5b57\u306f\u300c\u25cb\uff0e\u50b7\u75c5\u624b\u5f53\u91d1\u8cbb\u300d\uff08\u5ec3\u76ee\uff09\u3060\u304c\u3001\u25cb\u304c\u843d\u3061\u3066\u70b9\u3060\u3051\u6b8b\u3063\u3066\u8aad\u307e\u308c\u305f\u3002\u756a\u53f7\u306e\u7121\u3044\u76ee\u306f\u540d\u524d\u304b\u3089\u516c\u958b ID \u3092\u4f5c\u308b\u305f\u3081\u3001\u516c\u958b\u524d\u306b\u76f4\u3059\u3002",
+                        "reason": "\u5370\u5b57\u306f\u300c\u25cb\uff0e\u50b7\u75c5\u624b\u5f53\u91d1\u8cbb\u300d\uff08\u5ec3\u9805\uff09\u3060\u304c\u3001\u25cb\u304c\u843d\u3061\u3066\u70b9\u3060\u3051\u6b8b\u3063\u3066\u8aad\u307e\u308c\u305f\u3002\u756a\u53f7\u306e\u7121\u3044\u9805\u306f\u540d\u524d\u304b\u3089\u516c\u958b ID \u3092\u4f5c\u308b\u305f\u3081\u3001\u516c\u958b\u524d\u306b\u76f4\u3059\u3002",
                         "y": 444.893
                     },
                     {
-                        "id": "national-health-insurance-initial-p206-abolished-ko",
+                        "id": "national-health-insurance-initial-p206-abolished-moku",
                         "page": 206,
                         "code": null,
                         "observed_name": ".\u50b7\u75c5\u624b\u5f53\u91d1",
                         "corrected_name": "\u25cb\u50b7\u75c5\u624b\u5f53\u91d1",
-                        "reason": "\u5370\u5b57\u306f\u300c\u25cb\uff0e\u50b7\u75c5\u624b\u5f53\u91d1\u300d\uff08\u5ec3\u9805\uff09\u3060\u304c\u3001\u25cb\u304c\u843d\u3061\u3066\u70b9\u3060\u3051\u6b8b\u3063\u3066\u8aad\u307e\u308c\u305f\u3002\u756a\u53f7\u306e\u7121\u3044\u9805\u306f\u540d\u524d\u304b\u3089\u516c\u958b ID \u3092\u4f5c\u308b\u305f\u3081\u3001\u516c\u958b\u524d\u306b\u76f4\u3059\u3002",
+                        "reason": "\u5370\u5b57\u306f\u300c\u25cb\uff0e\u50b7\u75c5\u624b\u5f53\u91d1\u300d\uff08\u5ec3\u76ee\uff09\u3060\u304c\u3001\u25cb\u304c\u843d\u3061\u3066\u70b9\u3060\u3051\u6b8b\u3063\u3066\u8aad\u307e\u308c\u305f\u3002\u756a\u53f7\u306e\u7121\u3044\u76ee\u306f\u540d\u524d\u304b\u3089\u516c\u958b ID \u3092\u4f5c\u308b\u305f\u3081\u3001\u516c\u958b\u524d\u306b\u76f4\u3059\u3002",
                         "y": 461.331
                     }
                 ]
