@@ -1,0 +1,105 @@
+{
+  "schema_version": 2,
+  "target": {
+    "document_kind": "settlement",
+    "fiscal_year": 2025,
+    "jurisdiction": "072010"
+  },
+  "direction": "expenditure",
+  "conversions": [
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "general-expenditure"
+        }
+      ],
+      "id": "general-settlement",
+      "inputs": [
+        {
+          "sha256": "a65c0f1315f3b3d37f441d85817e9b47e4199f7513ffe18f2201c1d9b2779cf8"
+        }
+      ],
+      "options": {
+        "account": "一般会計",
+        "table_id": "general-expenditure",
+        "pages": [
+          [
+            65,
+            139
+          ]
+        ],
+        "workflow": {
+          "layout": {
+            "pattern": "running_titles",
+            "options": {
+              "columns": {
+                "予算現額／現額計": {
+                  "heading": "予算現額",
+                  "kind": "amount"
+                },
+                "支出済額": {
+                  "heading": "支出済額"
+                },
+                "翌年度繰越額": {
+                  "heading": "翌年度繰越額"
+                },
+                "不用額": {
+                  "heading": "不用額"
+                },
+                "名称": {
+                  "heading": "科目"
+                }
+              },
+              "header": {
+                "title_amount": "支出済額"
+              },
+              "text_layer": {
+                "crop_box": true
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "shape"
+              },
+              "備考": {
+                "pattern": "indent",
+                "options": {
+                  "bare_amounts": true,
+                  "marks": {
+                    "○": 1
+                  },
+                  "wrap": "amount_on_last_line",
+                  "indent_chars": 1,
+                  "name_start_slack": 10
+                }
+              }
+            }
+          },
+          "quirks": {
+            "codeless_column_items": true
+          }
+        },
+        "name_corrections": [
+          {
+            "id": "general-settlement-p138-wrapped-name",
+            "page": 138,
+            "code": "1",
+            "observed_name": "復旧費原子力災害復旧費",
+            "corrected_name": "原子力災害復旧費",
+            "reason": "印字は「原子力災害」＋折り返し「復旧費」の2行で1つの目「原子力災害復旧費」。折り返しの「復旧費」が名前の先頭に付いて読まれた。",
+            "y": 275.8
+          }
+        ]
+      }
+    }
+  ]
+}
