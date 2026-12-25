@@ -601,5 +601,5 @@ priority,rule_id,applies_to,match_fund,match_account_kind,match_kan,match_kou,ma
 1751,fukushima-2025-01,072010,一般会計,,衛生費,保健衛生費,,ヘルシーランド福島費,eq,,assigned,07,retained,目,,福島市 保健衛生費の目のヘルシーランド福島費（健康増進施設の運営費）を保健に分類する。小山市の保健施設費（oyama-2026-01）と同じ扱い。名称からの判断。,true
 1752,fukushima-2025-02,072010,一般会計,,衛生費,保健衛生費,,夜間休日急病センター費,eq,,assigned,07.2,retained,目,,福島市 保健衛生費の目の夜間休日急病センター費（夜間・休日の救急医療の運営費）を外来サービス 07.2 に分類する。休日・夜間の急患診療は既存の規則（vocab-holiday-clinic、kind-fallback-holiday-clinic）と同じ扱い。名称からの判断。,true
 1753,fukushima-2025-03,072010,一般会計,,衛生費,上水道費,,上水道費,eq,,assigned,06.3,retained,目,,福島市 衛生費・上水道費の目の上水道費（上水道事業への補助金）を水供給に分類する。喜多方市の水道事業費（kitakata-2026-01）と同じ扱い。名称からの判断。,true
-1754,fukushima-2025-04,072010,一般会計,,災害復旧費,原子力災害,,原子力災害復旧費,eq,,unclassifiable,,retained,目,,福島市 原子力災害の復旧費は除染事業費・報酬・工事請負費などを1つにまとめ、機能が1つに決まらない。公共施設の災害復旧（vocab-disaster-public-facility）にならい、捨てずに分類不能として残す。,false
+1754,fukushima-2025-04,072010,一般会計,,災害復旧費,原子力災害復旧費,,原子力災害復旧費,eq,,unclassifiable,,retained,目,,福島市 原子力災害の復旧費は除染事業費・報酬・工事請負費などを1つにまとめ、機能が1つに決まらない。公共施設の災害復旧（vocab-disaster-public-facility）にならい、捨てずに分類不能として残す。,false
 1760,fukuoka-2026-01,400009,一般会計,,生活労働費,人材育成活躍推進費,,人材育成活躍推進費,eq,,unclassifiable,,retained,目,,福岡県 人材育成・活躍推進の目は、男女共同参画・女性支援とスポーツの事業を併せ、機能を1つに決められない（県民生活対策費 fukuoka-2024-13 を引き継ぐ目）。,false
