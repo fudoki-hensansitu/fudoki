@@ -8,6 +8,88 @@
   "direction": "expenditure",
   "conversions": [
     {
+      "id": "general-initial-kan",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "ed9f30a09aec99381733e359c2a898395d559f69ee76e9a1119571ea696c07c3"
+        }
+      ],
+      "options": {
+        "account": "一般会計",
+        "table_id": "general-initial-kan",
+        "workflow": {
+          "layout": {
+            "pattern": "ruled",
+            "options": {
+              "columns": {
+                "2023年度予算額(構成比)": {
+                  "kind": "amount",
+                  "heading": "本年度予算額"
+                },
+                "2022年度予算額(構成比)": {
+                  "kind": "amount",
+                  "heading": "前年度予算額"
+                },
+                "増減額(増減率)": {
+                  "kind": "amount",
+                  "heading": "比較"
+                },
+                "2023年度予算額の財源内訳／特定財源／国庫支出金": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "本年度予算額の財源内訳（特定財源・一般財源とその構成比）。歳出の額ではないので取り込まない。"
+                  }
+                },
+                "2023年度予算額の財源内訳／特定財源／都支出金": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "本年度予算額の財源内訳（特定財源・一般財源とその構成比）。歳出の額ではないので取り込まない。"
+                  }
+                },
+                "2023年度予算額の財源内訳／特定財源／地方債": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "本年度予算額の財源内訳（特定財源・一般財源とその構成比）。歳出の額ではないので取り込まない。"
+                  }
+                },
+                "2023年度予算額の財源内訳／特定財源／その他": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "本年度予算額の財源内訳（特定財源・一般財源とその構成比）。歳出の額ではないので取り込まない。"
+                  }
+                },
+                "2023年度予算額の財源内訳／一般財源(構成比)": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "本年度予算額の財源内訳（特定財源・一般財源とその構成比）。歳出の額ではないので取り込まない。"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent",
+              "codes": "right"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "code_between_name_lines": true
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "general-initial-kan"
+        }
+      ]
+    },
+    {
       "id": "general-initial",
       "converter": "fiscal/layouts/generic_text/convert.py",
       "inputs": [

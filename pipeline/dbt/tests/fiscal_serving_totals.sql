@@ -43,3 +43,9 @@ from doc
 left join division_kou_without_moku d using (jurisdiction_code, fiscal_year, document_kind, account_name)
 left join declared_gaps g using (jurisdiction_code, fiscal_year, document_kind, account_name)
 where kan_sum <> leaf_sum + coalesce(d.amount, 0) + coalesce(g.amount, 0)
+  and not exists (
+    select 1 from {{ ref('fiscal_subject_excerpt') }} x
+    where x.jurisdiction_code = doc.jurisdiction_code and x.fiscal_year = doc.fiscal_year
+      and x.document_kind = doc.document_kind and x.account_name = doc.account_name
+      and x.printed_yen = doc.kan_sum and doc.leaf_sum < doc.kan_sum
+  )

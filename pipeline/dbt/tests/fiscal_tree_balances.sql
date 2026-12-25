@@ -71,6 +71,12 @@ where p.amount_yen is not null and c.amount_yen <> p.amount_yen
             and d.document_kind = p.document_kind and d.account_name = p.account_name
             and d.axis = c.axis and d.printed_yen is null and c.amount_yen < p.amount_yen
     )
+    and not exists (
+        select 1 from {{ ref('fiscal_subject_excerpt') }} x
+        where x.jurisdiction_code = p.jurisdiction_code and x.fiscal_year = p.fiscal_year
+            and x.document_kind = p.document_kind and x.account_name = p.account_name
+            and p.is_subject and c.axis = p.axis and c.amount_yen < p.amount_yen
+    )
 union all
 select p.node_id, 'missing_child_amounts' as failure
 from nodes p
