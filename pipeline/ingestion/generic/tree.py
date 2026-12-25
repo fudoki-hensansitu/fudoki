@@ -2392,7 +2392,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
             if item.opened_department is not None:
                 opened_departments[item.group.axis] = item.opened_department
             if row is None and stack:
-                row = (stack[-1], *subject_row(stack[-1], logical))
+                row = (stack[-1], *carried_subject_row(stack[-1], logical, events))
             if not item.group.subject and item.role in ('node', 'note') and row is not None \
                     and (row[0].depth < subject_depth or item.code is None) and id(item) not in numbered_names \
                     and row[1] - .5 <= item.anchor <= row[2] + .5 \
@@ -2952,6 +2952,16 @@ def subject_row(item: Item, logical: Logical) -> tuple[float, float]:
     cells = [_cell(b, y) for b in logical.bands if b.kind == 'amount' and b.body_top < y < b.body_bottom]
     cells = [c for c in cells if c[1] - c[0] <= 80]
     return min(cells, key=lambda c: c[1] - c[0]) if cells else (y - 4, y + 4)
+
+
+def carried_subject_row(item: Item, logical: Logical, events: list) -> tuple[float, float]:
+    heads = [b.body_top for b in logical.bands if b.kind == 'amount']
+    if not heads:
+        return subject_row(item, logical)
+    first = next((key for key, _, event in events if event.group.subject), None)
+    if first is None:
+        return (min(heads), max(b.body_bottom for b in logical.bands if b.kind == 'amount'))
+    return (min(heads), first)
 
 
 def _bbox(glyphs: list[Glyph]) -> tuple[float, float, float, float]:
