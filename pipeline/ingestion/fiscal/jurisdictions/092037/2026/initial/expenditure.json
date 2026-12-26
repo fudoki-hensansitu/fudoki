@@ -82,7 +82,8 @@
                   "name_start_slack": 10
                 },
                 "quirks": {
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -173,7 +174,8 @@
                   "name_start_slack": 10
                 },
                 "quirks": {
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -264,7 +266,8 @@
                   "name_start_slack": 10
                 },
                 "quirks": {
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -355,7 +358,8 @@
                   "name_start_slack": 10
                 },
                 "quirks": {
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -446,7 +450,8 @@
                   "name_start_slack": 10
                 },
                 "quirks": {
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -537,7 +542,8 @@
                   "name_start_slack": 10
                 },
                 "quirks": {
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -628,7 +634,8 @@
                   "name_start_slack": 10
                 },
                 "quirks": {
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "trailing_head_counts": true
                 }
               }
             }

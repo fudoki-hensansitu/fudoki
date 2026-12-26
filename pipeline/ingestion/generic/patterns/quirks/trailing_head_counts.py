@@ -1,10 +1,7 @@
-import re
-
-from ingestion.generic.layout import normalize, text
+from ingestion.generic.layout import HEAD_COUNT_END as COUNT, normalize, text
 
 SCOPE = 'axis'
 OPTIONS = {'const': True}
-COUNT = re.compile(r'(?<![0-9,(])[0-9]+(?:,[0-9]{3})*人(?:\([0-9]+(?:,[0-9]{3})*人\))?※?$')
 
 
 def split(item) -> tuple[str, list]:
@@ -29,6 +26,7 @@ def split(item) -> tuple[str, list]:
         start = next((i for i in range(len(line) - 1, -1, -1)
                       if len(normalize(text(line[i:]))) >= len(count)), 0)
         counted += line[start:]
+    name = '・'.join(segments)
     if not counted:
         return item.name, []
-    return '・'.join(segments), counted
+    return name, counted

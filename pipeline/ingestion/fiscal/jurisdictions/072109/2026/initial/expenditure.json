@@ -960,6 +960,275 @@
           "table_id": "harimichi-exp"
         }
       ]
+    },
+    {
+      "id": "kotegomori-exp",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "97bde1d34747eda8996ea65a41f56442f4f7da00621fb1ede72620b898565593"
+        }
+      ],
+      "options": {
+        "account": "小手森財産区特別会計",
+        "table_id": "kotegomori-exp",
+        "workflow": {
+          "layout": {
+            "pattern": "running_titles",
+            "options": {
+              "columns": {
+                "本年度": {
+                  "kind": "amount",
+                  "heading": "本年度"
+                },
+                "前年度": {
+                  "kind": "amount",
+                  "heading": "前年度"
+                },
+                "比較": {
+                  "kind": "amount"
+                },
+                "本年度予算額の財源内訳／特定財源／国県支出金": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "本年度予算額の財源内訳の欄を取り込まない。歳出の目の和は本年度予算額で確かめる。"
+                  }
+                },
+                "本年度予算額の財源内訳／特定財源／地方債": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "本年度予算額の財源内訳の欄を取り込まない。歳出の目の和は本年度予算額で確かめる。"
+                  }
+                },
+                "本年度予算額の財源内訳／特定財源／その他": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "本年度予算額の財源内訳の欄を取り込まない。歳出の目の和は本年度予算額で確かめる。"
+                  }
+                },
+                "本年度予算額の財源内訳／一般財源": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "本年度予算額の財源内訳の欄を取り込まない。歳出の目の和は本年度予算額で確かめる。"
+                  }
+                },
+                "節／金額": {
+                  "kind": "amount"
+                }
+              },
+              "header": {
+                "title_amount": "本年度予算額"
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "shape"
+              },
+              "説明": {
+                "pattern": "shape",
+                "options": {
+                  "bare_amounts": true
+                }
+              }
+            }
+          },
+          "quirks": {
+            "glued_subject_codes": true,
+            "titles_on_one_line": true
+          }
+        },
+        "pages": [
+          [
+            304,
+            305
+          ]
+        ],
+        "excluded_boxes": [
+          {
+            "id": "p305-reserve-amount",
+            "page": 305,
+            "bbox": [
+              527,
+              464,
+              555,
+              476
+            ],
+            "kind": "親の繰り返し",
+            "reason": "予備費目の行に並ぶ説明欄の金額。予備費は節・説明の内訳を印字せず金額だけを印字し、その額は目（予備費）の本年度額 50千円と同じ。"
+          }
+        ],
+        "name_corrections": []
+      },
+      "expected_tables": [
+        {
+          "table_id": "kotegomori-exp"
+        }
+      ]
+    },
+    {
+      "id": "nhi-initial",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "97bde1d34747eda8996ea65a41f56442f4f7da00621fb1ede72620b898565593"
+        }
+      ],
+      "options": {
+        "account": "国民健康保険特別会計（事業勘定）",
+        "table_id": "nhi-initial",
+        "workflow": {
+          "layout": {
+            "pattern": "running_titles",
+            "options": {
+              "columns": {
+                "本年度": {
+                  "kind": "amount",
+                  "heading": "本年度"
+                },
+                "前年度": {
+                  "kind": "amount",
+                  "heading": "前年度"
+                },
+                "比較": {
+                  "kind": "amount"
+                },
+                "本年度予算額の財源内訳／特定財源／国県支出金": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "本年度予算額の財源内訳の欄を取り込まない。歳出の目の和は本年度予算額で確かめる。"
+                  }
+                },
+                "本年度予算額の財源内訳／特定財源／地方債": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "本年度予算額の財源内訳の欄を取り込まない。歳出の目の和は本年度予算額で確かめる。"
+                  }
+                },
+                "本年度予算額の財源内訳／特定財源／その他": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "本年度予算額の財源内訳の欄を取り込まない。歳出の目の和は本年度予算額で確かめる。"
+                  }
+                },
+                "本年度予算額の財源内訳／一般財源": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "本年度予算額の財源内訳の欄を取り込まない。歳出の目の和は本年度予算額で確かめる。"
+                  }
+                }
+              },
+              "header": {
+                "title_amount": "本年度予算額"
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "shape"
+              },
+              "説明": {
+                "pattern": "shape",
+                "options": {
+                  "bare_amounts": true
+                }
+              }
+            }
+          },
+          "quirks": {
+            "glued_subject_codes": true,
+            "titles_on_one_line": true
+          }
+        },
+        "pages": [
+          [
+            154,
+            163
+          ]
+        ],
+        "excluded_boxes": [
+          {
+            "id": "p158-funding-label",
+            "page": 158,
+            "bbox": [
+              56,
+              516,
+              156,
+              528
+            ],
+            "kind": "財源内訳",
+            "reason": "特定財源の内訳の行「県繰入金（２号分）」の「２」は号数の表示で、表の金額ではない。財源内訳の欄は取り込まない。"
+          },
+          {
+            "id": "p160-funding-label-1",
+            "page": 160,
+            "bbox": [
+              56,
+              527,
+              156,
+              539
+            ],
+            "kind": "財源内訳",
+            "reason": "特定財源の内訳の行「県繰入金（２号分）」の「２」は号数の表示で、表の金額ではない。財源内訳の欄は取り込まない。"
+          },
+          {
+            "id": "p160-funding-label-2",
+            "page": 160,
+            "bbox": [
+              56,
+              698,
+              156,
+              710
+            ],
+            "kind": "財源内訳",
+            "reason": "特定財源の内訳の行「県繰入金（２号分）」の「２」は号数の表示で、表の金額ではない。財源内訳の欄は取り込まない。"
+          },
+          {
+            "id": "p162-funding-label",
+            "page": 162,
+            "bbox": [
+              56,
+              588,
+              156,
+              600
+            ],
+            "kind": "財源内訳",
+            "reason": "特定財源の内訳の行「県繰入金（２号分）」の「２」は号数の表示で、表の金額ではない。財源内訳の欄は取り込まない。"
+          },
+          {
+            "id": "p163-reserve-amount",
+            "page": 163,
+            "bbox": [
+              516,
+              662,
+              555,
+              674
+            ],
+            "kind": "親の繰り返し",
+            "reason": "予備費目の行に並ぶ説明欄の金額。予備費は節・説明の内訳を印字せず金額だけを印字し、その額は目（予備費）の本年度額 125,172千円と同じ。"
+          }
+        ],
+        "name_corrections": []
+      },
+      "expected_tables": [
+        {
+          "table_id": "nhi-initial"
+        }
+      ]
     }
   ]
 }

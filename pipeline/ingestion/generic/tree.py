@@ -13,7 +13,7 @@ from ingestion.generic.notes import annotation_keyword, kind_of, reads_as_note
 from ingestion.lib.node_tables import amount_phase, phase_dictionary
 from shared.amount import number
 from ingestion.generic.layout import (SIGNS, SUBJECT_LEVELS, UNIT_CELL, Band, Glyph, Logical, is_amount, kind_heading, lines,
-                                      normalize, runs, text, unparen)
+                                      HEAD_COUNT_END, normalize, runs, text, unparen)
 
 OPENS_ITEM = re.compile(r'(?![0-9,]+人$|[0-9]+号線)[0-9]|[〇○●◎□■◇◆]')
 BRACKETED = re.compile(r'[(（][^()（）]*[)）]')
@@ -1141,6 +1141,9 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                                    == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
                               and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
                               and not (headings is not None and headings.module.indented_under(label, previous)))
+        if (wrapped and money and previous is not None and not previous.amounts and previous.lines
+                and all(HEAD_COUNT_END.search(normalize(text(line))) for line in previous.lines)):
+            wrapped = False
         if wrapped and not reassigned and opened_department is None and opened_project is None and not bracketed_subject:
             previous.lines.append(label)
             previous.name += normalize(text(label))
@@ -2018,6 +2021,7 @@ def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int
                 and mark is None and not note
                 and item.role in ('node', 'note') and previous.role in ('node', 'note', 'annotation')
                 and (settings.get('wrap') == 'amount_on_last_line' or normalize(text(previous.lines[0])).startswith(prefixes))
+                and not (previous.lines and all(HEAD_COUNT_END.search(normalize(text(line))) for line in previous.lines))
                 and item.page == previous.page
                 and bisect_right(subject_starts, previous.anchor) == bisect_right(subject_starts, item.anchor)
                 and (edge_quirk is None or (edge_quirk.module.reaches(previous.lines[-1], edge)
