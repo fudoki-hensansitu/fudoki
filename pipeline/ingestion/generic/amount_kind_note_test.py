@@ -30,6 +30,11 @@ class AmountKindNoteTest(unittest.TestCase):
                  glyph('繰越明許費', 60.0, 112.0), glyph('10', 285.0, 112.0, 4.0)]
         self.assertEqual([item.name for item in items(group(words), '説明')], ['市民税'])
 
+    def test_a_transfer_note_line_ending_in_kara_keeps_its_kind_line(self):
+        words = [glyph('委託料から', 60.0, 100.0),
+                 glyph('流用', 60.0, 112.0), glyph('10', 285.0, 112.0, 4.0)]
+        self.assertEqual([item.name for item in items(group(words), '説明')], ['委託料から流用'])
+
 
 if __name__ == '__main__':
     unittest.main()

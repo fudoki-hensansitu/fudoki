@@ -1281,6 +1281,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         total_row_here = ocr and total_row(label_text)
         if (edge_quirk is not None and previous is not None and code is None and money and is_amount_kind(label_text)
                 and not total_row_here and not previous.amounts and previous.lines
+                and not previous.name.endswith(('から', 'へ', 'より'))
                 and edge_quirk.module.reaches(previous.lines[-1], edge)
                 and not (kind_names is not None and kind_names.module.ends_name(previous))):
             previous.name += label_text
@@ -1290,7 +1291,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             continue
         if (previous is not None and code is None and money and is_amount_kind(label_text)
                 and ((keyword := annotation_keyword(label_text)) is None or keyword == normalize(label_text))
-                and not total_row_here
+                and not total_row_here and not previous.name.endswith(('から', 'へ', 'より'))
                 and not (kind_names is not None and kind_names.module.ends_name(previous))):
             for run in money:
                 previous.amounts.append((f'{header}／{label_text}', run))
@@ -1805,12 +1806,14 @@ def heading_names(logical: Logical) -> dict[tuple[str, str], str]:
 
 def join_last_lines(items_: list[Item], depth_of, amount_depth) -> list[Item]:
     kept: list[Item] = []
-    for item in items_:
+    for index, item in enumerate(items_):
         previous = kept[-1] if kept else None
         if (previous is not None and previous.role in ('node', 'note') and not previous.amounts
                 and not previous.heading
                 and item.role == 'node' and item.code is None and item.amounts and not item.decided
-                and amount_depth(item) == depth_of(previous) and depth_of(item) > depth_of(previous)):
+                and amount_depth(item) == depth_of(previous) and depth_of(item) > depth_of(previous)
+                and not (names_another(previous.name, item.name)
+                         and _priced_sibling_follows(items_, index, depth_of, depth_of(previous)))):
             previous.role = 'node'
             previous.lines += item.lines
             previous.name += item.name
@@ -1818,6 +1821,16 @@ def join_last_lines(items_: list[Item], depth_of, amount_depth) -> list[Item]:
             continue
         kept.append(item)
     return kept
+
+
+def _priced_sibling_follows(items_: list[Item], index: int, depth_of, floor: int) -> bool:
+    depth = depth_of(items_[index])
+    for following in items_[index + 1:]:
+        if depth_of(following) <= floor:
+            return False
+        if following.role == 'node' and following.amounts and depth_of(following) == depth:
+            return True
+    return False
 
 
 def owner(amount: list[Glyph], band: Band, ordered: list[Group], found: dict[int, list[Item]],
