@@ -272,7 +272,7 @@
         "document_kind": "settlement"
       },
       "status": "selected",
-      "title": "令和5年度決算概要",
+      "title": "令和5年度決算概要／令和5年度各会計歳入歳出決算書",
       "landing_url": "https://www.city.aizuwakamatsu.fukushima.jp/docs/2024092500017/",
       "inspected_at": "2026-12-24T03:52:00+00:00",
       "files": [
@@ -311,8 +311,147 @@
               ]
             }
           ]
+        },
+        {
+          "download_url": "https://www.city.aizuwakamatsu.fukushima.jp/docs/2024100300028/file_contents/kettsannsho_R5.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "52b0413adaa42ed84720e09b0c7378306bd747f3e23a6ecd2ce87a6167d98c0d",
+          "scope": [
+            {
+              "account": "観光施設事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 18,
+                  "end": 18
+                }
+              ]
+            },
+            {
+              "account": "観光施設事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 19,
+                  "end": 19
+                }
+              ]
+            },
+            {
+              "account": "三本松地区宅地整備事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 34,
+                  "end": 34
+                }
+              ]
+            },
+            {
+              "account": "三本松地区宅地整備事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 35,
+                  "end": 35
+                }
+              ]
+            },
+            {
+              "account": "地方卸売市場事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 22,
+                  "end": 22
+                }
+              ]
+            },
+            {
+              "account": "地方卸売市場事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 23,
+                  "end": 23
+                }
+              ]
+            },
+            {
+              "account": "扇町土地区画整理事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 26,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "扇町土地区画整理事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 27,
+                  "end": 27
+                }
+              ]
+            }
+          ]
         }
       ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072028",
+        "fiscal_year": 2022,
+        "document_kind": "initial"
+      },
+      "status": "unselected",
+      "reason": "未取得（2026-12-26に確かめた。令和4年度当初予算の概要資料を載せる予算概要の頁は現行サイトに無い。予算カテゴリ頁 https://www.city.aizuwakamatsu.fukushima.jp/category/bunya/zaisei-zeisei/yosan/ には令和5〜7年度の予算概要しか無く、サイト内検索でも令和4年度当初予算概要資料は見つからない。docs ID を2022-02-14〜2022-03-07×00001〜00040で640件確かめたが「予算概要（令和4年度）」の頁は無かった。候補の2資料は款別の表を持たない。財政のすがた（令和4年度決算）は項・目的別の集計だけで款ごとの金額は無く、主要な施策の成果報告書（令和4年度決算）は事業別の決算額だけで款ごとの金額は無い。）",
+      "candidates": [
+        {
+          "id": "r4-zaisei-no-sugata",
+          "title": "会津若松市の財政のすがた（令和4年度決算）",
+          "landing_url": "https://www.city.aizuwakamatsu.fukushima.jp/docs/2008100100123/",
+          "inspected_at": "2026-12-25T20:50:00+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.aizuwakamatsu.fukushima.jp/docs/2008100100123/file_contents/zaiseinosugata_R4kessan.pdf",
+              "format": "pdf",
+              "pdf_type": "text",
+              "sha256": null,
+              "scope": null
+            }
+          ]
+        },
+        {
+          "id": "r4-seika",
+          "title": "主要な施策の成果報告書（令和4年度決算）",
+          "landing_url": "https://www.city.aizuwakamatsu.fukushima.jp/docs/2008060300038/",
+          "inspected_at": "2026-12-25T20:50:00+00:00",
+          "files": [
+            {
+              "download_url": "https://www.city.aizuwakamatsu.fukushima.jp/docs/2008060300038/file_contents/R4_seika1.pdf",
+              "format": "pdf",
+              "pdf_type": "text",
+              "sha256": null,
+              "scope": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": {
+        "jurisdiction": "072028",
+        "fiscal_year": 2026,
+        "document_kind": "settlement"
+      },
+      "status": "unselected",
+      "reason": "未公表（2026-12-26に確かめた。令和8年度は2027年3月31日に終わる年度で、決算はまだ無い。決算概要のカテゴリ頁 https://www.city.aizuwakamatsu.fukushima.jp/category/bunya/zaisei-zeisei/zaiseijokyo/ には令和5〜7年度の決算概要しか無い。）",
+      "candidates": []
     }
   ],
   "unresolved_candidates": [],

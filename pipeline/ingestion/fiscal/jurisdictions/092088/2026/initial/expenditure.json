@@ -3433,6 +3433,767 @@
                     "table_id": "cemetery-expenditure"
                 }
             ]
+        },
+        {
+            "id": "market-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "inputs": [
+                {
+                    "sha256": "df6976e47108da9698105a08a1a44767752228f6980d2cb937f15554c0c36ad3"
+                }
+            ],
+            "options": {
+                "account": "\u6803\u6728\u770c\u5357\u5730\u65b9\u5378\u58f2\u5e02\u5834\u7279\u5225\u4f1a\u8a08",
+                "table_id": "market-expenditure",
+                "workflow": {
+                    "layout": {
+                        "pattern": "facing_pages",
+                        "options": {
+                            "columns": {
+                                "\u672c\u5e74\u5ea6": {
+                                    "kind": "amount",
+                                    "heading": "\u672c\u5e74\u5ea6"
+                                },
+                                "\u524d\u5e74\u5ea6": {
+                                    "kind": "amount",
+                                    "heading": "\u524d\u5e74\u5ea6"
+                                },
+                                "\u6bd4\u8f03": {
+                                    "kind": "amount"
+                                },
+                                "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\uff0f\u7279\u5b9a\u8ca1\u6e90": {
+                                    "excluded": {
+                                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                                        "reason": "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\u306e\u6b04\u3092\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u7279\u5b9a\u8ca1\u6e90\u306e\u7a2e\u985e\u3068\u984d\u304c\u540d\u524d\u306e\u4e0b\u306b\u8907\u6570\u884c\u3067\u5370\u5b57\u3055\u308c\u3001\u540d\u524d\u3068\u91d1\u984d\u30921\u5bfe1\u306b\u7d44\u3081\u306a\u3044\u305f\u3081\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u306e\u91d1\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                                    }
+                                },
+                                "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\uff0f\u4e00\u822c\u8ca1\u6e90": {
+                                    "excluded": {
+                                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                                        "reason": "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\u306e\u6b04\u3092\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u7279\u5b9a\u8ca1\u6e90\u306e\u7a2e\u985e\u3068\u984d\u304c\u540d\u524d\u306e\u4e0b\u306b\u8907\u6570\u884c\u3067\u5370\u5b57\u3055\u308c\u3001\u540d\u524d\u3068\u91d1\u984d\u30921\u5bfe1\u306b\u7d44\u3081\u306a\u3044\u305f\u3081\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u306e\u91d1\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "indent",
+                            "codes": "right"
+                        },
+                        "breakdown": {
+                            "\u7bc0": {
+                                "pattern": "shape"
+                            },
+                            "\u8aac\u660e": {
+                                "pattern": "shape",
+                                "options": {
+                                    "bare_amounts": true,
+                                    "note_kinds": {
+                                        "\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u5206\u62c5\u91d1\u53ca\u3073\u8ca0\u62c5\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u4f7f\u7528\u6599\u53ca\u3073\u624b\u6570\u6599": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u56fd\u5eab\u652f\u51fa\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u770c\u652f\u51fa\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u8ca1\u7523\u53ce\u5165": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u5bc4\u4ed8\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u8af8\u53ce\u5165": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u7e70\u5165\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u4ea4\u901a\u5b89\u5168\u5bfe\u7b56\u7279\u5225\u4ea4\u4ed8\u91d1": "\u8ca1\u6e90\u5185\u8a33"
+                                    }
+                                },
+                                "quirks": {
+                                    "whole_name_notes": {
+                                        "\u5e02\u50b5": "\u8ca1\u6e90\u5185\u8a33"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "quirks": {
+                        "glued_subject_codes": true
+                    }
+                },
+                "pages": [
+                    [
+                        314,
+                        315
+                    ]
+                ],
+                "excluded_boxes": [
+                    {
+                        "id": "p315-funding-1",
+                        "page": 315,
+                        "bbox": [
+                            190,
+                            130.5,
+                            555,
+                            178.4
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p315-funding-2",
+                        "page": 315,
+                        "bbox": [
+                            190,
+                            179.8,
+                            555,
+                            227.7
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p315-funding-3",
+                        "page": 315,
+                        "bbox": [
+                            190,
+                            229.1,
+                            555,
+                            277.0
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p315-funding-4",
+                        "page": 315,
+                        "bbox": [
+                            190,
+                            492.2,
+                            555,
+                            523.6
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p315-funding-5",
+                        "page": 315,
+                        "bbox": [
+                            190,
+                            525.1,
+                            555,
+                            556.5
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p315-funding-6",
+                        "page": 315,
+                        "bbox": [
+                            190,
+                            623.7,
+                            555,
+                            655.2
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p315-funding-7",
+                        "page": 315,
+                        "bbox": [
+                            190,
+                            656.6,
+                            555,
+                            688.1
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p315-funding-8",
+                        "page": 315,
+                        "bbox": [
+                            190,
+                            689.5,
+                            555,
+                            720.9
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p315-funding-9",
+                        "page": 315,
+                        "bbox": [
+                            190,
+                            738.8,
+                            555,
+                            786.7
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    }
+                ]
+            },
+            "expected_tables": [
+                {
+                    "table_id": "market-expenditure"
+                }
+            ]
+        },
+        {
+            "id": "yoragawa-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "inputs": [
+                {
+                    "sha256": "df6976e47108da9698105a08a1a44767752228f6980d2cb937f15554c0c36ad3"
+                }
+            ],
+            "options": {
+                "account": "\u4e0e\u826f\u5ddd\u6c34\u7cfb\u6e5b\u6c34\u9632\u9664\u4e8b\u696d\u7279\u5225\u4f1a\u8a08",
+                "table_id": "yoragawa-expenditure",
+                "workflow": {
+                    "layout": {
+                        "pattern": "facing_pages",
+                        "options": {
+                            "columns": {
+                                "\u672c\u5e74\u5ea6": {
+                                    "kind": "amount",
+                                    "heading": "\u672c\u5e74\u5ea6"
+                                },
+                                "\u524d\u5e74\u5ea6": {
+                                    "kind": "amount",
+                                    "heading": "\u524d\u5e74\u5ea6"
+                                },
+                                "\u6bd4\u8f03": {
+                                    "kind": "amount"
+                                },
+                                "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\uff0f\u7279\u5b9a\u8ca1\u6e90": {
+                                    "excluded": {
+                                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                                        "reason": "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\u306e\u6b04\u3092\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u7279\u5b9a\u8ca1\u6e90\u306e\u7a2e\u985e\u3068\u984d\u304c\u540d\u524d\u306e\u4e0b\u306b\u8907\u6570\u884c\u3067\u5370\u5b57\u3055\u308c\u3001\u540d\u524d\u3068\u91d1\u984d\u30921\u5bfe1\u306b\u7d44\u3081\u306a\u3044\u305f\u3081\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u306e\u91d1\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                                    }
+                                },
+                                "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\uff0f\u4e00\u822c\u8ca1\u6e90": {
+                                    "excluded": {
+                                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                                        "reason": "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\u306e\u6b04\u3092\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u7279\u5b9a\u8ca1\u6e90\u306e\u7a2e\u985e\u3068\u984d\u304c\u540d\u524d\u306e\u4e0b\u306b\u8907\u6570\u884c\u3067\u5370\u5b57\u3055\u308c\u3001\u540d\u524d\u3068\u91d1\u984d\u30921\u5bfe1\u306b\u7d44\u3081\u306a\u3044\u305f\u3081\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u306e\u91d1\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "indent",
+                            "codes": "right"
+                        },
+                        "breakdown": {
+                            "\u7bc0": {
+                                "pattern": "shape"
+                            },
+                            "\u8aac\u660e": {
+                                "pattern": "shape",
+                                "options": {
+                                    "bare_amounts": true,
+                                    "note_kinds": {
+                                        "\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u5206\u62c5\u91d1\u53ca\u3073\u8ca0\u62c5\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u4f7f\u7528\u6599\u53ca\u3073\u624b\u6570\u6599": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u56fd\u5eab\u652f\u51fa\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u770c\u652f\u51fa\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u8ca1\u7523\u53ce\u5165": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u5bc4\u4ed8\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u8af8\u53ce\u5165": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u7e70\u5165\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u4ea4\u901a\u5b89\u5168\u5bfe\u7b56\u7279\u5225\u4ea4\u4ed8\u91d1": "\u8ca1\u6e90\u5185\u8a33"
+                                    }
+                                },
+                                "quirks": {
+                                    "whole_name_notes": {
+                                        "\u5e02\u50b5": "\u8ca1\u6e90\u5185\u8a33"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "quirks": {
+                        "glued_subject_codes": true
+                    }
+                },
+                "pages": [
+                    [
+                        326,
+                        329
+                    ]
+                ],
+                "excluded_boxes": [
+                    {
+                        "id": "p327-funding-1",
+                        "page": 327,
+                        "bbox": [
+                            190,
+                            130.5,
+                            555,
+                            161.9
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p327-funding-2",
+                        "page": 327,
+                        "bbox": [
+                            190,
+                            163.4,
+                            555,
+                            194.8
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p327-funding-3",
+                        "page": 327,
+                        "bbox": [
+                            190,
+                            196.2,
+                            555,
+                            227.7
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p327-funding-4",
+                        "page": 327,
+                        "bbox": [
+                            190,
+                            360.7,
+                            555,
+                            392.1
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p327-funding-5",
+                        "page": 327,
+                        "bbox": [
+                            190,
+                            393.5,
+                            555,
+                            425.0
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p327-funding-6",
+                        "page": 327,
+                        "bbox": [
+                            190,
+                            426.4,
+                            555,
+                            457.9
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    },
+                    {
+                        "id": "p329-funding-1",
+                        "page": 329,
+                        "bbox": [
+                            190,
+                            130.5,
+                            555,
+                            161.9
+                        ],
+                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                        "reason": "\u8aac\u660e\u306e\u6b04\u306e\u76ee\u306e\u8ca1\u6e90\u5185\u8a33\uff08\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33\u3068\u305d\u306e\u8ca1\u6e90\u5225\u306e\u984d\uff09\u306f\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u4e88\u7b97\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                    }
+                ]
+            },
+            "expected_tables": [
+                {
+                    "table_id": "yoragawa-expenditure"
+                }
+            ]
+        },
+        {
+            "id": "public-land-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "inputs": [
+                {
+                    "sha256": "df6976e47108da9698105a08a1a44767752228f6980d2cb937f15554c0c36ad3"
+                }
+            ],
+            "options": {
+                "account": "\u516c\u5171\u7528\u5730\u5148\u884c\u53d6\u5f97\u4e8b\u696d\u7279\u5225\u4f1a\u8a08",
+                "table_id": "public-land-expenditure",
+                "workflow": {
+                    "layout": {
+                        "pattern": "facing_pages",
+                        "options": {
+                            "columns": {
+                                "\u672c\u5e74\u5ea6": {
+                                    "kind": "amount",
+                                    "heading": "\u672c\u5e74\u5ea6"
+                                },
+                                "\u524d\u5e74\u5ea6": {
+                                    "kind": "amount",
+                                    "heading": "\u524d\u5e74\u5ea6"
+                                },
+                                "\u6bd4\u8f03": {
+                                    "kind": "amount"
+                                },
+                                "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\uff0f\u7279\u5b9a\u8ca1\u6e90": {
+                                    "excluded": {
+                                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                                        "reason": "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\u306e\u6b04\u3092\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u7279\u5b9a\u8ca1\u6e90\u306e\u7a2e\u985e\u3068\u984d\u304c\u540d\u524d\u306e\u4e0b\u306b\u8907\u6570\u884c\u3067\u5370\u5b57\u3055\u308c\u3001\u540d\u524d\u3068\u91d1\u984d\u30921\u5bfe1\u306b\u7d44\u3081\u306a\u3044\u305f\u3081\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u306e\u91d1\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                                    }
+                                },
+                                "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\uff0f\u4e00\u822c\u8ca1\u6e90": {
+                                    "excluded": {
+                                        "kind": "\u8ca1\u6e90\u5185\u8a33",
+                                        "reason": "\u672c\u5e74\u5ea6\u306e\u8ca1\u6e90\u5185\u8a33\u306e\u6b04\u3092\u53d6\u308a\u8fbc\u307e\u306a\u3044\u3002\u7279\u5b9a\u8ca1\u6e90\u306e\u7a2e\u985e\u3068\u984d\u304c\u540d\u524d\u306e\u4e0b\u306b\u8907\u6570\u884c\u3067\u5370\u5b57\u3055\u308c\u3001\u540d\u524d\u3068\u91d1\u984d\u30921\u5bfe1\u306b\u7d44\u3081\u306a\u3044\u305f\u3081\u3002\u6b73\u51fa\u306e\u76ee\u306e\u548c\u306f\u672c\u5e74\u5ea6\u306e\u91d1\u984d\u3067\u78ba\u304b\u3081\u308b\u3002"
+                                    }
+                                },
+                                "\u7bc0\uff0f\u91d1\u984d": {
+                                    "kind": "amount"
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "indent",
+                            "codes": "right"
+                        },
+                        "breakdown": {
+                            "\u7bc0": {
+                                "pattern": "shape"
+                            },
+                            "\u8aac\u660e": {
+                                "pattern": "shape",
+                                "options": {
+                                    "bare_amounts": true,
+                                    "note_kinds": {
+                                        "\u7279\u5b9a\u8ca1\u6e90\u5185\u8a33": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u5206\u62c5\u91d1\u53ca\u3073\u8ca0\u62c5\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u4f7f\u7528\u6599\u53ca\u3073\u624b\u6570\u6599": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u56fd\u5eab\u652f\u51fa\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u770c\u652f\u51fa\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u8ca1\u7523\u53ce\u5165": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u5bc4\u4ed8\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u8af8\u53ce\u5165": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u7e70\u5165\u91d1": "\u8ca1\u6e90\u5185\u8a33",
+                                        "\u4ea4\u901a\u5b89\u5168\u5bfe\u7b56\u7279\u5225\u4ea4\u4ed8\u91d1": "\u8ca1\u6e90\u5185\u8a33"
+                                    }
+                                },
+                                "quirks": {
+                                    "whole_name_notes": {
+                                        "\u5e02\u50b5": "\u8ca1\u6e90\u5185\u8a33"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "quirks": {
+                        "glued_subject_codes": true
+                    }
+                },
+                "pages": [
+                    [
+                        338,
+                        339
+                    ]
+                ]
+            },
+            "expected_tables": [
+                {
+                    "table_id": "public-land-expenditure"
+                }
+            ]
+        },
+        {
+            "id": "water-revenue-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "statement_kind": "public-enterprise",
+            "inputs": [
+                {
+                    "sha256": "df6976e47108da9698105a08a1a44767752228f6980d2cb937f15554c0c36ad3"
+                }
+            ],
+            "options": {
+                "account": "\u6c34\u9053\u4e8b\u696d\u4f1a\u8a08",
+                "table_id": "water-revenue-expenditure",
+                "workflow": {
+                    "layout": {
+                        "pattern": "ruled",
+                        "options": {
+                            "columns": {
+                                "\u4e88\u5b9a\u984d": {
+                                    "kind": "amount"
+                                },
+                                "\u5099\u8003": {
+                                    "kind": "label"
+                                }
+                            },
+                            "header": {
+                                "frame_headings": {
+                                    "levels": [
+                                        [
+                                            "\u53ce\u76ca\u7684\u53ce\u5165\u53ca\u3073\u652f\u51fa",
+                                            "\u8cc7\u672c\u7684\u53ce\u5165\u53ca\u3073\u652f\u51fa"
+                                        ],
+                                        [
+                                            "\u53ce\u5165",
+                                            "\u652f\u51fa"
+                                        ]
+                                    ],
+                                    "keep": [
+                                        "\u53ce\u76ca\u7684\u53ce\u5165\u53ca\u3073\u652f\u51fa",
+                                        "\u652f\u51fa"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "bands"
+                        },
+                        "breakdown": {}
+                    }
+                },
+                "pages": [
+                    [
+                        347,
+                        349
+                    ]
+                ],
+                "name_corrections": [
+                    {
+                        "id": "p347-kan-suido",
+                        "page": 347,
+                        "code": "1",
+                        "observed_name": "\u6c34\u9053\u4e8b\u696d",
+                        "corrected_name": "\u6c34\u9053\u4e8b\u696d\u8cbb\u7528",
+                        "reason": "\u539f\u5178347\u9801\u3067\u6b3e\u306e\u540d\u524d\u306f\u300c\u6c34\u9053\u4e8b\u696d\u8cbb\u7528\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u306e\u300c\u8cbb\u7528\u300d\u304c\u9805\u306e\u540d\u524d\u306b\u7d1b\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p347-kou-eigyou-hiyou",
+                        "page": 347,
+                        "code": "1",
+                        "observed_name": "\u55b6\u696d\u8cbb\u7528\u8cbb\u7528",
+                        "corrected_name": "\u55b6\u696d\u8cbb\u7528",
+                        "reason": "\u539f\u5178347\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u55b6\u696d\u8cbb\u7528\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u6b3e\u306e2\u884c\u76ee\u300c\u8cbb\u7528\u300d\u304c\u91cd\u306a\u3063\u3066\u8aad\u307e\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p348-moku-genka",
+                        "page": 348,
+                        "code": "5",
+                        "observed_name": "\u6e1b\u4fa1\u8cbb\u511f\u5374",
+                        "corrected_name": "\u6e1b\u4fa1\u511f\u5374\u8cbb",
+                        "reason": "\u539f\u5178348\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u6e1b\u4fa1\u511f\u5374\u8cbb\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u7e26\u66f8\u304d\u306e\u7d50\u5408\u30672\u884c\u76ee\u306e\u5b57\u306e\u4e26\u3073\u304c\u5909\u308f\u3063\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p348-moku-shisan",
+                        "page": 348,
+                        "code": "6",
+                        "observed_name": "\u8cc7\u7523\u8cbb\u6e1b\u8017",
+                        "corrected_name": "\u8cc7\u7523\u6e1b\u8017\u8cbb",
+                        "reason": "\u539f\u5178348\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u8cc7\u7523\u6e1b\u8017\u8cbb\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u7e26\u66f8\u304d\u306e\u7d50\u5408\u30672\u884c\u76ee\u306e\u5b57\u306e\u4e26\u3073\u304c\u5909\u308f\u3063\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p348-kou-eigyou-gai",
+                        "page": 348,
+                        "code": "2",
+                        "observed_name": "\u55b6\u696d\u5916",
+                        "corrected_name": "\u55b6\u696d\u5916\u8cbb\u7528",
+                        "reason": "\u539f\u5178348\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u55b6\u696d\u5916\u8cbb\u7528\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u306e\u300c\u8cbb\u7528\u300d\u304c\u76ee\u306e\u540d\u524d\u306b\u7d1b\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p348-moku-shiharai",
+                        "page": 348,
+                        "code": "1",
+                        "observed_name": "\u8cbb\u7528\u652f\u6255\u5229\u606f",
+                        "corrected_name": "\u652f\u6255\u5229\u606f",
+                        "reason": "\u539f\u5178348\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u652f\u6255\u5229\u606f\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u9805\u306e2\u884c\u76ee\u300c\u8cbb\u7528\u300d\u304c\u5148\u982d\u306b\u4ed8\u3044\u3066\u8aad\u307e\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    }
+                ]
+            },
+            "expected_tables": [
+                {
+                    "table_id": "water-revenue-expenditure"
+                }
+            ]
+        },
+        {
+            "id": "water-capital-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "statement_kind": "public-enterprise",
+            "inputs": [
+                {
+                    "sha256": "df6976e47108da9698105a08a1a44767752228f6980d2cb937f15554c0c36ad3"
+                }
+            ],
+            "options": {
+                "account": "\u6c34\u9053\u4e8b\u696d\u4f1a\u8a08",
+                "table_id": "water-capital-expenditure",
+                "workflow": {
+                    "layout": {
+                        "pattern": "ruled",
+                        "options": {
+                            "columns": {
+                                "\u4e88\u5b9a\u984d": {
+                                    "kind": "amount"
+                                },
+                                "\u5099\u8003": {
+                                    "kind": "label"
+                                }
+                            },
+                            "header": {
+                                "frame_headings": {
+                                    "levels": [
+                                        [
+                                            "\u53ce\u76ca\u7684\u53ce\u5165\u53ca\u3073\u652f\u51fa",
+                                            "\u8cc7\u672c\u7684\u53ce\u5165\u53ca\u3073\u652f\u51fa"
+                                        ],
+                                        [
+                                            "\u53ce\u5165",
+                                            "\u652f\u51fa"
+                                        ]
+                                    ],
+                                    "keep": [
+                                        "\u8cc7\u672c\u7684\u53ce\u5165\u53ca\u3073\u652f\u51fa",
+                                        "\u652f\u51fa"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "bands"
+                        },
+                        "breakdown": {}
+                    }
+                },
+                "pages": [
+                    [
+                        347,
+                        349
+                    ]
+                ],
+                "name_corrections": [
+                    {
+                        "id": "p349-kan-shihon",
+                        "page": 349,
+                        "code": "1",
+                        "observed_name": "\u8cc7\u672c\u7684",
+                        "corrected_name": "\u8cc7\u672c\u7684\u652f\u51fa",
+                        "reason": "\u539f\u5178349\u9801\u3067\u6b3e\u306e\u540d\u524d\u306f\u300c\u8cc7\u672c\u7684\u652f\u51fa\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u306e\u300c\u652f\u51fa\u300d\u304c\u9805\u306e\u540d\u524d\u306b\u7d1b\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p349-kou-kensetsu",
+                        "page": 349,
+                        "code": "1",
+                        "observed_name": "\u5efa\u8a2d\u652f\u51fa",
+                        "corrected_name": "\u5efa\u8a2d\u6539\u826f\u8cbb",
+                        "reason": "\u539f\u5178349\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u5efa\u8a2d\u6539\u826f\u8cbb\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u6b3e\u306e2\u884c\u76ee\u300c\u652f\u51fa\u300d\u304c\u7d1b\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p349-moku-haisui-kakucho",
+                        "page": 349,
+                        "code": "1",
+                        "observed_name": "\u914d\u6c34\u8a2d\u5099\u6539\u826f\u8cbb\u62e1\u5f35\u8cbb",
+                        "corrected_name": "\u914d\u6c34\u8a2d\u5099\u62e1\u5f35\u8cbb",
+                        "reason": "\u539f\u5178349\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u914d\u6c34\u8a2d\u5099\u62e1\u5f35\u8cbb\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u9805\u306e2\u884c\u76ee\u300c\u6539\u826f\u8cbb\u300d\u304c\u7d1b\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p349-moku-kensetsu-sokakari",
+                        "page": 349,
+                        "code": "4",
+                        "observed_name": "\u5efa\u8a2d\u8cbb\u7dcf\u4fc2",
+                        "corrected_name": "\u5efa\u8a2d\u7dcf\u4fc2\u8cbb",
+                        "reason": "\u539f\u5178349\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u5efa\u8a2d\u7dcf\u4fc2\u8cbb\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u7e26\u66f8\u304d\u306e\u7d50\u5408\u30672\u884c\u76ee\u306e\u5b57\u306e\u4e26\u3073\u304c\u5909\u308f\u3063\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p349-moku-eigyou-setsubi",
+                        "page": 349,
+                        "code": "5",
+                        "observed_name": "\u55b6\u696d\u8cbb\u8a2d\u5099",
+                        "corrected_name": "\u55b6\u696d\u8a2d\u5099\u8cbb",
+                        "reason": "\u539f\u5178349\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u55b6\u696d\u8a2d\u5099\u8cbb\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u7e26\u66f8\u304d\u306e\u7d50\u5408\u30672\u884c\u76ee\u306e\u5b57\u306e\u4e26\u3073\u304c\u5909\u308f\u3063\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p349-kou-kigyosai",
+                        "page": 349,
+                        "code": "2",
+                        "observed_name": "\u4f01\u696d\u50b5",
+                        "corrected_name": "\u4f01\u696d\u50b5\u511f\u9084\u91d1",
+                        "reason": "\u539f\u5178349\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u4f01\u696d\u50b5\u511f\u9084\u91d1\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u306e\u300c\u511f\u9084\u91d1\u300d\u304c\u76ee\u306e\u540d\u524d\u306b\u7d1b\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p349-moku-kigyosai",
+                        "page": 349,
+                        "code": "1",
+                        "observed_name": "\u4f01\u511f\u9084\u91d1\u696d\u9084\u50b5\u91d1\u511f",
+                        "corrected_name": "\u4f01\u696d\u50b5\u511f\u9084\u91d1",
+                        "reason": "\u539f\u5178349\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u4f01\u696d\u50b5\u511f\u9084\u91d1\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u9805\u3068\u76ee\u304c\u540c\u3058\u540d\u524d\u3067\u3001\u7e26\u66f8\u304d\u306e\u7d50\u5408\u3067\u5b57\u306e\u4e26\u3073\u304c\u5909\u308f\u3063\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p349-kou-kokko",
+                        "page": 349,
+                        "code": "3",
+                        "observed_name": "\u56fd\u5eab",
+                        "corrected_name": "\u56fd\u5eab\u88dc\u52a9\u91d1\u511f\u9084\u91d1",
+                        "reason": "\u539f\u5178349\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u56fd\u5eab\u88dc\u52a9\u91d1\u511f\u9084\u91d1\u300d\u30683\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u4ee5\u964d\u304c\u76ee\u306e\u540d\u524d\u306b\u7d1b\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p349-moku-kokko",
+                        "page": 349,
+                        "code": "1",
+                        "observed_name": "\u56fd\u5eab\u88dc\u52a9\u91d1\u88dc\u52a9\u91d1\u511f\u9084\u91d1\u511f\u9084\u91d1",
+                        "corrected_name": "\u56fd\u5eab\u88dc\u52a9\u91d1\u511f\u9084\u91d1",
+                        "reason": "\u539f\u5178349\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u56fd\u5eab\u88dc\u52a9\u91d1\u511f\u9084\u91d1\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u9805\u3068\u76ee\u304c\u540c\u3058\u540d\u524d\u3067\u91cd\u306a\u3063\u3066\u8aad\u307e\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p349-kou-takaike",
+                        "page": 349,
+                        "code": "4",
+                        "observed_name": "\u4ed6\u4f1a\u8a08",
+                        "corrected_name": "\u4ed6\u4f1a\u8a08\u8cb8\u4ed8\u91d1",
+                        "reason": "\u539f\u5178349\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u4ed6\u4f1a\u8a08\u8cb8\u4ed8\u91d1\u300d\u30683\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u4ee5\u964d\u304c\u76ee\u306e\u540d\u524d\u306b\u7d1b\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p349-moku-takaike",
+                        "page": 349,
+                        "code": "1",
+                        "observed_name": "\u4ed6\u4f1a\u8cb8\u4ed8\u91d1\u8a08\u91d1\u8cb8\u4ed8",
+                        "corrected_name": "\u4ed6\u4f1a\u8a08\u8cb8\u4ed8\u91d1",
+                        "reason": "\u539f\u5178349\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u4ed6\u4f1a\u8a08\u8cb8\u4ed8\u91d1\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u9805\u3068\u76ee\u304c\u540c\u3058\u540d\u524d\u3067\u3001\u7e26\u66f8\u304d\u306e\u7d50\u5408\u3067\u5b57\u306e\u4e26\u3073\u304c\u5909\u308f\u3063\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    }
+                ]
+            },
+            "expected_tables": [
+                {
+                    "table_id": "water-capital-expenditure"
+                }
+            ]
         }
     ]
 }

@@ -62,6 +62,10 @@ def by_characters(path: str, known: frozenset[str]) -> str | None:
 def canonical(path: str, axis: str | None, known: set[str], kind_by_characters: bool = False,
               pattern: str | None = None) -> str:
     segments = path.split(SEPARATOR)
+    for end in range(2, len(segments)):
+        merged = SEPARATOR.join([''.join(segments[:end]), *segments[end:]])
+        if merged in known:
+            return merged
     if path in known or segments[-1] in known:
         return path
     segments = [clean(s) for s in segments]

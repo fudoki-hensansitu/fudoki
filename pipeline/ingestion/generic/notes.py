@@ -18,12 +18,18 @@ def dictionary() -> tuple[tuple[str, str], ...]:
                  if row['keyword'] not in OWN_CELL_KEYWORDS)
 
 
+def annotation_keyword(label: str) -> str | None:
+    key = normalize(label)
+    matches = [(found.end(), len(keyword), keyword) for keyword, kind in dictionary()
+               for found in re.finditer(re.escape(keyword), key)]
+    return max(matches)[2] if matches else None
+
+
 def kind_of(label: str, *, words: bool = False) -> str | None:
     key = normalize(label)
-    matches = [(found.end(), len(keyword), kind) for keyword, kind in dictionary()
-               for found in re.finditer(re.escape(keyword), key)]
-    if matches:
-        return max(matches)[2]
+    keyword = annotation_keyword(label)
+    if keyword is not None:
+        return dict(dictionary())[keyword]
     if words:
         if TRANSFER_WORDS.search(key):
             return '流用'
