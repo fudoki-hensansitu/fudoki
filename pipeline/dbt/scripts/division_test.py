@@ -35,6 +35,7 @@ class DivisionTest(unittest.TestCase):
             1 as nodes_row_count from (values ('a', '甲局'), ('b', '乙局'), ('w', null)) t(source_table_key, division)
             where source_table_key in ({})'''.format(', '.join(f"'{t}'" for t in tables)))
         con.execute('create table fiscal_kan_name_identity (jurisdiction_code varchar, fiscal_year integer, account_name varchar)')
+        con.execute('create table fiscal_kou_name_identity (jurisdiction_code varchar, fiscal_year integer, account_name varchar)')
         con.execute('create table fiscal_subject_excerpt (jurisdiction_code varchar, fiscal_year integer, document_kind varchar, account_name varchar)')
         for excerpt in excerpts:
             con.execute('insert into fiscal_subject_excerpt values (?, ?, ?, ?)', excerpt)
