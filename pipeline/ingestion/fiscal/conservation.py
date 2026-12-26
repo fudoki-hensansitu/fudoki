@@ -23,10 +23,16 @@ def conservation_reading(converter: str, source: dict) -> str:
 TEXT_CONSERVATION_SUFFIX = '.text-conservation.json'
 
 
-def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, tables, declared: list[dict] = ()) -> None:
+def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, tables, declared: list[dict] = ()) -> Path | None:
+    """文字の検査の結果を sidecar に書き、書いた sidecar の path を返す。
+
+    sidecar は表の組へ入れて R2 に置き、`serving/published_diff.py` が PR のコメントに
+    「印字から落ちた文字」の一覧を載せるときに読む。入力が 1 件でない表や、書き込め
+    なかったときは None を返す。
+    """
     target = node_tables.coverage_sidecar(file).with_name(Path(file).stem + TEXT_CONSERVATION_SUFFIX)
     if len(inputs) != 1:
-        return
+        return None
     started = time.perf_counter()
     try:
         sidecar = node_tables.coverage_sidecar(file)
@@ -52,6 +58,7 @@ def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, ta
     except OSError as error:
         print(f'文字の検査の結果を書けなかった: {target}: {error}', file=sys.stderr)
     warn_text_conservation(inputs[0].get('target', {}), Path(file).stem, result)
+    return target if target.is_file() else None
 
 
 def warn_text_conservation(target: dict, table_id: str, result: dict) -> None:

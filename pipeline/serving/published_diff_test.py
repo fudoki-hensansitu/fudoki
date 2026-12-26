@@ -119,6 +119,48 @@ class PublishedDiffTest(unittest.TestCase):
         self.assertIn('| 狛江市 | 2024年度 事業評価 | シートの予算額 | 図書館の運営 | 10円 → 20円 |', report)
         self.assertNotIn('シートの決算額', report)
 
+    def test_cut_subject_name_is_listed_as_a_suffix_warning(self):
+        self.change("update expenditure_subject set name = '特別支援学', level = 'kou' where subject_id = 's1-132195'")
+        report = self.report()
+        self.assertIn('末尾の警告 **1** 行', report)
+        self.assertIn('特別支援学', report)
+        self.assertIn('1頁', report)
+
+    def test_new_name_seen_nowhere_is_listed(self):
+        self.change("insert into expenditure_subject (subject_id, expenditure_id, name, amount_yen, origin_id, level) "
+                    "values ('x', 'e-132195', '七ンター運営費', 5, 'o-132195', 'moku')",
+                    "insert into expenditure_location (line_id, origin_id, source_page, source_x0, source_y0) "
+                    "values ('x', 'o-132195', 2, 0, 1)")
+        report = self.report()
+        self.assertIn('ほかで見ない名前 **1** 行', report)
+        self.assertIn('七ンター運営費', report)
+        self.assertIn('2頁', report)
+
+    def test_dropped_characters_from_the_sidecar_are_listed(self):
+        import json
+        from unittest import mock
+        tables = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__('shutil').rmtree(tables, ignore_errors=True))
+        set_dir = tables / '132195' / '2024' / 'settlement' / 'expenditure-0123456789abcdef0123456789abcdef'
+        set_dir.mkdir(parents=True)
+        (set_dir / 't1.text-conservation.json').write_text(json.dumps(
+            {'totals': {'dropped': 3, 'invented': 0},
+             'dropped_examples': [{'page': 5, 'y': 100.5, 'text': '○○事業費', 'kinds': []}]}), encoding='utf-8')
+        (set_dir / 'tables.json').write_text(json.dumps(
+            [{'table_id': 't1', 'account': '一般会計'}]), encoding='utf-8')
+        with mock.patch.object(published_diff, 'TABLES_DIR', tables):
+            report = self.report('132195')
+        self.assertIn('差は無い', report)
+        self.assertIn('印字から落ちた文字 **1** 件', report)
+        self.assertIn('○○事業費', report)
+        self.assertIn('5頁', report)
+
+    def test_no_warnings_says_so(self):
+        self.change("update expenditure_subject set amount_yen = 250 where subject_id = 's1-132195'",
+                    "update expenditure set total_yen = 350 where expenditure_id = 'e-132195'")
+        report = self.report()
+        self.assertIn('怪しい行は無い', report)
+
     def test_missing_snapshot_is_reported(self):
         self.snapshot.unlink()
         self.assertIn('比べられなかった', self.report())

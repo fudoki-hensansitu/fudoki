@@ -8,14 +8,20 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 from pathlib import Path
 from typing import Sequence
 
 import duckdb
 
+from ingestion.lib.name_warnings_checks import suffix_warnings, unseen_names
+from ingestion.paths import CACHE
 from serving import contract, sync_d1
 from serving.sync_d1 import SNAPSHOT_CATALOG, WAREHOUSE, literal
+
+TABLES_DIR = CACHE / 'tables'
+DIRECTION_LABELS = {'expenditure': '歳出', 'revenue': '歳入'}
 
 MEMORY_LIMIT = '6GB'
 DOCUMENTS = 30
@@ -52,6 +58,8 @@ def compare(con: duckdb.DuckDBPyConnection, scope: str) -> None:
     fields = ', '.join(FIELDS)
     for side, prefix in (('after', 'main.'), ('before', f'{SNAPSHOT_CATALOG}.main.')):
         con.execute(f'create or replace temp table {side}_lines as {lines(prefix, scope)}')
+    con.execute(f'create or replace temp table before_names as '
+                f'select distinct name from ({lines(f"{SNAPSHOT_CATALOG}.main.", "")}) where name is not null')
     con.execute(f'create or replace temp table touched as select id from (select {fields} from after_lines except '
                 f'select {fields} from before_lines) union select id from (select {fields} from before_lines except '
                 f'select {fields} from after_lines)')
@@ -128,16 +136,120 @@ def document(year: int, kind: str | None, direction: str, account: str | None) -
     return ' '.join(cell(part) for part in (f'{year}年度', DOCUMENT_KINDS.get(kind or '', kind), direction, account) if part)
 
 
-def render(con: duckdb.DuckDBPyConnection, counts: list[tuple[str, int, int]], reshaped: list[str]) -> str:
-    out = ['### 公開中の数字との差', '']
-    if reshaped:
-        out += [f'写しと列が違う表: {", ".join(f"`{name}`" for name in reshaped)}（この表の行数は比べていない）', '']
-    if not counts and not reshaped:
-        return '\n'.join([*out, '差は無い。', '', NOTE, ''])
+def _dicts(cursor) -> list[dict]:
+    names = [item[0] for item in cursor.description]
+    return [dict(zip(names, item)) for item in cursor.fetchall()]
+
+
+def dropped_chars(jurisdictions: Sequence[str]) -> list[dict]:
+    """`.text-conservation.json` の sidecar から、印字から落ちた文字の一覧を読む。
+
+    sidecar は変換のときに表の組へ入るので、変換し直した表にだけある。
+    頁と落ちた文字を付け、行は落ちた文字そのもので示す（頁の中で探せる）。
+    """
+    codes = list(jurisdictions) or [path.name for path in TABLES_DIR.iterdir() if path.is_dir()] if TABLES_DIR.is_dir() else []
+    found = []
+    for code in codes:
+        for path in sorted(TABLES_DIR.glob(f'{code}/*/*/*/*.text-conservation.json')):
+            try:
+                result = json.loads(path.read_text())
+            except (OSError, ValueError):
+                continue
+            if 'error' in result or not result.get('dropped_examples'):
+                continue
+            parts = path.relative_to(TABLES_DIR).parts
+            raw_direction = parts[3].rsplit('-', 1)[0]
+            direction = DIRECTION_LABELS.get(raw_direction, raw_direction)
+            table_id = path.name.removesuffix('.text-conservation.json')
+            kind, account = _dropped_document(code, parts[1], parts[2], raw_direction, table_id, path.parent)
+            for item in result['dropped_examples']:
+                found.append({'jurisdiction_code': code, 'fiscal_year': int(parts[1]),
+                              'document_kind': kind, 'direction': direction, 'account_name': account,
+                              'table_id': table_id, 'page': item.get('page'), 'text': item.get('text', '')})
+    return sorted(found, key=lambda item: (item['jurisdiction_code'], item['fiscal_year'],
+                                           item['document_kind'] or '', item['direction'],
+                                           item['account_name'] or '', item['table_id'],
+                                           item['page'] or 0, item['text']))
+
+
+def _dropped_document(code: str, year: str, slot: str, direction: str, table_id: str,
+                      directory: Path) -> tuple[str | None, str | None]:
+    manifest_path = (CACHE.parent / 'ingestion' / 'fiscal' / 'jurisdictions' / code / year / slot
+                     / f'{direction}.json')
+    kind = slot if slot in DOCUMENT_KINDS else None
+    try:
+        kind = json.loads(manifest_path.read_text())['target']['document_kind']
+    except (OSError, ValueError, KeyError):
+        pass
+    account = None
+    try:
+        tables = json.loads((directory / 'tables.json').read_text())
+        account = next((item.get('account') for item in tables if item.get('table_id') == table_id), None)
+    except (OSError, ValueError):
+        pass
+    return kind, account
+
+
+def name_warnings(con: duckdb.DuckDBPyConnection, jurisdictions: Sequence[str]) -> dict[str, list[dict]]:
+    """怪しい行の 3 つの一覧を集める。止めずに PR のコメントに出す。"""
+    subject = _dicts(con.execute(
+        'select a.jurisdiction_code, a.fiscal_year, a.document_kind, a.direction, a.account_name, a.line, '
+        's.level, a.name, a.source_page, a.source_line from after_lines a '
+        'join main.expenditure_subject s on s.subject_id = a.id '
+        "where a.direction = '歳出' and a.line = '科目'"))
+    suffix = suffix_warnings(subject)
+    after = _dicts(con.execute(
+        'select jurisdiction_code, fiscal_year, document_kind, direction, account_name, line, name, '
+        "source_page, source_line from after_lines where line in ('科目', '内訳')"))
+    before = {item[0] for item in con.execute('select name from before_names').fetchall()}
+    unseen = unseen_names(after, before)
+    return {'suffix': suffix, 'unseen': unseen, 'dropped': dropped_chars(jurisdictions)}
+
+
+def warnings_section(warnings: dict[str, list[dict]], names: dict[str, str]) -> list[str]:
+    out = ['### 怪しい行（名前の警告）', '',
+           '・'.join([f'末尾の警告 **{len(warnings["suffix"]):,}** 行',
+                       f'ほかで見ない名前 **{len(warnings["unseen"]):,}** 行',
+                       f'印字から落ちた文字 **{len(warnings["dropped"]):,}** 件']),
+           'LLM はこの行の印字だけを見ればよい。', '']
+    for key, title, unit, columns, to_row in (
+            ('suffix', '末尾の警告', '行', ('自治体', '資料', '頁', '行', '名前'), lambda item: (
+                cell(names.get(item['jurisdiction_code'], item['jurisdiction_code'])),
+                document(item['fiscal_year'], item['document_kind'], item['direction'], item['account_name']),
+                f"{item['source_page']}頁" if item.get('source_page') is not None else '—',
+                item['line'] + (f" {item['source_line']}行目" if item.get('source_line') is not None else ''),
+                cell(item['name']))),
+            ('unseen', 'ほかで見ない名前', '行', ('自治体', '資料', '頁', '行', '名前'), lambda item: (
+                cell(names.get(item['jurisdiction_code'], item['jurisdiction_code'])),
+                document(item['fiscal_year'], item['document_kind'], item['direction'], item['account_name']),
+                f"{item['source_page']}頁" if item.get('source_page') is not None else '—',
+                item['line'] + (f" {item['source_line']}行目" if item.get('source_line') is not None else ''),
+                cell(item['name']))),
+            ('dropped', '印字から落ちた文字', '件', ('自治体', '資料', '表', '頁', '落ちた文字'), lambda item: (
+                cell(names.get(item['jurisdiction_code'], item['jurisdiction_code'])),
+                document(item['fiscal_year'], item['document_kind'], item['direction'], item['account_name']),
+                cell(item['table_id']),
+                f"{item['page']}頁" if item.get('page') is not None else '—',
+                cell(item['text'])))):
+        items = warnings[key]
+        if not items:
+            continue
+        shown = items[:EXAMPLES]
+        label = f'{title}（{len(items):,} {unit}' + (f'のうち {EXAMPLES} {unit}' if len(items) > EXAMPLES else '') + '）'
+        out += ['<details><summary>' + label + '</summary>', '']
+        out += table(columns, [to_row(item) for item in shown])
+        out += ['', '</details>', '']
+    if not any(warnings.values()):
+        out += ['怪しい行は無い。', '']
+    return out
+
+
+def diff_section(con: duckdb.DuckDBPyConnection, counts: list[tuple[str, int, int]],
+                 names: dict[str, str]) -> list[str]:
+    out = []
     kinds = dict(con.execute('select kind, count(*) from changes group by 1').fetchall())
     changed_totals = con.execute('select count(*) from totals').fetchone()[0]
     out += ['・'.join([f'合計額が変わる資料 **{changed_totals:,}**', *(f'{k} **{kinds.get(k, 0):,}** 行' for k in KINDS)]), '']
-    names = dict(con.execute('select jurisdiction_code, name from main.jurisdiction').fetchall())
     documents = con.execute(f"""
         with lines as (select jurisdiction_code, fiscal_year, document_kind, direction, account_name,
                 {', '.join(f"count(*) filter (where kind = '{k}') as k{i}" for i, k in enumerate(KINDS))}
@@ -171,6 +283,23 @@ def render(con: duckdb.DuckDBPyConnection, counts: list[tuple[str, int, int]], r
     if counts:
         out += ['<details><summary>D1 に書く行（表ごと）</summary>', '',
                 *table(('表', '消す', '書く'), [(f'`{name}`', f'{deletes:,}', f'{writes:,}') for name, deletes, writes in counts]), '', '</details>', '']
+    return out
+
+
+def render(con: duckdb.DuckDBPyConnection, counts: list[tuple[str, int, int]], reshaped: list[str],
+           jurisdictions: Sequence[str] = ()) -> str:
+    out = ['### 公開中の数字との差', '']
+    if reshaped:
+        out += [f'写しと列が違う表: {", ".join(f"`{name}`" for name in reshaped)}（この表の行数は比べていない）', '']
+    warnings = name_warnings(con, jurisdictions)
+    names = dict(con.execute('select jurisdiction_code, name from main.jurisdiction').fetchall())
+    if not counts and not reshaped:
+        if not any(warnings.values()):
+            return '\n'.join([*out, '差は無い。', '', NOTE, ''])
+        out += ['差は無い。', '']
+    else:
+        out += diff_section(con, counts, names)
+    out += warnings_section(warnings, names)
     return '\n'.join([*out, NOTE, ''])
 
 
@@ -194,7 +323,7 @@ def report(warehouses: Sequence[Path], snapshot: Path, jurisdictions: Sequence[s
             if not reshaped:
                 raise
             return f'### 公開中の数字との差\n\n写しと列が違う表があり、行を比べられなかった: {", ".join(f"`{name}`" for name in reshaped)}\n'
-        return render(con, counts, reshaped)
+        return render(con, counts, reshaped, jurisdictions)
     finally:
         con.close()
 
