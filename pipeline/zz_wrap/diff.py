@@ -64,22 +64,22 @@ def compare(path, old, new):
 
 def orphans(path):
     checks = PIPELINE / 'ingestion/lib/cut_name_checks.py'
-    if '=> []' not in (plain := checks.read_text()):
-        checks.write_text(plain + '\n\ncheck_names = lambda *_: []  # => []\n')
-    file = PIPELINE / 'ingestion/fiscal/jurisdictions' / path
-    tables.convert_one(file, upload=False)
+    checks.write_text(checks.read_text() + """
+
+def check_names(document, conversion, tables, dropped=()):
+    with open('/tmp/orphans', 'a') as out:
+        priced = {a['node_key'] for a in tables.amounts}
+        placed = [n for n in tables.nodes if n.get('x0') is not None and n['node_key'] in priced and n['axis_header'] != '注記']
+        for line in dropped:
+            above = [n for n in placed if n['physical_page'] == line['page'] and abs(n['x0'] - line['x0']) < 25 and n['x1'] > line['x0'] and -4 < line['y0'] - n['y1'] < 1.5 * (line['y1'] - line['y0'])]
+            if above:
+                n = max(above, key=lambda n: n['y1'])
+                print(conversion['id'], f"p{line['page']} [{n['level_header'] or n['axis_header']}] {n.get('code_text') or ''}|{n['name_text']} / {line['text']} dy{line['y0'] - n['y1']:.1f}", file=out)
+    return []
+""")
+    tables.convert_one(PIPELINE / 'ingestion/fiscal/jurisdictions' / path, upload=False)
     print(f'>>> orphans {path}')
-    for name in tables.names([file]).values():
-        for t, (nodes, money, _) in read(name).items():
-            parents = {n.get('parent_node_key') for n in nodes}
-            placed = [n for n in nodes if n.get('x0') is not None and n['axis_header'] != '注記']
-            for n in placed:
-                if n['node_key'] in money or n['node_key'] in parents or n.get('code_text'):
-                    continue
-                above = [o for o in placed if o['physical_page'] == n['physical_page'] and o['axis_header'] == n['axis_header'] and o['node_key'] in money and 0 < n['y0'] - o['y0'] < 3 * (n['y1'] - n['y0']) and abs(o['x0'] - n['x0']) < 20]
-                if above:
-                    o = max(above, key=lambda o: o['y0'])
-                    print(f'  = {t} p{n["physical_page"]} [{n["level_header"] or n["axis_header"]}] {o.get("code_text") or ""}|{o["name_text"]} / {n["name_text"]} dy{n["y0"] - o["y1"]:.1f}')
+    print('\n'.join('  = ' + line for line in Path('/tmp/orphans').read_text().splitlines()))
 
 
 def listed(path, page):
