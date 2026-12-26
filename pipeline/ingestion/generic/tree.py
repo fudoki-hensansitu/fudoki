@@ -731,6 +731,21 @@ class PricedRows:
                 and (item.code is not None and BRACKETED.fullmatch(shown) is not None or self.expects_amount(item)))
 
 
+    def runs_over(self, item: Item | None, label: list[Glyph], money: list[list[Glyph]], code: str | None, following: tuple | None) -> bool:
+        if following is not None and not following[0] and following[1]:
+            return False
+        if item is None or not item.amounts or item.kinds or item.decided or not item.lines or not label or money or code is not None:
+            return False
+        shown, last = normalize(text(label)), item.lines[-1]
+        height = last[0].y1 - last[0].y0
+        if (OPENS_ITEM.match(shown) or shown.startswith('・') or FUNDING_NOTE.match(shown) or CALCULATION.match(shown)
+                or TRANSFER.search(item.name + shown) or SETSU_NAME.fullmatch(item.name)):
+            return False
+        return (max(g.x1 for g in last) >= self.end - height and label[0].page == last[0].page
+                and -.5 * height <= label[0].y0 - last[0].y1 <= .8 * height
+                and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + height + 3)
+
+
 def heads_list(following, start: float, child: float) -> bool:
     last = True
     for label, money, code in following:
@@ -1054,6 +1069,11 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         if (amount_first is not None and amount_first.module.continues(
                 previous, label, money, code, entries[index + 1][0] if index + 1 < len(entries) else None,
                 amount_first.value)):
+            previous.lines.append(label)
+            previous.name += label_text
+            continue
+        if priced is not None and not beside(label) and priced.runs_over(
+                previous, label, money, code, entries[index + 1] if index + 1 < len(entries) else None):
             previous.lines.append(label)
             previous.name += label_text
             continue
@@ -1449,7 +1469,6 @@ def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
         for index, (band, piece) in enumerate(tokens):
             in_column[band].append((cell, index))
     claimed: dict[tuple, tuple[tuple, int]] = {}
-    own_column = document_quirk('names_in_own_column')
     nearest = document_quirk('nearest_subject_code')
     for cell, (tokens, names) in parsed.items():
         for position, piece in enumerate(names):
@@ -1457,8 +1476,7 @@ def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
             span = _cell(group.bands[column], centre(piece))
             found = [(c, i) for c, i in in_column[column]
                      if _cell(group.bands[column], centre(parsed[c][0][i][1])) == span]
-            if len(found) == 1 and (found[0][0] == cell or own_column is not None) \
-                    and not (nearest is not None and nearest.module.owner(tokens, piece, centre) is not None):
+            if len(found) == 1 and not (nearest is not None and nearest.module.owner(tokens, piece, centre) is not None):
                 claimed[cell, position] = found[0]
     for (cell, position), owner_token in claimed.items():
         extra[owner_token].append(parsed[cell][1][position])
