@@ -4,8 +4,8 @@ from ingestion.lib.mixed_name_checks import check_names
 
 
 class MixedNamesTest(unittest.TestCase):
-    def check(self, name: str, jurisdiction: str = '132144', axis: str = '説明') -> None:
-        check_names({'target': {'jurisdiction': jurisdiction, 'fiscal_year': 2026}}, 'general',
+    def check(self, name: str, jurisdiction: str = '132144', axis: str = '説明', year: int = 2026) -> None:
+        check_names({'target': {'jurisdiction': jurisdiction, 'fiscal_year': year}}, 'general',
                     [{'physical_page': 1, 'axis_header': axis, 'name_text': name}])
 
     def test_a_project_code_or_a_head_count_in_a_name_stops_the_table(self):
@@ -25,6 +25,13 @@ class MixedNamesTest(unittest.TestCase):
         self.check('職員人件費52人', '132128')
         with self.assertRaisesRegex(ValueError, '1頁 '):
             self.check('0126000日中一時支援事業', '132128')
+
+    def test_the_exemption_is_per_fiscal_year(self):
+        self.check('職員人件費52人', '132128', year=2025)
+        with self.assertRaisesRegex(ValueError, '1頁 '):
+            self.check('職員人件費52人', '132128', year=2027)
+        with self.assertRaisesRegex(ValueError, '1頁 '):
+            self.check('職員人件費52人', '092029', year=2026)
 
 
 if __name__ == '__main__':

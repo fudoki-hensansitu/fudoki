@@ -21,6 +21,7 @@ UNIT_CELL = re.compile(r'^[(（]?(百万円|千円|円)[)）]?$')
 PAREN_LABEL = re.compile(r'^[（(][^()（）]+[)）]$')
 HEADER_UNIT = re.compile(r'[(（](?:百万円|千円|円)[)）]$')
 FOLIO = re.compile(r'[-－―][0-9]+[-－―]')
+HEAD_COUNT_END = re.compile(r'(?<![0-9,(])[0-9]+(?:,[0-9]{3})*人(?:\([0-9]+(?:,[0-9]{3})*人\))?※?$')
 
 
 @lru_cache(maxsize=2 ** 16)
