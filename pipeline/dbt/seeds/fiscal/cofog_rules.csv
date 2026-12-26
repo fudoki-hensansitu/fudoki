@@ -606,5 +606,7 @@ priority,rule_id,applies_to,match_fund,match_account_kind,match_kan,match_kou,ma
 1765,kind-fallback-public-forest,,,公有林整備,,,,,,,assigned,04.2,retained,目,,公有林の造成・管理の目を農業・林業・漁業 04.2 に分類する（vocab-forestry と同じ。例: 072087 公有林整備事業費）。予備費の目は先の規則（vocab-contingency-any-account）が受ける。,false
 1766,iwaki-2026-07,072044,,財産区,財産費,財産管理費,,公有林整備事業費,eq,,assigned,04.2,retained,目,,いわき市 財産区の公有林の整備事業を林業として農林水産業に分類する。名称からの判断。財産の管理（01.3.3）との境界のため暫定とする。,true
 1767,nihonmatsu-2026-03,072109,公設地方卸売市場特別会計,,総務費,総務管理費,,一般管理費,eq,,assigned,04.1,retained,目,,二本松市 公設地方卸売市場特別会計の一般管理費は市場の管理運営で、一般経済・商業 04.1 に分類する（kind-fallback-market と同じ）。款が総務費のため somu（29）が先に当たるので、会計を限った規則で受ける。名称からの判断のため暫定とする。,true
-1768,iwaki-2026-08,072044,,財産区,財産費,財産管理費,,公有林整備費,eq,,assigned,04.2,retained,目,,いわき市 財産区の公有林の整備を林業として農林水産業に分類する。名称からの判断。財産の管理（01.3.3）との境界のため暫定とする。,true
-1769,iwaki-2026-09,072044,,財産区,財産費,財産管理費,,(繰出金),eq,,unclassifiable,,retained,目,,いわき市 財産区の廃止の繰出金は受け手の印字がなく機能を特定できない（vocab-transfer-recipient-unknown と同じ扱い）。本年度 0。,false
+1768,sukagawa-2026-01,072079,,財産区,管理会費,管理会費,,管理会費,eq,,assigned,01.3.3,retained,目,,須賀川市 長沼財産区の管理会の運営（委員報酬・事務費）を財産の管理としてその他一般サービスに分類する。名称からの判断。,true
+1769,sukagawa-2026-02,072079,,財産区,財産費,財産管理費,,財産管理費,eq,,assigned,01.3.3,retained,目,,須賀川市 長沼財産区の財産の一般管理をその他一般サービスに分類する。財産費の項に属する目を 01.3.3 に置く規則（fallback-kou-property）と同じ扱い。名称からの判断。,true
+1770,iwaki-2026-08,072044,,財産区,財産費,財産管理費,,公有林整備費,eq,,assigned,04.2,retained,目,,いわき市 財産区の公有林の整備を林業として農林水産業に分類する。名称からの判断。財産の管理（01.3.3）との境界のため暫定とする。,true
+1771,iwaki-2026-09,072044,,財産区,財産費,財産管理費,,(繰出金),eq,,unclassifiable,,retained,目,,いわき市 財産区の廃止の繰出金は受け手の印字がなく機能を特定できない（vocab-transfer-recipient-unknown と同じ扱い）。本年度 0。,false

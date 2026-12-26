@@ -377,6 +377,26 @@
                   "end": 23
                 }
               ]
+            },
+            {
+              "account": "扇町土地区画整理事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 26,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "扇町土地区画整理事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 27,
+                  "end": 27
+                }
+              ]
             }
           ]
         }
