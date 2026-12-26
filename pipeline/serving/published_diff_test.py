@@ -185,7 +185,12 @@ class PublishedDiffTest(unittest.TestCase):
     def test_no_warnings_says_so(self):
         self.change("update expenditure_subject set amount_yen = 250 where subject_id = 's1-132195'",
                     "update expenditure set total_yen = 350 where expenditure_id = 'e-132195'")
-        report = self.report()
+        import json
+        from unittest import mock
+        tables = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__('shutil').rmtree(tables, ignore_errors=True))
+        with mock.patch.object(published_diff, 'TABLES_DIR', tables):
+            report = self.report()
         self.assertIn('怪しい行は無い', report)
 
     def test_missing_snapshot_is_reported(self):
