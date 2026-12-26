@@ -1,5 +1,5 @@
 from __future__ import annotations
-import json, os, sys, time
+import json, os, sys, time, re
 from collections import Counter
 from pathlib import Path
 from ingestion.fiscal import tables
@@ -103,7 +103,7 @@ def listed(path, page):
 
 
 def debug(path, pattern):
-    import re
+
     checks = PIPELINE / 'ingestion/lib/cut_name_checks.py'
     checks.write_text(checks.read_text() + '\n\ncheck_names = lambda *_: []\n')
     from ingestion.generic import tree
@@ -165,7 +165,7 @@ def show_page(path, page, pattern=None):
         return listed(path, page[1:])
     if page == '#':
         return debug(path, pattern)
-    import re, subprocess
+    import subprocess
     from ingestion.fiscal.storage import original_files
     document = json.loads((PIPELINE / 'ingestion/fiscal/jurisdictions' / path).read_text())
     for conversion in document['conversions']:

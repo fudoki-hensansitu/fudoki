@@ -266,6 +266,26 @@ class PricedNameOverTheEdgeTest(unittest.TestCase):
                                          ('診査等実施計画策定支援委', ''), ('託料', '7,953'))[0], '健幸チャレンジ事業委託料')
 
 
+class ColumnEdgeTest(unittest.TestCase):
+    def names(self, *rows: tuple[str, str], heading: str) -> list[str]:
+        words = [glyph(heading, 52.0, 88.0), glyph('9,999', 260.0, 88.0, 4.0)]
+        words += [glyph(name, 60.0, 100.0 + 12 * index) for index, (name, _) in enumerate(rows)]
+        words += [glyph(amount, 260.0, 100.0 + 12 * index, 4.0) for index, (_, amount) in enumerate(rows) if amount]
+        logical = SimpleNamespace(bands=[Band(50.0, 300.0, 1, ('説明',), [80.0, 300.0], 80.0, 300.0, words=words, kind='label')], ocr=False)
+        priced = priced_rows([logical])['説明']
+        return [item.name for item in items(group(words), '説明', limit=290.0, priced=priced)]
+
+    def test_names_fill_the_width_shared_by_the_rows_that_start_with_them(self):
+        rows = (('学校給食用物資購入委託', '10'), ('料', ''), ('市民会館舞台設備等保守', '20'), ('点検業務委託料', ''),
+                ('証明書自動交付機等賃借', '30'), ('料', ''), ('消耗品', '40'))
+        self.assertEqual(self.names(*rows, heading='あ' * 22)[1:], ['学校給食用物資購入委託料', '市民会館舞台設備等保守点検業務委託料', '証明書自動交付機等賃借料', '消耗品'])
+
+    def test_a_line_without_amount_continues_a_short_name_where_every_row_is_priced(self):
+        rows = [(f'第{index}消耗品', '10') for index in 'あいうえおかきくけこさしすせそたちつて']
+        self.assertEqual(self.names(*rows, ('財政調整基金', '41'), ('積立金', ''), heading='あ' * 22)[-1], '財政調整基金積立金')
+        self.assertEqual(self.names(*rows[:5], ('財政調整基金', '41'), ('庁舎の管理', ''), heading='あ' * 22)[-1], '庁舎の管理')
+
+
 class NameUnderItsAmountTest(unittest.TestCase):
     def names(self, first: str, second: str) -> list[str]:
         words = [glyph(first, 60.0, 100.0), glyph('86', 285.0, 100.0, 4.0), glyph(second, 74.0, 112.0),
