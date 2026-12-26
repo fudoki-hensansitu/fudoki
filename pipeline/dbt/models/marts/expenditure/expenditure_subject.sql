@@ -30,8 +30,6 @@ select r.row_id as subject_id,
     r.code,
     r.name,
     r.amount_yen,
-    replace(r.cofog_status, '-', '_') as cofog_status,
-    r.cofog_code,
     r.is_interfund_transfer,
     r.interfund_transfer_to,
     r.origin_id

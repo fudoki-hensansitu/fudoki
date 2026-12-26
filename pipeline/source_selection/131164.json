@@ -17,6 +17,7 @@
         {
           "download_url": "https://www.city.toshima.lg.jp/documents/12068/20260205141545.pdf",
           "sha256": "3bd7b32656021f795361f8174ff0b380c3174330f234b37e28627bd1ae803e82",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [
@@ -235,6 +236,7 @@
         {
           "download_url": "https://www.city.toshima.lg.jp/documents/12068/r7_toshimaku_yosannsyo.pdf",
           "sha256": "be8e7abdcf83a663e855c631d0824c34c01562e0031e8c893122216b3d0b85a5",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "scan",
           "scope": [
@@ -352,6 +354,7 @@
         {
           "download_url": "https://www.city.toshima.lg.jp/documents/12068/r6_toshimaku_yosannsho.pdf",
           "sha256": "61004dd874c7c9089e6daa0b8f2ddb3dfbf765968072bd6cd8557d7208405f6c",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [
