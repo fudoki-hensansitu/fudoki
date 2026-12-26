@@ -478,6 +478,7 @@ FUNDING_HEADINGS = {'その他', '一般会計繰入金', '一般財源', '国�
 
 def is_amount_kind(label: str) -> bool:
     known = {header for _, header in phase_dictionary()} - FUNDING_HEADINGS
+    label = label.strip('()（）')
     return label in known or re.fullmatch(r'(翌年度)?(繰越明許費?|事故繰越し?|継続費逓次繰越|不用額|本年度支出額|支出済額)', label) is not None
 
 
@@ -2926,7 +2927,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                         if unpaid and SUPPLEMENT_ROUND.fullmatch(stacked[0]):
                             unpaid_rounds.extend(stacked_label)
                         cell = _cell(band, sum((g.y0 + g.y1) / 2 for g in heading) / len(heading))
-                        stacked = (normalize(text(heading)), cell)
+                        stacked = (normalize(text(heading)).strip('()（）'), cell)
                         stacked_label = heading
                         stacked_owner = None
                         unpaid = True
@@ -2999,6 +3000,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                         notes.append({'kind': 'total amount', 'page': money[0].page, 'text': candidate,
                                       'header': '／'.join(band.header), 'unit': logical.unit_of('／'.join(band.header)), 'label': target.name,
                                       'box': _bbox([printed.get(id(g), g) for g in money])})
+                        previous = (target, _cell(band, sum((g.y0 + g.y1) / 2 for g in money) / len(money)))
                         continue
                     if target is None or target.key is None:
                         record = {'kind': 'amount without row', 'page': money[0].page, 'text': candidate,

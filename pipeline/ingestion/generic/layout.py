@@ -627,7 +627,7 @@ def kind_headings() -> tuple[str, ...]:
 
 
 def kind_heading(label: str, heading: str = '') -> str | None:
-    key, own = label.replace('及び', ''), normalize(heading).replace('及び', '')
+    key, own = label.strip('()（）').replace('及び', ''), normalize(heading).replace('及び', '')
     for found in ([h for h in kind_headings() if h.replace('及び', '') == key],
                   [h for h in kind_headings() if len(key) >= 2 and h.replace('及び', '').startswith(key) and h.replace('及び', '') in own]):
         if found:
