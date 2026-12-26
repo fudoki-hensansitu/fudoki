@@ -1,5 +1,7 @@
-092096/2025/settlement/revenue.json # 基金繰入$
-131059/2025/initial/revenue.json # 利用保護者負担$
-133621/2023/settlement/expenditure.json # 協議会分担
-130001/2026/initial/expenditure.json # 免費用負$
-134015/2023/settlement/revenue.json # 関係手数$
+092096/2025/settlement/revenue.json # 基金繰入$|^社会福祉基金繰入金
+131059/2025/initial/revenue.json =138
+133621/2023/settlement/expenditure.json =61
+130001/2026/initial/expenditure.json =293
+134015/2023/settlement/revenue.json =25
+131113/2023/settlement/revenue.json 30
+130001/2026/initial/revenue.json =78

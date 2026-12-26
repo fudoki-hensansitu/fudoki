@@ -872,7 +872,7 @@ def join_page_tails(all_items: list[tuple]) -> None:
             if not on_page:
                 continue
             above, tail = last.get(axis), on_page[0]
-            if (above is not None and tail.role == above.role == 'node' and tail.code is None and not tail.amounts
+            if (above is not None and above.role == 'node' and tail.role in ('node', 'note') and tail.code in (None, above.code) and not tail.amounts
                     and 0 < tail.page - above.page <= 2 and LONE_TAIL.fullmatch(tail.name) and wants_tail(above.name, tail.name)
                     and -6 <= tail.lines[0][0].x0 - above.lines[0][0].x0 <= 4 * line_height(tail)):
                 above.name += tail.name
