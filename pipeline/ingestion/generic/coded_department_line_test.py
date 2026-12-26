@@ -63,6 +63,12 @@ class TrailingHeadCountsTest(unittest.TestCase):
             *note('街路事業費(補助)', 122, '300'), *note('1,234人', 122, x=340), *note('障害者3人乗り車両費', 134, '300')],
             quirks={'trailing_head_counts': True})], ['職員人件費', '街路事業費(補助)', '障害者3人乗り車両費'])
 
+    def test_a_head_count_on_its_own_line_is_not_part_of_the_name(self):
+        self.assertEqual([name for _, _, name, _ in read([
+            *subject('1', '民生費', 110, '900'), *note('職員人件費', 110),
+            *note('52人', 122, '300')],
+            quirks={'trailing_head_counts': True})], ['職員人件費'])
+
 
 if __name__ == '__main__':
     unittest.main()

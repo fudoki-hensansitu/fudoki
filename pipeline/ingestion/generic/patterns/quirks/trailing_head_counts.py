@@ -15,12 +15,14 @@ def split(item) -> tuple[str, list]:
     counted: list = []
     for line in item.lines:
         match = COUNT.search(normalize(text(line)))
-        if match is None or match.start() == 0:
+        if match is None:
             continue
         count = match.group()
         segment = next((i for i, part in enumerate(segments)
                         if not stripped[i] and part.endswith(count)), None)
         if segment is None:
+            continue
+        if segments[segment] == count and not any(part for j, part in enumerate(segments) if j != segment):
             continue
         segments[segment] = segments[segment][:-len(count)]
         stripped[segment] = True
