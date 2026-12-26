@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from ingestion.generic.layout import Band, Glyph, normalize, text
 from ingestion.generic.patterns import building
-from ingestion.generic.tree import Group, PricedRows, items, priced_rows, subject_items
+from ingestion.generic.tree import Group, Item, PricedRows, items, join_transfer_tails, priced_rows, subject_items
 
 
 def glyph(text: str, x0: float, y0: float, height: float = 8.0) -> Glyph:
@@ -121,6 +121,17 @@ class AmountOnTheSecondLineTest(unittest.TestCase):
         held = group(words)
         rows = [(True, 60.0 - held.x0, True)] * 10
         self.assertEqual([item.name for item in items(held, '説明', limit=290.0, priced=PricedRows(rows, 236.0))], ['改修費(解消分)'])
+
+    def test_an_account_code_transfer_note_joins_its_two_lines(self):
+        held = group([])
+        source = Item(held, 1, [[glyph('02-01-02-10から', 60.0, 100.0)]], '02', '-01-02-10から', 0)
+        destination = Item(held, 1, [[glyph('02-01-02-17へ', 60.0, 112.0)]], '02', '-01-02-17へ', 0,
+                           amounts=[('備考', [glyph('325,610', 260.0, 112.0, 4.0)])])
+        joined = join_transfer_tails([source, destination], None)
+        self.assertEqual(len(joined), 1)
+        self.assertIsNone(joined[0].code)
+        self.assertEqual(joined[0].name, '02-01-02-10から02-01-02-17へ')
+        self.assertEqual(len(joined[0].amounts), 1)
 
     def test_a_transfer_note_is_left_to_its_own_reading(self):
         words = [glyph('2', 60.0, 100.0), glyph('項1目10節', 72.0, 100.0), glyph('から流用', 72.0, 112.0), glyph('16,000', 260.0, 112.0, 4.0),
