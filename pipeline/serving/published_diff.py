@@ -29,6 +29,7 @@ EXAMPLES = 20
 CELL = 120
 KINDS = ('金額', '名前', 'その他', '増える', '消える')
 DOCUMENT_KINDS = {'settlement': '決算', 'initial': '当初予算'}
+HEADING_DROPPED = frozenset({'計', '合計', '歳出合計', '歳入合計', '特定財源の内訳', '特定財源の説明'})
 NOTE = '<sub>比べた相手は、main の最後に成功した同期の写し</sub>'
 FIELDS = ('direction', 'line', 'id', 'jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'code', 'name',
           'amount_yen', 'department')
@@ -141,7 +142,7 @@ def _dicts(cursor) -> list[dict]:
     return [dict(zip(names, item)) for item in cursor.fetchall()]
 
 
-def dropped_chars(jurisdictions: Sequence[str]) -> tuple[list[dict], int]:
+def dropped_chars(jurisdictions: Sequence[str], changed: set[tuple]) -> tuple[list[dict], int]:
     codes = list(jurisdictions) or [path.name for path in TABLES_DIR.iterdir() if path.is_dir()] if TABLES_DIR.is_dir() else []
     found = []
     total = 0
@@ -153,13 +154,17 @@ def dropped_chars(jurisdictions: Sequence[str]) -> tuple[list[dict], int]:
                 continue
             if 'error' in result or not result.get('dropped_examples'):
                 continue
-            total += result.get('totals', {}).get('dropped', 0)
             parts = path.relative_to(TABLES_DIR).parts
             raw_direction = parts[3].rsplit('-', 1)[0]
             direction = DIRECTION_LABELS.get(raw_direction, raw_direction)
             table_id = path.name.removesuffix('.text-conservation.json')
             kind, account = _dropped_document(code, parts[1], parts[2], raw_direction, table_id, path.parent)
-            for item in result['dropped_examples']:
+            if (code, int(parts[1]), kind, direction, account) not in changed:
+                continue
+            examples = [item for item in result['dropped_examples'] if item.get('text', '') not in HEADING_DROPPED]
+            total += result.get('totals', {}).get('dropped', 0) - sum(
+                len(item.get('text', '')) for item in result['dropped_examples'] if item.get('text', '') in HEADING_DROPPED)
+            for item in examples:
                 found.append({'jurisdiction_code': code, 'fiscal_year': int(parts[1]),
                               'document_kind': kind, 'direction': direction, 'account_name': account,
                               'table_id': table_id, 'page': item.get('page'), 'text': item.get('text', '')})
@@ -200,7 +205,10 @@ def name_warnings(con: duckdb.DuckDBPyConnection, jurisdictions: Sequence[str],
         "source_page, source_line from after_lines where line in ('科目', '内訳')"))
     before = {item[0] for item in con.execute('select name from before_names').fetchall()}
     unseen = unseen_names(after, before)
-    dropped, dropped_total = dropped_chars(jurisdictions)
+    changed = {tuple(row) for row in con.execute(
+        'select jurisdiction_code, fiscal_year, document_kind, direction, account_name from changes '
+        'union select jurisdiction_code, fiscal_year, document_kind, direction, account_name from totals').fetchall()}
+    dropped, dropped_total = dropped_chars(jurisdictions, changed)
     first = set(priority)
     order = lambda items: sorted(items, key=lambda item: item.get('jurisdiction_code') not in first)
     return {'suffix': order(suffix), 'unseen': order(unseen), 'dropped': order(dropped), 'dropped_total': dropped_total}
