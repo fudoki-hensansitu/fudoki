@@ -172,7 +172,7 @@
               "NOT_ACCEPTABLE",
               "PAYLOAD_TOO_LARGE",
               "UNSUPPORTED_MEDIA_TYPE",
-              "FREE_TIER_EXCEEDED",
+              "INSUFFICIENT_BALANCE",
               "INTERNAL_ERROR",
               "SERVICE_SUSPENDED",
               "API_KEY_UNVERIFIABLE"
@@ -190,7 +190,7 @@
             "additionalProperties": {
               "type": "string"
             },
-            "description": "message に入る値。無料枠を使い切ったときは limit・used・window・time_zone・reset_time、見つからないときは name。"
+            "description": "message に入る値。残高が足りないときは remaining_yen・price_yen・free_reset_time、見つからないときは name。"
           }
         },
         "required": [
@@ -3032,7 +3032,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3042,7 +3042,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -3114,7 +3114,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3124,7 +3124,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -3273,7 +3273,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3283,7 +3283,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -3366,7 +3366,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3376,7 +3376,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -3504,7 +3504,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3514,7 +3514,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -3631,7 +3631,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3641,7 +3641,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -3724,7 +3724,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3734,7 +3734,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -3884,7 +3884,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3894,7 +3894,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -3977,7 +3977,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -3987,7 +3987,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -4137,7 +4137,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -4147,7 +4147,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -4241,7 +4241,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -4251,7 +4251,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -4424,7 +4424,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -4434,7 +4434,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -4528,7 +4528,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -4538,7 +4538,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -4862,7 +4862,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -4872,7 +4872,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -5247,7 +5247,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -5257,7 +5257,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -5374,7 +5374,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -5384,7 +5384,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -5467,7 +5467,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -5477,7 +5477,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -5605,7 +5605,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -5615,7 +5615,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -5709,7 +5709,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -5719,7 +5719,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -5824,7 +5824,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -5834,7 +5834,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -6156,7 +6156,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -6166,7 +6166,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -6468,7 +6468,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -6478,7 +6478,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -6595,7 +6595,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -6605,7 +6605,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -6688,7 +6688,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -6698,7 +6698,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -6826,7 +6826,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -6836,7 +6836,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -7175,7 +7175,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -7185,7 +7185,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -7335,7 +7335,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -7345,7 +7345,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -7428,7 +7428,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -7438,7 +7438,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -7588,7 +7588,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -7598,7 +7598,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -7692,7 +7692,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -7702,7 +7702,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -7865,7 +7865,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -7875,7 +7875,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -7969,7 +7969,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -7979,7 +7979,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -8327,7 +8327,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -8337,7 +8337,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {
@@ -8641,7 +8641,7 @@
             }
           },
           "429": {
-            "description": "今月の無料枠を使い切った（https://docs.fudoki.dev/limits）",
+            "description": "残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）",
             "content": {
               "application/json": {
                 "schema": {
@@ -8651,7 +8651,7 @@
             }
           },
           "503": {
-            "description": "提供を止めている、または API キーと無料枠を確かめられない",
+            "description": "提供を止めている、または API キーと残高を確かめられない",
             "content": {
               "application/json": {
                 "schema": {

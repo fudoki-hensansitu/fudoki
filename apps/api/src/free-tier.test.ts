@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, spyOn, test } from 'bun:test'
 import type { Database } from 'bun:sqlite'
 import { gaPayload, sendApiCall } from './api-analytics'
-import { exceededBody, freeTierHeaders, FreeTierCounter, HOLD_MS, jstDay, LEDGER_RETRY_MS } from './free-tier'
+import { FreeTierCounter, HOLD_MS, insufficientBalanceBody, jstDay, LEDGER_RETRY_MS, yenOf } from './free-tier'
 import type { Db } from './shared/repository/db'
 import { testDb } from './testing'
 
@@ -152,30 +152,32 @@ describe('日の替わり', () => {
   })
 })
 
-describe('使い切ったときの応答', () => {
-  test('月の枠は、その月の長さと、翌月1日の日本時間の0時までの秒数を返す', () => {
-    const quota = { limit: 1500, used: 1500, resetTime: Date.parse('2027-03-01T00:00:00+09:00') }
+describe('残高が足りないときの応答', () => {
+  test('金額は誤差なく円の文字列にする', () => {
+    expect([0, 1, 100_000, 1_000_000, 99_900_000, 100_000_000, 10_050_000, 1_234_000_000, Number.MAX_SAFE_INTEGER].map(yenOf)).toEqual(['0', '0.000001', '0.1', '1', '99.9', '100', '10.05', '1234', '9007199254.740991'])
+  })
+
+  test('残高・値段・無料枠が戻る日時と、それまでの秒数を返す', () => {
+    const balance = { remainingMicros: 50_000, freeResetTime: Date.parse('2027-03-01T00:00:00+09:00') }
     const now = Date.parse('2027-02-28T23:00:00+09:00')
-    expect(freeTierHeaders(quota, now)).toEqual({ 'RateLimit-Policy': `"free";q=1500;w=${28 * 86400}`, RateLimit: '"free";r=0;t=3600' })
-    expect(freeTierHeaders({ ...quota, used: 1, resetTime: Date.parse('2027-01-01T00:00:00+09:00') }, now)['RateLimit-Policy']).toBe(`"free";q=1500;w=${31 * 86400}`)
-    expect(exceededBody(quota, now)).toEqual({
+    expect(insufficientBalanceBody({ balance, priceMicros: 100_000 }, now)).toEqual({
       error: {
         code: 429,
         message:
-          '風土記の無料枠（1つの組織につき1か月 1,500 回）を使い切りました。日本時間の2027年3月1日 0時（2027-03-01T00:00:00+09:00）に戻ります。追加で使う場合は support@fudoki.dev へ連絡してください。',
+          '風土記の残高は 0.05 円で、この呼び出しの値段 0.1 円に足りません。無料枠は日本時間の2027年3月1日 0時（2027-03-01T00:00:00+09:00）に戻ります。追加で使う場合は support@fudoki.dev へ連絡してください。',
         status: 'RESOURCE_EXHAUSTED',
         details: [
           {
             '@type': 'type.googleapis.com/google.rpc.ErrorInfo',
-            reason: 'FREE_TIER_EXCEEDED',
+            reason: 'INSUFFICIENT_BALANCE',
             domain: 'api.fudoki.dev',
-            metadata: { limit: '1500', used: '1500', window: 'month', time_zone: 'Asia/Tokyo', reset_time: '2027-03-01T00:00:00+09:00' },
+            metadata: { remaining_yen: '0.05', price_yen: '0.1', free_reset_time: '2027-03-01T00:00:00+09:00' },
           },
           { '@type': 'type.googleapis.com/google.rpc.RetryInfo', retryDelay: '3600s' },
           {
             '@type': 'type.googleapis.com/google.rpc.Help',
             links: [
-              { description: '回数の上限', url: 'https://docs.fudoki.dev/limits' },
+              { description: '料金と無料枠', url: 'https://docs.fudoki.dev/limits' },
               { description: '追加で使う場合の連絡先', url: 'mailto:support@fudoki.dev' },
             ],
           },
