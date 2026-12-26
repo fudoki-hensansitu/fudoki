@@ -397,6 +397,26 @@
                   "end": 27
                 }
               ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 38,
+                  "end": 38
+                }
+              ]
+            },
+            {
+              "account": "後期高齢者医療特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 39,
+                  "end": 39
+                }
+              ]
             }
           ]
         }
