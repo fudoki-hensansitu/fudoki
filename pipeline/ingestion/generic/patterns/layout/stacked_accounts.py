@@ -3,6 +3,7 @@ from dataclasses import replace
 from ingestion.generic import layout
 from ingestion.generic.layout import normalize
 from ingestion.generic.observe import Page, Word
+from ingestion.generic.patterns import document_quirk
 
 REACH = 1.5
 REASON = '同じ表に続けて印字された別の会計の行。この会計の金額ではない。'
@@ -70,10 +71,11 @@ def cut(page: Page, top: float, bottom: float, left: float | None = None) -> tup
     return Page(page.number, page.width, page.height, words, kept), above
 
 
-def read(pages, *, header=None, **options):
-    account = (header or {}).get('account_label')
-    if not account:
-        raise ValueError('The layout pattern stacked_accounts needs header.account_label')
+def read(pages, **options):
+    declared = document_quirk('stacked_account')
+    if declared is None:
+        raise ValueError('The layout pattern stacked_accounts needs the quirk stacked_account')
+    account = declared.value
     read_pages, regions, facing = [], [], None
     for page in pages:
         cell = account_cell(page, account)
@@ -87,7 +89,7 @@ def read(pages, *, header=None, **options):
             raise ValueError(f'Page {page.number}: no block of rows is labelled {account}')
         read_pages.append(taken)
         regions += above
-    logicals = layout.logical_pages(read_pages, header=header, **options)
+    logicals = layout.logical_pages(read_pages, **options)
     for region in regions:
         next(logical for logical in logicals if region['page'] in logical.pages).excluded.append(region)
     return logicals

@@ -114,9 +114,6 @@
                 "収入済額／金額": {
                   "heading": "収入済額"
                 }
-              },
-              "header": {
-                "account_label": "国民健康保険"
               }
             }
           },
@@ -130,7 +127,8 @@
             "breakdown": {}
           },
           "quirks": {
-            "spread_columns": true
+            "spread_columns": true,
+            "stacked_account": "国民健康保険"
           }
         }
       }
@@ -192,9 +190,6 @@
                 "収入済額／金額": {
                   "heading": "収入済額"
                 }
-              },
-              "header": {
-                "account_label": "後期高齢者医療"
               }
             }
           },
@@ -208,7 +203,8 @@
             "breakdown": {}
           },
           "quirks": {
-            "spread_columns": true
+            "spread_columns": true,
+            "stacked_account": "後期高齢者医療"
           }
         }
       }
@@ -270,9 +266,6 @@
                 "収入済額／金額": {
                   "heading": "収入済額"
                 }
-              },
-              "header": {
-                "account_label": "介護保険"
               }
             }
           },
@@ -286,7 +279,8 @@
             "breakdown": {}
           },
           "quirks": {
-            "spread_columns": true
+            "spread_columns": true,
+            "stacked_account": "介護保険"
           }
         }
       }
@@ -348,9 +342,6 @@
                 "収入済額／金額": {
                   "heading": "収入済額"
                 }
-              },
-              "header": {
-                "account_label": "光陽地区造成事業"
               }
             }
           },
@@ -364,7 +355,8 @@
             "breakdown": {}
           },
           "quirks": {
-            "spread_columns": true
+            "spread_columns": true,
+            "stacked_account": "光陽地区造成事業"
           }
         }
       }

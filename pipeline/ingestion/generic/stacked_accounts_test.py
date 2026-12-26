@@ -1,6 +1,7 @@
 import unittest
 
 from ingestion.generic.observe import Page, Rule
+from ingestion.generic.patterns import building
 from ingestion.generic.patterns.layout.stacked_accounts import read
 from ingestion.generic.pdf_words import Word
 
@@ -27,7 +28,8 @@ def spread() -> list[Page]:
 
 
 def rows(label: str) -> tuple[list[str], list[str]]:
-    logicals = read(spread(), header={'account_label': label}, columns={})
+    with building({'quirks': {'stacked_account': label}}):
+        logicals = read(spread(), columns={})
     found = {w.text for logical in logicals for band in logical.bands for w in band.words}
     return [a for _, a in ROWS if a in found], [a for _, a in ROWS if '9' + a in found]
 
