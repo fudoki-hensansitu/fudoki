@@ -97,6 +97,10 @@ class PlanTest(unittest.TestCase):
                    'pipeline/ingestion/fiscal/jurisdictions/131016/2024/settlement/expenditure.json']
         self.assertEqual(tables.gate_changes([*changed, *content]), changed)
 
+    def test_a_new_pattern_name_changes_no_other_key_and_still_puts_tables(self):
+        self.assertNotIn(tables.PATTERN_NAMES, tables.assembly_files())
+        self.assertEqual(tables.gate_changes(['pipeline/ingestion/generic/patterns/catalog.json']), [])
+
     def test_manifests_that_read_the_text_of_one_original_are_converted_together_and_none_is_lost(self):
         paths = manifest.paths()
         sharded = tables.shards(paths)
