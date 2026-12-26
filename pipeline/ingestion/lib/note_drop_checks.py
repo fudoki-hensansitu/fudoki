@@ -8,7 +8,9 @@ TRANSFER_KINDS = frozenset({'充用', '流用'})
 FUNDING_SUFFIXES = ('支出金', '補助金', '交付金', '負担金', '委託金', '使用料', '手数料',
                     '収入', '基金利子', '繰入金', '繰越金', '諸収入', '寄附金', '市債', '分担金')
 NOTE_AMOUNT_HEADER = '注記金額'
-MAX_SUBSET_NOTES = 32
+PROJECT_AXES = ('説明', '細節', '備考', '事業名', '節')
+MAX_SUBSET_NOTES = 20
+MAX_SUBSET_SUMS = 100000
 
 
 def is_transfer_note(name: str | None) -> bool:
@@ -21,15 +23,27 @@ def is_funding_note(name: str | None) -> bool:
 
 
 def _subset_summing_to(notes: list[tuple[str, int]], target: int) -> list[tuple[str, int]] | None:
+    if sum(value for _, value in notes) == target:
+        return list(notes)
     if len(notes) > MAX_SUBSET_NOTES:
-        return list(notes) if sum(value for _, value in notes) == target else None
+        return None
     sums: dict[int, list[tuple[str, int]]] = {0: []}
     for item in notes:
         for total, picked in list(sums.items()):
             following = total + item[1]
             if following <= target and following not in sums:
                 sums[following] = [*picked, item]
+                if len(sums) > MAX_SUBSET_SUMS:
+                    return None
     return sums.get(target) or None
+
+
+def _project_axis(nodes: list[dict]) -> str | None:
+    axes = {node['axis_header'] for node in nodes}
+    for axis in PROJECT_AXES:
+        if axis in axes:
+            return axis
+    return None
 
 
 def describe(item: dict) -> str:
@@ -63,14 +77,14 @@ def check_note_drop(nodes: list[dict], amounts: list[dict], document_kind: str =
             amount, unit = max(priced, key=lambda item: abs(item[0]))
             found.append({'kind': 'transfer_note', 'page': node.get('physical_page'),
                           'name': node.get('name_text'), 'amount': amount, 'unit': unit})
-    if not any(node['axis_header'] == '説明' for node in nodes):
+    if not (project_axis := _project_axis(nodes)):
         return found
     target = 'executed' if document_kind == 'settlement' else 'approved'
     for node in nodes:
         if node['axis_header'] != '科目' or node.get('level_header') != '目':
             continue
         kids = children.get(node['node_key'], [])
-        if any(kid['axis_header'] == '説明' for kid in kids):
+        if any(kid['axis_header'] == project_axis for kid in kids):
             continue
         priced_amounts: dict[str, int] = {}
         for (header, unit), value in values.get(node['node_key'], {}).items():

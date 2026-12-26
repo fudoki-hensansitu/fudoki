@@ -13,8 +13,8 @@ def amt(key: str, header: str, value: int, unit: str = '千円') -> dict:
     return {'node_key': key, 'header_path': header, 'amount_text': str(value), 'unit_text': unit}
 
 
-def initial_table(rows: list[dict], amounts: list[dict]) -> tuple[list[dict], list[dict]]:
-    rows = [node('detail', '説明', axis='説明', level='説明')] + rows
+def initial_table(rows: list[dict], amounts: list[dict], axis: str = '説明') -> tuple[list[dict], list[dict]]:
+    rows = [node('detail', axis, axis=axis, level=axis)] + rows
     return rows, amounts
 
 
@@ -109,6 +109,45 @@ class NoteDropTest(unittest.TestCase):
             [amt('a', '支出済額', 100), amt('b', '注記金額', 100)])
         self.assertEqual(self.kinds(rows, amounts, 'settlement'),
                          [('dropped_project', '総務費')])
+
+    def test_a_setsu_child_does_not_count_as_detail_when_a_description_axis_exists(self):
+        rows, amounts = initial_table(
+            [node('a', '総務費'), node('b', '○総務費', axis='注記', parent='a'),
+             node('c', '○報酬', axis='節', parent='a')],
+            [amt('a', '本年度', 100), amt('b', '注記金額', 100)])
+        self.assertEqual(self.kinds(rows, amounts), [('dropped_project', '総務費')])
+
+    def test_a_setsu_child_counts_as_detail_when_no_other_detail_axis_exists(self):
+        rows, amounts = initial_table(
+            [node('a', '総務費'), node('b', '○総務費', axis='注記', parent='a'),
+             node('c', '○報酬', axis='節', parent='a')],
+            [amt('a', '本年度', 100), amt('b', '注記金額', 100)], axis='節')
+        self.assertEqual(self.kinds(rows, amounts), [])
+
+    def test_a_moku_without_setsu_children_is_checked_when_no_other_detail_axis_exists(self):
+        rows, amounts = initial_table(
+            [node('a', '総務費'), node('b', '○総務費', axis='注記', parent='a')],
+            [amt('a', '本年度', 100), amt('b', '注記金額', 100)], axis='節')
+        self.assertEqual(self.kinds(rows, amounts), [('dropped_project', '総務費')])
+
+    def test_a_remarks_child_counts_as_detail_in_a_settlement_table(self):
+        rows, amounts = initial_table(
+            [node('a', '議会費'), node('b', '○議会運営経費', axis='注記', parent='a'),
+             node('c', '議会運営経費', axis='備考', parent='a')],
+            [amt('a', '支出済額', 100), amt('b', '注記金額', 100)], axis='備考')
+        self.assertEqual(self.kinds(rows, amounts, 'settlement'), [])
+
+    def test_a_moku_without_remarks_children_is_checked_in_a_settlement_table(self):
+        rows, amounts = initial_table(
+            [node('a', '議会費'), node('b', '○議会運営経費', axis='注記', parent='a')],
+            [amt('a', '支出済額', 100), amt('b', '注記金額', 100)], axis='備考')
+        self.assertEqual(self.kinds(rows, amounts, 'settlement'), [('dropped_project', '議会費')])
+
+    def test_more_than_twenty_notes_are_only_checked_as_a_whole(self):
+        notes = [node(f'n{i}', f'○注記{i}', axis='注記', parent='a') for i in range(21)]
+        amounts = [amt('a', '本年度', 5)] + [amt(f'n{i}', '注記金額', 1) for i in range(21)]
+        rows, amounts = initial_table([node('a', '総務費'), *notes], amounts)
+        self.assertEqual(self.kinds(rows, amounts), [])
 
     def test_a_priced_transfer_note_in_an_initial_table_is_flagged(self):
         rows, amounts = initial_table(

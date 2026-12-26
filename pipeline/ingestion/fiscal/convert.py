@@ -188,6 +188,7 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
             unit_results[ident] = unit_gate(document, conversion, ident, value['node_tables'])
             receipt, pair = node_receipt(document, conversion, ident, value['node_tables'], destination,
                                          notes=list(value.get('notes', [])), migrated=False)
+            warn_note_drop(document, ident, value['node_tables'].nodes, value['node_tables'].amounts)
             outputs[ident] = pair
             tables.append(receipt)
         generated = {ident: value for ident, value in generated.items() if ident not in descriptors}
@@ -250,7 +251,6 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
             raise ValueError(f'Table failed node migration or the tree check: {ident}: {migrated.issues[:5]}; '
                              f'unread={migrated.unread_amount_count}; unresolved={migrated.unresolved_parent_count}; '
                              f'{checked["counts"]}')
-        warn_note_drop(document, ident, migrated.nodes, migrated.amounts)
         adopted[ident] = migrated
         checked_pdf.append((conversion, ident, migrated, metadata, file))
     for conversion, ident, built, file in pending_direct:
@@ -263,7 +263,6 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
                           for node in [next((n for n in built.nodes if n['node_key'] == r['parent_node_key']), {})]]
             raise ValueError(f'Table failed the tree check: {ident}: {checked["counts"]}; '
                              f'{len(checked["issues"])} issues: {checked["issues"][:5]}; mismatched: {mismatched[:5]}')
-        warn_note_drop(document, ident, built.nodes, built.amounts)
         completed_by_id[ident] = []
         adopted[ident] = built
         checked_pdf.append((conversion, ident, built, None, file))
@@ -271,6 +270,8 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
     raw_by_id = completed_by_id
     for _, ident, migrated, _, file in checked_pdf:
         adopted[ident] = node_tables.with_annotations(file, migrated, raw_rows=raw_by_id[ident], adopted=peers[ident])
+    for _, ident, *_ in checked_pdf:
+        warn_note_drop(document, ident, adopted[ident].nodes, adopted[ident].amounts)
     peers = coverage_peers(document, adopted)
     for _, ident, *_ in checked_pdf:
         mixed_name_checks.check_names(document, ident, peers[ident].nodes)
