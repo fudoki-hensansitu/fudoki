@@ -20,7 +20,7 @@ beforeEach(() => {
   insertJurisdiction(sqlite, { jurisdiction_code: '132063', name: '府中市' })
   insertJurisdiction(sqlite, { jurisdiction_code: '342076', name: '府中市', prefecture_name: '広島県' })
   insertJurisdiction(sqlite, { jurisdiction_code: '130001', name: '東京都' })
-  insertOrigin(sqlite, { origin_id: 'o1', title: '決算書', url: 'https://example.test/o1.pdf', sha256: 'a'.repeat(64) })
+  insertOrigin(sqlite, { origin_id: 'o1', title: '決算書', url: 'https://example.test/o1.pdf', url_unavailable_since: '2026-12-26', sha256: 'a'.repeat(64) })
   insertOrigin(sqlite, { origin_id: 'o3', title: '予算書', url: 'https://example.test/o3.pdf', document_kind: 'initial', sha256: 'c'.repeat(64) })
   insertCoverage(sqlite, { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement', account_name: '国民健康保険事業会計', account_kind: '国民健康保険', origin_id: 'o1' })
   insertCoverage(sqlite, { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement', account_name: '一般会計', origin_id: 'o1', amounts: amounts(70_000) })
@@ -37,7 +37,7 @@ describe('歳出の根の額（list_expenditures）', () => {
     insertSubject(sqlite, { subject_id: testId('k1'), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '一般会計', level: 'kan', code: '1', name: '議会費', amount_yen: 20_000, origin_id: 'o1' })
     insertSubject(sqlite, { subject_id: testId('m1'), parent_subject_id: testId('k1'), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '一般会計', level: 'moku', code: '1', name: '議会費', amount_yen: 20_000 })
     insertSubject(sqlite, { subject_id: testId('m2'), parent_subject_id: testId('k2'), jurisdiction_code: '132039', fiscal_year: 2024, account_name: '一般会計', level: 'moku', code: '1', name: '総務管理費', amount_yen: 50_000 })
-    const o1 = { origin_id: 'o1', title: '決算書', url: 'https://example.test/o1.pdf', sha256: 'a'.repeat(64), format: 'pdf' }
+    const o1 = { origin_id: 'o1', title: '決算書', url: 'https://example.test/o1.pdf', url_unavailable_since: '2026-12-26', sha256: 'a'.repeat(64), format: 'pdf' }
     const v = { jurisdiction_code: '132039', fiscal_year: 2024, document_kind: 'settlement' }
     const { expenditures = [] } = await call('list_expenditures', { parent: `jurisdictions/${v.jurisdiction_code}`, fiscal_year: v.fiscal_year, document_kind: v.document_kind })
     const name = (account: string) => `jurisdictions/${v.jurisdiction_code}/expenditures/${testId(v.jurisdiction_code, v.fiscal_year, v.document_kind, account)}`
