@@ -80,6 +80,10 @@ def show_page(path, page, pattern=None):
 
 
 def main():
+    if os.environ.get('PAGES'):
+        for line in Path('zz_wrap/pages').read_text().splitlines():
+            show_page(*line.split())
+        return
     index, count, cap = int(os.environ['INDEX']), int(os.environ['COUNT']), int(os.environ.get('CAP', '400'))
     old = json.loads(Path(os.environ['KEYS']).read_text())
     new = {p: n for p, n in tables.names([PIPELINE / p for p in old if (PIPELINE / p).exists()]).items() if n}
@@ -107,9 +111,6 @@ def main():
             print('\n'.join(line[:160] for line in lines[:cap]))
         print(f'@@ {path.split("jurisdictions/")[1]}')
         suspects(new[path])
-    if index == 0 and Path('zz_wrap/pages').exists():
-        for line in Path('zz_wrap/pages').read_text().splitlines():
-            show_page(*line.split())
     print(f'=== TOTAL {dict(total)} converted {result["converted"]} failed {len(result["failed"])} {time.time() - started:.0f}s')
 
 
