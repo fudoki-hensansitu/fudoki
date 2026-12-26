@@ -5,7 +5,7 @@ from collections import defaultdict
 from statistics import median
 
 from ingestion.generic.layout import SUBJECT_LEVELS, normalize
-from ingestion.generic.tree import SETSU_NAME, full_starts, runs_on_below
+from ingestion.generic.tree import SETSU_NAME, ends_itself, full_starts, runs_on_below, wants_tail
 
 NOT_A_TAIL = re.compile(r'(?:課|室|館|局|センター)$|[0-9,]+(?:人|名|所|戸|件|台)$|^(?:旅費|需用費|役務費|報償費|給料|報酬|繰越明許費|[ァ-ヶー]{1,2})$|^(?:特定財源|本年度|前年度|継続$|予備$|新規$|拡充$|参照)')
 LONE_TAIL = re.compile(r'(?:料|金|費|工事|事業)$')
@@ -83,6 +83,7 @@ def overrun_names(nodes: list[dict], amounts: list[dict], dropped: list[dict]) -
         if node['node_key'] in priced:
             starts[column(node)].append((node['x0'], node['x1'], node.get('name_text') or ''))
     starts = {key: full_starts(rows) for key, rows in starts.items()}
+    narrow = lambda node: end_of(node) < ends[column(node)] - (node['y1'] - node['y0'])
     end_of = lambda node: next((end for x0, end in starts[column(node)] if abs(x0 - node['x0']) <= 1.5), ends[column(node)])
     lines = defaultdict(list)
     for line in dropped:
@@ -105,7 +106,8 @@ def overrun_names(nodes: list[dict], amounts: list[dict], dropped: list[dict]) -
         reaches = not tall and node['x1'] >= end_of(node) - 1.2 * height
         for line, shown in lines[node['physical_page']]:
             if (-.3 * height <= line['y0'] - node['y1'] <= (1.1 if len(shown) <= 5 and LONE_TAIL.search(shown) else .8) * height and node['x0'] - 3 <= line['x0'] <= node['x0'] + 4 * height
-                    and line['x1'] <= node['x1'] + height and _continues(name, shown) and (reaches or every(node, line))):
+                    and line['x1'] <= node['x1'] + height and _continues(name, shown)
+                    and (reaches and not (narrow(node) and ends_itself(name, shown)) or wants_tail(name, shown) and every(node, line))):
                 found.append({'page': node['physical_page'], 'name': normalize(node.get('code_text') or '') + name, 'next': shown})
                 break
     return found
