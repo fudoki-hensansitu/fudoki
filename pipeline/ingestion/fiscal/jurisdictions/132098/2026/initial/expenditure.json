@@ -96,7 +96,33 @@
             "titles_on_one_line": true,
             "unopened_brackets": true
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p144-aihara",
+            "page": 144,
+            "code": "3",
+            "observed_name": "都計道3・4・49(相原町)築造事業",
+            "corrected_name": "都計道3・4・49(相原町)築造事業費",
+            "reason": "原画の頁144は次の行に「費」とある。金額の欄の字「)」が同じ行にあり、続きとして読めない。"
+          },
+          {
+            "id": "p144-minamiotani",
+            "page": 144,
+            "code": "4",
+            "observed_name": "都計道3・4・34(南大谷)築造事業",
+            "corrected_name": "都計道3・4・34(南大谷)築造事業費",
+            "reason": "原画の頁144は次の行に「費」とある。金額の欄の字「)」が同じ行にあり、続きとして読めない。"
+          },
+          {
+            "id": "p145-partner",
+            "page": 145,
+            "code": "5",
+            "observed_name": "みちづくり・まちづくりパートナー事業",
+            "corrected_name": "みちづくり・まちづくりパートナー事業費",
+            "reason": "原画の頁145は次の行に「費」とある。金額の欄の字「)」が同じ行にあり、続きとして読めない。"
+          }
+        ]
       },
       "expected_tables": [
         {

@@ -706,6 +706,11 @@ class PricedRows:
     end: float = 0
     edge: float | None = None
     starts: list[tuple[float, float]] = field(default_factory=list)
+    beside: dict[int, list[float]] = field(default_factory=lambda: defaultdict(list))
+
+    def opens_beside(self, label: list[Glyph]) -> bool:
+        height = label[0].y1 - label[0].y0
+        return any(abs(label[0].y0 - y0) <= .6 * height for y0 in self.beside.get(label[0].page, ()))
 
     def known_edge(self, start: float) -> bool:
         return any(abs(x0 - start) <= 1.5 for x0, _ in self.starts)
@@ -759,7 +764,8 @@ class PricedRows:
         narrow = self.edge_from(first) < (self.edge or self.end) - height
         if (label[0].page != last[0].page or not -.3 * height <= label[0].y0 - last[0].y1 <= 1.1 * height
                 or not first - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + hanging
-                or not runs_on_below(item.name, shown) or ends_above(item.name, shown, narrow)):
+                or not runs_on_below(item.name, shown) or ends_above(item.name, shown, narrow)
+                or spread_out(label) or self.opens_beside(label) and names_another(item.name, shown)):
             return False
         if UNFINISHED.search(item.name) or max(g.x1 for g in last) - last[0].x0 >= 7.5 * height and self.reaches(last, 1.2, first):
             return True
@@ -792,6 +798,19 @@ ENDS_PAID = re.compile(r'(?:費|料|(?:(?<![基資])|(?<=出資))金|税|報酬|
 ENDS_WORK = re.compile(r'(?:事業|業務|工事|助成|補助)(?:[(（][^()（）]*[)）])?$')
 UNFINISHED = re.compile(r'(?:及び|並びに|、)$')
 PAID_TAIL = re.compile(r'(?:料|金|費|酬)$')
+
+
+BARE_MONEY = re.compile(
+    r'(?:業務|事業|工事|設計|監理|測量|調査|点検|管理|指定|支援|運営|助成|補助|負担|交付|分担|返還|繰出|借上|使用|利用|手数|委託|経|県|都|国|市|費)*(?:料|金|費|等)?(?:[(（].*)?')
+
+
+def names_another(name: str, shown: str) -> bool:
+    whole = name.endswith('委託') or ENDS_PAID.search(name) is not None or ENDS_WORK.search(name) is not None
+    return whole and BARE_MONEY.fullmatch(shown) is None
+
+
+def spread_out(label: list[Glyph]) -> bool:
+    return len(label) > 1 and all(len(glyph.text) == 1 for glyph in label) and all(right.x0 - left.x1 > left.y1 - left.y0 for left, right in zip(label, label[1:]))
 
 
 def ends_above(name: str, shown: str, narrow: bool) -> bool:
@@ -939,6 +958,12 @@ def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str
                     rows.append((label, money, _split_code(normalize(text(label)))[0]))
             printed.append((group, rows))
             found[group.axis].end = max([found[group.axis].end, *(max(g.x1 for g in label) for label, money, _ in rows if label and money)])
+    for group, rows in printed:
+        opened = [label[0] for label, _, code in rows if label and code is not None]
+        for axis, column in found.items():
+            if axis != group.axis:
+                for first in opened:
+                    column.beside[first.page].append(first.y0)
     for axis, column in found.items():
         rows = [(label, money) for group, listed in printed if group.axis == axis for label, money, _ in listed if label and money]
         amount_ends = Counter(round(money[-1][-1].x1) for _, money in rows)

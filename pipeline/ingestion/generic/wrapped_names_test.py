@@ -309,6 +309,25 @@ class PricedNameOverTheEdgeTest(unittest.TestCase):
         self.assertEqual(self.unnumbered(('健幸チャレンジ事業委託料', '18,349'), ('データヘルス及び特定健康', ''),
                                          ('診査等実施計画策定支援委', ''), ('託料', '7,953'))[0], '健幸チャレンジ事業委託料')
 
+    def beside_setsu(self, above: str, below: str, setsu: float) -> list[str]:
+        words = [glyph(above, 72.0, 100.0), glyph('39,325', 260.0, 100.0, 4.0), glyph(below, 72.0, 112.0)]
+        priced = PricedRows([], 72.0 + 8 * len(above))
+        priced.beside[1].append(setsu)
+        return [item.name for item in items(group(words), '説明', limit=290.0, priced=priced)]
+
+    def test_the_first_name_beside_the_next_setsu_does_not_continue_a_whole_name(self):
+        self.assertEqual(self.beside_setsu('地域拠点ブレーカー交換工事', '大学連携負担金', 112.0), ['地域拠点ブレーカー交換工事', '大学連携負担金'])
+        self.assertEqual(self.beside_setsu('国民健康保険システム改修委託', '図書', 116.0), ['国民健康保険システム改修委託', '図書'])
+
+    def test_the_rest_of_a_name_beside_the_next_setsu_continues_it(self):
+        self.assertEqual(self.beside_setsu('振り仮名の通知書作成業務', '委託料', 112.0), ['振り仮名の通知書作成業務委託料'])
+        self.assertEqual(self.beside_setsu('外国人児童・生徒日本語指導講師', '及び通訳謝礼', 112.0), ['外国人児童・生徒日本語指導講師及び通訳謝礼'])
+
+    def test_a_line_set_out_over_the_width_does_not_continue_the_one_above(self):
+        words = [glyph(sign, 72.0 + 20 * index, 100.0) for index, sign in enumerate('通信運搬費')] + [glyph('285', 260.0, 100.0, 4.0)]
+        words += [glyph('手', 72.0, 112.0), glyph('数', 112.0, 112.0)]
+        self.assertEqual([item.name for item in items(group(words), '説明', limit=290.0, priced=PricedRows([], 160.0))], ['通信運搬費', '手数'])
+
 
 class ColumnEdgeTest(unittest.TestCase):
     def names(self, *rows: tuple[str, str], heading: str) -> list[str]:
