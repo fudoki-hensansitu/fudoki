@@ -754,7 +754,7 @@ class PricedRows:
         if normalize(text(label))[:1] in 'をるんっゃゅょぁぃぅぇぉー、。':
             return False
         if rest and rest[0][0] and not (self.reaches(label, 2)
-                                        or 2 * (max(g.x1 for g in label) - label[0].x0) >= (self.edge or self.end) - label[0].x0):
+                                        or 1.9 * (max(g.x1 for g in label) - label[0].x0) >= (self.edge or self.end) - label[0].x0):
             return False
         for below, money, code in (entry[:3] for entry in rest):
             if code is not None:
@@ -1009,7 +1009,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     result: list[Item] = []
     band_of = lambda g: next(b for b in group.bands if b.x0 <= (g.x0 + g.x1) / 2 <= b.x1 or b is group.bands[-1])
     def _same_cell(upper: Glyph, lower: Glyph, money) -> bool:
-        struck = lambda r: not money and any(.2 < (r - g.y0) / max(g.y1 - g.y0, 1) < .8 for g in (upper, lower))
+        struck = lambda r: not money and any(.12 < (r - g.y0) / max(g.y1 - g.y0, 1) < .88 for g in (upper, lower))
         return (_union_cell(band_of(upper), (upper.y0 + upper.y1) / 2, struck) == _union_cell(band_of(lower), lower.y0, struck))
 
     def _union_cell(band: Band, y: float, struck=lambda r: False) -> tuple[float, float]:

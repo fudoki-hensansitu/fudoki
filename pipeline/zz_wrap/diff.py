@@ -62,6 +62,26 @@ def compare(path, old, new):
     return counts, lines
 
 
+def orphans(path):
+    checks = PIPELINE / 'ingestion/lib/cut_name_checks.py'
+    if '=> []' not in (plain := checks.read_text()):
+        checks.write_text(plain + '\n\ncheck_names = lambda *_: []  # => []\n')
+    file = PIPELINE / 'ingestion/fiscal/jurisdictions' / path
+    tables.convert_one(file, upload=False)
+    print(f'>>> orphans {path}')
+    for name in tables.names([file]).values():
+        for t, (nodes, money, _) in read(name).items():
+            parents = {n.get('parent_node_key') for n in nodes}
+            placed = [n for n in nodes if n.get('x0') is not None and n['axis_header'] != '注記']
+            for n in placed:
+                if n['node_key'] in money or n['node_key'] in parents or n.get('code_text'):
+                    continue
+                above = [o for o in placed if o['physical_page'] == n['physical_page'] and o['axis_header'] == n['axis_header'] and o['node_key'] in money and 0 < n['y0'] - o['y0'] < 3 * (n['y1'] - n['y0']) and abs(o['x0'] - n['x0']) < 20]
+                if above:
+                    o = max(above, key=lambda o: o['y0'])
+                    print(f'  = {t} p{n["physical_page"]} [{n["level_header"] or n["axis_header"]}] {o.get("code_text") or ""}|{o["name_text"]} / {n["name_text"]} dy{n["y0"] - o["y1"]:.1f}')
+
+
 def listed(path, page):
     checks = PIPELINE / 'ingestion/lib/cut_name_checks.py'
     if '=> []' not in (plain := checks.read_text()):
@@ -132,6 +152,8 @@ def debug(path, pattern):
 
 
 def show_page(path, page, pattern=None):
+    if page == '~':
+        return orphans(path)
     if page.startswith('='):
         return listed(path, page[1:])
     if page == '#':
