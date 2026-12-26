@@ -23,7 +23,7 @@ SETSU_NAME = re.compile(
     r'|公有財産購入費|備品購入費|負担金、?補助及び交付金|扶助費|貸付金|補償、?補填及び賠償金|償還金、?利子及び割引料|投資及び出資金|積立金|寄附金'
     r'|公課費|繰出金)[0-9,.()]*')
 BULLET = re.compile(r'[・･•●○◎■□◆◇]')
-HEAD_COUNT_LINE = re.compile(r'^(?:職員数|委員|議員|職員)?[0-9,]+[人名]|者数[0-9,]+人')
+HEAD_COUNT_LINE = re.compile(r'^(?:職員数|委員|議員|職員|一般職員|特別職)?[0-9,]+[人名]|者数[0-9,]+人')
 CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
 FORMULA = re.compile(r'[0-9,]+円?[×✕]|円.*[×✕+＋]|[×✕][0-9]')
 ABOLISHED = re.compile(r'[(（]廃([款項目節])整理[)）]')
@@ -744,7 +744,7 @@ class PricedRows:
         shown, last = normalize(text(label)), item.lines[-1]
         height = last[0].y1 - last[0].y0
         hanging = 2 * height if BULLET.match(normalize(text(item.lines[0]))) else height + 3
-        return (runs_on_below(item.name, shown) and self.reaches(last, 1.5) and label[0].page == last[0].page
+        return (runs_on_below(item.name, shown) and self.reaches(last, 1.2) and label[0].page == last[0].page
                 and -.5 * height <= label[0].y0 - last[0].y1 <= .8 * height
                 and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + hanging)
 
@@ -767,9 +767,9 @@ class PricedRows:
 
 
 def runs_on_below(name: str, shown: str) -> bool:
-    return not (OPENS_ITEM.match(shown) or shown[:1] in '・(（[［【〔《' or FUNDING_NOTE.match(shown) or FORMULA.search(shown)
+    return not (shown == name or OPENS_ITEM.match(shown) or shown[:1] in '・(（[［【〔《' or FUNDING_NOTE.match(shown) or FORMULA.search(shown)
                 or TOTAL.search(shown) or shown.endswith(('内訳', '科目存置')) or HEAD_COUNT_LINE.search(shown)
-                or TRANSFER.search(name + shown) or TRANSFER.search(shown) or name.endswith(('へ', 'から'))
+                or TRANSFER.search(name + shown) or TRANSFER.search(shown) or name.endswith(('へ', 'から', ']', '】', '〕'))
                 or any(SETSU_NAME.fullmatch(shape) for shape in (name.replace('・', '、'), name[:-1])))
 
 
@@ -854,9 +854,11 @@ def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str
             printed.append((group, rows))
             found[group.axis].end = max([found[group.axis].end, *(max(g.x1 for g in label) for label, money, _ in rows if label and money)])
     for axis, column in found.items():
-        reached = sorted((max(g.x1 for g in label) for group, rows in printed if group.axis == axis
-                          for label, money, _ in rows if label and money), reverse=True)
-        column.edge = next((x1 for x1 in reached if sum(abs(x1 - other) <= 1.5 for other in reached) >= max(3, .01 * len(reached))), None)
+        rows = [(label, money) for group, listed in printed if group.axis == axis for label, money, _ in listed if label and money]
+        amount_ends = Counter(round(money[-1][-1].x1) for _, money in rows)
+        reached = sorted((x1 for x1 in (max(g.x1 for g in label) for label, _ in rows)
+                          if max(amount_ends[round(x1) + near] for near in (-1, 0, 1)) < 3), reverse=True)
+        column.edge = next((x1 for x1, _, other in zip(reached, reached[1:], reached[2:]) if x1 - other <= 1.5), None)
     for group, rows in printed:
         for index, (label, money, code) in enumerate(rows):
             if not label or BRACKETED.fullmatch(normalize(text(label))):
@@ -997,8 +999,12 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     beside = (lambda line: parting.module.beside(column_amounts, line)) if parting is not None else (lambda line: frozenset())
     result: list[Item] = []
     band_of = lambda g: next(b for b in group.bands if b.x0 <= (g.x0 + g.x1) / 2 <= b.x1 or b is group.bands[-1])
-    def _union_cell(band: Band, y: float) -> tuple[float, float]:
-        rows = sorted({r for b in group.bands if b.x0 <= band.x1 and b.x1 >= band.x0 for r in b.rows})
+    def _same_cell(upper: Glyph, lower: Glyph) -> bool:
+        struck = lambda r: any(.2 < (r - g.y0) / max(g.y1 - g.y0, 1) < .8 for g in (upper, lower))
+        return (_union_cell(band_of(upper), (upper.y0 + upper.y1) / 2, struck) == _union_cell(band_of(lower), lower.y0, struck))
+
+    def _union_cell(band: Band, y: float, struck=lambda r: False) -> tuple[float, float]:
+        rows = sorted({r for b in group.bands if b.x0 <= band.x1 and b.x1 >= band.x0 for r in b.rows if not struck(r)})
         above = [r for r in rows if r <= y + .5]
         below = [r for r in rows if r > y + .5]
         return (above[-1] if above else band.body_top,
@@ -1201,7 +1207,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                         or bracketed
                         or (reaches and not ends_transfer(previous.name) and (abs(label[0].x0 - previous.indent) <= 3
                                          or abs(label[0].x0 - _name_start(previous)) <= 3 + float(settings.get('name_start_slack', 0)))))
-                   and _union_cell(band_of(label[0]), label[0].y0) == _union_cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
+                   and _same_cell(previous.lines[-1][0], label[0]))
         wrapped = wrapped or (previous is not None and code is None and bool(label) and bool(money) and previous.code is not None
                               and not previous.amounts and label[0].x0 >= previous.lines[0][0].x0 - left_slack
                               and closes_parts(entries, index, previous, remainder))
@@ -1214,7 +1220,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                               and not beside(label)
                               and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
                               and not (headings is not None and headings.module.indented_under(label, previous))
-                              and _union_cell(band_of(label[0]), label[0].y0) == _union_cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
+                              and _same_cell(previous.lines[-1][0], label[0]))
         wrapped = wrapped or (tails is not None and tails.module.continues(
             previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
         wrapped = wrapped or (priced is not None and edge_quirk is None and not closed and not marked and not beside(label)
