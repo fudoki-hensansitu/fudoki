@@ -10,7 +10,8 @@ import duckdb
 from ingestion.fiscal import conservation, manifest, unit_checks
 from ingestion.fiscal.storage import fetch_ocr
 from ingestion.generic.patterns import quirk
-from ingestion.lib import cut_name_checks, digit_recheck, mixed_name_checks, node_tables, source_inconsistencies, tree_checks
+from ingestion.lib import (cut_name_checks, digit_recheck, mixed_name_checks, node_tables,
+                           note_drop_checks, source_inconsistencies, tree_checks)
 
 
 def inspect_table(path: Path, metadata: dict | None = None) -> int:
@@ -112,6 +113,13 @@ def coverage_peers(document: dict, converted: dict) -> dict:
             groups.setdefault(origin, []).append(converted[ident])
     pooled = {origin: node_tables.combine_coverage_tables(items) for origin, items in groups.items()}
     return {ident: pooled[origin] for ident, origin in origins.items()}
+
+
+def warn_note_drop(document: dict, ident: str, nodes: list[dict], amounts: list[dict]) -> None:
+    target = document['target']
+    name = f'{target.get("jurisdiction")}/{target.get("fiscal_year")} {ident}'
+    for item in note_drop_checks.check_note_drop(nodes, amounts, target['document_kind']):
+        conservation.warn('注記の検査', f'{name}: {note_drop_checks.describe(item)}')
 
 
 def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bool = False,
@@ -242,6 +250,7 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
             raise ValueError(f'Table failed node migration or the tree check: {ident}: {migrated.issues[:5]}; '
                              f'unread={migrated.unread_amount_count}; unresolved={migrated.unresolved_parent_count}; '
                              f'{checked["counts"]}')
+        warn_note_drop(document, ident, migrated.nodes, migrated.amounts)
         adopted[ident] = migrated
         checked_pdf.append((conversion, ident, migrated, metadata, file))
     for conversion, ident, built, file in pending_direct:
@@ -254,6 +263,7 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
                           for node in [next((n for n in built.nodes if n['node_key'] == r['parent_node_key']), {})]]
             raise ValueError(f'Table failed the tree check: {ident}: {checked["counts"]}; '
                              f'{len(checked["issues"])} issues: {checked["issues"][:5]}; mismatched: {mismatched[:5]}')
+        warn_note_drop(document, ident, built.nodes, built.amounts)
         completed_by_id[ident] = []
         adopted[ident] = built
         checked_pdf.append((conversion, ident, built, None, file))

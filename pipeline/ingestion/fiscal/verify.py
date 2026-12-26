@@ -5,7 +5,8 @@ from pathlib import Path
 
 from ingestion.fiscal import manifest, unit_checks
 from ingestion.fiscal.convert import coverage_peers, recheck_store_path
-from ingestion.lib import coverage_checks, digit_recheck, node_tables, source_inconsistencies, tree_checks
+from ingestion.lib import (coverage_checks, digit_recheck, node_tables, note_drop_checks,
+                           source_inconsistencies, tree_checks)
 
 MATCH, MISMATCH, NOT_APPLICABLE = '一致', '不一致', '対象外'
 
@@ -36,6 +37,7 @@ def verify_sums(document: dict, locate, directory: Path | None = None) -> list[d
         item = {'table_id': table['table_id'], 'status': MATCH if passed and not unit['stopped'] else MISMATCH,
                 'counts': checked['counts'], 'issues': checked['issues'], 'checks': [],
                 'results': checked['results'],
+                'note_drop': note_drop_checks.check_note_drop(nodes, amounts, document['target']['document_kind']),
                 'units': {key: unit.get(key) for key in ('status', 'kan_sum', 'printed_total', 'sum_matches', 'digits_ok',
                                                           'printed_totals', 'partial', 'subject_check')}}
         if unit['stopped']:
