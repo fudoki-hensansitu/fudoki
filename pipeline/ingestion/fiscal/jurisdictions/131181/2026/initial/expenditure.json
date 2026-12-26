@@ -675,7 +675,18 @@
               }
             }
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p351-hidden-line",
+            "page": 351,
+            "code": null,
+            "observed_name": "後期高齢者医療事務に従事する職員の給与費および事務費を計上1収納管理費",
+            "corrected_name": "収納管理費",
+            "reason": "物理351頁の説明。紙面に見えない前の頁の説明の行が PDF の文字に残り、名前の前に付く。令和7年度の同じ頁の原画では「1」の番号と名前だけが印字されている。",
+            "corrected_code": "1"
+          }
+        ]
       },
       "expected_tables": [
         {
@@ -892,6 +903,13 @@
           },
           "sha256": "995257b1c6892fdaec1a8f8370a7fc11b2ae9b3aca28d16ad1d7ea25cbdff160",
           "bytes": 95608
+        }
+      ],
+      "whole_names": [
+        {
+          "page": 400,
+          "name": "包括的・継続的ケアマネジメント支援事業費",
+          "reason": "名前は個別の訂正で2行目まで付いている。次の行はその2行目を OCR が似た字に読んだもの。"
         }
       ]
     }

@@ -1338,6 +1338,16 @@
             108,
             111
           ]
+        ],
+        "name_corrections": [
+          {
+            "id": "p109-public-enterprise",
+            "page": 109,
+            "code": "03",
+            "observed_name": "公営企業会計",
+            "corrected_name": "公営企業会計繰入金",
+            "reason": "物理109頁の目は「公営企業会計」「繰入金」の2行で1つの名前。2行目が落ちる。"
+          }
         ]
       },
       "ocr_inputs": [

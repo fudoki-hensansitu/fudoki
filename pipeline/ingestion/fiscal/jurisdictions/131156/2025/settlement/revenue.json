@@ -47,9 +47,6 @@
                 "pattern": "flat"
               }
             }
-          },
-          "quirks": {
-            "names_in_own_column": true
           }
         },
         "name_corrections": [
@@ -535,8 +532,7 @@
             }
           },
           "quirks": {
-            "substituted_glyphs": true,
-            "names_in_own_column": true
+            "substituted_glyphs": true
           }
         },
         "name_corrections": [
@@ -612,8 +608,7 @@
             "misread_text"
           ],
           "quirks": {
-            "substituted_glyphs": true,
-            "names_in_own_column": true
+            "substituted_glyphs": true
           }
         },
         "name_corrections": [
@@ -695,8 +690,7 @@
             }
           },
           "quirks": {
-            "substituted_glyphs": true,
-            "names_in_own_column": true
+            "substituted_glyphs": true
           }
         },
         "name_corrections": [

@@ -22,7 +22,11 @@ SETSU_NAME = re.compile(
     r'(?:報酬|給料|職員手当等|共済費|災害補償費|恩給及び退職年金|報償費|旅費|交際費|需用費|役務費|委託料|使用料及び賃借料|工事請負費|原材料費'
     r'|公有財産購入費|備品購入費|負担金、?補助及び交付金|扶助費|貸付金|補償、?補填及び賠償金|償還金、?利子及び割引料|投資及び出資金|積立金|寄附金'
     r'|公課費|繰出金)[0-9,.()]*')
+LONE_TAIL = re.compile(r'料|金|費|酬|担金|助金|付金|託料|事業|業費')
+LEADING_MARK = re.compile(r'[・･•●○◎■□◆◇]')
+HEAD_COUNT_LINE = re.compile(r'^(?:職員数|委員|議員|職員|一般職員|特別職|延)?[0-9,]+[人名]|数[0-9,]+人')
 CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
+FORMULA = re.compile(r'[0-9,]+円?[×✕]|円.*[×✕+＋]|[×✕][0-9]')
 ABOLISHED = re.compile(r'[(（]廃([款項目節])整理[)）]')
 CODE = re.compile(r'^[(（]?([0-9０-９]{1,4})(?:[)）](?:[.．](?=[^0-9０-９]|$))?|(?:[.．](?=[^0-9０-９]|$))?(?=[^0-9)）]|$))')
 UNIT_NOTATION = re.compile(r'[(（]単位[:：][^()（）]*[)）]')
@@ -700,6 +704,21 @@ def _signed_amounts(words: list[Glyph]) -> list[Glyph]:
 class PricedRows:
     rows: list[tuple[bool, float, bool]] = field(default_factory=list)
     end: float = 0
+    edge: float | None = None
+    starts: list[tuple[float, float]] = field(default_factory=list)
+
+    def known_edge(self, start: float) -> bool:
+        return any(abs(x0 - start) <= 1.5 for x0, _ in self.starts)
+
+    def edge_from(self, start: float) -> float:
+        return next((edge for x0, edge in self.starts if abs(x0 - start) <= 1.5), self.edge or self.end)
+
+    def reaches(self, line: list[Glyph], slack: float, start: float | None = None) -> bool:
+        return max(g.x1 for g in line) >= self.edge_from(line[0].x0 if start is None else start) - slack * max(g.y1 - g.y0 for g in line)
+
+    def prices_each_line(self, offset: float) -> bool:
+        alike = [priced for coded, at, priced in self.rows if not coded and abs(at - offset) <= 3]
+        return sum(alike) >= 20 and sum(alike) >= .9 * len(alike)
 
     def fills(self, line: list[Glyph]) -> bool:
         return max(g.x1 for g in line) >= self.end - 2 * (line[0].y1 - line[0].y0)
@@ -730,6 +749,148 @@ class PricedRows:
                 and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + slack
                 and (item.code is not None and BRACKETED.fullmatch(shown) is not None or self.expects_amount(item)))
 
+    def runs_over(self, item: Item | None, label: list[Glyph], money: list[list[Glyph]], code: str | None, rest: list[tuple]) -> bool:
+        if item is None or not item.amounts or item.kinds or item.decided or not item.lines or not label or money or code is not None \
+                or not unclosed(item.name) and not UNFINISHED.search(item.name) and self.opens_name(label, rest):
+            return False
+        shown, last, first = normalize(text(label)), item.lines[-1], item.lines[0][0].x0
+        height = max(g.y1 - g.y0 for g in last)
+        hanging = 2 * height if LEADING_MARK.match(normalize(text(item.lines[0]))) else height + 3
+        narrow = self.edge_from(first) < (self.edge or self.end) - height
+        if (label[0].page != last[0].page or not -.3 * height <= label[0].y0 - last[0].y1 <= 1.1 * height
+                or not first - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + hanging
+                or not runs_on_below(item.name, shown) or ends_above(item.name, shown, narrow)):
+            return False
+        if UNFINISHED.search(item.name) or max(g.x1 for g in last) - last[0].x0 >= 7.5 * height and self.reaches(last, 1.2, first):
+            return True
+        every_line_priced = item.code is None and abs(label[0].x0 - first) <= 3 and self.prices_each_line(first - item.group.x0)
+        return wants_tail(item.name, shown) and (every_line_priced or LONE_TAIL.fullmatch(shown) is not None)
+
+    def opens_name(self, label: list[Glyph], rest: list[tuple]) -> bool:
+        height, start, above = label[0].y1 - label[0].y0, label[0].x0, None
+        if normalize(text(label))[:1] in 'をるんっゃゅょぁぃぅぇぉー、。':
+            return False
+        half = not self.known_edge(start) and 1.9 * (max(g.x1 for g in label) - start) >= self.edge_from(start) - start
+        if rest and rest[0][0] and not self.reaches(label, 2) and not half:
+            return False
+        for below, money, code in (entry[:3] for entry in rest):
+            if code is not None:
+                return False
+            if not below:
+                return bool(money)
+            if not -height <= below[0].x0 - label[0].x0 <= 2.5 * height or above is not None and not self.reaches(above, 2):
+                return False
+            if money:
+                return True
+            above = below
+        return False
+
+
+NAMED_DEPARTMENT = re.compile(r'[(（](?:[^()（）]*(?:部|課|局|室|係)|翌年度[^()（）]*)[)）]$')
+SAID_OF_NAME = re.compile(r'^(?:参照|給付件数|件数|完了予定|所在地)|対象.*[0-9]|[0-9]回|、.*、|を計上$|[0-9](?:地区|校|か所|箇所|所|件|種目|日|商店会|㎡|m2)$')
+ENDS_PAID = re.compile(r'(?:費|料|(?:(?<![基資])|(?<=出資))金|税|報酬|謝礼)(?:[(（][^()（）]*[)）])?$')
+ENDS_WORK = re.compile(r'(?:事業|業務|工事|助成|補助)(?:[(（][^()（）]*[)）])?$')
+UNFINISHED = re.compile(r'(?:及び|並びに|、)$')
+PAID_TAIL = re.compile(r'(?:料|金|費|酬)$')
+
+
+def ends_above(name: str, shown: str, narrow: bool) -> bool:
+    if len(shown) <= 3:
+        return False
+    if name.endswith('費') and shown.endswith('費') and len(shown) >= 8:
+        return True
+    return (ENDS_PAID.search(name) is not None and (narrow or PAID_TAIL.search(shown) is None)
+            or ENDS_WORK.search(name) is not None and PAID_TAIL.search(shown) is None)
+
+
+def wants_tail(name: str, shown: str) -> bool:
+    return len(name) >= 5 and ENDS_PAID.search(name) is None and (PAID_TAIL.search(shown) is not None or shown.endswith('事業'))
+
+
+def runs_on_below(name: str, shown: str) -> bool:
+    if shown == name or NAMED_DEPARTMENT.search(name) or name.endswith(('へ', 'から', ']', '】', '〕')):
+        return False
+    if (OPENS_ITEM.match(shown) or shown[:1] in '・(（[［【〔《' or shown.endswith(('内訳', '科目存置'))
+            or not unclosed(name) and not UNFINISHED.search(name) and SAID_OF_NAME.search(shown)
+            or FUNDING_NOTE.match(shown) or FORMULA.search(shown) or TOTAL.search(shown) or HEAD_COUNT_LINE.search(shown)
+            or TRANSFER.search(name + shown) or TRANSFER.search(shown)):
+        return False
+    return not any(SETSU_NAME.fullmatch(shape) for shape in (name.replace('・', '、'), name[:-1]))
+
+
+def join_heads_above_codes(found: list[Item]) -> list[Item]:
+    joined: list[Item] = []
+    for item in found:
+        above, lines_ = joined[-1] if joined else None, item.lines
+        if (above is None or item.code is None or len(lines_) < 2 or not lines_[0] or not lines_[1] or not above.lines
+                or not all(g.text.rstrip('.．').isdigit() for g in lines_[0]) or above.amounts and above.code is None
+                or above.role != 'node' or item.role != 'node'):
+            joined.append(item)
+            continue
+        code, below, head = lines_[0][0], lines_[1][0], max(above.lines, key=lambda line: line[0].y0)
+        height, shown = below.y1 - below.y0, normalize(text(head))
+        rise, drop = code.y0 + code.y1 - head[0].y0 - head[0].y1, below.y0 + below.y1 - code.y0 - code.y1
+        if (code.page == head[0].page and rise > 0 and drop > 0 and abs(rise - drop) <= 1.2 * height and rise + drop <= 4 * height
+                and abs(head[0].x0 - below.x0) <= 3 and above.name.endswith(shown) and (above.code is None or above.name != shown)):
+            item.lines, item.name, item.indent = [lines_[0], head, *lines_[1:]], shown + item.name, head[0].x0
+            above.lines, above.name = [line for line in above.lines if line is not head], above.name[:-len(shown)]
+            if not above.lines:
+                joined.pop()
+        joined.append(item)
+    return joined
+
+
+def join_codeless_tails(found: list[Item], priced: set[int]) -> list[Item]:
+    joined: list[Item] = []
+    for item, below_item in zip(found, [*found[1:], None]):
+        above = joined[-1] if joined else None
+        if (above is None or above.code is not None or item.code is not None or id(above) not in priced or id(item) in priced
+                or item.amounts or not above.lines or not item.lines or above.page != item.page or above.level == -1
+                or not runs_on_below(above.name, item.name)):
+            joined.append(item)
+            continue
+        first, last, below = above.lines[0][0], above.lines[-1], item.lines[0][0]
+        height = last[0].y1 - last[0].y0
+        edge = max(g.x1 for other in found if other.lines and abs(other.lines[0][0].x0 - first.x0) <= 2 * height for g in other.glyphs)
+        opens = (below_item is not None and below_item.code is None and id(below_item) in priced and above.name.endswith(('費', '金', '料', '税', '入'))
+                 and max(g.x1 for g in item.lines[-1]) - below.x0 > .6 * (edge - below.x0))
+        if (not opens and max(g.x1 for g in last) >= edge - 1.5 * height and -.5 * height <= below.y0 - last[0].y1 <= .8 * height
+                and -3 <= below.x0 - first.x0 <= 2 * height):
+            above.lines += item.lines
+            above.name += item.name
+            continue
+        joined.append(item)
+    return joined
+
+
+def turns_page(above: Item, tail: Item, beside: list[Item]) -> bool:
+    if (above.role != 'node' or tail.role not in ('node', 'note') or tail.code not in (None, above.code)
+            or not 0 < tail.page - above.page <= 2 or tail.amounts and above.amounts
+            or not -6 <= tail.lines[0][0].x0 - above.lines[0][0].x0 <= 4 * line_height(tail) or not runs_on_below(above.name, tail.name)):
+        return False
+    if LONE_TAIL.fullmatch(tail.name):
+        return wants_tail(above.name, tail.name)
+    edge = max(g.x1 for item in beside for g in item.glyphs)
+    return (above.code is not None and tail.code is None and not tail.amounts and len(tail.name) <= 24
+            and max(g.x1 for g in above.lines[-1]) >= edge - 1.2 * line_height(tail)
+            and wants_tail(above.name, tail.name))
+
+
+def join_page_tails(all_items: list[tuple]) -> None:
+    last: dict[str, tuple[Item, list[Item]]] = {}
+    for _, ordered, found in all_items:
+        for axis in dict.fromkeys(group.axis for group in ordered):
+            on_page = sorted((item for group in ordered if group.axis == axis for item in found[id(group)]
+                              if item.lines and item.lines[0] and item.name not in ('円', '千円')), key=lambda item: item.anchor)
+            if axis in last and on_page and turns_page(last[axis][0], on_page[0], last[axis][1]):
+                above, tail = last[axis][0], on_page.pop(0)
+                above.name += tail.name
+                above.amounts += tail.amounts
+                for key, listed in found.items():
+                    found[key] = [item for item in listed if item is not tail]
+            if on_page:
+                last[axis] = on_page[-1], on_page
+
 
 def heads_list(following, start: float, child: float) -> bool:
     last = True
@@ -753,6 +914,16 @@ def amount_below(item: Item | None, label: list[Glyph], following: tuple | None)
                      and 0 < first.y0 - label[0].y0 <= 2 * (label[0].y1 - label[0].y0)) else []
 
 
+def full_starts(rows: list[tuple[float, float, str]]) -> list[tuple[float, float]]:
+    starts: list[tuple[float, list[tuple[float, str]]]] = []
+    for x0, x1, name in sorted(rows):
+        if not starts or x0 - starts[-1][0] > 1.5:
+            starts.append((x0, []))
+        starts[-1][1].append((x1, name))
+    found = [(x0, max(x1 for x1, _ in names), names) for x0, names in starts]
+    return [(x0, end) for x0, end, names in found if len({name for x1, name in names if end - x1 <= 1.5}) >= 3]
+
+
 def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str, PricedRows]:
     found: dict[str, PricedRows] = defaultdict(PricedRows)
     printed: list[tuple[Group, list[tuple[list[Glyph], list[list[Glyph]], str | None]]]] = []
@@ -768,6 +939,13 @@ def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str
                     rows.append((label, money, _split_code(normalize(text(label)))[0]))
             printed.append((group, rows))
             found[group.axis].end = max([found[group.axis].end, *(max(g.x1 for g in label) for label, money, _ in rows if label and money)])
+    for axis, column in found.items():
+        rows = [(label, money) for group, listed in printed if group.axis == axis for label, money, _ in listed if label and money]
+        amount_ends = Counter(round(money[-1][-1].x1) for _, money in rows)
+        reached = sorted((x1 for x1 in (max(g.x1 for g in label) for label, _ in rows)
+                          if max(amount_ends[round(x1) + near] for near in (-1, 0, 1)) < 3), reverse=True)
+        column.edge = next((x1 for x1, _, other in zip(reached, reached[1:], reached[2:]) if x1 - other <= 1.5), None)
+        column.starts = full_starts([(label[0].x0, max(g.x1 for g in label), normalize(text(label))) for label, _ in rows])
     for group, rows in printed:
         for index, (label, money, code) in enumerate(rows):
             if not label or BRACKETED.fullmatch(normalize(text(label))):
@@ -908,8 +1086,12 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     beside = (lambda line: parting.module.beside(column_amounts, line)) if parting is not None else (lambda line: frozenset())
     result: list[Item] = []
     band_of = lambda g: next(b for b in group.bands if b.x0 <= (g.x0 + g.x1) / 2 <= b.x1 or b is group.bands[-1])
-    def _union_cell(band: Band, y: float) -> tuple[float, float]:
-        rows = sorted({r for b in group.bands if b.x0 <= band.x1 and b.x1 >= band.x0 for r in b.rows})
+    def _same_cell(upper: Glyph, lower: Glyph, money) -> bool:
+        struck = lambda r: not money and any(.12 < (r - g.y0) / max(g.y1 - g.y0, 1) < .88 for g in (upper, lower))
+        return (_union_cell(band_of(upper), (upper.y0 + upper.y1) / 2, struck) == _union_cell(band_of(lower), lower.y0, struck))
+
+    def _union_cell(band: Band, y: float, struck=lambda r: False) -> tuple[float, float]:
+        rows = sorted({r for b in group.bands if b.x0 <= band.x1 and b.x1 >= band.x0 for r in b.rows if not struck(r)})
         above = [r for r in rows if r <= y + .5]
         below = [r for r in rows if r > y + .5]
         return (above[-1] if above else band.body_top,
@@ -1057,6 +1239,11 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             previous.lines.append(label)
             previous.name += label_text
             continue
+        if priced is not None and edge_quirk is None and not beside(label) and priced.runs_over(
+                previous, label, money, code, entries[index + 1:index + 5]):
+            previous.lines.append(label)
+            previous.name += label_text
+            continue
         if ocr:
             from ingestion.generic.scan import total_row
         total_row_here = ocr and total_row(label_text)
@@ -1107,7 +1294,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                         or bracketed
                         or (reaches and not ends_transfer(previous.name) and (abs(label[0].x0 - previous.indent) <= 3
                                          or abs(label[0].x0 - _name_start(previous)) <= 3 + float(settings.get('name_start_slack', 0)))))
-                   and _union_cell(band_of(label[0]), label[0].y0) == _union_cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
+                   and _same_cell(previous.lines[-1][0], label[0], money))
         wrapped = wrapped or (previous is not None and code is None and bool(label) and bool(money) and previous.code is not None
                               and not previous.amounts and label[0].x0 >= previous.lines[0][0].x0 - left_slack
                               and closes_parts(entries, index, previous, remainder))
@@ -1120,7 +1307,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                               and not beside(label)
                               and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
                               and not (headings is not None and headings.module.indented_under(label, previous))
-                              and _union_cell(band_of(label[0]), label[0].y0) == _union_cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
+                              and _same_cell(previous.lines[-1][0], label[0], money))
         wrapped = wrapped or (tails is not None and tails.module.continues(
             previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
         wrapped = wrapped or (priced is not None and edge_quirk is None and not closed and not marked and not beside(label)
@@ -1449,7 +1636,6 @@ def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
         for index, (band, piece) in enumerate(tokens):
             in_column[band].append((cell, index))
     claimed: dict[tuple, tuple[tuple, int]] = {}
-    own_column = document_quirk('names_in_own_column')
     nearest = document_quirk('nearest_subject_code')
     for cell, (tokens, names) in parsed.items():
         for position, piece in enumerate(names):
@@ -1457,8 +1643,10 @@ def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
             span = _cell(group.bands[column], centre(piece))
             found = [(c, i) for c, i in in_column[column]
                      if _cell(group.bands[column], centre(parsed[c][0][i][1])) == span]
-            if len(found) == 1 and (found[0][0] == cell or own_column is not None) \
-                    and not (nearest is not None and nearest.module.owner(tokens, piece, centre) is not None):
+            if (len(found) == 1 and (TOTAL.search(normalize(text(piece))) is None or normalize(text(piece)) == '計' and any(
+                    abs(piece[0].x0 - g.x0) <= 1.5 for g in parsed[found[0][0]][0][found[0][1]][1]))
+                    and (found[0][0] == cell or centre(parsed[found[0][0]][0][found[0][1]][1]) <= centre(piece) + .75 * (piece[0].y1 - piece[0].y0))
+                    and not (nearest is not None and nearest.module.owner(tokens, piece, centre) is not None)):
                 claimed[cell, position] = found[0]
     for (cell, position), owner_token in claimed.items():
         extra[owner_token].append(parsed[cell][1][position])
@@ -2177,6 +2365,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     group_items = between.module.join(group_items)
                 if (centered := quirk((layout or {}).get(group.axis), 'centered_codes')) is not None:
                     group_items = centered.module.regroup(group_items, centered.value)
+                group_items = join_heads_above_codes(group_items)
                 if (digit_set := quirk(document, 'digit_set_codes')) is not None:
                     digit_set.module.measure(group_items, digit_set.value)
             if group.subject and uncounted is not None:
@@ -2255,6 +2444,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     prefixes = note_prefixes(layout.get(note_target.group.axis, {})) if note_target is not None else ()
                     if note_target is not None and normalize(text(note_target.lines[0])).startswith(prefixes):
                         column_amount_items.add(id(note_target))
+        if subject is not None:
+            found[id(subject)] = join_codeless_tails(found[id(subject)], column_amount_items)
         all_items.append((logical, ordered, found))
     subject_pattern = load_pattern("subject", pattern)
     alignment = (subject_pattern.alignment(all_items, codes_right, quirk(document, 'glued_subject_codes'))
@@ -2558,6 +2749,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                         item.fixed_anchor = y
                         item.indent = item.lines[1][0].x0
                         numbered_names.add(id(item))
+    join_page_tails(all_items)
     closing_headings = closing_department_headings([item for entry in all_items for item in page_events(*entry)], layout)
     for logical, ordered, found in all_items:
         events = sorted(((subject_row(item, logical)[0] if group.subject else item.anchor,

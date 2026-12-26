@@ -485,7 +485,117 @@
               }
             }
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p283-hidden-line",
+            "page": 283,
+            "code": null,
+            "observed_name": "国民健康保険事務に従事する職員の給与費および一般事務費等を計1高額療養費上",
+            "corrected_name": "高額療養費",
+            "reason": "物理283頁の説明。紙面に見えない前の頁の説明の行が PDF の文字に残り、名前の前に付く。原画で「1」の番号と名前だけが印字されている。",
+            "corrected_code": "1"
+          },
+          {
+            "id": "p285-hidden-line",
+            "page": 285,
+            "code": null,
+            "observed_name": "国民健康保険事務に従事する職員の給与費および一般事務費等を計上1高額介護合算療養費",
+            "corrected_name": "高額介護合算療養費",
+            "reason": "物理285頁の説明。紙面に見えない前の頁の説明の行が PDF の文字に残り、名前の前に付く。原画で「1」の番号と名前だけが印字されている。",
+            "corrected_code": "1"
+          },
+          {
+            "id": "p287-hidden-line",
+            "page": 287,
+            "code": null,
+            "observed_name": "国民健康保険事務に従事する職員の給与費および一般事務費等を計1移送費上",
+            "corrected_name": "移送費",
+            "reason": "物理287頁の説明。紙面に見えない前の頁の説明の行が PDF の文字に残り、名前の前に付く。原画で「1」の番号と名前だけが印字されている。",
+            "corrected_code": "1"
+          },
+          {
+            "id": "p289-hidden-line",
+            "page": 289,
+            "code": null,
+            "observed_name": "国民健康保険事務に従事する職員の給与費および一般事務費等を計1出産育児一時金上",
+            "corrected_name": "出産育児一時金",
+            "reason": "物理289頁の説明。紙面に見えない前の頁の説明の行が PDF の文字に残り、名前の前に付く。原画で「1」の番号と名前だけが印字されている。",
+            "corrected_code": "1"
+          },
+          {
+            "id": "p291-hidden-line",
+            "page": 291,
+            "code": null,
+            "observed_name": "国民健康保険事務に従事する職員の給与費および一般事務費等を計1葬祭費上",
+            "corrected_name": "葬祭費",
+            "reason": "物理291頁の説明。紙面に見えない前の頁の説明の行が PDF の文字に残り、名前の前に付く。原画で「1」の番号と名前だけが印字されている。",
+            "corrected_code": "1"
+          },
+          {
+            "id": "p293-hidden-line",
+            "page": 293,
+            "code": null,
+            "observed_name": "国民健康保険事務に従事する職員の給与費および一般事務費等を計上1結核・精神医療給付金",
+            "corrected_name": "結核・精神医療給付金",
+            "reason": "物理293頁の説明。紙面に見えない前の頁の説明の行が PDF の文字に残り、名前の前に付く。原画で「1」の番号と名前だけが印字されている。",
+            "corrected_code": "1"
+          },
+          {
+            "id": "p295-hidden-line",
+            "page": 295,
+            "code": null,
+            "observed_name": "国民健康保険事務に従事する職員の給与費および一般事務費等を計1傷病手当金上",
+            "corrected_name": "傷病手当金",
+            "reason": "物理295頁の説明。紙面に見えない前の頁の説明の行が PDF の文字に残り、名前の前に付く。原画で「1」の番号と名前だけが印字されている。",
+            "corrected_code": "1"
+          },
+          {
+            "id": "p299-hidden-line",
+            "page": 299,
+            "code": null,
+            "observed_name": "国民健康保険事務に従事する職員の給与費および一般事務費等を計上1後期高齢者支援金等分",
+            "corrected_name": "後期高齢者支援金等分",
+            "reason": "物理299頁の説明。紙面に見えない前の頁の説明の行が PDF の文字に残り、名前の前に付く。原画で「1」の番号と名前だけが印字されている。",
+            "corrected_code": "1"
+          },
+          {
+            "id": "p301-hidden-line",
+            "page": 301,
+            "code": null,
+            "observed_name": "国民健康保険事務に従事する職員の給与費および一般事務費等を計1介護納付金分上",
+            "corrected_name": "介護納付金分",
+            "reason": "物理301頁の説明。紙面に見えない前の頁の説明の行が PDF の文字に残り、名前の前に付く。原画で「1」の番号と名前だけが印字されている。",
+            "corrected_code": "1"
+          },
+          {
+            "id": "p311-hidden-line",
+            "page": 311,
+            "code": null,
+            "observed_name": "国民健康保険事務に従事する職員の給与費および一般事務費等を計1一時借入金利子",
+            "corrected_name": "一時借入金利子",
+            "reason": "物理311頁の説明。紙面に見えない前の頁の説明の行が PDF の文字に残り、名前の前に付く。原画で「1」の番号と名前だけが印字されている。",
+            "corrected_code": "1"
+          },
+          {
+            "id": "p313-hidden-line",
+            "page": 313,
+            "code": null,
+            "observed_name": "国民健康保険事務に従事する職員の給与費および一般事務費等を計1延滞金",
+            "corrected_name": "延滞金",
+            "reason": "物理313頁の説明。紙面に見えない前の頁の説明の行が PDF の文字に残り、名前の前に付く。原画で「1」の番号と名前だけが印字されている。",
+            "corrected_code": "1"
+          },
+          {
+            "id": "p315-hidden-line",
+            "page": 315,
+            "code": null,
+            "observed_name": "国民健康保険事務に従事する職員の給与費および一般事務費等を計1一般会計繰出金上",
+            "corrected_name": "一般会計繰出金",
+            "reason": "物理315頁の説明。紙面に見えない前の頁の説明の行が PDF の文字に残り、名前の前に付く。原画で「1」の番号と名前だけが印字されている。",
+            "corrected_code": "1"
+          }
+        ]
       },
       "expected_tables": [
         {
@@ -673,7 +783,27 @@
               }
             }
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p345-hidden-line",
+            "page": 345,
+            "code": null,
+            "observed_name": "後期高齢者医療事務に従事する職員の給与費および事務費を計上1収納管理費",
+            "corrected_name": "収納管理費",
+            "reason": "物理345頁の説明。紙面に見えない前の頁の説明の行が PDF の文字に残り、名前の前に付く。原画で「1」の番号と名前だけが印字されている。",
+            "corrected_code": "1"
+          },
+          {
+            "id": "p355-hidden-line",
+            "page": 355,
+            "code": null,
+            "observed_name": "後期高齢者医療事務に従事する職員の給与費および事務費を計上1一般会計繰出金",
+            "corrected_name": "一般会計繰出金",
+            "reason": "物理355頁の説明。紙面に見えない前の頁の説明の行が PDF の文字に残り、名前の前に付く。原画で「1」の番号と名前だけが印字されている。",
+            "corrected_code": "1"
+          }
+        ]
       },
       "expected_tables": [
         {

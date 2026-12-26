@@ -72,6 +72,16 @@
             14,
             116
           ]
+        ],
+        "name_corrections": [
+          {
+            "id": "p94-new-building-fund",
+            "page": 94,
+            "code": "01",
+            "observed_name": "新築建築物再生可能工ネルギー設備設置等推進基金繰入金",
+            "corrected_name": "新築建築物再生可能エネルギー設備設置等推進基金繰入金",
+            "reason": "頁をまたぐ名前の「エ」を OCR が漢字の「工」と読んだ。頁の印字のとおりに直す。"
+          }
         ]
       },
       "ocr_inputs": [

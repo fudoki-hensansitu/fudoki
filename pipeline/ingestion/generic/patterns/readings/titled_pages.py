@@ -11,6 +11,7 @@ from ingestion.fiscal.manifest import sha_file
 from ingestion.generic import observations
 from ingestion.generic.observe import Page, Word, observe
 from ingestion.generic.reading import Reading
+from ingestion.generic.tree import unclosed
 from ingestion.lib.node_tables import AMOUNT_COLUMNS, NODE_COLUMNS, write_coverage_words
 from ingestion.lib.parquet import write_parquet
 
@@ -443,7 +444,7 @@ class Reader(Reading):
                 if parent is None:
                     raise ValueError(f'Page {page.number}: explanation line above every 目 of the page')
                 if parent is not stack_moku:
-                    stack, last_item, stack_moku = [], None, parent
+                    stack, last_item, last_priced, stack_moku = [], None, None, parent
                 found_numbers = numbers(line)
                 tail = None
                 if found_numbers:
@@ -479,9 +480,7 @@ class Reader(Reading):
                     stack.append({'node': item})
                     if tail:
                         self.item_amount(add_amount, item, tail, page.number)
-                        last_item = None
-                    else:
-                        last_item = item
+                    last_item, last_priced = (None, item) if tail else (item, None)
                     if [w for w in name_words if re.search(r'[0-9]', w.text)]:
                         report['digits in item names'] += 1
                     continue
@@ -504,7 +503,13 @@ class Reader(Reading):
                 if tail and tail[2] is not None:
                     raise ValueError(f'Page {page.number}: an amount in 千円 at the right of a line that is no item: '
                                      f'{" ".join(w.text for w in line)}')
-                last_item = None
+                above, last_item = last_priced, None
+                last_priced = None
+                if above is not None and not tail and (unclosed(above['name_text']) or above['name_text'].rstrip('.…').endswith('、')):
+                    above['name_text'] += compact(''.join(w.text for w in line))
+                    last_priced = above
+                    report['wrapped item names'] += 1
+                    continue
                 if any(re.search(r'[0-9]', w.text) for w in line):
                     boxed = any(r.y0 - 12 <= y <= r.y0 + 12 and r.x0 - 2 <= line[0].x0 for r in inner)
                     kind = '数量表' if boxed else '本文'
