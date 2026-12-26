@@ -758,7 +758,7 @@ class PricedRows:
         hanging = 2 * height if LEADING_MARK.match(normalize(text(item.lines[0]))) else height + 3
         first = item.lines[0][0].x0
         each = item.code is None and abs(label[0].x0 - first) <= 3 and self.prices_each_line(first - item.group.x0)
-        if ends_itself(item.name, shown) and self.edge_from(first) < (self.edge or self.end) - height:
+        if ends_above(item.name, shown, self.edge_from(first) < (self.edge or self.end) - height):
             return False
         return (runs_on_below(item.name, shown) and (wants_tail(item.name, shown) and (each or LONE_TAIL.fullmatch(shown) is not None) or max(g.x1 for g in last) - last[0].x0 >= 7.5 * height and self.reaches(last, 1.2, first)) and label[0].page == last[0].page
                 and -.5 * height <= label[0].y0 - last[0].y1 <= 1.1 * height
@@ -784,18 +784,22 @@ class PricedRows:
         return False
 
 
-NAMED_DEPARTMENT = re.compile(r'[(（][^()（）]*(?:部|課|局|室|係)[)）]$')
+NAMED_DEPARTMENT = re.compile(r'[(（](?:[^()（）]*(?:部|課|局|室|係)|翌年度[^()（）]*)[)）]$')
 SAID_OF_NAME = re.compile(r'^(?:参照|給付件数|件数|完了予定|所在地)|対象.*[0-9]|[0-9]回|、.*、|を計上$|[0-9](?:地区|校|か所|箇所|所|件|種目|日|商店会|㎡|m2)$')
-ENDS_PAID = re.compile(r'(?:費|料|(?<![基資])金|税|助成|報酬|謝礼)(?:[(（][^()（）]*[)）])?$')
-ENDS_ITSELF = re.compile(r'(?:費|料|(?<![基資])金|税|事業|業務|工事|助成|報酬|謝礼|補助|改修)(?:[(（][^()（）]*[)）])?$')
+ENDS_PAID = re.compile(r'(?:費|料|(?<![基資])金|税|報酬|謝礼)(?:[(（][^()（）]*[)）])?$')
+ENDS_WORK = re.compile(r'(?:事業|業務|工事|助成|補助)(?:[(（][^()（）]*[)）])?$')
+PAID_TAIL = re.compile(r'(?:料|金|費|酬)$')
 
 
-def ends_itself(name: str, shown: str) -> bool:
-    return len(shown) > 3 and ENDS_ITSELF.search(name) is not None
+def ends_above(name: str, shown: str, narrow: bool) -> bool:
+    if len(shown) <= 3:
+        return False
+    return (ENDS_PAID.search(name) is not None and (narrow or PAID_TAIL.search(shown) is None)
+            or ENDS_WORK.search(name) is not None and PAID_TAIL.search(shown) is None)
 
 
 def wants_tail(name: str, shown: str) -> bool:
-    return len(name) >= 5 and ENDS_PAID.search(name) is None and re.search(r'(?:料|金|費|事業|酬)$', shown) is not None
+    return len(name) >= 5 and ENDS_PAID.search(name) is None and (PAID_TAIL.search(shown) is not None or shown.endswith('事業'))
 
 
 def runs_on_below(name: str, shown: str) -> bool:

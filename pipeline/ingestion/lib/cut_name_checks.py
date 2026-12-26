@@ -5,9 +5,9 @@ from collections import defaultdict
 from statistics import median
 
 from ingestion.generic.layout import SUBJECT_LEVELS, normalize
-from ingestion.generic.tree import SETSU_NAME, ends_itself, full_starts, runs_on_below, wants_tail
+from ingestion.generic.tree import ENDS_PAID, SETSU_NAME, ends_above, full_starts, runs_on_below, wants_tail
 
-NOT_A_TAIL = re.compile(r'(?:課|室|館|局|センター)$|[0-9,]+(?:人|名|所|戸|件|台)$|^(?:旅費|需用費|役務費|報償費|給料|報酬|繰越明許費|運搬費|熱水|委託|[ァ-ヶー]{1,2})$|^(?:特定財源|本年度|前年度|継続$|予備$|新規$|拡充$|参照)')
+NOT_A_TAIL = re.compile(r'(?:課|室|館|局|センター)$|[0-9,]+(?:人|名|所|戸|件|台)$|^(?:旅費|需用費|役務費|報償費|給料|報酬|繰越明許費|運搬費|[ァ-ヶー]{1,2})$|^(?:特定財源|本年度|前年度|継続$|予備$|新規$|拡充$|参照)')
 LONE_TAIL = re.compile(r'(?:料|金|費|工事|事業)$')
 
 
@@ -65,6 +65,8 @@ def cut_names(nodes: list[dict], amounts: list[dict]) -> list[dict]:
 def _continues(name: str, shown: str) -> bool:
     if len(shown) == 1 and not name.endswith(shown):
         return LONE_TAIL.search(name + shown) is not None
+    if len(shown) <= 3 and ENDS_PAID.search(name) and LONE_TAIL.search(shown) is None:
+        return False
     return (runs_on_below(name, shown) and NOT_A_TAIL.search(shown) is None
             and shown not in name)
 
@@ -105,9 +107,9 @@ def overrun_names(nodes: list[dict], amounts: list[dict], dropped: list[dict]) -
             continue
         reaches = not tall and node['x1'] >= end_of(node) - 1.2 * height
         for line, shown in lines[node['physical_page']]:
-            if (-.3 * height <= line['y0'] - node['y1'] <= (1.1 if len(shown) <= 5 and LONE_TAIL.search(shown) else .8) * height and node['x0'] - 3 <= line['x0'] <= node['x0'] + 4 * height
+            if (-.3 * height <= line['y0'] - node['y1'] <= (1.1 if len(shown) <= 5 and LONE_TAIL.search(shown) else .8) * height and node['x0'] - 3 <= line['x0'] <= node['x0'] + (2.9 if normalize(node.get('code_text') or '') else 2) * height
                     and line['x1'] <= node['x1'] + height and _continues(name, shown)
-                    and (reaches and not (narrow(node) and ends_itself(name, shown)) or wants_tail(name, shown) and every(node, line))):
+                    and (reaches and not ends_above(name, shown, narrow(node)) or wants_tail(name, shown) and every(node, line))):
                 found.append({'page': node['physical_page'], 'name': normalize(node.get('code_text') or '') + name, 'next': shown})
                 break
     return found
