@@ -13,7 +13,7 @@ from ingestion.generic.notes import annotation_keyword, kind_of, reads_as_note
 from ingestion.lib.node_tables import amount_phase, phase_dictionary
 from shared.amount import number
 from ingestion.generic.layout import (SIGNS, SUBJECT_LEVELS, UNIT_CELL, Band, Glyph, Logical, is_amount, kind_heading, lines,
-                                      HEAD_COUNT_END, normalize, runs, text)
+                                      HEAD_COUNT_END, normalize, runs, text, unparen)
 
 OPENS_ITEM = re.compile(r'(?![0-9,]+人$|[0-9]+号線)[0-9]|[〇○●◎□■◇◆]')
 BRACKETED = re.compile(r'[(（][^()（）]*[)）]')
@@ -481,6 +481,11 @@ def is_amount_kind(label: str) -> bool:
     return label in known or re.fullmatch(r'(翌年度)?(繰越明許費?|事故繰越し?|継続費逓次繰越|不用額|本年度支出額|支出済額)', label) is not None
 
 
+def amount_kind_label(label: str) -> str:
+    bare = unparen(label)
+    return label if is_amount_kind(label) else bare if bare is not None else label
+
+
 def code_margins(logicals: list[Logical]) -> dict[str, set[int]]:
     votes: dict[tuple[str, int], list[int]] = defaultdict(lambda: [0, 0])
     for logical in logicals:
@@ -675,7 +680,9 @@ def stacked_heading(line: list[Glyph]) -> list[Glyph]:
 
 def amount_kind_heading(line: list[Glyph]) -> list[Glyph]:
     for end in range(len(line), 0, -1):
-        if is_amount_kind(normalize(text(line[:end]))) and any(
+        label = normalize(text(line[:end]))
+        bare = unparen(label)
+        if (is_amount_kind(label) or (bare is not None and is_amount_kind(bare))) and any(
                 is_amount(g.text) for g in line[end:]):
             return line[:end]
     return []
@@ -2930,7 +2937,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                         if unpaid and SUPPLEMENT_ROUND.fullmatch(stacked[0]):
                             unpaid_rounds.extend(stacked_label)
                         cell = _cell(band, sum((g.y0 + g.y1) / 2 for g in heading) / len(heading))
-                        stacked = (normalize(text(heading)), cell)
+                        stacked = (amount_kind_label(normalize(text(heading))), cell)
                         stacked_label = heading
                         stacked_owner = None
                         unpaid = True
@@ -3003,6 +3010,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                         notes.append({'kind': 'total amount', 'page': money[0].page, 'text': candidate,
                                       'header': '／'.join(band.header), 'unit': logical.unit_of('／'.join(band.header)), 'label': target.name,
                                       'box': _bbox([printed.get(id(g), g) for g in money])})
+                        previous = (target, _cell(band, sum((g.y0 + g.y1) / 2 for g in money) / len(money)))
                         continue
                     if target is None or target.key is None:
                         record = {'kind': 'amount without row', 'page': money[0].page, 'text': candidate,
