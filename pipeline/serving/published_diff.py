@@ -141,14 +141,10 @@ def _dicts(cursor) -> list[dict]:
     return [dict(zip(names, item)) for item in cursor.fetchall()]
 
 
-def dropped_chars(jurisdictions: Sequence[str]) -> list[dict]:
-    """`.text-conservation.json` の sidecar から、印字から落ちた文字の一覧を読む。
-
-    sidecar は変換のときに表の組へ入るので、変換し直した表にだけある。
-    頁と落ちた文字を付け、行は落ちた文字そのもので示す（頁の中で探せる）。
-    """
+def dropped_chars(jurisdictions: Sequence[str]) -> tuple[list[dict], int]:
     codes = list(jurisdictions) or [path.name for path in TABLES_DIR.iterdir() if path.is_dir()] if TABLES_DIR.is_dir() else []
     found = []
+    total = 0
     for code in codes:
         for path in sorted(TABLES_DIR.glob(f'{code}/*/*/*/*.text-conservation.json')):
             try:
@@ -157,6 +153,7 @@ def dropped_chars(jurisdictions: Sequence[str]) -> list[dict]:
                 continue
             if 'error' in result or not result.get('dropped_examples'):
                 continue
+            total += result.get('totals', {}).get('dropped', 0)
             parts = path.relative_to(TABLES_DIR).parts
             raw_direction = parts[3].rsplit('-', 1)[0]
             direction = DIRECTION_LABELS.get(raw_direction, raw_direction)
@@ -169,7 +166,7 @@ def dropped_chars(jurisdictions: Sequence[str]) -> list[dict]:
     return sorted(found, key=lambda item: (item['jurisdiction_code'], item['fiscal_year'],
                                            item['document_kind'] or '', item['direction'],
                                            item['account_name'] or '', item['table_id'],
-                                           item['page'] or 0, item['text']))
+                                           item['page'] or 0, item['text'])), total
 
 
 def _dropped_document(code: str, year: str, slot: str, direction: str, table_id: str,
@@ -190,8 +187,7 @@ def _dropped_document(code: str, year: str, slot: str, direction: str, table_id:
     return kind, account
 
 
-def name_warnings(con: duckdb.DuckDBPyConnection, jurisdictions: Sequence[str]) -> dict[str, list[dict]]:
-    """怪しい行の 3 つの一覧を集める。止めずに PR のコメントに出す。"""
+def name_warnings(con: duckdb.DuckDBPyConnection, jurisdictions: Sequence[str]) -> dict[str, list[dict] | int]:
     subject = _dicts(con.execute(
         'select a.jurisdiction_code, a.fiscal_year, a.document_kind, a.direction, a.account_name, a.line, '
         's.level, a.name, a.source_page, a.source_line from after_lines a '
@@ -203,14 +199,16 @@ def name_warnings(con: duckdb.DuckDBPyConnection, jurisdictions: Sequence[str]) 
         "source_page, source_line from after_lines where line in ('科目', '内訳')"))
     before = {item[0] for item in con.execute('select name from before_names').fetchall()}
     unseen = unseen_names(after, before)
-    return {'suffix': suffix, 'unseen': unseen, 'dropped': dropped_chars(jurisdictions)}
+    dropped, dropped_total = dropped_chars(jurisdictions)
+    return {'suffix': suffix, 'unseen': unseen, 'dropped': dropped, 'dropped_total': dropped_total}
 
 
-def warnings_section(warnings: dict[str, list[dict]], names: dict[str, str]) -> list[str]:
+def warnings_section(warnings: dict[str, list[dict] | int], names: dict[str, str]) -> list[str]:
+    dropped_total = warnings.get('dropped_total', len(warnings['dropped']))
     out = ['### 怪しい行（名前の警告）', '',
            '・'.join([f'末尾の警告 **{len(warnings["suffix"]):,}** 行',
                        f'ほかで見ない名前 **{len(warnings["unseen"]):,}** 行',
-                       f'印字から落ちた文字 **{len(warnings["dropped"]):,}** 件']),
+                       f'印字から落ちた文字 **{dropped_total:,}** 文字']),
            'LLM はこの行の印字だけを見ればよい。', '']
     for key, title, unit, columns, to_row in (
             ('suffix', '末尾の警告', '行', ('自治体', '資料', '頁', '行', '名前'), lambda item: (
@@ -225,7 +223,7 @@ def warnings_section(warnings: dict[str, list[dict]], names: dict[str, str]) -> 
                 f"{item['source_page']}頁" if item.get('source_page') is not None else '—',
                 item['line'] + (f" {item['source_line']}行目" if item.get('source_line') is not None else ''),
                 cell(item['name']))),
-            ('dropped', '印字から落ちた文字', '件', ('自治体', '資料', '表', '頁', '落ちた文字'), lambda item: (
+            ('dropped', '印字から落ちた文字', '文字', ('自治体', '資料', '表', '頁', '落ちた文字'), lambda item: (
                 cell(names.get(item['jurisdiction_code'], item['jurisdiction_code'])),
                 document(item['fiscal_year'], item['document_kind'], item['direction'], item['account_name']),
                 cell(item['table_id']),
@@ -235,7 +233,11 @@ def warnings_section(warnings: dict[str, list[dict]], names: dict[str, str]) -> 
         if not items:
             continue
         shown = items[:EXAMPLES]
-        label = f'{title}（{len(items):,} {unit}' + (f'のうち {EXAMPLES} {unit}' if len(items) > EXAMPLES else '') + '）'
+        if key == 'dropped':
+            note = f'、例 {EXAMPLES} 件' if len(items) > EXAMPLES else ''
+            label = f'{title}（{dropped_total:,} {unit}{note}）'
+        else:
+            label = f'{title}（{len(items):,} {unit}' + (f'のうち {EXAMPLES} {unit}' if len(items) > EXAMPLES else '') + '）'
         out += ['<details><summary>' + label + '</summary>', '']
         out += table(columns, [to_row(item) for item in shown])
         out += ['', '</details>', '']

@@ -151,9 +151,26 @@ class PublishedDiffTest(unittest.TestCase):
         with mock.patch.object(published_diff, 'TABLES_DIR', tables):
             report = self.report('132195')
         self.assertIn('差は無い', report)
-        self.assertIn('印字から落ちた文字 **1** 件', report)
+        self.assertIn('印字から落ちた文字 **3** 文字', report)
         self.assertIn('○○事業費', report)
         self.assertIn('5頁', report)
+
+    def test_dropped_total_counts_characters_beyond_the_example_limit(self):
+        import json
+        from unittest import mock
+        tables = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__('shutil').rmtree(tables, ignore_errors=True))
+        set_dir = tables / '132195' / '2024' / 'settlement' / 'expenditure-0123456789abcdef0123456789abcdef'
+        set_dir.mkdir(parents=True)
+        (set_dir / 't1.text-conservation.json').write_text(json.dumps(
+            {'totals': {'dropped': 100, 'invented': 0},
+             'dropped_examples': [{'page': 5, 'y': 100.5, 'text': '○○事業費', 'kinds': []}]}), encoding='utf-8')
+        (set_dir / 'tables.json').write_text(json.dumps(
+            [{'table_id': 't1', 'account': '一般会計'}]), encoding='utf-8')
+        with mock.patch.object(published_diff, 'TABLES_DIR', tables):
+            report = self.report('132195')
+        self.assertIn('印字から落ちた文字 **100** 文字', report)
+        self.assertIn('○○事業費', report)
 
     def test_no_warnings_says_so(self):
         self.change("update expenditure_subject set amount_yen = 250 where subject_id = 's1-132195'",

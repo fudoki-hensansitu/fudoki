@@ -21,17 +21,14 @@ class SuffixWarningsTest(unittest.TestCase):
         self.assertEqual(suffix_warnings(rows), [])
 
     def test_cut_name_is_flagged(self):
-        # #1431 の 129 頁の項「特別支援学校費」が「特別支援学」になる誤り。
         rows = [row(name='特別支援学', source_page=129)]
         self.assertEqual([item['name'] for item in suffix_warnings(rows)], ['特別支援学'])
 
     def test_heading_read_as_a_subject_is_flagged(self):
-        # #1377 の見出し「②復興関連予算の内訳」が款として入る誤り。
         rows = [row(name='②復興関連予算の内訳', level='kan')]
         self.assertEqual([item['name'] for item in suffix_warnings(rows)], ['②復興関連予算の内訳'])
 
     def test_unit_in_a_subject_name_is_flagged(self):
-        # #1432 の項の名前に「(単位千円)」が付く誤り。
         rows = [row(name='事務費(単位千円)')]
         self.assertEqual([item['name'] for item in suffix_warnings(rows)], ['事務費(単位千円)'])
 
@@ -55,7 +52,6 @@ class UnseenNamesTest(unittest.TestCase):
         self.assertEqual([item['name'] for item in found], ['七ンター運営費'])
 
     def test_misread_and_prefixed_names_are_flagged(self):
-        # #1363 の「.参議院議員通常選挙費」、#1456 の「O元金」は、ほかで見ない名前。
         after = [row(name='.参議院議員通常選挙費', level='moku'),
                  row(name='O元金', level='moku'),
                  row(name='事務費(単位:千円)', line='内訳', level=None)]
@@ -65,7 +61,6 @@ class UnseenNamesTest(unittest.TestCase):
                          ['.参議院議員通常選挙費', 'O元金', '事務費(単位:千円)'])
 
     def test_reconversion_of_the_same_document_is_not_flagged(self):
-        # 公開中の同じ資料に同じ名前があれば、取り込み直しでは拾わない。
         after = [row(name='ふるさと納税推進事業', line='内訳', level=None)]
         self.assertEqual(unseen_names(after, {'ふるさと納税推進事業'}), [])
 
