@@ -383,6 +383,9 @@
                     "1": 1,
                     "(1)": 2
                   }
+                },
+                "quirks": {
+                  "trailing_head_counts": true
                 }
               }
             }
