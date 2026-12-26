@@ -1,6 +1,7 @@
 import unittest
 
 from ingestion.lib.cut_name_checks import check_names, cut_names
+from ingestion.lib.node_tables import NodeTables
 
 
 def node(key: str, name: str, y0: float, code: str = '', x0: float = 60.0, x1: float = 160.0) -> dict:
@@ -45,21 +46,25 @@ class CheckNamesTest(unittest.TestCase):
     ROWS = [node('a', '高齢者活用支援事', 100, '4'), node('b', '業費', 112, x0=68)]
     WHOLE = [{'page': 1, 'name': '4高齢者活用支援事', 'reason': '見出し'}]
 
-    def check(self, priced: set[str], declared: list[dict], own: list[dict]) -> None:
-        check_names(self.ROWS, [{'node_key': key} for key in priced], declared, own)
+    def check(self, priced: set[str], own: list[dict], sibling: list[dict], origin: str = 'a') -> None:
+        conversion = {'inputs': [{'sha256': 'a'}], 'whole_names': own}
+        document = {'conversions': [conversion, {'inputs': [{'sha256': origin}], 'whole_names': sibling}]}
+        check_names(document, conversion, NodeTables(self.ROWS, [{'node_key': key} for key in priced]))
 
     def test_a_cut_name_stops_the_table(self):
         with self.assertRaisesRegex(ValueError, '1頁 「4高齢者活用支援事」と「業費」'):
             self.check({'b'}, [], [])
 
-    def test_a_name_declared_whole_passes_in_every_table_of_the_document(self):
-        self.check({'b'}, self.WHOLE, self.WHOLE)
+    def test_a_name_declared_whole_passes_in_every_conversion_of_the_same_original(self):
         self.check({'b'}, self.WHOLE, [])
+        self.check({'b'}, [], self.WHOLE)
+        with self.assertRaisesRegex(ValueError, '1頁'):
+            self.check({'b'}, [], self.WHOLE, origin='b')
 
     def test_a_declaration_that_matches_no_name_stops_its_conversion(self):
         with self.assertRaisesRegex(ValueError, 'whole_names match no name'):
-            self.check({'a', 'b'}, self.WHOLE, self.WHOLE)
-        self.check({'a', 'b'}, self.WHOLE, [])
+            self.check({'a', 'b'}, self.WHOLE, [])
+        self.check({'a', 'b'}, [], self.WHOLE)
 
 
 if __name__ == '__main__':

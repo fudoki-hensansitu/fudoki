@@ -6,8 +6,7 @@ import sys
 import time
 from pathlib import Path
 
-from ingestion.fiscal import manifest
-from ingestion.lib import cut_name_checks, node_tables, ocr_lookalikes, text_checks
+from ingestion.lib import node_tables, ocr_lookalikes, text_checks
 
 OCR_READING_CONVERTERS = frozenset({'fiscal/layouts/generic_scan/convert.py'})
 STATEMENT_READING_CONVERTERS = frozenset({'fiscal/layouts/settlement_statement/convert.py'})
@@ -28,10 +27,6 @@ def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, ta
     target = node_tables.coverage_sidecar(file).with_name(Path(file).stem + TEXT_CONSERVATION_SUFFIX)
     if len(inputs) != 1:
         return
-    document = json.loads(manifest.manifest_path(inputs[0]['target'], inputs[0]['direction']).read_text())
-    cut_name_checks.check_names(
-        tables.nodes, tables.amounts, own=conversion.get('whole_names', ()),
-        declared=[entry for item in document['conversions'] for entry in item.get('whole_names', ())])
     started = time.perf_counter()
     try:
         sidecar = node_tables.coverage_sidecar(file)
