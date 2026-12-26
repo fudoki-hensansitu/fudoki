@@ -1,6 +1,6 @@
 import unittest
 
-from ingestion.lib.cut_name_checks import check_names, cut_names, overrun_names
+from ingestion.lib.cut_name_checks import check_names, cut_names, overrun_names, turned_names
 from ingestion.lib.node_tables import NodeTables
 
 
@@ -67,6 +67,21 @@ class OverrunNamesTest(unittest.TestCase):
 
     def test_a_department_a_heading_and_a_misread_mark_are_not(self):
         self.assertEqual([self.found(text) for text in ('保険年金課', '特定財源の説明', '工', '・機器の点検')], [[]] * 4)
+
+
+class TurnedNamesTest(unittest.TestCase):
+    def found(self, name: str, text: str, above: list[dict] = ()) -> list[tuple[int, str, str]]:
+        rows = [node('a', name, 700, '1'), *above, {**node('b', '寄附金', 124, '2'), 'physical_page': 2}]
+        dropped = [{'page': 2, 'text': text, 'x0': 68.0, 'y0': 100, 'x1': 76.0, 'y1': 108}]
+        return [(item['page'], item['name'], item['next']) for item in turned_names(rows, dropped)]
+
+    def test_the_last_letter_at_the_top_of_the_next_page_is_the_rest_of_the_name(self):
+        self.assertEqual(self.found('社会福祉基金繰入', '金'), [(1, '1社会福祉基金繰入', '金')])
+
+    def test_a_finished_name_a_word_and_a_letter_under_another_name_are_not(self):
+        self.assertEqual(self.found('社会福祉基金繰入金', '金'), [])
+        self.assertEqual(self.found('社会福祉基金繰入', '総務課'), [])
+        self.assertEqual(self.found('社会福祉基金繰入', '金', [{**node('c', '減債基金繰入', 88, '3'), 'physical_page': 2}]), [])
 
 
 class CheckNamesTest(unittest.TestCase):
