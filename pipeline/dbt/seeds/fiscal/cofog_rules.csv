@@ -614,3 +614,4 @@ priority,rule_id,applies_to,match_fund,match_account_kind,match_kan,match_kou,ma
 1769,sukagawa-2026-02,072079,,財産区,財産費,財産管理費,,財産管理費,eq,,assigned,01.3.3,retained,目,,須賀川市 長沼財産区の財産の一般管理をその他一般サービスに分類する。財産費の項に属する目を 01.3.3 に置く規則（fallback-kou-property）と同じ扱い。名称からの判断。,true
 1770,iwaki-2026-08,072044,,財産区,財産費,財産管理費,,公有林整備費,eq,,assigned,04.2,retained,目,,いわき市 財産区の公有林の整備を林業として農林水産業に分類する。名称からの判断。財産の管理（01.3.3）との境界のため暫定とする。,true
 1771,iwaki-2026-09,072044,,財産区,財産費,財産管理費,,(繰出金),eq,,unclassifiable,,retained,目,,いわき市 財産区の廃止の繰出金は受け手の印字がなく機能を特定できない（vocab-transfer-recipient-unknown と同じ扱い）。本年度 0。,false
+1772,iwaki-2026-10,072044,,財産区,財産費,受託事業費,,森林研究・整備機構受託事業費,eq,,assigned,04.2,retained,目,,いわき市 川前財産区の森林研究・整備機構からの受託事業を林業として農林水産業に分類する。名称からの判断。財産の管理（01.3.3）との境界のため暫定とする。,true
