@@ -520,7 +520,8 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
             if kept:
                 counts['dropped'] += len(kept)
                 if not any(kind for _, kind in kept):
-                    dropped_lines += [_printed_run(run) for run in _cells([char for char, _ in kept], FUNDING_GAP)]
+                    letters = {char for char, _ in kept}
+                    dropped_lines += [_printed_run(run) for run in _cells(line, FUNDING_GAP) if letters.intersection(run)]
                 if len(dropped_examples) < limit:
                     dropped_examples.append({'page': page, 'y': round(y, 1), 'text': ''.join(c.char for c, _ in kept),
                                              'kinds': sorted({k for _, k in kept if k})})

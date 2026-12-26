@@ -744,7 +744,7 @@ class PricedRows:
         shown, last = normalize(text(label)), item.lines[-1]
         height = last[0].y1 - last[0].y0
         hanging = 2 * height if BULLET.match(normalize(text(item.lines[0]))) else height + 3
-        return (runs_on_below(item.name, shown) and max(g.x1 for g in last) - last[0].x0 >= 8 * height and self.reaches(last, 1.2) and label[0].page == last[0].page
+        return (runs_on_below(item.name, shown) and max(g.x1 for g in last) - last[0].x0 >= 7.5 * height and self.reaches(last, 1.2) and label[0].page == last[0].page
                 and -.5 * height <= label[0].y0 - last[0].y1 <= .8 * height
                 and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + hanging)
 
@@ -811,7 +811,7 @@ def join_codeless_tails(found: list[Item], priced: set[int]) -> list[Item]:
         first, last, below = above.lines[0][0], above.lines[-1], item.lines[0][0]
         height = last[0].y1 - last[0].y0
         edge = max(g.x1 for other in found if other.lines and abs(other.lines[0][0].x0 - first.x0) <= 2 * height for g in other.glyphs)
-        opens = (below_item is not None and below_item.code is None and id(below_item) in priced
+        opens = (below_item is not None and below_item.code is None and id(below_item) in priced and above.name.endswith(('費', '金', '料', '税', '入'))
                  and max(g.x1 for g in item.lines[-1]) - below.x0 > .6 * (edge - below.x0))
         if (not opens and max(g.x1 for g in last) >= edge - 1.5 * height and -.5 * height <= below.y0 - last[0].y1 <= .8 * height
                 and -3 <= below.x0 - first.x0 <= 2 * height):
