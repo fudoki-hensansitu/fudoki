@@ -538,13 +538,6 @@
         {
           "table_id": "kaigo-revenue-detail"
         }
-      ],
-      "whole_names": [
-        {
-          "page": 76,
-          "name": "2基金繰入金",
-          "reason": "名前はここで終わる。次の行は、番号が2行目に付く次の項目の名前の1行目。"
-        }
       ]
     },
     {
