@@ -469,6 +469,7 @@
         {
           "download_url": "https://www.city.toshima.lg.jp/documents/12068/r5_toshimaku_yosannsho.pdf",
           "sha256": "39fd08136c6401a2d2a67bae70b9accf60661978061de9e1775aa04bfc17c7e6",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [
@@ -1554,6 +1555,7 @@
         {
           "download_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei1.pdf",
           "sha256": "b976710115a5b2f99c0832aa8d606bc37f0c7735b7fbb3a6d1c47daf721abe26",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "scan",
           "scope": [
@@ -1586,6 +1588,7 @@
         {
           "download_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei2.pdf",
           "sha256": "4de469168c440d450abf3f7e4763da4782be2404554e6c48d1fbfb9d39dbba32",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "scan",
           "scope": [
@@ -1618,6 +1621,7 @@
         {
           "download_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei3.pdf",
           "sha256": "ef2d32b217fdfedf49147918a0dbc799cd249f680dbf1fc08af8492eb6a31fca",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "scan",
           "scope": [
@@ -1650,6 +1654,7 @@
         {
           "download_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei4.pdf",
           "sha256": "6989c9d7bfb1966854b08930c2cdc2fb947a8d899b00ee533627e5d06ccca106",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "scan",
           "scope": [
@@ -1682,6 +1687,7 @@
         {
           "download_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei5.pdf",
           "sha256": "55f83fbd2d8f6c9f603e6ea818d828ad30653f5724a7c9564f541c7f3f6bd968",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "scan",
           "scope": [
@@ -1744,6 +1750,7 @@
         {
           "download_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei_yosan_6th.pdf",
           "sha256": "c555affcfc21a29610b53f3e64c5c7b4d649b0ca48f69aff168c4fe8af74d710",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "scan",
           "scope": [
@@ -1796,6 +1803,7 @@
         {
           "download_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei_yosan_7th.pdf",
           "sha256": "35e9ffa8d712b49c5d0c9c7c731fa8fd3960252255495614b71bc61a92c7316d",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "scan",
           "scope": [
@@ -1838,6 +1846,7 @@
         {
           "download_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei8_1.pdf",
           "sha256": "ebb9b6d05b86eff10b84ee1f703a2493062e1dc1512b62d78f331124b94c1cf8",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "scan",
           "scope": [
@@ -1870,6 +1879,7 @@
         {
           "download_url": "https://www.city.toshima.lg.jp/documents/12068/r5hosei9.pdf",
           "sha256": "cde8aaea85506c4cef41ed0a099a5c2a8b6942916b1dba4a4e6fdc59a0c5bbe1",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "scan",
           "scope": [

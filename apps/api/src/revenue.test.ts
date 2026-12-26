@@ -95,7 +95,7 @@ function root(label: string, year: number, kind: string, account: string, total:
   return id
 }
 
-const O_INITIAL = { origin_id: 'o-initial', title: '予算書', url: 'https://example.test/initial.pdf', format: 'pdf' as const, sha256: 'a'.repeat(64) }
+const O_INITIAL = { origin_id: 'o-initial', title: '予算書', url: 'https://example.test/initial.pdf', url_unavailable_since: null, format: 'pdf' as const, sha256: 'a'.repeat(64) }
 
 beforeEach(() => {
   ;({ db, sqlite } = testDb())

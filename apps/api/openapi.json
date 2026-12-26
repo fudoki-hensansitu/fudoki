@@ -569,6 +569,14 @@
             "format": "uri",
             "description": "公式サイトの公開 URL（ファイルそのもの）"
           },
+          "url_unavailable_since": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "自治体が url の公開をやめたのを風土記が確かめた日。null は出典を選んだ時点で開けたもの。開けなくなっても url と sha256 は変わらない"
+          },
           "format": {
             "$ref": "#/components/schemas/OriginFormat"
           },
@@ -582,6 +590,7 @@
           "origin_id",
           "title",
           "url",
+          "url_unavailable_since",
           "format",
           "sha256"
         ],

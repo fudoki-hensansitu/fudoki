@@ -101,7 +101,7 @@ const toLocated = (t: FiscalTable, raw: Record<string, unknown>): LocatedRow => 
   location: toLocation(Object.fromEntries(LOCATION_COLUMNS.map((c) => [c, raw[`loc_${c}`] ?? null])) as LocationRow),
 })
 
-const ORIGIN_COLUMNS = ['origin_id', 'title', 'url', 'format', 'sha256'] as const
+const ORIGIN_COLUMNS = ['origin_id', 'title', 'url', 'url_unavailable_since', 'format', 'sha256'] as const
 const originColumns = (alias: string) => ORIGIN_COLUMNS.map((c) => `${alias}."${c}"`).join(', ')
 
 const rootName = (table: string, jurisdiction: string, id: string) => `jurisdictions/${jurisdiction}/${table}s/${id}`

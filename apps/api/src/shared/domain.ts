@@ -139,6 +139,7 @@ export const FiscalOrigin = z
     origin_id: z.string(),
     title: z.string().describe('資料名'),
     url: z.url().describe('公式サイトの公開 URL（ファイルそのもの）'),
+    url_unavailable_since: z.iso.date().nullable().describe('自治体が url の公開をやめたのを風土記が確かめた日。null は出典を選んだ時点で開けたもの。開けなくなっても url と sha256 は変わらない'),
     format: OriginFormat,
     sha256: Sha256.describe('風土記が保存したファイルの SHA-256'),
   })

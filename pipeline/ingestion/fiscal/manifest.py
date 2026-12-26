@@ -394,7 +394,8 @@ def resolved_inputs(document: dict, conversion: dict, selection: dict | None = N
                 scope['pages'] = ranges
         result.append({'sha256': requested['sha256'], 'format': file['format'], 'scope': scopes,
                        'bucket': BUCKET, 'key': origin_key(requested['sha256'], file['format']),
-                       'download_url': file['download_url'], 'pdf_type': file.get('pdf_type')})
+                       'download_url': file['download_url'], 'unavailable_since': file.get('unavailable_since'),
+                       'pdf_type': file.get('pdf_type')})
     return result
 
 
