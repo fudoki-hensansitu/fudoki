@@ -41,6 +41,14 @@ class JoinLastLinesTest(unittest.TestCase):
         self.assertEqual(bare.name, '街路事業費街路事業費')
         self.assertEqual([text for _, runs in bare.amounts for text in [runs[0].text]], ['375,077,292'])
 
+    def test_a_name_cut_mid_word_still_joins_the_next_line(self):
+        bare = item('重度障がい児(者)医', 774.0)
+        first = item('療対策費', 784.3, '1,000')
+        second = item('ひとり親家庭等医療対策費', 784.3, '2,000')
+        kept = join_last_lines([bare, first, second], depth_of, amount_depth)
+        self.assertEqual(kept, [bare, second])
+        self.assertEqual(bare.name, '重度障がい児(者)医療対策費')
+
 
 if __name__ == '__main__':
     unittest.main()
