@@ -4,7 +4,6 @@
   "type": "module",
   "exports": {
     "./codes": "./codes.ts",
-    "./cofog-master": "./cofog-master.ts",
     "./names": "./names.ts",
     "./setsu-master": "./setsu-master.ts"
   }
