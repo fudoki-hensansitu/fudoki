@@ -149,9 +149,9 @@ def debug(path, pattern):
         for _, ordered, found in all_items:
             for axis in dict.fromkeys(g.axis for g in ordered):
                 on = sorted((i for g in ordered if g.axis == axis for i in found[id(g)] if i.lines and i.lines[0]), key=lambda i: i.anchor)
-                if on and (tree.LONE_TAIL.fullmatch(on[0].name) or tree.LONE_TAIL.fullmatch(on[-1].name)):
+                if on and re.fullmatch('J[0-9]+', pattern) and on[0].page == int(pattern[1:]):
                     a = last.get(axis)
-                    refs.append(f'  J {axis} p{on[0].page} {[(i.name, i.role, i.code, len(i.amounts), round(i.anchor)) for i in on[:2]]} 前 {a and (a.name, a.role, a.page, a.lines[0][0].x0)} x{on[0].lines[0][0].x0:.1f}')
+                    refs.append(f'  J {axis} p{on[0].page} {[(i.name, i.role, i.code, len(i.amounts), round(i.anchor), i.level) for i in on[:4]]} 前 {a and (a.name, a.role, a.page, a.lines[0][0].x0)} 注{[normalize(tree.text(w)) for w in tree.lines([w for g in ordered if g.axis == axis for b in g.bands for w in b.words])][:3]} x{on[0].lines[0][0].x0:.1f}')
                 if on:
                     last[axis] = on[-1]
         return plain_tails(all_items)
