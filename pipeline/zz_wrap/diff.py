@@ -146,7 +146,7 @@ def show_page(path, page, pattern=None):
 
 def main():
     if os.environ.get('PAGES'):
-        for line in Path('zz_wrap/pages').read_text().splitlines():
+        for line in Path('zz_wrap/pages').read_text().splitlines()[int(os.environ['INDEX'])::10]:
             show_page(*line.split())
         return
     index, count, cap = int(os.environ['INDEX']), int(os.environ['COUNT']), int(os.environ.get('CAP', '400'))
