@@ -243,7 +243,7 @@ COUNTED = re.compile(r'^[0-9０-９]+(?:番(?!号)|歳|階|年(?!金)|か月|ヶ
 ONLY_COUNT = re.compile(r'^[0-9]+(?:(?:人|件|回|台|日|校|園|館|名|戸|か所|箇所)$|号線)')
 GROUPED = re.compile(r'[△▲]?[0-9]{1,3}(?:,[0-9]{3})+')
 YEN_AMOUNT = re.compile(r'[△▲]?[0-9]{1,3}(?:,[0-9]{3})+円')
-LEADING_AMOUNT = re.compile(r'([△▲]?[0-9]{1,3}(?:,[0-9]{3})+)(?=[^0-9,])')
+LEADING_AMOUNT = re.compile(r'([△▲]?[0-9]{1,3}(?:,[0-9]{3})+|[0-9]{1,3}(?=・(?:[^0-9]|$)))(?=[^0-9,])')
 
 
 def has_text(name: str) -> bool:
