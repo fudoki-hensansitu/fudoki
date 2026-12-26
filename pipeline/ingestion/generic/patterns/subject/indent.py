@@ -52,7 +52,7 @@ def alignment(all_items, codes_right, glued=None):
     starts_of_ones = [g.x0 for g in ones]
     set_right = sum(any(abs(g.x0 + one_width - x) <= 1 for x in starts_of_ones) for g in twos)
     set_left = sum(any(abs(g.x0 - x) <= 1 for x in starts_of_ones) for g in twos)
-    codes_set_right = codes_right and one_width > 0 and set_right >= 3 and set_right > 2 * set_left
+    codes_set_right = codes_right and one_width > 0 and set_right >= 2 and set_right > 2 * set_left
     right_set = set()
     for level, xs in code_starts.items():
         common = [x for x, n in Counter(round(x) for x in xs).items() if n >= 3]
