@@ -732,12 +732,9 @@ class PricedRows:
                 and (item.code is not None and BRACKETED.fullmatch(shown) is not None or self.expects_amount(item)))
 
 
-    def runs_over(self, item: Item | None, label: list[Glyph], money: list[list[Glyph]], code: str | None, following: tuple | None) -> bool:
-        if item is None or not item.amounts or item.kinds or item.decided or not item.lines or not label or money or code is not None:
-            return False
-        if following is not None and following[1] and following[2] is None and (
-                not following[0] or abs(following[0][0].x0 - label[0].x0) <= 3
-                and (self.fills(label) or 2 * (max(g.x1 for g in label) - label[0].x0) >= self.end - label[0].x0)):
+    def runs_over(self, item: Item | None, label: list[Glyph], money: list[list[Glyph]], code: str | None, rest: list[tuple]) -> bool:
+        if item is None or not item.amounts or item.kinds or item.decided or not item.lines or not label or money or code is not None \
+                or self.opens_name(label, rest):
             return False
         shown, last = normalize(text(label)), item.lines[-1]
         height = last[0].y1 - last[0].y0
@@ -746,10 +743,21 @@ class PricedRows:
                 and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + height + 3)
 
 
+    def opens_name(self, label: list[Glyph], rest: list[tuple]) -> bool:
+        if not rest or rest[0][2] is not None:
+            return False
+        below, money = rest[0][:2]
+        if not below:
+            return bool(money)
+        priced = money or len(rest) > 1 and not rest[1][0] and rest[1][1]
+        return bool(priced) and abs(below[0].x0 - label[0].x0) <= label[0].y1 - label[0].y0 and (
+            self.fills(label) or 2 * (max(g.x1 for g in label) - label[0].x0) >= self.end - label[0].x0)
+
+
 def runs_on_below(name: str, shown: str) -> bool:
     return not (OPENS_ITEM.match(shown) or shown[:1] in '・(（[［【〔《' or FUNDING_NOTE.match(shown) or CALCULATION.match(shown)
                 or TOTAL.search(shown) or shown.endswith(('内訳', '科目存置')) or HEAD_COUNT_LINE.search(shown)
-                or TRANSFER.search(name + shown)
+                or TRANSFER.search(name + shown) or TRANSFER.search(shown) or name.endswith(('へ', 'から'))
                 or any(SETSU_NAME.fullmatch(shape) for shape in (name.replace('・', '、'), name[:-1])))
 
 
@@ -1080,7 +1088,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             previous.name += label_text
             continue
         if priced is not None and edge_quirk is None and not beside(label) and priced.runs_over(
-                previous, label, money, code, entries[index + 1] if index + 1 < len(entries) else None):
+                previous, label, money, code, entries[index + 1:index + 3]):
             previous.lines.append(label)
             previous.name += label_text
             continue
