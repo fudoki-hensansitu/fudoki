@@ -51,11 +51,23 @@ class CodedDepartmentLineTest(unittest.TestCase):
 
 
 class TrailingHeadCountsTest(unittest.TestCase):
+    def test_the_staff_numbers_on_each_wrapped_line_are_not_part_of_the_name(self):
+        self.assertEqual([name for _, _, name, _ in read([
+            *subject('1', '民生費', 110, '900'), *note('02 一般職給', 110, '300'),
+            *note('・一般職 23人', 122), *note('・再任用 1人', 134)],
+            quirks={'trailing_head_counts': True})], ['一般職給・一般職・再任用'])
+
     def test_the_staff_numbers_printed_after_a_name_are_not_part_of_it(self):
         self.assertEqual([name for _, _, name, _ in read([
             *subject('1', '民生費', 110, '900'), *note('職員人件費', 110, '300'), *note('52人(1人)※', 110, x=300),
             *note('街路事業費(補助)', 122, '300'), *note('1,234人', 122, x=340), *note('障害者3人乗り車両費', 134, '300')],
             quirks={'trailing_head_counts': True})], ['職員人件費', '街路事業費(補助)', '障害者3人乗り車両費'])
+
+    def test_a_head_count_on_its_own_line_is_not_part_of_the_name(self):
+        self.assertEqual([name for _, _, name, _ in read([
+            *subject('1', '民生費', 110, '900'), *note('職員人件費', 110),
+            *note('52人', 122, '300')],
+            quirks={'trailing_head_counts': True})], ['職員人件費'])
 
 
 if __name__ == '__main__':
