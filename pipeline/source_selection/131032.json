@@ -1160,6 +1160,7 @@
         {
           "download_url": "https://www.city.minato.tokyo.jp/documents/77605/r5_2ippann.pdf",
           "sha256": "22a6a3fcda6fbde7d62e1318dfd019370dcac9979083ca3654d28cbe0c772611",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [
@@ -1188,6 +1189,7 @@
         {
           "download_url": "https://www.city.minato.tokyo.jp/documents/77605/r5_3kokuho.pdf",
           "sha256": "da8f193c677ae53bca7f9f30de9579983fbbd0a34c245888372d765fb6e0858b",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [
@@ -1216,6 +1218,7 @@
         {
           "download_url": "https://www.city.minato.tokyo.jp/documents/77605/r5_4kouki.pdf",
           "sha256": "4019120d6000c7c62ccb7a20925b6f2a64feda0ad41e8ef1bd44bb2bb194a094",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [
@@ -1244,6 +1247,7 @@
         {
           "download_url": "https://www.city.minato.tokyo.jp/documents/77605/r5_5kaigo.pdf",
           "sha256": "b7fb1a6a6f56edec743a18d7dd57810f7b3c4cb328998bfcec2eaa0f23650496",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [

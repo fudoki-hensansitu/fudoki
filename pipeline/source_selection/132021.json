@@ -244,6 +244,7 @@
         {
           "download_url": "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/007/116/r7kessan.pdf.pdf",
           "sha256": "71b7aa9ebd5359cc35dd8fc938d3eb9c2578b5de34c241c9e6bd92a8ee25fcc7",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [
