@@ -787,7 +787,7 @@ def join_heads_above_codes(found: list[Item]) -> list[Item]:
         rise, drop = code.y0 + code.y1 - head[0].y0 - head[0].y1, below.y0 + below.y1 - code.y0 - code.y1
         if (code.page == head[0].page and rise > 0 and drop > 0 and abs(rise - drop) <= .5 * height and rise + drop <= 4 * height
                 and abs(head[0].x0 - below.x0) <= 3 and above.name.endswith(shown) and (above.code is None or above.name != shown)):
-            item.lines, item.name = [head, *lines_], shown + item.name
+            item.lines, item.name = [lines_[0], head, *lines_[1:]], shown + item.name
             above.lines, above.name = [line for line in above.lines if line is not head], above.name[:-len(shown)]
             if not above.lines:
                 joined.pop()
@@ -999,8 +999,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     beside = (lambda line: parting.module.beside(column_amounts, line)) if parting is not None else (lambda line: frozenset())
     result: list[Item] = []
     band_of = lambda g: next(b for b in group.bands if b.x0 <= (g.x0 + g.x1) / 2 <= b.x1 or b is group.bands[-1])
-    def _same_cell(upper: Glyph, lower: Glyph) -> bool:
-        struck = lambda r: any(.2 < (r - g.y0) / max(g.y1 - g.y0, 1) < .8 for g in (upper, lower))
+    def _same_cell(upper: Glyph, lower: Glyph, money) -> bool:
+        struck = lambda r: not money and any(.2 < (r - g.y0) / max(g.y1 - g.y0, 1) < .8 for g in (upper, lower))
         return (_union_cell(band_of(upper), (upper.y0 + upper.y1) / 2, struck) == _union_cell(band_of(lower), lower.y0, struck))
 
     def _union_cell(band: Band, y: float, struck=lambda r: False) -> tuple[float, float]:
@@ -1207,7 +1207,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                         or bracketed
                         or (reaches and not ends_transfer(previous.name) and (abs(label[0].x0 - previous.indent) <= 3
                                          or abs(label[0].x0 - _name_start(previous)) <= 3 + float(settings.get('name_start_slack', 0)))))
-                   and _same_cell(previous.lines[-1][0], label[0]))
+                   and _same_cell(previous.lines[-1][0], label[0], money))
         wrapped = wrapped or (previous is not None and code is None and bool(label) and bool(money) and previous.code is not None
                               and not previous.amounts and label[0].x0 >= previous.lines[0][0].x0 - left_slack
                               and closes_parts(entries, index, previous, remainder))
@@ -1220,7 +1220,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                               and not beside(label)
                               and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
                               and not (headings is not None and headings.module.indented_under(label, previous))
-                              and _same_cell(previous.lines[-1][0], label[0]))
+                              and _same_cell(previous.lines[-1][0], label[0], money))
         wrapped = wrapped or (tails is not None and tails.module.continues(
             previous, label, money, code, marked, _name_start(previous) if previous is not None and previous.lines else 0))
         wrapped = wrapped or (priced is not None and edge_quirk is None and not closed and not marked and not beside(label)
@@ -2270,11 +2270,12 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 group_items = subject_items(group, quirk(document, 'marked_subjects') or quirk(document, 'bracketed_subjects'),
                                             quirk(document, 'codeless_beside_repeated_code'))
             if not group.subject:
-                group_items = join_heads_above_codes(join_transfer_tails(group_items, layout))
+                group_items = join_transfer_tails(group_items, layout)
                 if (between := quirk(document, 'code_between_name_lines')) is not None:
                     group_items = between.module.join(group_items)
                 if (centered := quirk((layout or {}).get(group.axis), 'centered_codes')) is not None:
                     group_items = centered.module.regroup(group_items, centered.value)
+                group_items = join_heads_above_codes(group_items)
                 if (digit_set := quirk(document, 'digit_set_codes')) is not None:
                     digit_set.module.measure(group_items, digit_set.value)
             if group.subject and uncounted is not None:
