@@ -6,6 +6,17 @@ from ingestion.generic.layout import normalize
 from ingestion.generic.tree import SETSU_NAME
 
 
+def check_names(nodes: list[dict], amounts: list[dict], declared: list[dict], own: list[dict]) -> None:
+    whole = {(entry['page'], entry['name']) for entry in declared}
+    found = {(cut['page'], cut['name']): cut['next'] for cut in cut_names(nodes, amounts)}
+    if cut := sorted((*place, following) for place, following in found.items() if place not in whole):
+        raise ValueError(f'{len(cut)} names print no amount above an unnumbered row that has one; read the print, then join '
+                         f'the rows, or declare whole_names if the name ends there: '
+                         + '・'.join(f'{page}頁 「{name}」と「{following}」' for page, name, following in cut))
+    if unused := sorted({(entry['page'], entry['name']) for entry in own} - found.keys()):
+        raise ValueError(f'whole_names match no name that looks cut: {unused}')
+
+
 def cut_names(nodes: list[dict], amounts: list[dict]) -> list[dict]:
     priced = {amount['node_key'] for amount in amounts}
     children, pages, ends, levels = defaultdict(set), defaultdict(list), defaultdict(float), defaultdict(list)

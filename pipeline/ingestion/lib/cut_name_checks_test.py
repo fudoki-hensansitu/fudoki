@@ -1,6 +1,6 @@
 import unittest
 
-from ingestion.lib.cut_name_checks import cut_names
+from ingestion.lib.cut_name_checks import check_names, cut_names
 
 
 def node(key: str, name: str, y0: float, code: str = '', x0: float = 60.0, x1: float = 160.0) -> dict:
@@ -39,6 +39,27 @@ class CutNamesTest(unittest.TestCase):
     def test_an_unnumbered_row_is_cut_only_when_it_fills_the_column(self):
         self.assertEqual(self.found([node('a', '指定管理', 100), node('b', '委託料', 112)], {'b'}), [('指定管理', '委託料')])
         self.assertEqual(self.found([node('a', '注', 100, x1=80), node('b', '委託料', 112)], {'b'}), [])
+
+
+class CheckNamesTest(unittest.TestCase):
+    ROWS = [node('a', '高齢者活用支援事', 100, '4'), node('b', '業費', 112, x0=68)]
+    WHOLE = [{'page': 1, 'name': '4高齢者活用支援事', 'reason': '見出し'}]
+
+    def check(self, priced: set[str], declared: list[dict], own: list[dict]) -> None:
+        check_names(self.ROWS, [{'node_key': key} for key in priced], declared, own)
+
+    def test_a_cut_name_stops_the_table(self):
+        with self.assertRaisesRegex(ValueError, '1頁 「4高齢者活用支援事」と「業費」'):
+            self.check({'b'}, [], [])
+
+    def test_a_name_declared_whole_passes_in_every_table_of_the_document(self):
+        self.check({'b'}, self.WHOLE, self.WHOLE)
+        self.check({'b'}, self.WHOLE, [])
+
+    def test_a_declaration_that_matches_no_name_stops_its_conversion(self):
+        with self.assertRaisesRegex(ValueError, 'whole_names match no name'):
+            self.check({'a', 'b'}, self.WHOLE, self.WHOLE)
+        self.check({'a', 'b'}, self.WHOLE, [])
 
 
 if __name__ == '__main__':
