@@ -277,6 +277,13 @@
           ]
         }
       },
+      "whole_names": [
+        {
+          "page": 541,
+          "name": "1八王子駅北口地下駐車場",
+          "reason": "施設の名前の見出しで、金額は下の施設保全工事費だけに印字する。"
+        }
+      ],
       "expected_tables": [
         {
           "table_id": "parking-detail"
