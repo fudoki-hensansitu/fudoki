@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from ingestion.generic.layout import Band, Glyph, normalize, text
 from ingestion.generic.patterns import building
-from ingestion.generic.tree import Group, Item, PricedRows, items, join_codeless_tails, join_heads_above_codes, join_transfer_tails, priced_rows, subject_items
+from ingestion.generic.tree import Group, Item, PricedRows, items, join_codeless_tails, join_heads_above_codes, join_page_tails, join_transfer_tails, priced_rows, subject_items
 
 
 def glyph(text: str, x0: float, y0: float, height: float = 8.0) -> Glyph:
@@ -51,6 +51,22 @@ class UnclosedBracketTest(unittest.TestCase):
         with building({'quirks': {'bracketed_subjects': True}}):
             names = [item.name for item in items(group(words), '説明')]
         self.assertEqual(names, ['職員費57人(再任用短時間職員1人、産休・育休代替者3人含む)'])
+
+
+class PageTailTest(unittest.TestCase):
+    def names(self, above: str, tail: str, following: str) -> list[list[str]]:
+        pages = []
+        for page, words in enumerate(([glyph(above, 60.0, 120.0)], [glyph(tail, 60.0, 92.0), glyph(following, 60.0, 112.0)]), 1):
+            own = group([Glyph(w.text, w.x0, w.y0, w.x1, w.y1, page, 0.0) for w in words])
+            pages.append((None, [own], {id(own): [Item(own, page, [[w]], None, w.text, 0) for w in own.bands[0].words]}))
+        join_page_tails(pages)
+        return [[item.name for item in found[id(ordered[0])]] for _, ordered, found in pages]
+
+    def test_the_last_letter_printed_on_the_next_page_ends_the_name(self):
+        self.assertEqual(self.names('社会福祉基金繰入', '金', '寄附金'), [['社会福祉基金繰入金'], ['寄附金']])
+
+    def test_a_finished_name_takes_nothing_from_the_next_page(self):
+        self.assertEqual(self.names('社会福祉基金繰入金', '金', '寄附金'), [['社会福祉基金繰入金'], ['金', '寄附金']])
 
 
 class AmountOnTheSecondLineTest(unittest.TestCase):

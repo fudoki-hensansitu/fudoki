@@ -1,19 +1,17 @@
+131113/2023/settlement/revenue.json 30 @^[0-9]+ 7[0-9][0-9]
 131075/2024/settlement/revenue.json =63
-131075/2024/settlement/revenue.json =45
 131075/2024/settlement/revenue.json =212
-132128/2025/initial/revenue.json # P43
 132128/2025/initial/revenue.json =43
-132128/2024/initial/revenue.json =43
-131113/2023/settlement/revenue.json 31 @4[0-9][0-9] .*(料|金)
-131113/2023/settlement/revenue.json 32 @^
-132136/2024/settlement/revenue.json 106 .
-131059/2023/initial/revenue.json 54 .
-131059/2023/initial/revenue.json 14 .
-131059/2025/initial/revenue.json 140 .
-132217/2025/settlement/revenue.json 35 .
-133621/2023/settlement/expenditure.json 63 .
-132225/2024/initial/expenditure.json 229 @業務
-132225/2024/initial/expenditure.json 231 .
+132136/2024/settlement/revenue.json =102
+132217/2025/settlement/revenue.json =33
+092096/2025/settlement/revenue.json =24
+092096/2025/settlement/revenue.json =78
+131059/2025/initial/revenue.json =138
+131059/2023/initial/revenue.json =52
+133621/2023/settlement/expenditure.json =61
+134015/2023/settlement/revenue.json =25
+130001/2026/initial/expenditure.json =293
+130001/2026/initial/revenue.json =78
 131067/2024/initial/expenditure.json =201
 130001/2024/initial/revenue.json =113
-134015/2025/initial/expenditure.json =82
+132225/2024/initial/expenditure.json =229

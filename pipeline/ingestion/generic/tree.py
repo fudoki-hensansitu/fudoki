@@ -863,6 +863,26 @@ def join_codeless_tails(found: list[Item], priced: set[int]) -> list[Item]:
     return joined
 
 
+def join_page_tails(all_items: list[tuple]) -> None:
+    last: dict[str, Item] = {}
+    for _, ordered, found in all_items:
+        for axis in dict.fromkeys(group.axis for group in ordered):
+            on_page = sorted((item for group in ordered if group.axis == axis for item in found[id(group)] if item.lines and item.lines[0]),
+                             key=lambda item: item.anchor)
+            if not on_page:
+                continue
+            above, tail = last.get(axis), on_page[0]
+            if (above is not None and tail.role == above.role == 'node' and tail.code is None and not tail.amounts
+                    and 0 < tail.page - above.page <= 2 and LONE_TAIL.fullmatch(tail.name) and wants_tail(above.name, tail.name)
+                    and -6 <= tail.lines[0][0].x0 - above.lines[0][0].x0 <= 4 * line_height(tail)):
+                above.name += tail.name
+                for group in ordered:
+                    found[id(group)] = [item for item in found[id(group)] if item is not tail]
+                on_page.remove(tail)
+            if on_page:
+                last[axis] = on_page[-1]
+
+
 def heads_list(following, start: float, child: float) -> bool:
     last = True
     for label, money, code in following:
@@ -2720,6 +2740,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                         item.fixed_anchor = y
                         item.indent = item.lines[1][0].x0
                         numbered_names.add(id(item))
+    join_page_tails(all_items)
     closing_headings = closing_department_headings([item for entry in all_items for item in page_events(*entry)], layout)
     for logical, ordered, found in all_items:
         events = sorted(((subject_row(item, logical)[0] if group.subject else item.anchor,

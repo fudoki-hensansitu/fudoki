@@ -54,7 +54,25 @@
               }
             }
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p41-zaisei",
+            "page": 41,
+            "code": "2",
+            "observed_name": "財政調整基金金繰入",
+            "corrected_name": "財政調整基金繰入金",
+            "reason": "2行目を字の間を空けて印字し、読む順がずれた。頁の印字のとおりに直す。"
+          },
+          {
+            "id": "p41-kankyo",
+            "page": 41,
+            "code": "3",
+            "observed_name": "環境緑化基金金繰入",
+            "corrected_name": "環境緑化基金繰入金",
+            "reason": "2行目を字の間を空けて印字し、読む順がずれた。頁の印字のとおりに直す。"
+          }
+        ]
       },
       "expected_tables": [
         {

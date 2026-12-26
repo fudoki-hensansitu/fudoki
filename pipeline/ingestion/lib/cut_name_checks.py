@@ -5,7 +5,7 @@ from collections import defaultdict
 from statistics import median
 
 from ingestion.generic.layout import normalize
-from ingestion.generic.tree import ENDS_PAID, SETSU_NAME, UNFINISHED, ends_above, full_starts, runs_on_below, wants_tail
+from ingestion.generic.tree import ENDS_PAID, LONE_TAIL as TURNED_TAIL, SETSU_NAME, UNFINISHED, ends_above, full_starts, runs_on_below, wants_tail
 
 NOT_A_TAIL = re.compile(r'(?:課|室|館|局|センター)$|[0-9,]+(?:人|名|所|戸|件|台)$|^(?:旅費|需用費|役務費|報償費|給料|報酬|繰越明許費|運搬費|耗品|[ァ-ヶー]{1,2})$|^(?:特定財源|本年度|前年度|継続$|予備$|新規$|拡充$|参照)')
 LONE_TAIL = re.compile(r'(?:料|金|費|工事|事業)$')
@@ -16,6 +16,7 @@ def check_names(document: dict, conversion: dict, tables, dropped: list[dict] = 
     whole = {(entry['page'], entry['name']) for item in document['conversions']
              if origins & {source['sha256'] for source in item['inputs']} for entry in item.get('whole_names', ())}
     found = {(cut['page'], cut['name']): cut['next'] for cut in (*overrun_names(tables.nodes, tables.amounts, dropped),
+                                                                 *turned_names(tables.nodes, dropped),
                                                                  *cut_names(tables.nodes, tables.amounts))}
     problems = []
     if cut := sorted((*place, following) for place, following in found.items() if place not in whole):
@@ -115,6 +116,32 @@ def overrun_names(nodes: list[dict], amounts: list[dict], dropped: list[dict]) -
             if reaches and not ends_above(name, shown, narrow(node)) or wants_tail(name, shown) and every(node, line):
                 found.append({'page': node['physical_page'], 'name': normalize(node.get('code_text') or '') + name, 'next': shown})
                 break
+    return found
+
+
+def turned_names(nodes: list[dict], dropped: list[dict]) -> list[dict]:
+    placed = [node for node in nodes if node.get('x0') is not None and node.get('physical_page') is not None and node['axis_header'] != '注記']
+    parents = {node.get('parent_node_key') for node in nodes}
+    tails = [(line['page'], line, normalize(line['text'])) for line in dropped]
+    tails += [(node['physical_page'], node, normalize(node.get('name_text') or '')) for node in placed
+              if not normalize(node.get('code_text') or '') and node['node_key'] not in parents]
+    columns = defaultdict(list)
+    for node in placed:
+        columns[node['axis_header'], node.get('level_header')].append(node)
+    found = []
+    for page, line, shown in tails:
+        if TURNED_TAIL.fullmatch(shown) is None:
+            continue
+        height = line['y1'] - line['y0']
+        for rows in columns.values():
+            beside = [node for node in rows if node is not line and -6 <= line['x0'] - node['x0'] <= 4 * height]
+            if any(node['physical_page'] == page and node['y0'] < line['y0'] for node in beside):
+                continue
+            before = max((node for node in beside if 0 < page - node['physical_page'] <= 2),
+                         key=lambda node: (node['physical_page'], node['y0']), default=None)
+            name = normalize(before.get('name_text') or '') if before is not None else ''
+            if wants_tail(name, shown):
+                found.append({'page': before['physical_page'], 'name': normalize(before.get('code_text') or '') + name, 'next': shown})
     return found
 
 
