@@ -51,13 +51,13 @@ def compare(path, old, new):
 
 
 def main():
-    index, count, cap = int(os.environ['INDEX']), int(os.environ['COUNT']), int(os.environ.get('CAP', '25'))
+    index, count, cap = int(os.environ['INDEX']), int(os.environ['COUNT']), int(os.environ.get('CAP', '400'))
     old = json.loads(Path(os.environ['KEYS']).read_text())
     new = {p: n for p, n in tables.names([PIPELINE / p for p in old if (PIPELINE / p).exists()]).items() if n}
     only = Path('zz_wrap/only').read_text().split() if Path('zz_wrap/only').exists() else None
     chosen = [p for p in new if only is None or any(o in p for o in only)]
-    mine = tables.shards([PIPELINE / p for p in chosen], ) if len(chosen) > 16 else [[PIPELINE / p] for p in chosen]
-    mine = [p for i, s in enumerate(mine) if i % count == index for p in s]
+    groups = sorted(tables.groups([PIPELINE / p for p in chosen]), key=lambda g: -sum(p.stat().st_size for p in g))
+    mine = [p for i, g in enumerate(groups) if i % count == index for p in g]
     started = time.time()
     names = {tables.relative(p): old[tables.relative(p)] for p in mine}
     have = tables.restore_all(names, remote=True)
@@ -75,7 +75,7 @@ def main():
         total.update(counts)
         if counts:
             print(f'## {path.split("jurisdictions/")[1]} {dict(counts)}')
-            print('\n'.join(line[:230] for line in lines[:cap]))
+            print('\n'.join(line[:160] for line in lines[:cap]))
     print(f'=== TOTAL {dict(total)} converted {result["converted"]} failed {len(result["failed"])} {time.time() - started:.0f}s')
 
 
