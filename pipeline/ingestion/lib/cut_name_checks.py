@@ -5,7 +5,7 @@ from collections import defaultdict
 from statistics import median
 
 from ingestion.generic.layout import SUBJECT_LEVELS, normalize
-from ingestion.generic.tree import SETSU_NAME, runs_on_below
+from ingestion.generic.tree import SETSU_NAME, full_starts, runs_on_below
 
 NOT_A_TAIL = re.compile(r'(?:課|室|館|局|センター)$|[0-9,]+(?:人|名|所|戸|件|台)$|^(?:旅費|需用費|役務費|報償費|給料|報酬|繰越明許費|[ァ-ヶー]{1,2})$|^(?:特定財源|本年度|前年度|継続$|新規$|拡充$|参照)')
 LONE_TAIL = re.compile(r'(?:料|金|費|工事|事業)$')
@@ -78,26 +78,44 @@ def overrun_names(nodes: list[dict], amounts: list[dict], dropped: list[dict]) -
     for node in placed:
         if node['node_key'] in priced:
             ends[column(node)] = max(ends[column(node)], node['x1'])
+    starts = defaultdict(list)
+    for node in placed:
+        if node['node_key'] in priced:
+            starts[column(node)].append((node['x0'], node['x1'], node.get('name_text') or ''))
+    starts = {key: full_starts(rows) for key, rows in starts.items()}
+    end_of = lambda node: next((end for x0, end in starts[column(node)] if abs(x0 - node['x0']) <= 1.5), ends[column(node)])
     lines = defaultdict(list)
     for line in dropped:
         lines[line['page']].append((line, normalize(line['text'])))
     for node in placed:
         if node['node_key'] not in priced and node['node_key'] not in parents and not normalize(node.get('code_text') or ''):
             lines[node['physical_page']].append((node, normalize(node.get('name_text') or '')))
+    every = lambda node, line: _prices_each_line([other['x0'] for other in placed if other['node_key'] in priced and column(other) == column(node)],
+                                                 [other['x0'] for page, others in lines.items() if page % 2 == node['physical_page'] % 2
+                                                  for other, _ in others], node, line)
     size = {column(node): None for node in placed}
     for key in size:
         size[key] = median(node['y1'] - node['y0'] for node in placed if column(node) == key)
     found = []
     for node in placed:
         name, height = normalize(node.get('name_text') or ''), min(node['y1'] - node['y0'], 1.4 * size[column(node)])
-        if (node['node_key'] not in priced or not name or node['y1'] - node['y0'] > min(1.6 * size[column(node)], node['x1'] - node['x0']) or node['x1'] < ends[column(node)] - 1.2 * height):
+        tall = node['y1'] - node['y0'] > 1.6 * size[column(node)]
+        if node['node_key'] not in priced or not name or not tall and node['y1'] - node['y0'] > node['x1'] - node['x0']:
             continue
+        reaches = not tall and node['x1'] >= end_of(node) - 1.2 * height
         for line, shown in lines[node['physical_page']]:
             if (-.3 * height <= line['y0'] - node['y1'] <= (1.1 if len(shown) <= 5 and LONE_TAIL.search(shown) else .8) * height and node['x0'] - 3 <= line['x0'] <= node['x0'] + 4 * height
-                    and line['x1'] <= node['x1'] + height and _continues(name, shown)):
+                    and line['x1'] <= node['x1'] + height and _continues(name, shown) and (reaches or every(node, line))):
                 found.append({'page': node['physical_page'], 'name': normalize(node.get('code_text') or '') + name, 'next': shown})
                 break
     return found
+
+
+def _prices_each_line(priced: list[float], unpriced: list[float], node: dict, line: dict) -> bool:
+    if normalize(node.get('code_text') or '') or abs(line['x0'] - node['x0']) > 3:
+        return False
+    beside = lambda starts: sum(abs(x0 - node['x0']) <= 3 for x0 in starts)
+    return beside(priced) >= 20 and beside(priced) >= 9 * beside(unpriced)
 
 
 def _above(rows: list[dict], node: dict) -> dict | None:

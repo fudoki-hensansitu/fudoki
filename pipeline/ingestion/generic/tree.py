@@ -705,9 +705,17 @@ class PricedRows:
     rows: list[tuple[bool, float, bool]] = field(default_factory=list)
     end: float = 0
     edge: float | None = None
+    starts: list[tuple[float, float]] = field(default_factory=list)
 
-    def reaches(self, line: list[Glyph], slack: float) -> bool:
-        return max(g.x1 for g in line) >= (self.edge or self.end) - slack * max(g.y1 - g.y0 for g in line)
+    def edge_from(self, start: float) -> float:
+        return next((edge for x0, edge in self.starts if abs(x0 - start) <= 1.5), self.edge or self.end)
+
+    def reaches(self, line: list[Glyph], slack: float, start: float | None = None) -> bool:
+        return max(g.x1 for g in line) >= self.edge_from(line[0].x0 if start is None else start) - slack * max(g.y1 - g.y0 for g in line)
+
+    def prices_each_line(self, offset: float) -> bool:
+        alike = [priced for coded, at, priced in self.rows if not coded and abs(at - offset) <= 3]
+        return sum(alike) >= 20 and sum(alike) >= .9 * len(alike)
 
     def fills(self, line: list[Glyph]) -> bool:
         return max(g.x1 for g in line) >= self.end - 2 * (line[0].y1 - line[0].y0)
@@ -745,16 +753,18 @@ class PricedRows:
         shown, last = normalize(text(label)), item.lines[-1]
         height = max(g.y1 - g.y0 for g in last)
         hanging = 2 * height if LEADING_MARK.match(normalize(text(item.lines[0]))) else height + 3
-        return (runs_on_below(item.name, shown) and (LONE_TAIL.fullmatch(shown) is not None or max(g.x1 for g in last) - last[0].x0 >= 7.5 * height and self.reaches(last, 1.2)) and label[0].page == last[0].page
+        first = item.lines[0][0].x0
+        each = item.code is None and abs(label[0].x0 - first) <= 3 and self.prices_each_line(first - item.group.x0)
+        return (runs_on_below(item.name, shown) and (each or LONE_TAIL.fullmatch(shown) is not None or max(g.x1 for g in last) - last[0].x0 >= 7.5 * height and self.reaches(last, 1.2, first)) and label[0].page == last[0].page
                 and -.5 * height <= label[0].y0 - last[0].y1 <= 1.1 * height
-                and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + hanging)
+                and first - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + hanging)
 
     def opens_name(self, label: list[Glyph], rest: list[tuple]) -> bool:
         height, above = label[0].y1 - label[0].y0, None
         if normalize(text(label))[:1] in 'をるんっゃゅょぁぃぅぇぉー、。':
             return False
         if rest and rest[0][0] and not (self.reaches(label, 2)
-                                        or 1.9 * (max(g.x1 for g in label) - label[0].x0) >= (self.edge or self.end) - label[0].x0):
+                                        or 1.9 * (max(g.x1 for g in label) - label[0].x0) >= self.edge_from(label[0].x0) - label[0].x0):
             return False
         for below, money, code in (entry[:3] for entry in rest):
             if code is not None:
@@ -847,6 +857,16 @@ def amount_below(item: Item | None, label: list[Glyph], following: tuple | None)
                      and 0 < first.y0 - label[0].y0 <= 2 * (label[0].y1 - label[0].y0)) else []
 
 
+def full_starts(rows: list[tuple[float, float, str]]) -> list[tuple[float, float]]:
+    starts: list[tuple[float, list[tuple[float, str]]]] = []
+    for x0, x1, name in sorted(rows):
+        if not starts or x0 - starts[-1][0] > 1.5:
+            starts.append((x0, []))
+        starts[-1][1].append((x1, name))
+    found = [(x0, max(x1 for x1, _ in names), names) for x0, names in starts]
+    return [(x0, end) for x0, end, names in found if len({name for x1, name in names if end - x1 <= 1.5}) >= 3]
+
+
 def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str, PricedRows]:
     found: dict[str, PricedRows] = defaultdict(PricedRows)
     printed: list[tuple[Group, list[tuple[list[Glyph], list[list[Glyph]], str | None]]]] = []
@@ -868,6 +888,7 @@ def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str
         reached = sorted((x1 for x1 in (max(g.x1 for g in label) for label, _ in rows)
                           if max(amount_ends[round(x1) + near] for near in (-1, 0, 1)) < 3), reverse=True)
         column.edge = next((x1 for x1, _, other in zip(reached, reached[1:], reached[2:]) if x1 - other <= 1.5), None)
+        column.starts = full_starts([(label[0].x0, max(g.x1 for g in label), normalize(text(label))) for label, _ in rows])
     for group, rows in printed:
         for index, (label, money, code) in enumerate(rows):
             if not label or BRACKETED.fullmatch(normalize(text(label))):

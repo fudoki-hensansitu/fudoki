@@ -210,7 +210,32 @@ def main():
     started = time.time()
     names = {tables.relative(p): old[tables.relative(p)] for p in mine}
     have = tables.restore_all(names, remote=True)
+    checks = PIPELINE / 'ingestion/lib/cut_name_checks.py'
+    checks.write_text(checks.read_text() + '''
+
+plain_check = check_names
+
+
+def check_names(document, conversion, tables, dropped=()):
+    priced = {a['node_key'] for a in tables.amounts}
+    placed = [n for n in tables.nodes if n.get('x0') is not None and n['node_key'] in priced and n['axis_header'] != '注記']
+    dropped = list(dropped)
+    unpriced = [dict(n, page=n['physical_page'], text=n['name_text'] or '', kept=True) for n in tables.nodes if n.get('x0') is not None and n['node_key'] not in priced and not n.get('code_text') and n['axis_header'] != '注記']
+    with open('/tmp/orphans', 'a') as out:
+        for line in [*dropped, *unpriced]:
+            shown, height = normalize(line['text']), line['y1'] - line['y0']
+            above = [n for n in placed if n['physical_page'] == line['page'] and -3 <= line['x0'] - n['x0'] < 3 * height and n['x1'] > line['x0'] and -.3 * height <= line['y0'] - n['y1'] <= 1.2 * height]
+            if above and line['x1'] <= max(above, key=lambda n: n['y1'])['x1'] + 2 * height:
+                n = max(above, key=lambda n: n['y1'])
+                name = normalize(n['name_text'] or '')
+                if runs_on_below(name, shown) and shown not in name and not re.search(r'[0-9]{3}|計', shown):
+                    target = document['target']
+                    print(target['jurisdiction'], target['fiscal_year'], target['document_kind'][:4], document['direction'][:3], f"p{line['page']} [{n['level_header'] or n['axis_header']}] {n.get('code_text') or ''}|{name[-28:]} / {shown[:28]} dy{(line['y0'] - n['y1']) / height:.1f}{' node' if line.get('kept') else ''}", file=out)
+    return plain_check(document, conversion, tables, dropped)
+''')
     result = tables.convert_all(mine, upload=False)
+    if Path('/tmp/orphans').exists():
+        print('\n'.join('ORPH ' + line for line in sorted(set(Path('/tmp/orphans').read_text().splitlines()))))
     total = Counter()
     print('=== RESULT')
     for path in sorted(names):
