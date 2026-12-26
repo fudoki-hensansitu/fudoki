@@ -33,6 +33,7 @@ GATES = (Path(__file__).resolve(), ASSEMBLY)
 WORKFLOWS = re.compile(r'^\.github/(workflows/(ingestion-tables|ingestion-store-check)\.yml|actions/)')
 NOT_CONTENT = frozenset(PIPELINE / 'ingestion' / name for name in (
     'fiscal/manifest.py', 'fiscal/storage.py', 'fiscal/conservation.py', 'lib/imports.py', 'lib/digit_recheck.py'))
+PATTERN_NAMES = PIPELINE / 'ingestion/generic/patterns/catalog.json'
 SCANNED = frozenset(f'fiscal/layouts/{name}/convert.py' for name in ('generic_scan', 'settlement_statement'))
 MAX_SHARDS = 16
 MANIFESTS_PER_SHARD = 8
@@ -52,7 +53,7 @@ def shapes_tables(path: Path) -> bool:
 
 @cache
 def assembly_files() -> frozenset[Path]:
-    return frozenset(imports.closure([ASSEMBLY], follow=lambda importer, target: shapes_tables(target)))
+    return frozenset(imports.closure([ASSEMBLY], follow=lambda importer, target: target != PATTERN_NAMES and shapes_tables(target)))
 
 
 @cache
