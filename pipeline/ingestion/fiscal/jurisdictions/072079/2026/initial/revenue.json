@@ -485,6 +485,83 @@
           ]
         ]
       }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "naganuma-property-ward-revenue"
+        }
+      ],
+      "id": "naganuma-property-ward-initial",
+      "inputs": [
+        {
+          "sha256": "a531b19b60fe403619698c2cafd715ab17ed3f37c070a29de95e0cd0bd7abf9f"
+        }
+      ],
+      "options": {
+        "account": "長沼財産区特別会計",
+        "excluded_boxes": [],
+        "table_id": "naganuma-property-ward-revenue",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "節": {
+                "pattern": "shape",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
+              }
+            },
+            "subject": {
+              "pattern": "bands"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "前年度": {
+                  "heading": "前年度"
+                },
+                "本年度": {
+                  "heading": "本年度",
+                  "kind": "amount"
+                },
+                "比較": {
+                  "heading": "比較",
+                  "kind": "amount"
+                },
+                "説明": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の説明の欄は節の額の算定の内訳（調定見込額・収納率・課税の内訳など）で、節の額を分ける内訳として揃っていない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              },
+              "excerpt": {
+                "axis": "説明",
+                "basis": "歳入の説明の欄は節の額の算定の内訳で、節の額を分ける内訳として揃っていない。歳入は款・項・目・節で取り込む。例：p52 財産貸付収入 42千円に対し、節の土地貸付収入 42千円が目の額と一致する。款の合計は予算書の歳入合計 3,830千円と一致する。"
+              },
+              "header": {
+                "carried_names": true,
+                "staircase": true,
+                "title_amount": "本年度"
+              },
+              "text_layer": {
+                "crop_box": true
+              }
+            },
+            "pattern": "running_titles"
+          },
+          "quirks": {
+            "unnumbered_titles": true
+          }
+        },
+        "pages": [[52, 53]]
+      }
     }
   ],
   "direction": "revenue",
@@ -494,4 +571,4 @@
     "fiscal_year": 2026,
     "jurisdiction": "072079"
   }
-}
+    }
