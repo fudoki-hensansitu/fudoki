@@ -25,6 +25,7 @@ SETSU_NAME = re.compile(
 BULLET = re.compile(r'[・･•●○◎■□◆◇]')
 HEAD_COUNT_LINE = re.compile(r'^(?:職員数|委員|議員|職員)?[0-9,]+[人名]|者数[0-9,]+人')
 CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
+FORMULA = re.compile(r'[0-9,]+円?[×✕]|円.*[×✕+＋]|[×✕][0-9]')
 ABOLISHED = re.compile(r'[(（]廃([款項目節])整理[)）]')
 CODE = re.compile(r'^[(（]?([0-9０-９]{1,4})(?:[)）](?:[.．](?=[^0-9０-９]|$))?|(?:[.．](?=[^0-9０-９]|$))?(?=[^0-9)）]|$))')
 UNIT_NOTATION = re.compile(r'[(（]単位[:：][^()（）]*[)）]')
@@ -766,7 +767,7 @@ class PricedRows:
 
 
 def runs_on_below(name: str, shown: str) -> bool:
-    return not (OPENS_ITEM.match(shown) or shown[:1] in '・(（[［【〔《' or FUNDING_NOTE.match(shown) or CALCULATION.match(shown)
+    return not (OPENS_ITEM.match(shown) or shown[:1] in '・(（[［【〔《' or FUNDING_NOTE.match(shown) or FORMULA.search(shown)
                 or TOTAL.search(shown) or shown.endswith(('内訳', '科目存置')) or HEAD_COUNT_LINE.search(shown)
                 or TRANSFER.search(name + shown) or TRANSFER.search(shown) or name.endswith(('へ', 'から'))
                 or any(SETSU_NAME.fullmatch(shape) for shape in (name.replace('・', '、'), name[:-1])))
@@ -786,7 +787,7 @@ def join_heads_above_codes(found: list[Item]) -> list[Item]:
         rise, drop = code.y0 + code.y1 - head[0].y0 - head[0].y1, below.y0 + below.y1 - code.y0 - code.y1
         if (code.page == head[0].page and rise > 0 and drop > 0 and abs(rise - drop) <= .5 * height and rise + drop <= 4 * height
                 and abs(head[0].x0 - below.x0) <= 3 and above.name.endswith(shown) and (above.code is None or above.name != shown)):
-            item.lines, item.name = [lines_[0], head, *lines_[1:]], shown + item.name
+            item.lines, item.name = [head, *lines_], shown + item.name
             above.lines, above.name = [line for line in above.lines if line is not head], above.name[:-len(shown)]
             if not above.lines:
                 joined.pop()
