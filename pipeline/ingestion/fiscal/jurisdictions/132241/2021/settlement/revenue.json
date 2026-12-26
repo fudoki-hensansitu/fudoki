@@ -44,9 +44,6 @@
                 "pattern": "indent"
               }
             }
-          },
-          "quirks": {
-            "names_in_own_column": true
           }
         }
       },
@@ -93,9 +90,6 @@
                 "pattern": "indent"
               }
             }
-          },
-          "quirks": {
-            "names_in_own_column": true
           }
         },
         "pages": [
@@ -148,9 +142,6 @@
                 "pattern": "indent"
               }
             }
-          },
-          "quirks": {
-            "names_in_own_column": true
           }
         },
         "pages": [
@@ -205,7 +196,6 @@
             }
           },
           "quirks": {
-            "names_in_own_column": true,
             "traced_glyphs": true
           }
         },

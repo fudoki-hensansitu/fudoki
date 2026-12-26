@@ -231,7 +231,6 @@
     "name_columns": "ingestion.generic.patterns.quirks.name_columns",
     "name_line": "ingestion.generic.patterns.quirks.name_line",
     "names_end_with_kind_words": "ingestion.generic.patterns.quirks.names_end_with_kind_words",
-    "names_in_own_column": "ingestion.generic.patterns.quirks.names_in_own_column",
     "open_subject_cells": "ingestion.generic.patterns.quirks.open_subject_cells",
     "names_over_pages": "ingestion.generic.patterns.quirks.names_over_pages",
     "nested_subject_boxes": "ingestion.generic.patterns.quirks.nested_subject_boxes",

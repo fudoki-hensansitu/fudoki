@@ -74,9 +74,6 @@
                 }
               }
             }
-          },
-          "quirks": {
-            "names_in_own_column": true
           }
         }
       }
@@ -117,9 +114,6 @@
                 }
               }
             }
-          },
-          "quirks": {
-            "names_in_own_column": true
           }
         }
       },
@@ -165,9 +159,6 @@
                 }
               }
             }
-          },
-          "quirks": {
-            "names_in_own_column": true
           }
         }
       },

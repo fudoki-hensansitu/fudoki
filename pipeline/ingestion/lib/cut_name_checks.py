@@ -2,11 +2,13 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from ingestion.generic.layout import normalize
-from ingestion.generic.tree import SETSU_NAME
+from statistics import median
+
+from ingestion.generic.layout import SUBJECT_LEVELS, normalize
+from ingestion.generic.tree import SETSU_NAME, runs_on_below
 
 
-def check_names(document: dict, conversion: dict, tables) -> list[str]:
+def check_names(document: dict, conversion: dict, tables, dropped: list[dict] = ()) -> list[str]:
     origins = {item['sha256'] for item in conversion['inputs']}
     whole = {(entry['page'], entry['name']) for item in document['conversions']
              if origins & {source['sha256'] for source in item['inputs']} for entry in item.get('whole_names', ())}
@@ -53,6 +55,57 @@ def cut_names(nodes: list[dict], amounts: list[dict]) -> list[dict]:
                 found.append({'page': page, 'y': round(above['y0'], 1), 'numbered': numbered,
                               'name': normalize(above.get('code_text') or '') + normalize(above.get('name_text') or ''),
                               'next': normalize(node.get('name_text') or '')})
+    return found
+
+
+def overrun_names(nodes: list[dict], amounts: list[dict], dropped: list[dict]) -> list[dict]:
+    priced = {amount['node_key'] for amount in amounts}
+    parents = {node.get('parent_node_key') for node in nodes}
+    placed = [node for node in nodes if node.get('x0') is not None and node.get('physical_page') is not None and node['axis_header'] != '注記']
+    column = lambda node: (node['axis_header'], node.get('level_header'), node['physical_page'] % 2)
+    ends = defaultdict(float)
+    for node in placed:
+        if node['node_key'] in priced:
+            ends[column(node)] = max(ends[column(node)], node['x1'])
+    lines = defaultdict(list)
+    for line in dropped:
+        lines[line['page']].append((line, normalize(line['text'])))
+    for node in placed:
+        if node['node_key'] not in priced and node['node_key'] not in parents and not normalize(node.get('code_text') or ''):
+            lines[node['physical_page']].append((node, normalize(node.get('name_text') or '')))
+    size = {column(node): None for node in placed}
+    for key in size:
+        size[key] = median(node['y1'] - node['y0'] for node in placed if column(node) == key)
+    found = []
+    for node in placed:
+        name, height = normalize(node.get('name_text') or ''), min(node['y1'] - node['y0'], 1.4 * size[column(node)])
+        if (node['node_key'] not in priced or not name or node['y1'] - node['y0'] > 1.6 * size[column(node)] or node['x1'] < ends[column(node)] - 1.2 * height):
+            continue
+        for line, shown in lines[node['physical_page']]:
+            if (-.3 * height <= line['y0'] - node['y1'] <= .8 * height and node['x0'] - 3 <= line['x0'] <= node['x0'] + 4 * height
+                    and line['x1'] <= node['x1'] + height and runs_on_below(name, shown)):
+                found.append({'page': node['physical_page'], 'name': normalize(node.get('code_text') or '') + name, 'next': shown})
+                break
+    return found
+
+
+def misplaced_names(nodes: list[dict]) -> list[dict]:
+    columns = defaultdict(list)
+    for node in nodes:
+        if (node.get('level_header') in SUBJECT_LEVELS and normalize(node.get('code_text') or '')
+                and node.get('x0') is not None and node.get('physical_page') is not None):
+            columns[node['level_header'], node['physical_page'] % 2].append(node)
+    found = []
+    for rows in columns.values():
+        if len(rows) < 4:
+            continue
+        for node in rows:
+            near = [other['x0'] for other in rows if other is not node and other['physical_page'] == node['physical_page']]
+            start = median(near if len(near) > 1 else [other['x0'] for other in rows])
+            height = median(other['y1'] - other['y0'] for other in rows)
+            if node['x0'] < start - 1.5 * height:
+                found.append({'page': node['physical_page'], 'name': normalize(node.get('code_text') or '') + normalize(node.get('name_text') or ''),
+                              'x0': node['x0'], 'start': start})
     return found
 
 

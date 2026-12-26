@@ -34,9 +34,6 @@
                 "pattern": "indent"
               }
             }
-          },
-          "quirks": {
-            "names_in_own_column": true
           }
         }
       },
@@ -73,9 +70,6 @@
                 "pattern": "indent"
               }
             }
-          },
-          "quirks": {
-            "names_in_own_column": true
           }
         }
       },
@@ -112,9 +106,6 @@
                 "pattern": "indent"
               }
             }
-          },
-          "quirks": {
-            "names_in_own_column": true
           }
         }
       },
@@ -159,7 +150,6 @@
             }
           },
           "quirks": {
-            "names_in_own_column": true,
             "traced_glyphs": true
           }
         }

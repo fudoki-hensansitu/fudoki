@@ -185,6 +185,41 @@ class SubjectNameTest(unittest.TestCase):
             self.assertEqual([item.name for item in subject_items(group(words, subject=True))], ['学校施設整備基金繰入金'])
 
 
+class SubjectColumnsTest(unittest.TestCase):
+    def names(self, kou: list[Glyph], moku: list[Glyph]) -> list[tuple[str | None, str]]:
+        held = [Band(50.0, 90.0, 1, ('科目', '項'), [60.0, 160.0], 60.0, 160.0, words=kou, kind='label'),
+                Band(90.0, 170.0, 1, ('科目', '目'), [60.0, 75.0, 160.0], 60.0, 160.0, words=moku, kind='label', left_rules=[(60.0, 160.0)])]
+        return [(item.code, item.name) for item in subject_items(Group(held, '科目', True, 'bands', 2))]
+
+    def test_a_wrapped_kou_printed_beside_its_first_moku_keeps_its_second_line(self):
+        self.assertEqual(self.names([glyph('4', 52.0, 66.0, 6.0), glyph('特別支援学', 58.0, 66.0, 6.0), glyph('校費', 58.0, 80.0, 6.0)],
+                                    [glyph('1', 92.0, 80.0, 6.0), glyph('学校管理費', 98.0, 80.0, 6.0)]),
+                         [('4', '特別支援学校費'), ('1', '学校管理費')])
+
+    def test_both_names_may_wrap_side_by_side(self):
+        self.assertEqual(self.names([glyph('3', 52.0, 66.0, 6.0), glyph('土木施設災', 58.0, 66.0, 6.0), glyph('害復旧費', 58.0, 80.0, 6.0)],
+                                    [glyph('1', 92.0, 78.0, 6.0), glyph('道路橋りょう災害', 98.0, 78.0, 6.0), glyph('復旧費', 98.0, 92.0, 6.0)]),
+                         [('3', '土木施設災害復旧費'), ('1', '道路橋りょう災害復旧費')])
+
+
+class PricedNameOverTheEdgeTest(unittest.TestCase):
+    def names(self, first: str, second: str, x0: float = 72.0) -> list[str]:
+        words = [glyph('1', 60.0, 100.0), glyph(first, 72.0, 100.0), glyph('9,653', 260.0, 100.0, 4.0), glyph(second, x0, 112.0),
+                 glyph('2', 60.0, 124.0), glyph('旅費', 72.0, 124.0), glyph('100', 260.0, 124.0, 4.0)]
+        priced = PricedRows([], 72.0 + 8 * 14)
+        return [item.name for item in items(group(words), '説明', limit=290.0, priced=priced)]
+
+    def test_a_line_under_a_priced_name_that_fills_the_column_continues_it(self):
+        self.assertEqual(self.names('住民基本台帳システム保守委託', '料'), ['住民基本台帳システム保守委託料', '旅費'])
+
+    def test_a_line_under_a_short_priced_name_stays_apart(self):
+        self.assertEqual(self.names('消耗品購入', '管理用消耗品'), ['消耗品購入', '管理用消耗品', '旅費'])
+
+    def test_a_calculation_or_a_dotted_line_under_a_full_name_stays_apart(self):
+        self.assertEqual(self.names('住民基本台帳システム保守委託', '223,200円×2人')[0], '住民基本台帳システム保守委託')
+        self.assertEqual(self.names('住民基本台帳システム保守委託', '・機器の点検')[0], '住民基本台帳システム保守委託')
+
+
 class NameUnderItsAmountTest(unittest.TestCase):
     def names(self, first: str, second: str) -> list[str]:
         words = [glyph(first, 60.0, 100.0), glyph('86', 285.0, 100.0, 4.0), glyph(second, 74.0, 112.0),

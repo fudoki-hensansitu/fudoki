@@ -192,10 +192,10 @@ def _claim(candidates: list[Char], text: str, claimed: set) -> list[str]:
     return left
 
 
-def _cells(line: list[Char]) -> list[list[Char]]:
+def _cells(line: list[Char], gap: float = CELL_GAP) -> list[list[Char]]:
     cells: list[list[Char]] = []
     for char in line:
-        if cells and (char.x - cells[-1][-1].x <= CELL_GAP * max(char.height, 4.)
+        if cells and (char.x - cells[-1][-1].x <= gap * max(char.height, 4.)
                       or AMOUNT_TEXT.fullmatch(char.char) and char.char not in '()（）'):
             cells[-1].append(char)
         else:
@@ -303,6 +303,12 @@ def _funding_chars(line: list[Char], column: tuple[float, float] | None) -> set[
         else:
             cells.append([char])
     return {c for cell in cells if sum(column[0] <= c.x <= column[1] for c in cell) > .5 * len(cell) for c in cell}
+
+
+def _printed_run(chars: list[Char]) -> dict:
+    return {'page': chars[0].page, 'text': ''.join(c.char for c in chars),
+            'x0': min(c.x - c.width / 2 for c in chars), 'y0': min(c.y - c.height / 2 for c in chars),
+            'x1': max(c.x + c.width / 2 for c in chars), 'y1': max(c.y + c.height / 2 for c in chars)}
 
 
 def _contiguous(chars: list[Char], text: str, claimed: set) -> int:
@@ -447,7 +453,7 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
                    for page in by_page}
     funding = _funding_columns(above_lines, placed, heading_words)
     pages = {}
-    dropped_examples = []
+    dropped_examples, dropped_lines = [], []
     rules = Counter()
     for page in sorted(by_page):
         width, height = page_sizes.get(page, (0., 0.))
@@ -513,6 +519,8 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
                     kept.append((char, kind))
             if kept:
                 counts['dropped'] += len(kept)
+                if not any(kind for _, kind in kept):
+                    dropped_lines += [_printed_run(run) for run in _cells([char for char, _ in kept], FUNDING_GAP)]
                 if len(dropped_examples) < limit:
                     dropped_examples.append({'page': page, 'y': round(y, 1), 'text': ''.join(c.char for c, _ in kept),
                                              'kinds': sorted({k for _, k in kept if k})})
@@ -521,7 +529,7 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
               'invented': sum(p['invented'] for p in pages.values()),
               'by_kind': dict(sum((Counter(p['by_kind']) for p in pages.values()), Counter())), 'rules': dict(rules)}
     return {'totals': totals, 'pages': pages, 'dropped_examples': dropped_examples,
-            'invented_examples': invented_examples, 'elapsed': time.perf_counter() - started}
+            'invented_examples': invented_examples, 'dropped_lines': dropped_lines, 'elapsed': time.perf_counter() - started}
 
 
 def scanned_chars(source: dict, options: dict) -> tuple[list[Char], dict[int, tuple[float, float]], list[int]]:

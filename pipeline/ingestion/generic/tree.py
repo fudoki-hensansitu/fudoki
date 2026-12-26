@@ -22,6 +22,7 @@ SETSU_NAME = re.compile(
     r'(?:報酬|給料|職員手当等|共済費|災害補償費|恩給及び退職年金|報償費|旅費|交際費|需用費|役務費|委託料|使用料及び賃借料|工事請負費|原材料費'
     r'|公有財産購入費|備品購入費|負担金、?補助及び交付金|扶助費|貸付金|補償、?補填及び賠償金|償還金、?利子及び割引料|投資及び出資金|積立金|寄附金'
     r'|公課費|繰出金)[0-9,.()]*')
+HEAD_COUNT_LINE = re.compile(r'^(?:職員数|委員|議員)?[0-9,]+人|者数[0-9,]+人')
 CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
 ABOLISHED = re.compile(r'[(（]廃([款項目節])整理[)）]')
 CODE = re.compile(r'^[(（]?([0-9０-９]{1,4})(?:[)）](?:[.．](?=[^0-9０-９]|$))?|(?:[.．](?=[^0-9０-９]|$))?(?=[^0-9)）]|$))')
@@ -732,18 +733,22 @@ class PricedRows:
 
 
     def runs_over(self, item: Item | None, label: list[Glyph], money: list[list[Glyph]], code: str | None, following: tuple | None) -> bool:
-        if following is not None and not following[0] and following[1]:
-            return False
         if item is None or not item.amounts or item.kinds or item.decided or not item.lines or not label or money or code is not None:
+            return False
+        if following is not None and following[1] and following[2] is None and (
+                not following[0] or self.fills(label) and abs(following[0][0].x0 - label[0].x0) <= 3):
             return False
         shown, last = normalize(text(label)), item.lines[-1]
         height = last[0].y1 - last[0].y0
-        if (OPENS_ITEM.match(shown) or shown.startswith('・') or FUNDING_NOTE.match(shown) or CALCULATION.match(shown)
-                or TRANSFER.search(item.name + shown) or SETSU_NAME.fullmatch(item.name)):
-            return False
-        return (max(g.x1 for g in last) >= self.end - height and label[0].page == last[0].page
+        return (runs_on_below(item.name, shown) and max(g.x1 for g in last) >= self.end - height and label[0].page == last[0].page
                 and -.5 * height <= label[0].y0 - last[0].y1 <= .8 * height
                 and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + height + 3)
+
+
+def runs_on_below(name: str, shown: str) -> bool:
+    return not (OPENS_ITEM.match(shown) or shown[:1] in '・(（[［【〔《' or FUNDING_NOTE.match(shown) or CALCULATION.match(shown)
+                or TOTAL.search(shown) or shown.endswith(('内訳', '科目存置')) or HEAD_COUNT_LINE.search(shown)
+                or TRANSFER.search(name + shown) or SETSU_NAME.fullmatch(name))
 
 
 def heads_list(following, start: float, child: float) -> bool:
@@ -1072,7 +1077,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             previous.lines.append(label)
             previous.name += label_text
             continue
-        if priced is not None and not beside(label) and priced.runs_over(
+        if priced is not None and edge_quirk is None and not beside(label) and priced.runs_over(
                 previous, label, money, code, entries[index + 1] if index + 1 < len(entries) else None):
             previous.lines.append(label)
             previous.name += label_text

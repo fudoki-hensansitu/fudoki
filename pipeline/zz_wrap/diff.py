@@ -22,6 +22,20 @@ def read(name):
     return out
 
 
+def suspects(name):
+    from ingestion.lib.cut_name_checks import misplaced_names, overrun_names
+    d = tables.SETS / name
+    for t, (nodes, _, amounts) in sorted(read(name).items()):
+        side = d / f'{t}.text-conservation.json'
+        cons = json.loads(side.read_text()) if side.exists() else {}
+        if 'error' in cons:
+            print(f'  ?? {t} 文字の検査の失敗 {cons["error"][:100]}')
+        for e in misplaced_names(nodes):
+            print(f'  ?L {t[:22]} p{e["page"]} {e["name"]} x{e["x0"]:.0f}<{e["start"]:.0f}')
+        for e in overrun_names(nodes, amounts, cons.get('dropped_lines', [])):
+            print(f'  ?R {t[:22]} p{e["page"]} {e["name"]} | {e["next"]}'[:170])
+
+
 def compare(path, old, new):
     lines, counts = [], Counter()
     a, b = read(old), read(new)
@@ -50,6 +64,21 @@ def compare(path, old, new):
     return counts, lines
 
 
+def show_page(path, page, pattern=None):
+    import re, subprocess
+    from ingestion.fiscal.storage import original_files
+    document = json.loads((PIPELINE / 'ingestion/fiscal/jurisdictions' / path).read_text())
+    for sha, file in original_files(document, remote=True).items():
+        text = subprocess.run(['pdftotext', '-layout', '-f', page, '-l', page, file, '-'], capture_output=True, text=True).stdout
+        rows = [re.sub(' {3,}', '   ', r) for r in text.splitlines() if r.strip()]
+        if pattern:
+            at = [i for i, r in enumerate(rows) if re.search(pattern, r)]
+            rows = [r for i, r in enumerate(rows) if any(abs(i - a) <= 5 for a in at)]
+        if rows:
+            print(f'>>> {path} p{page} {sha[:8]}')
+            print('\n'.join('  | ' + r[:150] for r in rows[:60]))
+
+
 def main():
     index, count, cap = int(os.environ['INDEX']), int(os.environ['COUNT']), int(os.environ.get('CAP', '400'))
     old = json.loads(Path(os.environ['KEYS']).read_text())
@@ -76,6 +105,11 @@ def main():
         if counts:
             print(f'## {path.split("jurisdictions/")[1]} {dict(counts)}')
             print('\n'.join(line[:160] for line in lines[:cap]))
+        print(f'@@ {path.split("jurisdictions/")[1]}')
+        suspects(new[path])
+    if index == 0 and Path('zz_wrap/pages').exists():
+        for line in Path('zz_wrap/pages').read_text().splitlines():
+            show_page(*line.split())
     print(f'=== TOTAL {dict(total)} converted {result["converted"]} failed {len(result["failed"])} {time.time() - started:.0f}s')
 
 
