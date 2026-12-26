@@ -337,6 +337,26 @@
                   "end": 19
                 }
               ]
+            },
+            {
+              "account": "三本松地区宅地整備事業特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 34,
+                  "end": 34
+                }
+              ]
+            },
+            {
+              "account": "三本松地区宅地整備事業特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 35,
+                  "end": 35
+                }
+              ]
             }
           ]
         }
