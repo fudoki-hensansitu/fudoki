@@ -603,3 +603,4 @@ priority,rule_id,applies_to,match_fund,match_account_kind,match_kan,match_kou,ma
 1762,kind-fallback-flood-drainage,,,湛水防除,,,,,,,assigned,05.2,retained,目,,湛水防除（排水機場による排水）の特別会計の目を UN COFOG 05.2 排水管理に置く（下水道事業の会計 kind-fallback-sewer と同じ。例: 092088 小山市）。予備費の目は先の規則（vocab-contingency-any-account）が受ける。名称からの判断のため暫定とする。,true
 1763,iwaki-2026-05,072044,,財産区,管理会費,管理会費,,管理会費,eq,,assigned,01.3.3,retained,目,,いわき市 財産区の管理会の運営（委員報酬・事務費）を財産の管理としてその他一般サービスに分類する。名称からの判断。,true
 1764,iwaki-2026-06,072044,,財産区,財産費,財産管理費,,一般管理費,eq,,assigned,01.3.3,retained,目,,いわき市 財産区の財産の一般管理をその他一般サービスに分類する。財産費の項に属する目を 01.3.3 に置く規則（fallback-kou-property）と同じ扱い。名称からの判断。,true
+1765,kind-fallback-public-forest,,,公有林整備,,,,,,,assigned,04.2,retained,目,,公有林の造成・管理の目を農業・林業・漁業 04.2 に分類する（vocab-forestry と同じ。例: 072087 公有林整備事業費）。予備費の目は先の規則（vocab-contingency-any-account）が受ける。,false

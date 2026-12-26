@@ -515,6 +515,109 @@
                     "table_id": "komagata-expenditure"
                 }
             ]
+        },
+        {
+            "id": "forestry-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "inputs": [
+                {
+                    "sha256": "5e1c4cbacb41a52792ec76dff16743fbc7f88ceb040b3adab1de61929d34d733"
+                }
+            ],
+            "options": {
+                "account": "公有林整備事業特別会計",
+                "table_id": "forestry-expenditure",
+                "workflow": {
+                    "layout": {
+                        "pattern": "facing_pages",
+                        "options": {
+                            "columns": {
+                                "本年度": {
+                                    "kind": "amount",
+                                    "heading": "本年度"
+                                },
+                                "前年度": {
+                                    "kind": "amount",
+                                    "heading": "前年度"
+                                },
+                                "比較": {
+                                    "kind": "amount"
+                                },
+                                "本年度予算額の財源内訳／一般財源": {
+                                    "excluded": {
+                                        "kind": "財源内訳",
+                                        "reason": "本年度予算額の財源内訳の欄を取り込まない。特定財源の種類と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
+                                    }
+                                },
+                                "本年度予算額の財源内訳／特定財源／その他": {
+                                    "excluded": {
+                                        "kind": "財源内訳",
+                                        "reason": "本年度予算額の財源内訳の欄を取り込まない。特定財源の種類と額が名前の下に複数行で印字され、名前と金額を1対1に組めないため。歳出の目の和は本年度の金額で確かめる。"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "indent",
+                            "codes": "right"
+                        },
+                        "breakdown": {
+                            "節": {
+                                "pattern": "shape"
+                            },
+                            "説明": {
+                                "pattern": "shape",
+                                "options": {
+                                    "bare_amounts": true,
+                                    "marks": {
+                                        "・": 4
+                                    },
+                                    "note_kinds": {
+                                        "特定財源内訳": "財源内訳",
+                                        "分担金及び負担金": "財源内訳",
+                                        "使用料及び手数料": "財源内訳",
+                                        "国庫支出金": "財源内訳",
+                                        "県支出金": "財源内訳",
+                                        "財産収入": "財源内訳",
+                                        "寄付金": "財源内訳",
+                                        "諸収入": "財源内訳",
+                                        "繰入金": "財源内訳",
+                                        "交通安全対策特別交付金": "財源内訳"
+                                    },
+                                    "plain_names": [
+                                        "予備費"
+                                    ]
+                                },
+                                "quirks": {
+                                    "whole_name_notes": {
+                                        "市債": "財源内訳"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "quirks": {
+                        "glued_subject_codes": true
+                    }
+                },
+                "pages": [
+                    [
+                        184,
+                        187
+                    ]
+                ],
+                "excluded_boxes": []
+            },
+            "expected_tables": [
+                {
+                    "table_id": "forestry-expenditure"
+                }
+            ]
         }
     ]
 }
