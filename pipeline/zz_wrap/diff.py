@@ -113,7 +113,7 @@ def debug(path, pattern):
         got = plain(self, item, label, money, code, rest)
         shown = normalize(tree.text(label)) if label else ''
         name = item.name if item is not None else ''
-        if (re.search(pattern, name) or re.search(pattern, shown)) and not money and item is not None and item.lines:
+        if (got if re.fullmatch('P[0-9]+', pattern) and label and label[0].page == int(pattern[1:]) else re.search(pattern, name) or re.search(pattern, shown)) and not money and item is not None and item.lines:
             last = item.lines[-1]
             refs.append(f'  # {got} {name[-20:]} | {shown} end={self.end:.1f} x1={max(g.x1 for g in last):.1f} x0={item.lines[0][0].x0:.1f} lx={label[0].x0:.1f} y={last[0].y1:.1f}/{label[0].y0:.1f} h={last[0].y1-last[0].y0:.1f} amounts={len(item.amounts)} kinds={item.kinds} decided={item.decided} code={item.code}/{code} opens={self.opens_name(label, rest)} below={tree.runs_on_below(item.name, shown)}')
         return got

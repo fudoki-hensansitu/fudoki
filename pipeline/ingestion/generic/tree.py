@@ -22,7 +22,7 @@ SETSU_NAME = re.compile(
     r'(?:報酬|給料|職員手当等|共済費|災害補償費|恩給及び退職年金|報償費|旅費|交際費|需用費|役務費|委託料|使用料及び賃借料|工事請負費|原材料費'
     r'|公有財産購入費|備品購入費|負担金、?補助及び交付金|扶助費|貸付金|補償、?補填及び賠償金|償還金、?利子及び割引料|投資及び出資金|積立金|寄附金'
     r'|公課費|繰出金)[0-9,.()]*')
-LONE_TAIL = re.compile(r'料|金|費|担金|助金|付金|託料|事業|業費')
+LONE_TAIL = re.compile(r'料|金|費|酬|担金|助金|付金|託料|事業|業費')
 LEADING_MARK = re.compile(r'[・･•●○◎■□◆◇]')
 HEAD_COUNT_LINE = re.compile(r'^(?:職員数|委員|議員|職員|一般職員|特別職)?[0-9,]+[人名]|数[0-9,]+人')
 CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
@@ -787,7 +787,7 @@ class PricedRows:
 NAMED_DEPARTMENT = re.compile(r'[(（][^()（）]*(?:部|課|局|室|係)[)）]$')
 SAID_OF_NAME = re.compile(r'^(?:参照|給付件数|件数|完了予定|所在地)|対象.*[0-9]|[0-9]回|、.*、|を計上$|[0-9](?:地区|校|か所|箇所|所|件|種目|日|商店会|㎡|m2)$')
 ENDS_PAID = re.compile(r'(?:費|料|(?<![基資])金|税|助成|報酬|謝礼)(?:[(（][^()（）]*[)）])?$')
-ENDS_ITSELF = re.compile(r'(?:費|料|(?<![基資])金|税|事業|業務|工事|助成|報酬|謝礼|補助|改修|サービス|支援)(?:[(（][^()（）]*[)）])?$')
+ENDS_ITSELF = re.compile(r'(?:費|料|(?<![基資])金|税|事業|業務|工事|助成|報酬|謝礼|補助|改修)(?:[(（][^()（）]*[)）])?$')
 
 
 def ends_itself(name: str, shown: str) -> bool:
@@ -795,7 +795,7 @@ def ends_itself(name: str, shown: str) -> bool:
 
 
 def wants_tail(name: str, shown: str) -> bool:
-    return len(name) >= 5 and ENDS_PAID.search(name) is None and re.search(r'(?:料|金|費|事業|報酬)$', shown) is not None
+    return len(name) >= 5 and ENDS_PAID.search(name) is None and re.search(r'(?:料|金|費|事業|酬)$', shown) is not None
 
 
 def runs_on_below(name: str, shown: str) -> bool:
@@ -1601,7 +1601,8 @@ def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
             span = _cell(group.bands[column], centre(piece))
             found = [(c, i) for c, i in in_column[column]
                      if _cell(group.bands[column], centre(parsed[c][0][i][1])) == span]
-            if (len(found) == 1 and TOTAL.search(normalize(text(piece))) is None
+            if (len(found) == 1 and (TOTAL.search(normalize(text(piece))) is None or len(piece) == 1 and any(
+                    abs(piece[0].x0 - g.x0) <= 1.5 for g in parsed[found[0][0]][0][found[0][1]][1]))
                     and (found[0][0] == cell or centre(parsed[found[0][0]][0][found[0][1]][1]) <= centre(piece) + .75 * (piece[0].y1 - piece[0].y0))
                     and not (nearest is not None and nearest.module.owner(tokens, piece, centre) is not None)):
                 claimed[cell, position] = found[0]

@@ -63,7 +63,17 @@
               }
             }
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p165-lighting",
+            "page": 165,
+            "code": null,
+            "observed_name": "日野第三小学校ほか2校校舎および屋内運",
+            "corrected_name": "日野第三小学校ほか2校校舎および屋内運動場照明器具等改修工事設計業務委託料",
+            "reason": "物理165頁の説明は2行で1つの名前。2行目が離れる。"
+          }
+        ]
       },
       "expected_tables": [
         {

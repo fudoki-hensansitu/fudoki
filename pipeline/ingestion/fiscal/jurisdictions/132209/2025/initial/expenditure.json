@@ -865,7 +865,25 @@
             }
           }
         },
-        "partial": true
+        "partial": true,
+        "name_corrections": [
+          {
+            "id": "p20-road-17",
+            "page": 20,
+            "code": "2",
+            "observed_name": "都市計画道路3・4・17号線整",
+            "corrected_name": "都市計画道路3・4・17号線整備事業費",
+            "reason": "物理20頁の説明は2行で1つの名前。2行目が離れる。"
+          },
+          {
+            "id": "p20-road-26",
+            "page": 20,
+            "code": "3",
+            "observed_name": "都市計画道路3・4・26号線用",
+            "corrected_name": "都市計画道路3・4・26号線用地買収事業費",
+            "reason": "物理20頁の説明は2行で1つの名前。2行目が離れる。"
+          }
+        ]
       },
       "expected_tables": [
         {
