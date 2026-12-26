@@ -22,7 +22,8 @@ SETSU_NAME = re.compile(
     r'(?:報酬|給料|職員手当等|共済費|災害補償費|恩給及び退職年金|報償費|旅費|交際費|需用費|役務費|委託料|使用料及び賃借料|工事請負費|原材料費'
     r'|公有財産購入費|備品購入費|負担金、?補助及び交付金|扶助費|貸付金|補償、?補填及び賠償金|償還金、?利子及び割引料|投資及び出資金|積立金|寄附金'
     r'|公課費|繰出金)[0-9,.()]*')
-BULLET = re.compile(r'[・･•●○◎■□◆◇]')
+LONE_TAIL = re.compile(r'料|金|費|担金|助金|付金|託料|事業|業費')
+LEADING_MARK = re.compile(r'[・･•●○◎■□◆◇]')
 HEAD_COUNT_LINE = re.compile(r'^(?:職員数|委員|議員|職員|一般職員|特別職)?[0-9,]+[人名]|数[0-9,]+人')
 CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
 FORMULA = re.compile(r'[0-9,]+円?[×✕]|円.*[×✕+＋]|[×✕][0-9]')
@@ -706,7 +707,7 @@ class PricedRows:
     edge: float | None = None
 
     def reaches(self, line: list[Glyph], slack: float) -> bool:
-        return max(g.x1 for g in line) >= (self.edge or self.end) - slack * (line[0].y1 - line[0].y0)
+        return max(g.x1 for g in line) >= (self.edge or self.end) - slack * max(g.y1 - g.y0 for g in line)
 
     def fills(self, line: list[Glyph]) -> bool:
         return max(g.x1 for g in line) >= self.end - 2 * (line[0].y1 - line[0].y0)
@@ -742,9 +743,9 @@ class PricedRows:
                 or self.opens_name(label, rest):
             return False
         shown, last = normalize(text(label)), item.lines[-1]
-        height = last[0].y1 - last[0].y0
-        hanging = 2 * height if BULLET.match(normalize(text(item.lines[0]))) else height + 3
-        return (runs_on_below(item.name, shown) and max(g.x1 for g in last) - last[0].x0 >= 7.5 * height and self.reaches(last, 1.2) and label[0].page == last[0].page
+        height = max(g.y1 - g.y0 for g in last)
+        hanging = 2 * height if LEADING_MARK.match(normalize(text(item.lines[0]))) else height + 3
+        return (runs_on_below(item.name, shown) and (LONE_TAIL.fullmatch(shown) is not None or max(g.x1 for g in last) - last[0].x0 >= 7.5 * height and self.reaches(last, 1.2)) and label[0].page == last[0].page
                 and -.5 * height <= label[0].y0 - last[0].y1 <= .8 * height
                 and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + hanging)
 
@@ -791,7 +792,7 @@ def join_heads_above_codes(found: list[Item]) -> list[Item]:
         rise, drop = code.y0 + code.y1 - head[0].y0 - head[0].y1, below.y0 + below.y1 - code.y0 - code.y1
         if (code.page == head[0].page and rise > 0 and drop > 0 and abs(rise - drop) <= .5 * height and rise + drop <= 4 * height
                 and abs(head[0].x0 - below.x0) <= 3 and above.name.endswith(shown) and (above.code is None or above.name != shown)):
-            item.lines, item.name = [lines_[0], head, *lines_[1:]], shown + item.name
+            item.lines, item.name, item.indent = [lines_[0], head, *lines_[1:]], shown + item.name, head[0].x0
             above.lines, above.name = [line for line in above.lines if line is not head], above.name[:-len(shown)]
             if not above.lines:
                 joined.pop()
