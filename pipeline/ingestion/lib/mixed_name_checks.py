@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import re
-import sys
 
 from ingestion.generic.layout import normalize
 
@@ -18,14 +17,11 @@ def check_names(document: dict, table_id: str, nodes: list[dict]) -> None:
     jurisdiction = document['target']['jurisdiction']
     for pattern, left, printed in ((CODE, CODES_LEFT, 'a project code before the name'),
                                    (HEAD_COUNT, HEAD_COUNTS_LEFT, 'a head count after the name')):
-        if not (found := mixed_names(nodes, pattern)):
-            continue
-        line = f'{table_id}: {len(found)} names hold {printed}: ' + '・'.join(f'{page}頁 {name}' for page, name in found[:20])
-        if jurisdiction not in left:
-            raise ValueError(f'{line}; read the print, then take it out of the name (code_text, department_text, '
-                             'coded_department_line, trailing_head_counts)')
-        print(f'::notice title=名前の混ざり（未対応の自治体）::{jurisdiction}/{document["target"]["fiscal_year"]} {line}',
-              file=sys.stderr, flush=True)
+        if jurisdiction not in left and (found := mixed_names(nodes, pattern)):
+            raise ValueError(f'{table_id}: {len(found)} names hold {printed}: '
+                             + '・'.join(f'{page}頁 {name}' for page, name in found[:20])
+                             + '; read the print, then take it out of the name (code_text, department_text, '
+                               'coded_department_line, trailing_head_counts)')
 
 
 def mixed_names(nodes: list[dict], pattern: re.Pattern[str]) -> list[tuple[int, str]]:
