@@ -89,26 +89,6 @@ def overrun_names(nodes: list[dict], amounts: list[dict], dropped: list[dict]) -
     return found
 
 
-def misplaced_names(nodes: list[dict]) -> list[dict]:
-    columns = defaultdict(list)
-    for node in nodes:
-        if (node.get('level_header') in SUBJECT_LEVELS and normalize(node.get('code_text') or '')
-                and node.get('x0') is not None and node.get('physical_page') is not None):
-            columns[node['level_header'], node['physical_page'] % 2].append(node)
-    found = []
-    for rows in columns.values():
-        if len(rows) < 4:
-            continue
-        for node in rows:
-            near = [other['x0'] for other in rows if other is not node and other['physical_page'] == node['physical_page']]
-            start = median(near if len(near) > 1 else [other['x0'] for other in rows])
-            height = median(other['y1'] - other['y0'] for other in rows)
-            if node['x0'] < start - 1.5 * height:
-                found.append({'page': node['physical_page'], 'name': normalize(node.get('code_text') or '') + normalize(node.get('name_text') or ''),
-                              'x0': node['x0'], 'start': start})
-    return found
-
-
 def _above(rows: list[dict], node: dict) -> dict | None:
     height = node['y1'] - node['y0']
     near = [row for row in rows if -.5 * height < node['y0'] - row['y1'] <= height

@@ -219,6 +219,22 @@ class PricedNameOverTheEdgeTest(unittest.TestCase):
         self.assertEqual(self.names('住民基本台帳システム保守委託', '223,200円×2人')[0], '住民基本台帳システム保守委託')
         self.assertEqual(self.names('住民基本台帳システム保守委託', '・機器の点検')[0], '住民基本台帳システム保守委託')
 
+    def test_a_bracket_or_a_head_count_under_a_full_name_stays_apart(self):
+        self.assertEqual(self.names('住民基本台帳システム保守委託', '【市民課】')[0], '住民基本台帳システム保守委託')
+        self.assertEqual(self.names('住民基本台帳システム保守委託', '職員数12人')[0], '住民基本台帳システム保守委託')
+
+    def unnumbered(self, *rows: tuple[str, str]) -> list[str]:
+        words = [glyph(name, 60.0, 100.0 + 12 * index) for index, (name, _) in enumerate(rows)]
+        words += [glyph(amount, 260.0, 100.0 + 12 * index, 4.0) for index, (_, amount) in enumerate(rows) if amount]
+        rows = [(False, 0.0, True)] * 6
+        return [item.name for item in items(group(words), '説明', limit=290.0, priced=PricedRows(rows, 60.0 + 8 * 12))]
+
+    def test_the_first_lines_of_the_next_priced_name_do_not_continue_the_one_above(self):
+        self.assertEqual(self.unnumbered(('健幸チャレンジ事業委託料', '18,349'), ('データヘルス及び特定健康', ''), ('診査等計画策定委託料', '7,953')),
+                         ['健幸チャレンジ事業委託料', 'データヘルス及び特定健康診査等計画策定委託料'])
+        self.assertEqual(self.unnumbered(('健幸チャレンジ事業委託料', '18,349'), ('データヘルス及び特定健康', ''),
+                                         ('診査等実施計画策定支援委', ''), ('託料', '7,953'))[0], '健幸チャレンジ事業委託料')
+
 
 class NameUnderItsAmountTest(unittest.TestCase):
     def names(self, first: str, second: str) -> list[str]:

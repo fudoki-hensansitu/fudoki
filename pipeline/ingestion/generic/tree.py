@@ -742,15 +742,21 @@ class PricedRows:
                 and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + height + 3)
 
     def opens_name(self, label: list[Glyph], rest: list[tuple]) -> bool:
-        if not rest or rest[0][2] is not None:
+        height, above = label[0].y1 - label[0].y0, None
+        if rest and rest[0][0] and not (
+                self.fills(label) or 2 * (max(g.x1 for g in label) - label[0].x0) >= self.end - label[0].x0):
             return False
-        below, money = rest[0][:2]
-        if not below:
-            return bool(money)
-        priced = money or len(rest) > 1 and not rest[1][0] and rest[1][1]
-        height = label[0].y1 - label[0].y0
-        return bool(priced) and -height <= below[0].x0 - label[0].x0 <= 2.5 * height and (
-            self.fills(label) or 2 * (max(g.x1 for g in label) - label[0].x0) >= self.end - label[0].x0)
+        for below, money, code in (entry[:3] for entry in rest):
+            if code is not None:
+                return False
+            if not below:
+                return bool(money)
+            if not -height <= below[0].x0 - label[0].x0 <= 2.5 * height or above is not None and not self.fills(above):
+                return False
+            if money:
+                return True
+            above = below
+        return False
 
 
 def runs_on_below(name: str, shown: str) -> bool:
@@ -1087,7 +1093,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             previous.name += label_text
             continue
         if priced is not None and edge_quirk is None and not beside(label) and priced.runs_over(
-                previous, label, money, code, entries[index + 1:index + 3]):
+                previous, label, money, code, entries[index + 1:index + 5]):
             previous.lines.append(label)
             previous.name += label_text
             continue

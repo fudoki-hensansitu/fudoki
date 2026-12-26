@@ -23,15 +23,13 @@ def read(name):
 
 
 def suspects(name):
-    from ingestion.lib.cut_name_checks import misplaced_names, overrun_names
+    from ingestion.lib.cut_name_checks import overrun_names
     d = tables.SETS / name
     for t, (nodes, _, amounts) in sorted(read(name).items()):
         side = d / f'{t}.text-conservation.json'
         cons = json.loads(side.read_text()) if side.exists() else {}
         if 'error' in cons:
             print(f'  ?? {t} 文字の検査の失敗 {cons["error"][:100]}')
-        for e in misplaced_names(nodes):
-            print(f'  ?L {t[:22]} p{e["page"]} {e["name"]} x{e["x0"]:.0f}<{e["start"]:.0f}')
         for e in overrun_names(nodes, amounts, cons.get('dropped_lines', [])):
             print(f'  ?R {t[:22]} p{e["page"]} {e["name"]} | {e["next"]}'[:170])
 
@@ -68,6 +66,20 @@ def show_page(path, page, pattern=None):
     import re, subprocess
     from ingestion.fiscal.storage import original_files
     document = json.loads((PIPELINE / 'ingestion/fiscal/jurisdictions' / path).read_text())
+    for conversion in document['conversions']:
+        for ocr in conversion.get('ocr_inputs', []):
+            if int(page) in ocr['request'].get('pages', []):
+                from ingestion.fiscal.storage import read_ocr
+                found = json.loads(read_ocr(ocr, remote=True))
+                for one in found['pages']:
+                    if one['page_number'] == int(page):
+                        items = [o for r in one['regions'] for o in r['observations'] if o['bbox_pdf_pt'] and o['kind'] == 'region']
+                        items.sort(key=lambda o: (round(o['bbox_pdf_pt'][1] / 4), o['bbox_pdf_pt'][0]))
+                        at = [o['bbox_pdf_pt'][1] for o in items if not pattern or re.search(pattern, o['raw_text'])]
+                        print(f'>>> OCR {path} p{page}')
+                        for o in items:
+                            if any(abs(o['bbox_pdf_pt'][1] - y) < 45 for y in at):
+                                print('  |', ' '.join(f'{v:.0f}' for v in o['bbox_pdf_pt']), o['raw_text'][:80])
     for sha, file in original_files(document, remote=True).items():
         text = subprocess.run(['pdftotext', '-layout', '-f', page, '-l', page, file, '-'], capture_output=True, text=True).stdout
         rows = [re.sub(' {3,}', '   ', r) for r in text.splitlines() if r.strip()]

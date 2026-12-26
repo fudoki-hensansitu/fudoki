@@ -275,8 +275,14 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
     peers = coverage_peers(document, adopted)
     for _, ident, *_ in checked_pdf:
         mixed_name_checks.check_names(document, ident, peers[ident].nodes)
-    for conversion, ident, *_ in checked_pdf:
-        name_failures.extend(cut_name_checks.check_names(document, conversion, peers[ident]))
+    for conversion, ident, _, _, file in checked_pdf:
+        dropped = []
+        if all(item['format'] == 'pdf' for item in manifest.resolved_inputs(document, conversion, selection)):
+            sidecar, dropped = conservation.write_text_conservation(
+                file, sourced[conversion['id']], conversion, peers[ident], source_inconsistencies.declared_for(document, ident))
+            if sidecar is not None:
+                sidecars[ident] = sidecar
+        name_failures.extend(cut_name_checks.check_names(document, conversion, peers[ident], dropped))
     if name_failures:
         raise ValueError('\n'.join(dict.fromkeys(name_failures)))
     store = recheck_store_path(document)
@@ -295,11 +301,6 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
         migrated = adopted[ident]
         inputs = manifest.resolved_inputs(document, conversion, selection)
         text_only = all(item['format'] == 'pdf' and item.get('pdf_type') == 'text' for item in inputs)
-        if all(item['format'] == 'pdf' for item in inputs):
-            sidecar = conservation.write_text_conservation(file, sourced[conversion['id']], conversion, peers[ident],
-                                        source_inconsistencies.declared_for(document, ident))
-            if sidecar is not None:
-                sidecars[ident] = sidecar
         try:
             node_tables.check_table_coverage(file, peers[ident], require=text_only,
                                              control_tables=[adopted[ident]],

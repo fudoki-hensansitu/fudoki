@@ -1,0 +1,24 @@
+name: zz-pages
+on:
+  push:
+    branches: [claude/fix-wrapped-names-cxlp2r]
+    paths: [pipeline/zz_wrap/pages]
+permissions:
+  contents: read
+concurrency:
+  group: zz-pages
+  cancel-in-progress: true
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/pipeline-setup
+        with:
+          convert: 'true'
+      - working-directory: pipeline
+        run: uv run python -u -m zz_wrap.diff
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PAGES: '1'
