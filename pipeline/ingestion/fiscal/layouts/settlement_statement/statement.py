@@ -843,8 +843,7 @@ def remark_line(builder: Builder, column: Column, line: Line, levels: list[float
     continues = (open_item and previous[0] == depth
                  and (previous[1] in builder.wrapping or parse_code(text)[0] is None))
     open_item = open_item and not re.search(r'[0-9][,，.][0-9]|[0-9][)）]$', previous[1].name)
-    continues = continues or (open_item and unnumbered and depth >= previous[0]
-                              and (bool(amounts) or unclosed(previous[1].name)))
+    continues = continues or (open_item and unnumbered and depth >= previous[0])
     continues = continues or (open_item and previous[1].name.endswith(('•', '・', '･', '·')))
     code, rest = parse_code(text)
     continues = continues or (open_item and code is not None and not rest)

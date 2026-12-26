@@ -1,42 +1,60 @@
 ---
-title: 回数の上限
-description: REST と MCP を合わせて、1 つの組織につき 1 か月 1,000 回まで無料。超えたら待つか連絡する。
+title: 料金と無料枠
+description: API と MCP の 1 回の値段と、毎月の無料枠。残高が足りなくなったら、待つか連絡する。
 slug: limits
 sidebar:
   icon: /icons/gauge.svg
 ---
 
+API と MCP は、呼び出しのたびに、組織の残高から 1 回の値段を引きます。残高には、毎月の無料枠が入ります。残高が足りなくなると止まり、足りない分が請求されることはありません。
+
+## 1 回の値段
+
+| 呼び出し | 1 回の値段 |
+| --- | --- |
+| REST API（`/v1/*` のすべて） | 0.1 円 |
+| MCP の tool のすべて | 0.1 円 |
+
+値段は呼ぶ前に決まっています。処理の時間や結果の量では変わりません。
+
+## 無料枠と残高
+
 | 項目 | 値 |
 | --- | --- |
-| 無料の回数 | 1 つの組織につき 1 か月 1,000 回。REST と MCP の tool を合わせて数える |
+| 無料枠 | 1 つの組織につき毎月 100 円。使わなかった分は月末で消える |
+| 残高 | 組織があといくら使えるか。REST と MCP の tool で同じ残高から引く |
 | 組織 | ログインした人に 1 つずつ作られる。同じ Google アカウントなら、どの API キーも、どの AI からの接続も同じ組織になる |
-| 戻る時刻 | 翌月 1 日の 0 時（日本時間） |
-| 数えるもの | 成功した `/v1/*` の要求（2xx）と、`isError` でない MCP の `tools/call` |
-| 数えないもの | MCP の `tools/list` などの接続の要求、`/`・`/openapi.json`・`/health`、失敗した要求 |
-| 残りの回数 | `/v1/*` の応答の `RateLimit`・`RateLimit-Policy` header。MCP の応答には付かない |
+| 無料枠が戻る日時 | 翌月 1 日の 0 時（日本時間） |
+| 残高から引くもの | 成功した `/v1/*` の要求（2xx）と、`isError` でない MCP の `tools/call` |
+| 引かないもの | MCP の `tools/list` などの接続の要求、`/`・`/openapi.json`・`/health`、失敗した要求 |
+| 残高の確かめ方 | `/v1/*` の応答に付く `Fudoki-Remaining-Yen` header。単位は円（例: `99.9`）。401 と 503 など、残高を確かめる前に断った応答と、MCP の応答には付かない |
 
-## 上限を超えたとき
+## 残高が足りないとき
 
-REST は HTTP 429 と `Retry-After` を返し、本文は下の形です。枠が戻る時刻と相談先が入ります。
+残高が 1 回の値段より少ないと、その呼び出しは止まります。REST は HTTP 429 と `Retry-After` を返し、本文は下の形です。`metadata` に、残高（`remaining_yen`）・この呼び出しの値段（`price_yen`）・無料枠が戻る日時（`free_reset_time`）が入ります。
 
-```json title="上限を超えたときの本文"
+```json title="残高が足りないときの本文"
 {
   "error": {
     "code": 429,
-    "message": "風土記の無料枠（1つの組織につき1か月 1,000 回）を使い切りました。…",
+    "message": "風土記の残高は 0 円で、この呼び出しの値段 0.1 円に足りません。…",
     "status": "RESOURCE_EXHAUSTED",
     "details": [
       {
         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
-        "reason": "FREE_TIER_EXCEEDED",
+        "reason": "INSUFFICIENT_BALANCE",
         "domain": "api.fudoki.dev",
-        "metadata": { "limit": "1000", "used": "1000", "window": "month", "time_zone": "Asia/Tokyo", "reset_time": "2027-01-01T00:00:00+09:00" }
+        "metadata": {
+          "remaining_yen": "0",
+          "price_yen": "0.1",
+          "free_reset_time": "2027-01-01T00:00:00+09:00"
+        }
       },
       { "@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "3600s" },
       {
         "@type": "type.googleapis.com/google.rpc.Help",
         "links": [
-          { "description": "回数の上限", "url": "https://docs.fudoki.dev/limits" },
+          { "description": "料金と無料枠", "url": "https://docs.fudoki.dev/limits" },
           { "description": "追加で使う場合の連絡先", "url": "mailto:support@fudoki.dev" }
         ]
       }
@@ -47,7 +65,7 @@ REST は HTTP 429 と `Retry-After` を返し、本文は下の形です。枠�
 
 MCP は HTTP 200 の JSON-RPC 応答で、tool の結果を `isError: true` にして返します。本文は `result.content[0].text` に、REST と同じ形の JSON の文字列として入ります。
 
-```json title="MCP で上限を超えたときの応答"
+```json title="残高が足りないときの MCP の応答"
 {
   "jsonrpc": "2.0",
   "id": 1,

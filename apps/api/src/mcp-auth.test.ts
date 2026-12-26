@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, jest, spyOn, test } from 'bun:test'
 import { createApp } from './app'
 import { MAX_ACCESS_TOKEN_LENGTH } from './mcp-auth'
 import type { Db } from './shared/repository/db'
-import { platformStub, TEST_ACCESS_TOKEN, TEST_API_KEY, TEST_MCP_ENV, TEST_ORGANIZATION_ID, testDb } from './testing'
+import { platformStub, TEST_ACCESS_TOKEN, TEST_API_KEY, TEST_FREE, TEST_MCP_ENV, TEST_ORGANIZATION_ID, TEST_RESET_AT, testDb } from './testing'
 import { PLATFORM_TIMEOUT_MS } from './usage'
 
 const app = createApp()
@@ -149,10 +149,10 @@ describe.each<Version>(['2025-06-18', MODERN])('MCP の数え方（%s）', (vers
   test('成功した tool の呼び出しを1回だけ数え、取り消さない', async () => {
     const { res, result } = await call('list_jurisdictions')
     expect(result.isError).toBeUndefined()
-    expect(platform.counts).toEqual([{ accessToken: TEST_ACCESS_TOKEN, surface: 'mcp' }])
+    expect(platform.counts).toEqual([{ accessToken: TEST_ACCESS_TOKEN, surface: 'mcp', priceClass: 'standard' }])
     expect(platform.refunds).toEqual([])
-    expect(platform.used()).toBe(1)
-    expect(res.headers.get('RateLimit')).toBeNull()
+    expect(platform.remainingMicros()).toBe(99_900_000)
+    expect(res.headers.get('Fudoki-Remaining-Yen')).toBeNull()
   })
 
   test('tool の一覧・入力の誤り・無い tool は数えない', async () => {
@@ -163,24 +163,24 @@ describe.each<Version>(['2025-06-18', MODERN])('MCP の数え方（%s）', (vers
     expect(platform.counts).toEqual([])
   })
 
-  test('見つからない・検索が落ちたときは、数えた1回を取り消す', async () => {
+  test('見つからない・検索が落ちたときは、引いた分をそのまま取り消す', async () => {
     const missing = await call('get_jurisdiction', { name: 'jurisdictions/999999' })
     expect(JSON.parse(missing.result.content[0].text).error.status).toBe('NOT_FOUND')
     const healthy = db
     const broken: Db = { ...healthy, prepare: (sql) => (sql.includes('FROM control') ? healthy.prepare(sql) : (() => { throw new Error('D1 down') })()) }
     const failed = await quietly(() => call('list_jurisdictions', {}, { DB: broken }))
     expect(JSON.parse(failed.result.content[0].text).error.status).toBe('INTERNAL')
-    expect(platform.refunds).toEqual(Array(2).fill({ organizationId: TEST_ORGANIZATION_ID, day: '2026-12-24', surface: 'mcp' }))
-    expect(platform.used()).toBe(0)
+    expect(platform.refunds).toEqual(Array(2).fill({ organizationId: TEST_ORGANIZATION_ID, day: '2026-12-24', surface: 'mcp', taken: [{ source: TEST_FREE, amountMicros: 100_000 }] }))
+    expect(platform.remainingMicros()).toBe(100_000_000)
   })
 
-  test('使い切ったら検索せず、戻る日時と連絡先を tool の結果で返す', async () => {
-    platform = platformStub({ used: 1000 })
+  test('残高が足りなければ検索せず、残高・値段・戻る日時と連絡先を tool の結果で返す', async () => {
+    platform = platformStub({ credits: {} })
     const { res, result } = await call('list_jurisdictions')
     expect(res.status).toBe(200)
     expect(result.isError).toBe(true)
     const { error } = JSON.parse(result.content[0].text)
-    expect(error).toMatchObject({ code: 429, status: 'RESOURCE_EXHAUSTED', details: [{ reason: 'FREE_TIER_EXCEEDED', metadata: { limit: '1000', used: '1000', window: 'month' } }, {}, {}] })
+    expect(error).toMatchObject({ code: 429, status: 'RESOURCE_EXHAUSTED', details: [{ reason: 'INSUFFICIENT_BALANCE', metadata: { remaining_yen: '0', price_yen: '0.1', free_reset_time: TEST_RESET_AT } }, {}, {}] })
     expect(error.message).toContain('support@fudoki.dev')
     expect(searched()).toEqual([])
     expect(platform.refunds).toEqual([])
@@ -195,13 +195,13 @@ describe.each<Version>(['2025-06-18', MODERN])('MCP の数え方（%s）', (vers
     expect(platform.refunds).toEqual([])
   })
 
-  test('GA4 には1つの要求につき1回だけ、使い切ったかどうかを送る', async () => {
+  test('GA4 には1つの要求につき1回だけ、残高が足りなかったかどうかを送る', async () => {
     const events: { client_id: string; events: { params: object }[] }[] = []
     const fetcher = spyOn(globalThis, 'fetch').mockImplementation((async (_url: string, init: RequestInit) => (events.push(JSON.parse(String(init.body))), new Response())) as never)
     const keys = { GA_API_SECRET: 'ga', API_CALLER_KEY: 'key' }
     await call('list_jurisdictions', {}, keys)
     await call('get_jurisdiction', { name: 'x' }, keys)
-    platform = platformStub({ used: 1000 })
+    platform = platformStub({ credits: {} })
     await call('list_jurisdictions', {}, keys)
     await read(await send(rpc('tools/list', {}, { version }), keys))
     const dropped = await send(toolCall('list_jurisdictions', {}, { version }), keys)
