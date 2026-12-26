@@ -174,6 +174,7 @@
         {
           "download_url": "https://www.city.bunkyo.lg.jp/documents/5588/r6kessannsho_hp2.pdf",
           "sha256": "7f846ee552afc9d67c00e4dd7745386019d076d9cebc6acf33f7f912a84ab3c9",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [
@@ -202,6 +203,7 @@
         {
           "download_url": "https://www.city.bunkyo.lg.jp/documents/5588/r6kessannsho_hp3.pdf",
           "sha256": "4eed40300e4ca3dbac17989e29f4e6083453c019a9dc1af574fafb5d9911a4da",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [

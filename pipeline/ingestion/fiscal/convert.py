@@ -131,6 +131,7 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
     pending_pdf = []
     pending_direct = []
     coverage_failures = []
+    sidecars = {}
     unit_failures = []
     name_failures = []
     unit_results = {}
@@ -284,8 +285,10 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
         inputs = manifest.resolved_inputs(document, conversion, selection)
         text_only = all(item['format'] == 'pdf' and item.get('pdf_type') == 'text' for item in inputs)
         if all(item['format'] == 'pdf' for item in inputs):
-            conservation.write_text_conservation(file, sourced[conversion['id']], conversion, peers[ident],
-                                    source_inconsistencies.declared_for(document, ident))
+            sidecar = conservation.write_text_conservation(file, sourced[conversion['id']], conversion, peers[ident],
+                                        source_inconsistencies.declared_for(document, ident))
+            if sidecar is not None:
+                sidecars[ident] = sidecar
         try:
             node_tables.check_table_coverage(file, peers[ident], require=text_only,
                                              control_tables=[adopted[ident]],
@@ -336,6 +339,8 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
         for kind, stored in manifest.table_references(table).items():
             output_file = outputs[table['table_id']]
             files[stored['object']['file']] = str(output_file[kind] if kind is not None else output_file)
+        if (sidecar := sidecars.get(table['table_id'])) is not None:
+            files[f"{table['table_id']}.text-conservation.json"] = str(sidecar)
     return {'status': 'candidate', 'tables': len(tables), 'jev': recheck.summary(), 'files': files,
             'units': {'tables': {ident: item['status'] for ident, item in sorted(unit_results.items())},
                       'counts': unit_checks.summarize(unit_results)},

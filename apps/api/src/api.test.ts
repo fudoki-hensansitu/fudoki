@@ -66,11 +66,11 @@ beforeEach(() => {
   insertRoot(sqlite, { expenditure_id: EI, fiscal_year: 2024, document_kind: 'initial', total_yen: 950, origins: ['o1'] })
   insertRoot(sqlite, { expenditure_id: E19, fiscal_year: 2019, document_kind: 'settlement', total_yen: 1, origins: [] })
   insertSubject(sqlite, { expenditure_id: E, subject_id: K1, level: 'kan', name: '総務費', amount_yen: 900, origin_id: 'o1' })
-  insertSubject(sqlite, { expenditure_id: E, subject_id: M1, parent_subject_id: K1, level: 'moku', name: '庁舎管理費', amount_yen: 500, cofog_status: 'assigned', cofog_code: '01.3', origin_id: 'o1' })
-  insertSubject(sqlite, { expenditure_id: E, subject_id: M2, parent_subject_id: K1, level: 'moku', name: '広報費', amount_yen: 400, cofog_status: 'tentative', cofog_code: '01.3', origin_id: 'o1' })
+  insertSubject(sqlite, { expenditure_id: E, subject_id: M1, parent_subject_id: K1, level: 'moku', name: '庁舎管理費', amount_yen: 500, origin_id: 'o1' })
+  insertSubject(sqlite, { expenditure_id: E, subject_id: M2, parent_subject_id: K1, level: 'moku', name: '広報費', amount_yen: 400, origin_id: 'o1' })
   insertDetail(sqlite, { expenditure_id: E, detail_id: S1, subject_id: M1, breakdown: 'setsu', source_heading: '節', node_kind: '節', name: '委託料', amount_yen: 500, origin_id: 'o2' })
   insertSubject(sqlite, { expenditure_id: EI, subject_id: K1I, node_key: K1, level: 'kan', name: '総務費', amount_yen: 950, origin_id: 'o1' })
-  insertSubject(sqlite, { expenditure_id: E19, subject_id: OLD, level: 'moku', name: '古い', amount_yen: 1, cofog_status: 'out_of_scope', origin_id: 'o1' })
+  insertSubject(sqlite, { expenditure_id: E19, subject_id: OLD, level: 'moku', name: '古い', amount_yen: 1, origin_id: 'o1' })
 })
 
 describe('kill switch', () => {
@@ -146,7 +146,6 @@ describe('search', () => {
     expect(ids(body)).toEqual([M1, M2])
     expect(body.subjects[0].is_leaf).toBe(true)
     expect(body.subjects[0].parent_subject).toBe(SUBJECT_NAME(K1))
-    expect(body.subjects[0]).not.toHaveProperty('cofog')
     expect(body.subjects[0].name).toBe(SUBJECT_NAME(M1))
     expect(body.next_page_token).toBeNull()
     expect(originIds(body)).toEqual(['o1'])
@@ -206,8 +205,8 @@ describe('search', () => {
   })
 
   test('GLOB の特殊文字は escape される', async () => {
-    insertSubject(sqlite, { expenditure_id: E, subject_id: id('f1'), name: 'a*b[c]?', cofog_status: 'unclassifiable', origin_id: 'o1' })
-    insertSubject(sqlite, { expenditure_id: E, subject_id: id('f2'), name: 'axb', cofog_status: 'unclassifiable', origin_id: 'o1' })
+    insertSubject(sqlite, { expenditure_id: E, subject_id: id('f1'), name: 'a*b[c]?', origin_id: 'o1' })
+    insertSubject(sqlite, { expenditure_id: E, subject_id: id('f2'), name: 'axb', origin_id: 'o1' })
     const body = await (await search({ where: { display_name: { prefix: 'a*b' } } })).json()
     expect(ids(body)).toEqual([id('f1')])
     expect(ids(await (await search({ where: { display_name: { contains: '[c]?' } } })).json())).toEqual([id('f1')])
@@ -340,14 +339,14 @@ describe('get と list', () => {
     expect(body.parent_subject).toBeNull()
     expect(body.origin_id).toBe('o1')
     expect(body.is_leaf).toBe(false)
-    for (const key of ['child_subjects', 'details', 'origins', 'locations', 'line', 'amount_phase', 'cofog', 'kan']) expect(body).not.toHaveProperty(key)
+    for (const key of ['child_subjects', 'details', 'origins', 'locations', 'line', 'amount_phase', 'kan']) expect(body).not.toHaveProperty(key)
   })
 
   test('目は親の科目の ID を持ち、款・項の印字は写さない', async () => {
     const body = await (await get(SUBJECT(M1))).json()
     expect(body.level).toBe('moku')
     expect(body.parent_subject).toBe(SUBJECT_NAME(K1))
-    for (const key of ['kan', 'kou', 'jurisdiction_code', 'expenditure_id', 'parent_subject_id', 'fiscal_year', 'document_kind', 'account_name', 'account_kind', 'cofog']) expect(body).not.toHaveProperty(key)
+    for (const key of ['kan', 'kou', 'jurisdiction_code', 'expenditure_id', 'parent_subject_id', 'fiscal_year', 'document_kind', 'account_name', 'account_kind']) expect(body).not.toHaveProperty(key)
   })
 
   test('子の科目は親の下の list で、level と parent_subject で絞る', async () => {
@@ -800,7 +799,7 @@ describe('operation の応答は output の schema に合う', () => {
       const row = (table: string, r: Record<string, string | number>) => filled(table, { expenditure_id: R, origin_id: 'of', code: '1', ...r })
       insertSubject(sqlite, row('expenditure_subject', { subject_id: P, level: 'kan' }))
       insertSubject(sqlite, row('expenditure_subject', { subject_id: Q, parent_subject_id: P, level: 'kou' }))
-      insertSubject(sqlite, row('expenditure_subject', { subject_id: C, parent_subject_id: Q, level: 'moku', cofog_status: 'assigned', cofog_code: '01.1' }))
+      insertSubject(sqlite, row('expenditure_subject', { subject_id: C, parent_subject_id: Q, level: 'moku' }))
       insertDetail(sqlite, row('expenditure_detail', { detail_id: D, subject_id: C, breakdown: 'project', depth: 1 }))
       insertDetail(sqlite, row('expenditure_detail', { detail_id: D2, parent_detail_id: D, subject_id: C, breakdown: 'setsu', depth: 2 }))
     }
@@ -886,7 +885,6 @@ describe('operation の応答は output の schema に合う', () => {
     expect(subject({ ...kan, parent_subject: SUBJECT_NAME(IDS.settlement.P, IDS.settlement.R) })).toBe(false)
     expect(subject({ ...kan, name: 'jurisdictions/132039/expenditures/x/subjects/y' })).toBe(false)
     expect(subject(moku)).toBe(true)
-    expect(subject({ ...moku, cofog: { status: 'assigned', code: '01.1' } })).toBe(false)
     const detail = wrapped('get_expenditure_detail')
     const d1 = (await call('get_expenditure_detail', { name: DETAIL_NAME(IDS.settlement.D, IDS.settlement.R) })).result
     const d2 = (await call('get_expenditure_detail', { name: DETAIL_NAME(IDS.settlement.D2, IDS.settlement.R) })).result

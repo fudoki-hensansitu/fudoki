@@ -27,6 +27,7 @@
         {
           "download_url": "https://www.city.chiyoda.lg.jp/documents/15979/r2kessansho-5.pdf",
           "sha256": "5839d97636a24ea4a036e8202fa99a39bda7cd9fa57f9668f78c53f4d3c487d9",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [
@@ -63,6 +64,7 @@
         {
           "download_url": "https://www.city.chiyoda.lg.jp/documents/15979/r2kessansho-4.pdf",
           "sha256": "d746beb9864e16055789cebb8c543d6904aed5b053ef018fa48bb6b5118b7779",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [
@@ -99,6 +101,7 @@
         {
           "download_url": "https://www.city.chiyoda.lg.jp/documents/15979/r2kessansho-3.pdf",
           "sha256": "f1f90d9a01db4a1abd581238fc045f51ead70e95f90985c9ef5136c7b8ae7a64",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [
@@ -135,6 +138,7 @@
         {
           "download_url": "https://www.city.chiyoda.lg.jp/documents/15979/r2kessansho-2.pdf",
           "sha256": "f47e05ef408c4a4ea539ff422387e03b4d479c18b2a69ddf0eb83585db2ea81d",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [

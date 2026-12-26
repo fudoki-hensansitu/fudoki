@@ -23,10 +23,10 @@ def conservation_reading(converter: str, source: dict) -> str:
 TEXT_CONSERVATION_SUFFIX = '.text-conservation.json'
 
 
-def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, tables, declared: list[dict] = ()) -> None:
+def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, tables, declared: list[dict] = ()) -> Path | None:
     target = node_tables.coverage_sidecar(file).with_name(Path(file).stem + TEXT_CONSERVATION_SUFFIX)
     if len(inputs) != 1:
-        return
+        return None
     started = time.perf_counter()
     try:
         sidecar = node_tables.coverage_sidecar(file)
@@ -52,6 +52,7 @@ def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, ta
     except OSError as error:
         print(f'文字の検査の結果を書けなかった: {target}: {error}', file=sys.stderr)
     warn_text_conservation(inputs[0].get('target', {}), Path(file).stem, result)
+    return target if target.is_file() else None
 
 
 def warn_text_conservation(target: dict, table_id: str, result: dict) -> None:

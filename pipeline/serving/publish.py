@@ -357,7 +357,9 @@ def main() -> None:
             *only, *(['--dry-run'] if args.dry_run else []),
             *(['--snapshot', args.snapshot] if args.snapshot else []), *(['--verify-all'] if args.verify_all else []))
         if args.report:
-            run('uv', 'run', 'python', '-m', 'serving.published_diff', *warehouses, *only, '--snapshot', args.snapshot, '--output', args.report)
+            run('uv', 'run', 'python', '-m', 'serving.published_diff', *warehouses, *only,
+                *[a for code in sorted(declared) for a in ('--priority-jurisdiction', code)],
+                '--snapshot', args.snapshot, '--output', args.report)
         if args.queria:
             run('uv', 'run', 'python', '-m', 'serving.queria', *warehouses, *only)
     else:

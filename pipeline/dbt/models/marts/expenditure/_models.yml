@@ -56,25 +56,6 @@ models:
     data_type: bigint
     description: 資料区分の金額（円）。決算（根の document_kind = settlement）は支出済額、当初予算（initial）は当初予算額。出典の金額を円換算し、見出しの対応を適用する。立川の繰越内訳は支出済額＋本年度支出額。当初予算 CSV の親と、款・項の金額を印字しない資料の款・項は子の和で、印字ではない。出典で空欄の末端（決算で支出の無い予備費、その年度に廃した目の括弧書きなど）は 0。
     data_tests: *id001
-  - name: cofog_status
-    data_type: varchar
-    description: 風土記の判断。目だけにassigned・tentative・unclassifiable・out_of_scopeを付け、他の段はNULL。tentativeは境界の判断で確信が持てないままコードを付けた暫定の割り当て。
-    data_tests:
-    - accepted_values:
-        arguments:
-          values:
-          - assigned
-          - tentative
-          - unclassifiable
-          - out_of_scope
-  - name: cofog_code
-    data_type: varchar
-    description: 風土記が目に割り当てたCOFOGコード。一つのコードだけを持ち、上位は前方一致で求める。assigned・tentativeのときだけ値を持つ。
-    data_tests:
-    - relationships:
-        arguments:
-          to: ref('cofog_master')
-          field: cofog_code
   - name: is_interfund_transfer
     data_type: boolean
     description: 会計間の繰出の印。科目の目で名称が「<会計名>繰出金」の形のものと、科目以外の軸で名称が「繰出金」または「<会計名>繰出金」のもの（法定の節・備考や説明の内訳）に付ける。節・備考の同名でも会計で終わらない内訳（例：保険基盤安定繰出金）は一会計の中の法定の負担で移転ではないため含まない。印は枝の最も上だけに付け、同じ目の下で節と備考の両方には付けない（節が優先）。節の軸が無い自治体は備考・説明の軸で拾う（131041）。節も備考も無い自治体（132012）は拾えない。印は網羅ではない。印の付いた金額はそのまま足せる（二重なし）。金額の消去はしない。
