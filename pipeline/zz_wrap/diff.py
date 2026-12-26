@@ -62,7 +62,38 @@ def compare(path, old, new):
     return counts, lines
 
 
+def debug(path, pattern):
+    import re
+    from ingestion.generic import tree
+    plain = tree.PricedRows.runs_over
+    refs = []
+    def traced(self, item, label, money, code, rest):
+        got = plain(self, item, label, money, code, rest)
+        shown = normalize(tree.text(label)) if label else ''
+        name = item.name if item is not None else ''
+        if (re.search(pattern, name) or re.search(pattern, shown)) and not money and item is not None and item.lines:
+            last = item.lines[-1]
+            refs.append(f'  # {got} {name[-20:]} | {shown} end={self.end:.1f} x1={max(g.x1 for g in last):.1f} x0={item.lines[0][0].x0:.1f} lx={label[0].x0:.1f} y={last[0].y1:.1f}/{label[0].y0:.1f} h={last[0].y1-last[0].y0:.1f} amounts={len(item.amounts)} kinds={item.kinds} decided={item.decided} code={item.code}/{code} opens={self.opens_name(label, rest)} below={tree.runs_on_below(item.name, shown)}')
+        return got
+    tree.PricedRows.runs_over = traced
+    file = PIPELINE / 'ingestion/fiscal/jurisdictions' / path
+    reason = tables.convert_one(file, upload=False) if hasattr(tables, 'convert_one') else tables.convert_group([file], False)
+    print(f'>>> debug {path} {str(reason)[:300]}')
+    print('\n'.join(dict.fromkeys(refs)))
+    for name in tables.names([file]).values():
+        try:
+            for t, (nodes, money, _) in read(name).items():
+                for n in nodes:
+                    shown = normalize(n.get('code_text') or '') + ' ' + normalize(n.get('name_text') or '')
+                    if re.search(pattern, shown):
+                        print(f'  = {t} p{n["physical_page"]} [{n["level_header"] or n["axis_header"]}] {shown} {money.get(n["node_key"])}')
+        except FileNotFoundError as error:
+            print(error)
+
+
 def show_page(path, page, pattern=None):
+    if page == '#':
+        return debug(path, pattern)
     import re, subprocess
     from ingestion.fiscal.storage import original_files
     document = json.loads((PIPELINE / 'ingestion/fiscal/jurisdictions' / path).read_text())
@@ -75,7 +106,7 @@ def show_page(path, page, pattern=None):
                     if one['page_number'] == int(page):
                         items = [o for r in one['regions'] for o in r['observations'] if o['bbox_pdf_pt'] and o['kind'] == 'region']
                         items.sort(key=lambda o: (round(o['bbox_pdf_pt'][1] / 4), o['bbox_pdf_pt'][0]))
-                        at = [o['bbox_pdf_pt'][1] for o in items if not pattern or re.search(pattern, o['raw_text'])]
+                        at = [o['bbox_pdf_pt'][1] for o in items if not pattern or re.search(pattern.lstrip('@'), o['raw_text'].replace(' ', ''))]
                         print(f'>>> OCR {path} p{page}')
                         for o in items:
                             if any(abs(o['bbox_pdf_pt'][1] - y) < 45 for y in at):
