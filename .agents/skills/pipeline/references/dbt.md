@@ -1,6 +1,6 @@
 # C. dbt
 
-`pipeline/dbt/` は、入力の準備（`scripts/prepare.py`）、staging・intermediate・marts、seed、検査（`tests/`）を持つ。入口は `publish`（build と配信で1本）。dbt は保存済みの表（parquet）を直接読み、build 用の DB に写さない。手元の build は自治体を絞ったものだけで、全件と `--full-refresh` は `publish` と dbt の on-run-start が止める。
+`pipeline/dbt/` は、入力の準備（`scripts/prepare.py`）、staging・intermediate・marts、seed、検査（`tests/`）を持つ。入口は `publish`（build と配信で1本）。dbt は保存済みの表（parquet）を直接読み、build 用の DB に写さない。build は CI だけで回し、手元では自治体を絞っても回さない。モデル・seed の変更も PR に push し、`ingestion-store-check` の `check` で確かめる（[CI の結果を読む](workflow.md#ci-の結果を読む)）。
 
 ## 入力
 

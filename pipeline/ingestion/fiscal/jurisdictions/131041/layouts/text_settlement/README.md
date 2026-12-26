@@ -11,14 +11,4 @@
 
 特別会計の旧提供データ214行は全保持し、名前・金額・分類・繰出先は同一。出典座標を更新し、節151行を加える。総括の反復した款と注記もrawに保持する。国保では総括の物理149頁に印字された予備費充用2,208,000円を独立した注記として加える。注記・節・備考という別の軸の金額は相互に加算しない。
 
-保存した表は共通の `ingestion:verify` で確かめる。
-
-`pipeline/` で、出典SHAと復元したPDFへの対応JSON、未使用の候補出力先を指定する。
-
-```sh
-bun run ingestion:check --manifest ingestion/fiscal/jurisdictions/131041/2025/settlement/expenditure.json
-bun run ingestion:convert \
-  --manifest ingestion/fiscal/jurisdictions/131041/2025/settlement/expenditure.json \
-  --inputs <inputs.json> --output <candidate-directory>
-bun run ingestion:verify --candidate <candidate-directory>
-```
+変換と検査は PR の `ingestion-store-check` が回す（[手順](../../../../../../../.agents/skills/pipeline/references/workflow.md#手元で確かめることと-ci-に任せること)）。

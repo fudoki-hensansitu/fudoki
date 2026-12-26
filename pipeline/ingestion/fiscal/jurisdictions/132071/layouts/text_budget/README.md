@@ -11,20 +11,10 @@
 
 共通の管理入口が横持ちの候補からノードの表と金額の表を生成するため、converterは印字セルの位置を持つ中継Parquetと `column_contexts` を返す。この中継表は配布・保存対象ではない。最終の候補は `*-nodes.parquet` と `*-amounts.parquet` の組である。保存済みの旧3590行34列の表は、候補のR2保存・管理JSONの採用まで残る。
 
-```sh
-bun run --cwd pipeline ingestion:originals \
-  --manifest ingestion/fiscal/jurisdictions/132071/2025/initial/expenditure.json \
-  --output ../.agent/akishima-inputs.json --remote
-bun run --cwd pipeline ingestion:convert \
-  --manifest ingestion/fiscal/jurisdictions/132071/2025/initial/expenditure.json \
-  --inputs ../.agent/akishima-inputs.json --output ../.agent/akishima-new-candidate
-bun run --cwd pipeline ingestion:verify --candidate ../.agent/akishima-new-candidate
-```
-
-出力dirは新しいものを指定する。converterは管理JSONやR2を更新しない。R2への保存は CI が行う。
+変換と検査は PR の `ingestion-store-check` が回す（[手順](../../../../../../../.agents/skills/pipeline/references/workflow.md#手元で確かめることと-ci-に任せること)）。converterは管理JSONやR2を更新しない。
 
 2026-10-11の保存済みノードの組はノード7060行・金額7629行。款13、項29、目110（前年のみの番号なし2目を含む）の本年度予算額は56,360,000千円。共通の木の検査2,747件が一致し、未読・所属未確認は0。説明空白の目は、予備費と前年のみの2目である。
 
 予算の `本年度予算額` と `説明`・`節／金額` の対応は共通の金額辞書で解決する。財源の異なる見出し間の照合は別に確かめる必要がある。候補の独立検査では説明→目、節→目、財源名称の内訳→目の同じ財源欄、財源4欄→本年度予算額を検算する。空欄の金額行を作って0を補うことはしない。
 
-現在の共通検査は同じ軸では段階の一致する金額を、独立した枝ではその枝に印字された段階と共通の見出しだけを比較する。前年額や一般財源を当年の説明枝へ0埋めして比較しない。2026-10-11の保存済み表の検査は2,747件すべて一致し、ノードの組をR2へ保存・採用した。`ingestion:verify --manifest ingestion/fiscal/jurisdictions/132071/2025/initial/expenditure.json` で再検査できる。
+現在の共通検査は同じ軸では段階の一致する金額を、独立した枝ではその枝に印字された段階と共通の見出しだけを比較する。前年額や一般財源を当年の説明枝へ0埋めして比較しない。2026-10-11の保存済み表の検査は2,747件すべて一致し、ノードの組をR2へ保存・採用した。`ingestion:verify --manifest ingestion/fiscal/jurisdictions/132071/2025/initial/expenditure.json --remote` で、変換せずに再検査できる。

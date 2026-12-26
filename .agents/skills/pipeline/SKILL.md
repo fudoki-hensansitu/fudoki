@@ -14,7 +14,7 @@ user-invocable: false
 
 | やること | 読む reference |
 | --- | --- |
-| 全体の流れ・工程間の受け渡しを確認する | [references/workflow.md](references/workflow.md) |
+| 全体の流れ・手元と CI の分担・CI の結果の読み方を確認する | [references/workflow.md](references/workflow.md) |
 | 自治体を調査から PR まで取り込む・取り込み済みの自治体に歳入を足す（取る範囲と進め方の方針） | [references/new-jurisdiction.md](references/new-jurisdiction.md) |
 | A. source_selection — 出典の情報を埋め、1資料を選定・保存する。選べなければ理由を残す | [references/source-selection.md](references/source-selection.md) |
 | B. ingestion：保存済みCSV・text PDF・scan PDFから取り込みParquetを作り、形式別に検査する | [references/ingestion.md](references/ingestion.md) |

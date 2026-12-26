@@ -18,7 +18,7 @@
 
 `corrections.json` の6金額観測は、原画確認によるOCR挿入空白だけの局所訂正。comma/digits/符号/0を変えず、出典SHA・頁・bbox・native SHA・実ID・beforeでfail closedにする。`source-confirmations.json` は複数行見出しと括弧の原画確認による復元条件。原nativeを上書きせず、全自動OCRによる復元とは扱わない。共有名称辞書の全名称照合も記録し、この出典では適用0件。
 
-再生例（repo root。出力dirは未使用であること）：
+登録前に使った再生の記録。手元では回さない。登録した後の変換は CI が回す：
 
 ```sh
 mise exec -- uv run --frozen python pipeline/ingestion/fiscal/jurisdictions/132055/layouts/scan_settlement/convert.py \

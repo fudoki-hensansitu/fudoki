@@ -12,15 +12,8 @@
 
 ## 再構築
 
-`pipeline/`をcwdにし、保存済み出典のSHAと絶対パスを対応させたJSONを渡す。出力先には未使用のディレクトリを指定する。
+変換と検査は PR の `ingestion-store-check` が回す（[手順](../../../../../../../.agents/skills/pipeline/references/workflow.md#手元で確かめることと-ci-に任せること)）。
 
-```sh
-bun run ingestion:convert \
-  --manifest ingestion/fiscal/jurisdictions/131105/2025/settlement/expenditure.json \
-  --inputs .cache/meguro-2025-settlement-inputs.json \
-  --output .cache/meguro-2025-settlement-candidate-new
-```
+入力出典のSHAは`f519167e438c0ee25e1cfcae0d3c940e748002a02929c893cb727cb3fa8594fb`。変換が出典SHA・scope・管理構造を検査する。変換器の`meguro-observations/parents.json`とbbox HTMLは再生成可能な構築観測であり、独立検査の合格根拠として扱わない。
 
-入力出典のSHAは`f519167e438c0ee25e1cfcae0d3c940e748002a02929c893cb727cb3fa8594fb`。通常CLIが出典SHA・scope・管理構造を検査する。変換器の`meguro-observations/parents.json`とbbox HTMLは再生成可能な構築観測であり、独立検査の合格根拠として扱わない。
-
-> 2026-10-14: 変換器は汎用（`fiscal/layouts/generic_text`＋同じ文書の `expenditure.layout.json`）へ移し、削除した。独立検査の道具も使われなくなったので削除した。作り直した候補は `ingestion:verify --candidate <候補dir>`、保存した表は `ingestion:verify` で確かめる。
+> 2026-10-14: 変換器は汎用（`fiscal/layouts/generic_text`＋同じ文書の `expenditure.layout.json`）へ移し、削除した。独立検査の道具も使われなくなったので削除した。

@@ -1,6 +1,6 @@
 # B. ingestion
 
-選定・保存済みの出典から取り込みの表を作り、宣言を書いて検査を通す。保存の決まりは `pipeline/AGENTS.md`、管理 JSON の型は [管理 schema](../../../../pipeline/ingestion/fiscal/manifest.schema.json)、手元と CI の分担は [workflow](workflow.md#手元で確かめることと-ci-に任せること) にある。
+選定・保存済みの出典から取り込みの表を作り、宣言を書いて検査を通す。保存の決まりは `pipeline/AGENTS.md`、管理 JSON の型は [管理 schema](../../../../pipeline/ingestion/fiscal/manifest.schema.json)、手元と CI の分担と CI の結果の読み方は [workflow](workflow.md#手元で確かめることと-ci-に任せること) にある。
 
 ## 原則
 
@@ -20,6 +20,8 @@
 
 ## 検査（保存の関門）
 
+CI の変換が次を確かめ、通らない理由を log に出す。
+
 - CSV は出典を読み直して全セルの一致、PDF は印字された親の金額＝子の和を全段で確かめる。
 - text PDF は、印字された数字がすべて、採用した値か、宣言した非採用の範囲で説明できること。
 - 単位は、款の和と印字の歳出合計・歳入合計、一般会計の桁で確かめる。
@@ -29,5 +31,5 @@
 
 ## 保存
 
-- 手元の `ingestion:convert` は検査を通して cache に置くだけ。スレッドが R2 に書くのは OCR 結果（`ingestion:ocr --save`）だけ。
-- R2 を読めないときは、台帳の URL から出典を落とし、sha256 が台帳と合えば `pipeline/.cache/objects/origins/<sha256>.<pdf|csv>` に置いて変換してよい。
+- 取り込みの表を R2 に置くのは CI だけ。スレッドが R2 に書くのは OCR 結果（`ingestion:ocr --save`）だけ。
+- R2 を読めないときは、台帳の URL から出典を落とし、sha256 が台帳と合えば `pipeline/.cache/objects/origins/<sha256>.<pdf|csv>` に置いて読む。

@@ -7,6 +7,7 @@
 - 自治体ごとの差は宣言に置き、取得・変換のコードは自治体・年度・会計で複製しない
 - schema・宣言は最小の形から始め、必須化や汎用の枠は実例が出てから足す
 - 生成物には生成手段を残す。観測と provenance ファイルは commit しない
+- 取り込みの表の変換と dbt の build は CI だけで回す。手元では自治体を絞っても `--dry-run` でも回さず、PR の `ingestion-store-check` で確かめる
 - ネットワークを叩く script は CI で回さない（例外は、選定した出典を R2 に置く `source_selection/archive.ts`）
 
 ## 保存
