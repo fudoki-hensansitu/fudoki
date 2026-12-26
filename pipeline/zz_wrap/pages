@@ -1,7 +1,5 @@
-092096/2025/settlement/revenue.json # 基金繰入$|^金$
-131059/2025/initial/revenue.json # 利用保護者負担$|^金$
-133621/2023/settlement/expenditure.json # 協議会分担|^金$
-130001/2026/initial/expenditure.json # 免費用負$|^担金$
-134015/2023/settlement/revenue.json # 関係手数$|^料$
-130001/2026/initial/revenue.json 78 @^
-131113/2023/settlement/revenue.json 30 数料|認定
+092096/2025/settlement/revenue.json # 基金繰入$
+131059/2025/initial/revenue.json # 利用保護者負担$
+133621/2023/settlement/expenditure.json # 協議会分担
+130001/2026/initial/expenditure.json # 免費用負$
+134015/2023/settlement/revenue.json # 関係手数$

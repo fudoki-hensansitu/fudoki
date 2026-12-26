@@ -143,6 +143,19 @@ def debug(path, pattern):
                     refs.append(f'  I p{i.page} {i.role} {i.code} {i.name} {len(i.lines)}行 {len(i.amounts)}額')
         return found
     tree.items = shown_items
+    plain_tails = tree.join_page_tails
+    def shown_tails(all_items):
+        last = {}
+        for _, ordered, found in all_items:
+            for axis in dict.fromkeys(g.axis for g in ordered):
+                on = sorted((i for g in ordered if g.axis == axis for i in found[id(g)] if i.lines and i.lines[0]), key=lambda i: i.anchor)
+                if on and (tree.LONE_TAIL.fullmatch(on[0].name) or tree.LONE_TAIL.fullmatch(on[-1].name)):
+                    a = last.get(axis)
+                    refs.append(f'  J {axis} p{on[0].page} {[(i.name, i.role, i.code, len(i.amounts), round(i.anchor)) for i in on[:2]]} 前 {a and (a.name, a.role, a.page, a.lines[0][0].x0)} x{on[0].lines[0][0].x0:.1f}')
+                if on:
+                    last[axis] = on[-1]
+        return plain_tails(all_items)
+    tree.join_page_tails = shown_tails
     file = PIPELINE / 'ingestion/fiscal/jurisdictions' / path
     reason = tables.convert_one(file, upload=False) if hasattr(tables, 'convert_one') else tables.convert_group([file], False)
     print(f'>>> debug {path} {str(reason)[:300]}')
