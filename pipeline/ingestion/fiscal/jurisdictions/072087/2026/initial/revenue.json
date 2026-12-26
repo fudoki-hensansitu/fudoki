@@ -346,6 +346,74 @@
                     "table_id": "komagata-revenue"
                 }
             ]
+        },
+        {
+            "id": "forestry-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "inputs": [
+                {
+                    "sha256": "5e1c4cbacb41a52792ec76dff16743fbc7f88ceb040b3adab1de61929d34d733"
+                }
+            ],
+            "options": {
+                "account": "公有林整備事業特別会計",
+                "table_id": "forestry-revenue",
+                "workflow": {
+                    "layout": {
+                        "pattern": "facing_pages",
+                        "options": {
+                            "columns": {
+                                "本年度": {
+                                    "kind": "amount",
+                                    "heading": "本年度"
+                                },
+                                "前年度": {
+                                    "kind": "amount",
+                                    "heading": "前年度"
+                                },
+                                "比較": {
+                                    "kind": "amount"
+                                },
+                                "説明": {
+                                    "excluded": {
+                                        "kind": "歳入の説明",
+                                        "reason": "歳入の説明は節の金額の注記（収入の内容・積算根拠など）で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "indent",
+                            "codes": "right"
+                        },
+                        "breakdown": {
+                            "節": {
+                                "pattern": "shape"
+                            }
+                        }
+                    },
+                    "quirks": {
+                        "glued_subject_codes": true
+                    }
+                },
+                "pages": [
+                    [
+                        178,
+                        183
+                    ]
+                ],
+                "excluded_boxes": []
+            },
+            "expected_tables": [
+                {
+                    "table_id": "forestry-revenue"
+                }
+            ]
         }
     ]
 }
