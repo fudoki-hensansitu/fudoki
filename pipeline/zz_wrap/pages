@@ -1,26 +1,29 @@
-132039/2023/initial/expenditure.json 7 @有料道路
-132039/2023/initial/expenditure.json 13 @有料道路
-131202/2023/settlement/revenue.json 8 @生涯学習|ふるさと|ひろば|使
-131202/2024/settlement/revenue.json 7 @向山庭園|文化交流|地域
-131202/2024/settlement/revenue.json 8 @生涯学習|ふるさと|ひろば
-131202/2023/settlement/revenue.json 7 @地域
-131164/2023/settlement/revenue.json 42 @障害児施設措置費
-131083/2024/settlement/revenue.json 10 @介護納付金分現
-131148/2023/settlement/expenditure.json 128 @償還金利子
-400009/2024/initial/revenue.json 55 @県営林
-400009/2026/initial/revenue.json 104 @庶務事務
-072052/2025/settlement/revenue.json 54 @小田川
-131041/2024/initial/expenditure.json 80 @負担金補助
-132071/2020/settlement/revenue.json 502 @延滞金
-132250/2024/initial/expenditure.json 18 @退職被保険者等
-134210/2023/initial/expenditure.json 14 @新薬品
-131211/2023/settlement/revenue.json 508 @日常生活支援総合
-133621/2026/initial/expenditure.json 332 @地球温暖化
-132055/2023/initial/expenditure.json 41 @市民税等
-132080/2024/settlement/expenditure.json 269 @深大寺
-131181/2026/initial/expenditure.json 400 @ケアマネジメント
-131032/2023/initial/expenditure.json 25 @高額介護合算
-131202/2024/initial/expenditure.json 85 @医療的ケア児|重症心身障害児放
-131202/2023/initial/revenue.json 23 @練馬児童相談所
-131202/2024/initial/revenue.json 30 @教育支援センター機能
-131156/2025/settlement/revenue.json 59 @介護人材対策
+131202/2023/settlement/revenue.json =7
+131202/2023/settlement/revenue.json =8
+131202/2024/settlement/revenue.json =7
+131202/2024/settlement/revenue.json =8
+131164/2023/settlement/revenue.json =42
+131164/2023/settlement/revenue.json =48
+131083/2024/settlement/revenue.json =10
+131148/2023/settlement/expenditure.json =128
+400009/2026/initial/revenue.json =87
+400009/2026/initial/revenue.json =104
+400009/2024/initial/revenue.json =55
+131041/2024/initial/expenditure.json =80
+132071/2020/settlement/revenue.json =502
+132071/2020/settlement/revenue.json # ^過料$
+132071/2021/settlement/revenue.json =505
+132250/2024/initial/expenditure.json =18
+132250/2024/initial/expenditure.json # ^療養給付費$|退職被保険者等$
+131211/2023/settlement/revenue.json =508
+131211/2023/settlement/revenue.json =510
+131211/2023/settlement/revenue.json =512
+131211/2024/settlement/revenue.json =10
+131211/2024/settlement/revenue.json =12
+131211/2024/settlement/revenue.json =14
+132055/2023/initial/expenditure.json =41
+131181/2026/initial/expenditure.json =400
+132039/2023/initial/expenditure.json =13
+132039/2023/initial/expenditure.json =7
+072052/2025/settlement/revenue.json =54
+131181/2025/initial/expenditure.json =283

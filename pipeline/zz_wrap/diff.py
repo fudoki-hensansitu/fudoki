@@ -62,6 +62,18 @@ def compare(path, old, new):
     return counts, lines
 
 
+def listed(path, page):
+    from ingestion.fiscal import convert
+    convert.check_names = lambda *_: []
+    file = PIPELINE / 'ingestion/fiscal/jurisdictions' / path
+    reason = tables.convert_one(file, upload=False)
+    print(f'>>> listed {path} p{page} {str(reason)[:300]}')
+    for name in tables.names([file]).values():
+        for t, (nodes, money, _) in read(name).items():
+            for n in sorted((n for n in nodes if n['physical_page'] == int(page) and n.get('x0')), key=lambda n: n['y0']):
+                print(f'  = {t} y{n["y0"]:.0f}-{n["y1"]:.0f} x{n["x0"]:.0f} [{n["level_header"] or n["axis_header"]}] {n.get("code_text")}|{n.get("name_text")} {[v for _, v in money.get(n["node_key"], [])][:2]}')
+
+
 def debug(path, pattern):
     import re
     from ingestion.generic import tree
@@ -105,6 +117,8 @@ def debug(path, pattern):
 
 
 def show_page(path, page, pattern=None):
+    if page.startswith('='):
+        return listed(path, page[1:])
     if page == '#':
         return debug(path, pattern)
     import re, subprocess

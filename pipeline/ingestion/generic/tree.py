@@ -746,11 +746,13 @@ class PricedRows:
         height = max(g.y1 - g.y0 for g in last)
         hanging = 2 * height if LEADING_MARK.match(normalize(text(item.lines[0]))) else height + 3
         return (runs_on_below(item.name, shown) and (LONE_TAIL.fullmatch(shown) is not None or max(g.x1 for g in last) - last[0].x0 >= 7.5 * height and self.reaches(last, 1.2)) and label[0].page == last[0].page
-                and -.5 * height <= label[0].y0 - last[0].y1 <= .8 * height
+                and -.5 * height <= label[0].y0 - last[0].y1 <= 1.1 * height
                 and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + hanging)
 
     def opens_name(self, label: list[Glyph], rest: list[tuple]) -> bool:
         height, above = label[0].y1 - label[0].y0, None
+        if normalize(text(label))[:1] in 'をるんっゃゅょぁぃぅぇぉー、。':
+            return False
         if rest and rest[0][0] and not (self.reaches(label, 2)
                                         or 2 * (max(g.x1 for g in label) - label[0].x0) >= (self.edge or self.end) - label[0].x0):
             return False
@@ -772,7 +774,7 @@ SAID_OF_NAME = re.compile(r'^(?:参照|給付件数|件数)|対象.*[0-9]|[0-9]�
 
 
 def runs_on_below(name: str, shown: str) -> bool:
-    return not (shown == name or NAMED_DEPARTMENT.search(name) or SAID_OF_NAME.search(shown) or OPENS_ITEM.match(shown) or shown[:1] in '・(（[［【〔《' or FUNDING_NOTE.match(shown) or FORMULA.search(shown)
+    return not (shown == name or NAMED_DEPARTMENT.search(name) or not unclosed(name) and SAID_OF_NAME.search(shown) or OPENS_ITEM.match(shown) or shown[:1] in '・(（[［【〔《' or FUNDING_NOTE.match(shown) or FORMULA.search(shown)
                 or TOTAL.search(shown) or shown.endswith(('内訳', '科目存置')) or HEAD_COUNT_LINE.search(shown)
                 or TRANSFER.search(name + shown) or TRANSFER.search(shown) or name.endswith(('へ', 'から', ']', '】', '〕'))
                 or any(SETSU_NAME.fullmatch(shape) for shape in (name.replace('・', '、'), name[:-1])))
@@ -790,7 +792,7 @@ def join_heads_above_codes(found: list[Item]) -> list[Item]:
         code, below, head = lines_[0][0], lines_[1][0], max(above.lines, key=lambda line: line[0].y0)
         height, shown = below.y1 - below.y0, normalize(text(head))
         rise, drop = code.y0 + code.y1 - head[0].y0 - head[0].y1, below.y0 + below.y1 - code.y0 - code.y1
-        if (code.page == head[0].page and rise > 0 and drop > 0 and abs(rise - drop) <= .5 * height and rise + drop <= 4 * height
+        if (code.page == head[0].page and rise > 0 and drop > 0 and abs(rise - drop) <= 1.2 * height and rise + drop <= 4 * height
                 and abs(head[0].x0 - below.x0) <= 3 and above.name.endswith(shown) and (above.code is None or above.name != shown)):
             item.lines, item.name, item.indent = [lines_[0], head, *lines_[1:]], shown + item.name, head[0].x0
             above.lines, above.name = [line for line in above.lines if line is not head], above.name[:-len(shown)]
