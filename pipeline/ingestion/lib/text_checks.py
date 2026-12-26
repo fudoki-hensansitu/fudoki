@@ -329,13 +329,14 @@ def _columns(chars: list[Char]) -> list[list[Char]]:
     return [sorted(column, key=lambda c: c.y) for column in columns]
 
 
-def _observed_name(rules, name, y0):
+def _observed_name(rules, name, code, y0):
     if not rules:
         return name
-    near = [(abs(y - y0), observed) for y, observed in rules if y is not None]
+    rules = [rule for rule in rules if not rule[0] or rule[0] == code] or rules
+    near = [(abs(y - y0), observed) for _, y, observed in rules if y is not None]
     if near and min(near)[0] <= 3:
         return min(near)[1]
-    return rules[-1][1]
+    return rules[-1][2]
 
 
 def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_sizes: dict[int, tuple[float, float]],
@@ -356,14 +357,14 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
         if rule.get('corrected_name') is None:
             continue
         corrected.setdefault((rule.get('page'), normalized(rule.get('corrected_name'))), []).append(
-            (rule.get('y'), normalized(rule.get('observed_name'))))
+            (normalized(rule.get('corrected_code', rule.get('code'))), rule.get('y'), normalized(rule.get('observed_name'))))
     placed = [n for n in nodes if n.get('physical_page') in by_page and n.get('x0') is not None]
     amounts = [a for a in amounts if a.get('physical_page') in by_page and a.get('x0') is not None]
     for node in sorted(placed, key=lambda n: (n['physical_page'], n['y0'], n['x0'])):
         page = node['physical_page']
         name = normalized(node.get('name_text'))
-        name = _observed_name(corrected.get((page, name)), name, node['y0'])
         code = normalized(node.get('code_text'))
+        name = _observed_name(corrected.get((page, name)), name, code, node['y0'])
         if not code and not name:
             continue
         box = (node['x0'], node['y0'], node['x1'], node['y1'])

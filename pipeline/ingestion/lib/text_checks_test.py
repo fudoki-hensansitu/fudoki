@@ -81,6 +81,16 @@ class TextConservationTests(unittest.TestCase):
                           corrections=[{'page': 1, 'observed_name': '総務管理賞', 'corrected_name': '総務管理費'}])
         self.assertEqual((result['totals']['dropped'], result['totals']['invented']), (0, 0))
 
+    def test_two_corrections_to_the_same_name_are_told_apart_by_height(self):
+        chars = printed(((80, 100, 95, 110), '1'), ((100, 100, 160, 110), '建設事業'),
+                        ((80, 200, 95, 210), '1'), ((100, 200, 180, 210), '建設排水事業'))
+        nodes = [node('建設改良費', (80, 100, 160, 110), code='1'),
+                 node('建設改良費', (80, 200, 180, 210), code='1')]
+        corrections = [{'page': 1, 'code': '1', 'observed_name': '建設事業', 'corrected_name': '建設改良費', 'y': 100},
+                       {'page': 1, 'code': '1', 'observed_name': '建設排水事業', 'corrected_name': '建設改良費', 'y': 200}]
+        result = conserve(chars, nodes, [], page_sizes=SIZES, corrections=corrections)
+        self.assertEqual((result['totals']['dropped'], result['totals']['invented']), (0, 0))
+
     def test_two_corrections_with_the_same_name_are_told_apart_by_y(self):
         chars = printed(((60.0, 268.4, 67.0, 274.6), '1'),
                         ((67.9, 268.4, 105.2, 274.6), '原子力災害'),

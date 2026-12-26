@@ -4194,6 +4194,368 @@
                     "table_id": "water-capital-expenditure"
                 }
             ]
+        },
+        {
+            "id": "sewerage-revenue-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "statement_kind": "public-enterprise",
+            "inputs": [
+                {
+                    "sha256": "df6976e47108da9698105a08a1a44767752228f6980d2cb937f15554c0c36ad3"
+                }
+            ],
+            "options": {
+                "account": "\u4e0b\u6c34\u9053\u4e8b\u696d\u4f1a\u8a08",
+                "table_id": "sewerage-revenue-expenditure",
+                "workflow": {
+                    "layout": {
+                        "pattern": "ruled",
+                        "options": {
+                            "columns": {
+                                "\u4e88\u5b9a\u984d": {
+                                    "kind": "amount"
+                                },
+                                "\u5099\u8003": {
+                                    "kind": "label"
+                                }
+                            },
+                            "header": {
+                                "frame_headings": {
+                                    "levels": [
+                                        [
+                                            "\u53ce\u76ca\u7684\u53ce\u5165\u53ca\u3073\u652f\u51fa",
+                                            "\u8cc7\u672c\u7684\u53ce\u5165\u53ca\u3073\u652f\u51fa"
+                                        ],
+                                        [
+                                            "\u53ce\u5165",
+                                            "\u652f\u51fa"
+                                        ]
+                                    ],
+                                    "keep": [
+                                        "\u53ce\u76ca\u7684\u53ce\u5165\u53ca\u3073\u652f\u51fa",
+                                        "\u652f\u51fa"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "bands"
+                        },
+                        "breakdown": {}
+                    }
+                },
+                "pages": [
+                    [
+                        375,
+                        377
+                    ]
+                ],
+                "name_corrections": [
+                    {
+                        "id": "p376-kan-koukyo",
+                        "page": 376,
+                        "code": "1",
+                        "observed_name": "\u516c\u5171\u4e0b\u6c34\u9053",
+                        "corrected_name": "\u516c\u5171\u4e0b\u6c34\u9053\u4e8b\u696d\u8cbb\u7528",
+                        "reason": "\u539f\u5178376\u9801\u3067\u6b3e\u306e\u540d\u524d\u306f\u300c\u516c\u5171\u4e0b\u6c34\u9053\u4e8b\u696d\u8cbb\u7528\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u306e\u300c\u4e8b\u696d\u8cbb\u7528\u300d\u304c\u9805\u306e\u540d\u524d\u306b\u7d61\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p376-kou-eigyou",
+                        "page": 376,
+                        "code": "1",
+                        "observed_name": "\u55b6\u696d\u8cbb\u7528\u4e8b\u696d\u8cbb\u7528",
+                        "corrected_name": "\u55b6\u696d\u8cbb\u7528",
+                        "reason": "\u539f\u5178376\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u55b6\u696d\u8cbb\u7528\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u6b3e\u306e2\u884c\u76ee\u300c\u4e8b\u696d\u8cbb\u7528\u300d\u304c\u7d61\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p377-kou-eigyou-gai-1",
+                        "page": 377,
+                        "code": "2",
+                        "observed_name": "\u55b6\u696d\u5916",
+                        "corrected_name": "\u55b6\u696d\u5916\u8cbb\u7528",
+                        "reason": "\u539f\u5178377\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u55b6\u696d\u5916\u8cbb\u7528\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u306e\u300c\u8cbb\u7528\u300d\u304c\u76ee\u306e\u540d\u524d\u306b\u4ed8\u3044\u3066\u8aad\u307e\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 90.81
+                    },
+                    {
+                        "id": "p377-kou-eigyou-gai-2",
+                        "page": 377,
+                        "code": "2",
+                        "observed_name": "\u55b6\u696d\u5916",
+                        "corrected_name": "\u55b6\u696d\u5916\u8cbb\u7528",
+                        "reason": "\u539f\u5178377\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u55b6\u696d\u5916\u8cbb\u7528\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u306e\u300c\u8cbb\u7528\u300d\u304c\u76ee\u306e\u540d\u524d\u306b\u4ed8\u3044\u3066\u8aad\u307e\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 544.18
+                    },
+                    {
+                        "id": "p377-moku-shiharai-1",
+                        "page": 377,
+                        "code": "1",
+                        "observed_name": "\u652f\u6255\u5229\u606f\u8cbb\u7528\u53ca\u3073\u4f01\u696d\u50b5\u53d6\u6271\u8af8\u8cbb",
+                        "corrected_name": "\u652f\u6255\u5229\u606f\u53ca\u3073\u4f01\u696d\u50b5\u53d6\u6271\u8af8\u8cbb",
+                        "reason": "\u539f\u5178377\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u652f\u6255\u5229\u606f\u53ca\u3073\u4f01\u696d\u50b5\u53d6\u6271\u8af8\u8cbb\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u9805\u306e2\u884c\u76ee\u300c\u8cbb\u7528\u300d\u304c\u5148\u982d\u306b\u4ed8\u3044\u3066\u8aad\u307e\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 103.51
+                    },
+                    {
+                        "id": "p377-moku-shiharai-2",
+                        "page": 377,
+                        "code": "1",
+                        "observed_name": "\u652f\u6255\u5229\u606f\u8cbb\u7528\u53ca\u3073\u4f01\u696d\u50b5\u53d6\u6271\u8af8\u8cbb",
+                        "corrected_name": "\u652f\u6255\u5229\u606f\u53ca\u3073\u4f01\u696d\u50b5\u53d6\u6271\u8af8\u8cbb",
+                        "reason": "\u539f\u5178377\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u652f\u6255\u5229\u606f\u53ca\u3073\u4f01\u696d\u50b5\u53d6\u6271\u8af8\u8cbb\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u9805\u306e2\u884c\u76ee\u300c\u8cbb\u7528\u300d\u304c\u5148\u982d\u306b\u4ed8\u3044\u3066\u8aad\u307e\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 556.92
+                    },
+                    {
+                        "id": "p377-kan-nougyou",
+                        "page": 377,
+                        "code": "2",
+                        "observed_name": "\u8fb2\u696d\u96c6\u843d",
+                        "corrected_name": "\u8fb2\u696d\u96c6\u843d\u6392\u6c34\u4e8b\u696d\u8cbb\u7528",
+                        "reason": "\u539f\u5178377\u9801\u3067\u6b3e\u306e\u540d\u524d\u306f\u300c\u8fb2\u696d\u96c6\u843d\u6392\u6c34\u4e8b\u696d\u8cbb\u7528\u300d\u30683\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u4ee5\u964d\u304c\u9805\u306e\u540d\u524d\u306b\u7d61\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p377-kou-eigyou-nougyou",
+                        "page": 377,
+                        "code": "1",
+                        "observed_name": "\u55b6\u696d\u8cbb\u7528\u6392\u6c34",
+                        "corrected_name": "\u55b6\u696d\u8cbb\u7528",
+                        "reason": "\u539f\u5178377\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u55b6\u696d\u8cbb\u7528\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u6b3e\u306e2\u884c\u76ee\u300c\u6392\u6c34\u300d\u304c\u7d61\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p377-moku-osui-nougyou",
+                        "page": 377,
+                        "code": "1",
+                        "observed_name": "\u6c5a\u6c34\u4e8b\u696d\u8cbb\u7528\u7ba1\u6e20\u8cbb",
+                        "corrected_name": "\u6c5a\u6c34\u7ba1\u6e20\u8cbb",
+                        "reason": "\u539f\u5178377\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u6c5a\u6c34\u7ba1\u6e20\u8cbb\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u6b3e\u306e2\u884c\u76ee\u300c\u4e8b\u696d\u8cbb\u7528\u300d\u304c\u7d61\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p377-moku-jutaku-nougyou",
+                        "page": 377,
+                        "code": "3",
+                        "observed_name": "\u53d7\u8a17\u8cbb\u5de5\u4e8b",
+                        "corrected_name": "\u53d7\u8a17\u5de5\u4e8b\u8cbb",
+                        "reason": "\u539f\u5178377\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u53d7\u8a17\u5de5\u4e8b\u8cbb\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u7e26\u66f8\u304d\u306e\u63a5\u5408\u30672\u884c\u76ee\u306e\u5b57\u306e\u4e26\u3073\u304c\u5909\u308f\u3063\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p377-moku-genka-nougyou",
+                        "page": 377,
+                        "code": "5",
+                        "observed_name": "\u6e1b\u4fa1\u8cbb\u511f\u5374",
+                        "corrected_name": "\u6e1b\u4fa1\u511f\u5374\u8cbb",
+                        "reason": "\u539f\u5178377\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u6e1b\u4fa1\u511f\u5374\u8cbb\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u7e26\u66f8\u304d\u306e\u63a5\u5408\u30672\u884c\u76ee\u306e\u5b57\u306e\u4e26\u3073\u304c\u5909\u308f\u3063\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p377-moku-shisan-nougyou",
+                        "page": 377,
+                        "code": "6",
+                        "observed_name": "\u8cc7\u7523\u8cbb\u6e1b\u8017",
+                        "corrected_name": "\u8cc7\u7523\u6e1b\u8017\u8cbb",
+                        "reason": "\u539f\u5178377\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u8cc7\u7523\u6e1b\u8017\u8cbb\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u7e26\u66f8\u304d\u306e\u63a5\u5408\u30672\u884c\u76ee\u306e\u5b57\u306e\u4e26\u3073\u304c\u5909\u308f\u3063\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    }
+                ]
+            },
+            "expected_tables": [
+                {
+                    "table_id": "sewerage-revenue-expenditure"
+                }
+            ]
+        },
+        {
+            "id": "sewerage-capital-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "statement_kind": "public-enterprise",
+            "inputs": [
+                {
+                    "sha256": "df6976e47108da9698105a08a1a44767752228f6980d2cb937f15554c0c36ad3"
+                }
+            ],
+            "options": {
+                "account": "\u4e0b\u6c34\u9053\u4e8b\u696d\u4f1a\u8a08",
+                "table_id": "sewerage-capital-expenditure",
+                "workflow": {
+                    "layout": {
+                        "pattern": "ruled",
+                        "options": {
+                            "columns": {
+                                "\u4e88\u5b9a\u984d": {
+                                    "kind": "amount"
+                                },
+                                "\u5099\u8003": {
+                                    "kind": "label"
+                                }
+                            },
+                            "header": {
+                                "frame_headings": {
+                                    "levels": [
+                                        [
+                                            "\u53ce\u76ca\u7684\u53ce\u5165\u53ca\u3073\u652f\u51fa",
+                                            "\u8cc7\u672c\u7684\u53ce\u5165\u53ca\u3073\u652f\u51fa"
+                                        ],
+                                        [
+                                            "\u53ce\u5165",
+                                            "\u652f\u51fa"
+                                        ]
+                                    ],
+                                    "keep": [
+                                        "\u8cc7\u672c\u7684\u53ce\u5165\u53ca\u3073\u652f\u51fa",
+                                        "\u652f\u51fa"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "bands"
+                        },
+                        "breakdown": {}
+                    }
+                },
+                "pages": [
+                    [
+                        378,
+                        379
+                    ]
+                ],
+                "name_corrections": [
+                    {
+                        "id": "p379-kan-koukyo",
+                        "page": 379,
+                        "code": "1",
+                        "observed_name": "\u516c\u5171\u4e0b\u6c34\u9053",
+                        "corrected_name": "\u516c\u5171\u4e0b\u6c34\u9053\u4e8b\u696d\u8cc7\u672c\u7684\u652f\u51fa",
+                        "reason": "\u539f\u5178379\u9801\u3067\u6b3e\u306e\u540d\u524d\u306f\u300c\u516c\u5171\u4e0b\u6c34\u9053\u4e8b\u696d\u8cc7\u672c\u7684\u652f\u51fa\u300d\u30683\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u4ee5\u964d\u304c\u9805\u306e\u540d\u524d\u306b\u7d61\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    },
+                    {
+                        "id": "p379-kou-kensetsu",
+                        "page": 379,
+                        "code": "1",
+                        "observed_name": "\u5efa\u8a2d\u4e8b\u696d",
+                        "corrected_name": "\u5efa\u8a2d\u6539\u826f\u8cbb",
+                        "reason": "\u539f\u5178379\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u5efa\u8a2d\u6539\u826f\u8cbb\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u6b3e\u306e2\u884c\u76ee\u300c\u4e8b\u696d\u300d\u304c\u7d61\u308c\u30012\u884c\u76ee\u306e\u300c\u6539\u826f\u8cbb\u300d\u304c\u76ee\u306e\u540d\u524d\u306b\u7d61\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 134.88
+                    },
+                    {
+                        "id": "p379-moku-osui-1",
+                        "page": 379,
+                        "code": "1",
+                        "observed_name": "\u6c5a\u6c34\u7ba1\u6e20\u8cc7\u672c\u7684\u652f\u51fa\u6539\u826f\u8cbb\u5efa\u8a2d\u6539\u826f\u8cbb",
+                        "corrected_name": "\u6c5a\u6c34\u7ba1\u6e20\u5efa\u8a2d\u6539\u826f\u8cbb",
+                        "reason": "\u539f\u5178379\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u6c5a\u6c34\u7ba1\u6e20\u5efa\u8a2d\u6539\u826f\u8cbb\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u6b3e\u306e3\u884c\u76ee\u300c\u8cc7\u672c\u7684\u652f\u51fa\u300d\u3068\u9805\u306e2\u884c\u76ee\u300c\u6539\u826f\u8cbb\u300d\u304c\u7d61\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 152.64
+                    },
+                    {
+                        "id": "p379-moku-osui-2",
+                        "page": 379,
+                        "code": "1",
+                        "observed_name": "\u6c5a\u6c34\u7ba1\u6e20\u8cc7\u672c\u7684\u652f\u51fa\u6539\u826f\u8cbb\u5efa\u8a2d\u6539\u826f\u8cbb",
+                        "corrected_name": "\u6c5a\u6c34\u7ba1\u6e20\u5efa\u8a2d\u6539\u826f\u8cbb",
+                        "reason": "\u539f\u5178379\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u6c5a\u6c34\u7ba1\u6e20\u5efa\u8a2d\u6539\u826f\u8cbb\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u6b3e\u306e3\u884c\u76ee\u300c\u8cc7\u672c\u7684\u652f\u51fa\u300d\u3068\u9805\u306e2\u884c\u76ee\u300c\u6539\u826f\u8cbb\u300d\u304c\u7d61\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 543.38
+                    },
+                    {
+                        "id": "p379-kou-kensetsu-nougyou",
+                        "page": 379,
+                        "code": "1",
+                        "observed_name": "\u5efa\u8a2d\u6392\u6c34\u4e8b\u696d",
+                        "corrected_name": "\u5efa\u8a2d\u6539\u826f\u8cbb",
+                        "reason": "\u539f\u5178379\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u5efa\u8a2d\u6539\u826f\u8cbb\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u6b3e\u306e2\u884c\u76ee\u300c\u6392\u6c34\u4e8b\u696d\u300d\u304c\u7d61\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 525.62
+                    },
+                    {
+                        "id": "p379-kou-kigyosai-1",
+                        "page": 379,
+                        "code": "2",
+                        "observed_name": "\u4f01\u696d\u50b5",
+                        "corrected_name": "\u4f01\u696d\u50b5\u511f\u9084\u91d1",
+                        "reason": "\u539f\u5178379\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u4f01\u696d\u50b5\u511f\u9084\u91d1\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u306e\u300c\u511f\u9084\u91d1\u300d\u304c\u76ee\u306e\u540d\u524d\u306b\u7d61\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 401.29
+                    },
+                    {
+                        "id": "p379-kou-kigyosai-2",
+                        "page": 379,
+                        "code": "2",
+                        "observed_name": "\u4f01\u696d\u50b5",
+                        "corrected_name": "\u4f01\u696d\u50b5\u511f\u9084\u91d1",
+                        "reason": "\u539f\u5178379\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u4f01\u696d\u50b5\u511f\u9084\u91d1\u300d\u30682\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u306e\u300c\u511f\u9084\u91d1\u300d\u304c\u76ee\u306e\u540d\u524d\u306b\u7d61\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 685.48
+                    },
+                    {
+                        "id": "p379-moku-kigyosai-1",
+                        "page": 379,
+                        "code": "1",
+                        "observed_name": "\u4f01\u696d\u50b5\u511f\u9084\u91d1\u5143\u91d1\u511f\u9084\u91d1",
+                        "corrected_name": "\u4f01\u696d\u50b5\u5143\u91d1\u511f\u9084\u91d1",
+                        "reason": "\u539f\u5178379\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u4f01\u696d\u50b5\u5143\u91d1\u511f\u9084\u91d1\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u9805\u306e2\u884c\u76ee\u300c\u511f\u9084\u91d1\u300d\u304c\u91cd\u306a\u3063\u3066\u8aad\u307e\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 419.05
+                    },
+                    {
+                        "id": "p379-moku-kigyosai-2",
+                        "page": 379,
+                        "code": "1",
+                        "observed_name": "\u4f01\u696d\u50b5\u511f\u9084\u91d1\u5143\u91d1\u511f\u9084\u91d1",
+                        "corrected_name": "\u4f01\u696d\u50b5\u5143\u91d1\u511f\u9084\u91d1",
+                        "reason": "\u539f\u5178379\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u4f01\u696d\u50b5\u5143\u91d1\u511f\u9084\u91d1\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u9805\u306e2\u884c\u76ee\u300c\u511f\u9084\u91d1\u300d\u304c\u91cd\u306a\u3063\u3066\u8aad\u307e\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 703.24
+                    },
+                    {
+                        "id": "p379-kou-kokko-1",
+                        "page": 379,
+                        "code": "3",
+                        "observed_name": "\u56fd\u5eab",
+                        "corrected_name": "\u56fd\u5eab\u88dc\u52a9\u91d1\u511f\u9084\u91d1",
+                        "reason": "\u539f\u5178379\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u56fd\u5eab\u88dc\u52a9\u91d1\u511f\u9084\u91d1\u300d\u30683\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u4ee5\u964d\u304c\u76ee\u306e\u540d\u524d\u306b\u7d61\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 454.59
+                    },
+                    {
+                        "id": "p379-kou-kokko-2",
+                        "page": 379,
+                        "code": "3",
+                        "observed_name": "\u56fd\u5eab",
+                        "corrected_name": "\u56fd\u5eab\u88dc\u52a9\u91d1\u511f\u9084\u91d1",
+                        "reason": "\u539f\u5178379\u9801\u3067\u9805\u306e\u540d\u524d\u306f\u300c\u56fd\u5eab\u88dc\u52a9\u91d1\u511f\u9084\u91d1\u300d\u30683\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u4ee5\u964d\u304c\u76ee\u306e\u540d\u524d\u306b\u7d61\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 738.75
+                    },
+                    {
+                        "id": "p379-moku-kokko-1",
+                        "page": 379,
+                        "code": "1",
+                        "observed_name": "\u56fd\u5eab\u88dc\u52a9\u91d1\u88dc\u52a9\u91d1\u511f\u9084\u91d1\u511f\u9084\u91d1",
+                        "corrected_name": "\u56fd\u5eab\u88dc\u52a9\u91d1\u511f\u9084\u91d1",
+                        "reason": "\u539f\u5178379\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u56fd\u5eab\u88dc\u52a9\u91d1\u511f\u9084\u91d1\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u9805\u3068\u76ee\u304c\u540c\u3058\u540d\u524d\u3067\u3001\u7e26\u66f8\u304d\u306e\u63a5\u5408\u3067\u5b57\u306e\u4e26\u3073\u304c\u5909\u308f\u3063\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 472.34
+                    },
+                    {
+                        "id": "p379-moku-kokko-2",
+                        "page": 379,
+                        "code": "1",
+                        "observed_name": "\u56fd\u5eab\u88dc\u52a9\u91d1\u88dc\u52a9\u91d1\u511f\u9084\u91d1\u511f\u9084\u91d1",
+                        "corrected_name": "\u56fd\u5eab\u88dc\u52a9\u91d1\u511f\u9084\u91d1",
+                        "reason": "\u539f\u5178379\u9801\u3067\u76ee\u306e\u540d\u524d\u306f\u300c\u56fd\u5eab\u88dc\u52a9\u91d1\u511f\u9084\u91d1\u300d\u3068\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u3002\u9805\u3068\u76ee\u304c\u540c\u3058\u540d\u524d\u3067\u3001\u7e26\u66f8\u304d\u306e\u63a5\u5408\u3067\u5b57\u306e\u4e26\u3073\u304c\u5909\u308f\u3063\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002",
+                        "y": 756.51
+                    },
+                    {
+                        "id": "p379-kan-nougyou",
+                        "page": 379,
+                        "code": "2",
+                        "observed_name": "\u8fb2\u696d\u96c6\u843d",
+                        "corrected_name": "\u8fb2\u696d\u96c6\u843d\u6392\u6c34\u4e8b\u696d\u8cc7\u672c\u7684\u652f\u51fa",
+                        "reason": "\u539f\u5178379\u9801\u3067\u6b3e\u306e\u540d\u524d\u306f\u300c\u8fb2\u696d\u96c6\u843d\u6392\u6c34\u4e8b\u696d\u8cc7\u672c\u7684\u652f\u51fa\u300d\u30683\u884c\u306b\u5206\u3051\u3066\u5370\u5b57\u3055\u308c\u3066\u3044\u308b\u30022\u884c\u76ee\u4ee5\u964d\u304c\u9805\u306e\u540d\u524d\u306b\u7d61\u308c\u305f\u305f\u3081\u3001\u5370\u5b57\u306b\u76f4\u3059\u3002"
+                    }
+                ]
+            },
+            "expected_tables": [
+                {
+                    "table_id": "sewerage-capital-expenditure"
+                }
+            ]
         }
     ]
 }
