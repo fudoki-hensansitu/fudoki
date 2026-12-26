@@ -306,6 +306,17 @@ def _joined(horizontals):
     return joined
 
 
+TURNED_TAIL = re.compile(r'.{0,11}[金料費酬]')
+HEADING_OF_MONEY = re.compile(r'(?:予備|継続|(?:繰越)?明許|諸)費|(?:国庫|[国都道府県]{1,3})?支出金|.*(?:地方債|財源|予算|区分).*')
+
+
+def _turned_tail(words: list[Word]) -> bool:
+    if not words or max(w.x1 for w in words) - min(w.x0 for w in words) > 8 * max(w.y1 - w.y0 for w in words):
+        return False
+    shown = normalize(reading(words))
+    return TURNED_TAIL.fullmatch(shown) is not None and HEADING_OF_MONEY.fullmatch(shown) is None
+
+
 def _header_bottom(page: Page, frame, one_row: bool = False, title: bool = False) -> float:
     x0, x1, top, bottom, _ = frame
     horizontals = _joined([r for r in page.rules if not r.vertical])
@@ -336,6 +347,9 @@ def _header_bottom(page: Page, frame, one_row: bool = False, title: bool = False
             first_line = [w for w in row if w.y0 <= min(v.y1 for v in row)] if row else []
             if first_line and all(normalize(w.text) in ('千円', '円') for w in first_line):
                 return max(wide)
+    row = [w for w in page.words if x0 < (w.x0 + w.x1) / 2 < x1 and candidates[-2] < (w.y0 + w.y1) / 2 < candidates[-1]] if len(candidates) > 1 else []
+    if row and min(w.x0 for w in row) > x0 + .25 * (x1 - x0) and _turned_tail(row):
+        return candidates[-2]
     if candidates:
         return candidates[-1]
     if (skewed := document_quirk('skewed_frames')) is not None and (wide := skewed.module.header_bottom(horizontals, frame, reach, first)):

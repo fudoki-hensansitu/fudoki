@@ -2,9 +2,10 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from ingestion.generic.layout import Band, Glyph, normalize, text
+from ingestion.generic.layout import Band, Glyph, _header_bottom, normalize, text
+from ingestion.generic.observe import Page, Rule, Word
 from ingestion.generic.patterns import building
-from ingestion.generic.tree import Group, Item, PricedRows, items, join_transfer_tails, priced_rows, subject_items
+from ingestion.generic.tree import Group, Item, PricedRows, items, join_codeless_tails, join_heads_above_codes, join_page_tails, join_transfer_tails, priced_rows, subject_items
 
 
 def glyph(text: str, x0: float, y0: float, height: float = 8.0) -> Glyph:
@@ -51,6 +52,49 @@ class UnclosedBracketTest(unittest.TestCase):
         with building({'quirks': {'bracketed_subjects': True}}):
             names = [item.name for item in items(group(words), '説明')]
         self.assertEqual(names, ['職員費57人(再任用短時間職員1人、産休・育休代替者3人含む)'])
+
+
+class HeaderRowTest(unittest.TestCase):
+    def bottom(self, second: list[Word]) -> float:
+        words = [Word('区分', 60.0, 62.0, 76.0, 70.0), Word('金額', 220.0, 62.0, 236.0, 70.0), *second, Word('1配当割交付金', 60.0, 102.0, 116.0, 110.0)]
+        rules = [Rule(50.0, y, 300.0, y) for y in (60.0, 80.0, 100.0, 300.0)]
+        return _header_bottom(Page(1, 400.0, 600.0, words, rules), (50.0, 300.0, 60.0, 300.0, [50.0, 200.0, 300.0]))
+
+    def test_the_rest_of_a_name_from_the_page_before_is_no_header(self):
+        self.assertEqual(self.bottom([Word('金', 220.0, 84.0, 228.0, 92.0)]), 80.0)
+
+    def test_the_subject_printed_again_over_the_page_stays_out_of_the_body(self):
+        self.assertEqual(self.bottom([Word('一般管理費', 60.0, 84.0, 100.0, 92.0)]), 100.0)
+
+    def test_a_second_row_of_headings_stays_in_the_header(self):
+        self.assertEqual(self.bottom([Word('継続費', 220.0, 84.0, 244.0, 92.0)]), 100.0)
+        self.assertEqual(self.bottom([Word('予備費', 60.0, 84.0, 84.0, 92.0), Word('継続費', 220.0, 84.0, 244.0, 92.0)]), 100.0)
+
+
+class PageTailTest(unittest.TestCase):
+    def names(self, above: str, tail: str, following: str) -> list[list[str]]:
+        pages = []
+        for page, words in enumerate(([glyph(above, 60.0, 120.0)], [glyph(tail, 60.0, 92.0), glyph(following, 60.0, 112.0)]), 1):
+            own = group([Glyph(w.text, w.x0, w.y0, w.x1, w.y1, page, 0.0) for w in words])
+            pages.append((None, [own], {id(own): [Item(own, page, [[w]], None, w.text, 0) for w in own.bands[0].words]}))
+        join_page_tails(pages)
+        return [[item.name for item in found[id(ordered[0])]] for _, ordered, found in pages]
+
+    def test_the_last_letter_printed_on_the_next_page_ends_the_name(self):
+        self.assertEqual(self.names('社会福祉基金繰入', '金', '寄附金'), [['社会福祉基金繰入金'], ['寄附金']])
+
+    def test_an_amount_printed_beside_the_last_letter_belongs_to_the_whole_name(self):
+        first, second = (group([glyph(name, 60.0, y)]) for name, y in (('機器賃借', 120.0), ('料', 92.0)))
+        above = Item(first, 1, [first.bands[0].words], '13', '電算共同システム機器賃借', 0)
+        tail = Item(second, 2, [second.bands[0].words], None, '料', 0, amounts=[('備考', [glyph('8,125', 260.0, 92.0)])])
+        pages = [(None, [first], {id(first): [above]}), (None, [second], {id(second): [tail]})]
+        join_page_tails(pages)
+        self.assertEqual([[(item.code, item.name) for item in found[id(ordered[0])]] for _, ordered, found in pages],
+                         [[('13', '電算共同システム機器賃借料')], []])
+        self.assertEqual(above.amounts, tail.amounts)
+
+    def test_a_finished_name_takes_nothing_from_the_next_page(self):
+        self.assertEqual(self.names('社会福祉基金繰入金', '金', '寄附金'), [['社会福祉基金繰入金'], ['金', '寄附金']])
 
 
 class AmountOnTheSecondLineTest(unittest.TestCase):
@@ -183,6 +227,126 @@ class SubjectNameTest(unittest.TestCase):
         self.assertEqual([item.name for item in subject_items(group(words, subject=True))], ['学校施設整備基金', '繰入金'])
         with building({'quirks': {'codeless_subject_wraps': True}}):
             self.assertEqual([item.name for item in subject_items(group(words, subject=True))], ['学校施設整備基金繰入金'])
+
+
+class SubjectColumnsTest(unittest.TestCase):
+    def names(self, kou: list[Glyph], moku: list[Glyph]) -> list[tuple[str | None, str]]:
+        held = [Band(50.0, 90.0, 1, ('科目', '項'), [60.0, 160.0], 60.0, 160.0, words=kou, kind='label'),
+                Band(90.0, 170.0, 1, ('科目', '目'), [60.0, 75.0, 160.0], 60.0, 160.0, words=moku, kind='label', left_rules=[(60.0, 160.0)])]
+        return [(item.code, item.name) for item in subject_items(Group(held, '科目', True, 'bands', 2))]
+
+    def test_a_wrapped_kou_printed_beside_its_first_moku_keeps_its_second_line(self):
+        self.assertEqual(self.names([glyph('4', 52.0, 66.0, 6.0), glyph('特別支援学', 58.0, 66.0, 6.0), glyph('校費', 58.0, 80.0, 6.0)],
+                                    [glyph('1', 92.0, 80.0, 6.0), glyph('学校管理費', 98.0, 80.0, 6.0)]),
+                         [('4', '特別支援学校費'), ('1', '学校管理費')])
+
+    def test_both_names_may_wrap_side_by_side(self):
+        self.assertEqual(self.names([glyph('3', 52.0, 66.0, 6.0), glyph('土木施設災', 58.0, 66.0, 6.0), glyph('害復旧費', 58.0, 80.0, 6.0)],
+                                    [glyph('1', 92.0, 78.0, 6.0), glyph('道路橋りょう災害', 98.0, 78.0, 6.0), glyph('復旧費', 98.0, 92.0, 6.0)]),
+                         [('3', '土木施設災害復旧費'), ('1', '道路橋りょう災害復旧費')])
+
+    def test_the_second_line_of_an_unnumbered_name_with_an_amount_continues_it(self):
+        words = [glyph('退職被保険者等療', 60.0, 66.0), glyph('養給付費', 60.0, 78.0), glyph('退職被保険者等療', 60.0, 90.0), glyph('養費', 60.0, 102.0)]
+        held = Group([Band(50.0, 170.0, 1, ('目',), [60.0, 160.0], 60.0, 160.0, words=words, kind='label')], '目', True, 'bands', 2)
+        found = subject_items(held)
+        self.assertEqual([item.name for item in join_codeless_tails(found, {id(found[0]), id(found[2])})],
+                         ['退職被保険者等療養給付費', '退職被保険者等療養費'])
+
+
+class NumberBetweenNameLinesTest(unittest.TestCase):
+    def names(self, code_y: float) -> list[tuple[str | None, str]]:
+        words = [glyph('1', 60.0, 100.0), glyph('都市計画費', 72.0, 100.0), glyph('保健衛生費', 72.0, 113.0), glyph('2', 60.0, code_y),
+                 glyph('負担金', 72.0, 127.0)]
+        return [(item.code, item.name) for item in join_heads_above_codes(items(group(words), '節'))]
+
+    def test_the_line_above_a_number_printed_between_two_lines_opens_its_name(self):
+        self.assertEqual(self.names(120.0), [('1', '都市計画費'), ('2', '保健衛生費負担金')])
+
+
+class RuleThroughTextTest(unittest.TestCase):
+    def names(self, rule: float) -> list[str]:
+        words = [glyph('3公害健康被害', 60.0, 100.0), glyph('予防事業費', 68.0, 114.0)]
+        band = Band(50.0, 300.0, 1, ('節',), [90.0, rule, 130.0], 90.0, 130.0, words=words, kind='label')
+        return [item.name for item in items(Group([band], '節', False), '節')]
+
+    def test_a_rule_through_a_line_does_not_part_the_name(self):
+        self.assertEqual(self.names(117.0), ['公害健康被害予防事業費'])
+
+    def test_a_rule_between_the_lines_parts_them(self):
+        self.assertEqual(self.names(111.0), ['公害健康被害', '予防事業費'])
+
+
+class PricedNameOverTheEdgeTest(unittest.TestCase):
+    def names(self, first: str, second: str, x0: float = 72.0) -> list[str]:
+        words = [glyph('1', 60.0, 100.0), glyph(first, 72.0, 100.0), glyph('9,653', 260.0, 100.0, 4.0), glyph(second, x0, 112.0),
+                 glyph('2', 60.0, 124.0), glyph('旅費', 72.0, 124.0), glyph('100', 260.0, 124.0, 4.0)]
+        priced = PricedRows([], 72.0 + 8 * 14)
+        return [item.name for item in items(group(words), '説明', limit=290.0, priced=priced)]
+
+    def test_a_line_under_a_priced_name_that_fills_the_column_continues_it(self):
+        self.assertEqual(self.names('住民基本台帳システム保守委託', '料'), ['住民基本台帳システム保守委託料', '旅費'])
+
+    def test_a_line_under_a_short_priced_name_stays_apart(self):
+        self.assertEqual(self.names('消耗品購入', '管理用消耗品'), ['消耗品購入', '管理用消耗品', '旅費'])
+
+    def test_a_calculation_or_a_dotted_line_under_a_full_name_stays_apart(self):
+        self.assertEqual(self.names('住民基本台帳システム保守委託', '223,200円×2人')[0], '住民基本台帳システム保守委託')
+        self.assertEqual(self.names('住民基本台帳システム保守委託', '・機器の点検')[0], '住民基本台帳システム保守委託')
+
+    def test_a_bracket_or_a_head_count_under_a_full_name_stays_apart(self):
+        self.assertEqual(self.names('住民基本台帳システム保守委託', '【市民課】')[0], '住民基本台帳システム保守委託')
+        self.assertEqual(self.names('住民基本台帳システム保守委託', '職員数12人')[0], '住民基本台帳システム保守委託')
+
+    def unnumbered(self, *rows: tuple[str, str]) -> list[str]:
+        words = [glyph(name, 60.0, 100.0 + 12 * index) for index, (name, _) in enumerate(rows)]
+        words += [glyph(amount, 260.0, 100.0 + 12 * index, 4.0) for index, (_, amount) in enumerate(rows) if amount]
+        rows = [(False, 0.0, True)] * 6
+        return [item.name for item in items(group(words), '説明', limit=290.0, priced=PricedRows(rows, 60.0 + 8 * 12))]
+
+    def test_the_first_lines_of_the_next_priced_name_do_not_continue_the_one_above(self):
+        self.assertEqual(self.unnumbered(('健幸チャレンジ事業委託料', '18,349'), ('データヘルス及び特定健康', ''), ('診査等計画策定委託料', '7,953'))[0],
+                         '健幸チャレンジ事業委託料')
+        self.assertEqual(self.unnumbered(('健幸チャレンジ事業委託料', '18,349'), ('データヘルス及び特定健康', ''),
+                                         ('診査等実施計画策定支援委', ''), ('託料', '7,953'))[0], '健幸チャレンジ事業委託料')
+
+    def beside_setsu(self, above: str, below: str, setsu: float) -> list[str]:
+        words = [glyph(above, 72.0, 100.0), glyph('39,325', 260.0, 100.0, 4.0), glyph(below, 72.0, 112.0)]
+        priced = PricedRows([], 72.0 + 8 * len(above))
+        priced.beside[1].append(setsu)
+        return [item.name for item in items(group(words), '説明', limit=290.0, priced=priced)]
+
+    def test_the_first_name_beside_the_next_setsu_does_not_continue_a_whole_name(self):
+        self.assertEqual(self.beside_setsu('地域拠点ブレーカー交換工事', '大学連携負担金', 112.0), ['地域拠点ブレーカー交換工事', '大学連携負担金'])
+        self.assertEqual(self.beside_setsu('国民健康保険システム改修委託', '図書', 116.0), ['国民健康保険システム改修委託', '図書'])
+
+    def test_the_rest_of_a_name_beside_the_next_setsu_continues_it(self):
+        self.assertEqual(self.beside_setsu('振り仮名の通知書作成業務', '委託料', 112.0), ['振り仮名の通知書作成業務委託料'])
+        self.assertEqual(self.beside_setsu('外国人児童・生徒日本語指導講師', '及び通訳謝礼', 112.0), ['外国人児童・生徒日本語指導講師及び通訳謝礼'])
+
+    def test_a_line_set_out_over_the_width_does_not_continue_the_one_above(self):
+        words = [glyph(sign, 72.0 + 20 * index, 100.0) for index, sign in enumerate('通信運搬費')] + [glyph('285', 260.0, 100.0, 4.0)]
+        words += [glyph('手', 72.0, 112.0), glyph('数', 112.0, 112.0)]
+        self.assertEqual([item.name for item in items(group(words), '説明', limit=290.0, priced=PricedRows([], 160.0))], ['通信運搬費', '手数'])
+
+
+class ColumnEdgeTest(unittest.TestCase):
+    def names(self, *rows: tuple[str, str], heading: str) -> list[str]:
+        words = [glyph(heading, 52.0, 88.0), glyph('9,999', 260.0, 88.0, 4.0)]
+        words += [glyph(name, 60.0, 100.0 + 12 * index) for index, (name, _) in enumerate(rows)]
+        words += [glyph(amount, 260.0, 100.0 + 12 * index, 4.0) for index, (_, amount) in enumerate(rows) if amount]
+        logical = SimpleNamespace(bands=[Band(50.0, 300.0, 1, ('説明',), [80.0, 300.0], 80.0, 300.0, words=words, kind='label')], ocr=False)
+        priced = priced_rows([logical])['説明']
+        return [item.name for item in items(group(words), '説明', limit=290.0, priced=priced)]
+
+    def test_names_fill_the_width_shared_by_the_rows_that_start_with_them(self):
+        rows = (('学校給食用物資購入委託', '10'), ('料', ''), ('市民会館舞台設備等保守', '20'), ('点検業務委託料', ''),
+                ('証明書自動交付機等賃借', '30'), ('料', ''), ('消耗品', '40'))
+        self.assertEqual(self.names(*rows, heading='あ' * 22)[1:], ['学校給食用物資購入委託料', '市民会館舞台設備等保守点検業務委託料', '証明書自動交付機等賃借料', '消耗品'])
+
+    def test_a_line_without_amount_continues_a_short_name_where_every_row_is_priced(self):
+        rows = [(f'第{index}消耗品', '10') for index in 'あいうえおかきくけこさしすせそたちつて']
+        self.assertEqual(self.names(*rows, ('財政調整基金', '41'), ('積立金', ''), heading='あ' * 22)[-1], '財政調整基金積立金')
+        self.assertEqual(self.names(*rows[:5], ('財政調整基金', '41'), ('庁舎の管理', ''), heading='あ' * 22)[-1], '庁舎の管理')
 
 
 class NameUnderItsAmountTest(unittest.TestCase):

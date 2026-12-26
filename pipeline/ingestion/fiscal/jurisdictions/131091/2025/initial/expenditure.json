@@ -209,7 +209,17 @@
             }
           }
         },
-        "partial": true
+        "partial": true,
+        "name_corrections": [
+          {
+            "id": "p9-dense-housing",
+            "page": 9,
+            "code": null,
+            "observed_name": "木密連担地域改善事業地区(西品川一丁目地区)",
+            "corrected_name": "木密連担地域改善事業地区(西品川一丁目地区)まちづくり方針検討業務委託",
+            "reason": "物理9頁の説明は2行で1つの名前。2行目が離れる。"
+          }
+        ]
       },
       "expected_tables": [
         {

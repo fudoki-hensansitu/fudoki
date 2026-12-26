@@ -356,7 +356,17 @@
             "abolished_marks": true,
             "one_row_header": true
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p107-telephone-line",
+            "page": 107,
+            "code": null,
+            "observed_name": "伝送システム電話回線使用料及び通信料要介護認定システム(ALWAYS-J)保守委託料制度改正に伴う介護保険システム改修委託料介護保険システム保守点検委託料",
+            "corrected_name": "伝送システム電話回線使用料及び通信料",
+            "reason": "物理107頁の説明。下の3行は次の節「12 委託料」の名前で、金額を印字しない。"
+          }
+        ]
       },
       "expected_tables": [
         {
