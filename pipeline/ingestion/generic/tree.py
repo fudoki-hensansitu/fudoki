@@ -744,7 +744,7 @@ class PricedRows:
         shown, last = normalize(text(label)), item.lines[-1]
         height = last[0].y1 - last[0].y0
         hanging = 2 * height if BULLET.match(normalize(text(item.lines[0]))) else height + 3
-        return (runs_on_below(item.name, shown) and self.reaches(last, 1.2) and label[0].page == last[0].page
+        return (runs_on_below(item.name, shown) and max(g.x1 for g in last) - last[0].x0 >= 8 * height and self.reaches(last, 1.2) and label[0].page == last[0].page
                 and -.5 * height <= label[0].y0 - last[0].y1 <= .8 * height
                 and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + hanging)
 
@@ -766,8 +766,12 @@ class PricedRows:
         return False
 
 
+NAMED_DEPARTMENT = re.compile(r'[(（][^()（）]*(?:部|課|局|室|係)[)）]$')
+SAID_OF_NAME = re.compile(r'^(?:参照|給付件数|件数)|対象.*[0-9]|[0-9]回|、.*、')
+
+
 def runs_on_below(name: str, shown: str) -> bool:
-    return not (shown == name or OPENS_ITEM.match(shown) or shown[:1] in '・(（[［【〔《' or FUNDING_NOTE.match(shown) or FORMULA.search(shown)
+    return not (shown == name or NAMED_DEPARTMENT.search(name) or SAID_OF_NAME.search(shown) or OPENS_ITEM.match(shown) or shown[:1] in '・(（[［【〔《' or FUNDING_NOTE.match(shown) or FORMULA.search(shown)
                 or TOTAL.search(shown) or shown.endswith(('内訳', '科目存置')) or HEAD_COUNT_LINE.search(shown)
                 or TRANSFER.search(name + shown) or TRANSFER.search(shown) or name.endswith(('へ', 'から', ']', '】', '〕'))
                 or any(SETSU_NAME.fullmatch(shape) for shape in (name.replace('・', '、'), name[:-1])))
@@ -797,7 +801,7 @@ def join_heads_above_codes(found: list[Item]) -> list[Item]:
 
 def join_codeless_tails(found: list[Item], priced: set[int]) -> list[Item]:
     joined: list[Item] = []
-    for item in found:
+    for item, below_item in zip(found, [*found[1:], None]):
         above = joined[-1] if joined else None
         if (above is None or above.code is not None or item.code is not None or id(above) not in priced or id(item) in priced
                 or item.amounts or not above.lines or not item.lines or above.page != item.page or above.level == -1
@@ -807,7 +811,9 @@ def join_codeless_tails(found: list[Item], priced: set[int]) -> list[Item]:
         first, last, below = above.lines[0][0], above.lines[-1], item.lines[0][0]
         height = last[0].y1 - last[0].y0
         edge = max(g.x1 for other in found if other.lines and abs(other.lines[0][0].x0 - first.x0) <= 2 * height for g in other.glyphs)
-        if (max(g.x1 for g in last) >= edge - 1.5 * height and -.5 * height <= below.y0 - last[0].y1 <= .8 * height
+        opens = (below_item is not None and below_item.code is None and id(below_item) in priced
+                 and max(g.x1 for g in item.lines[-1]) - below.x0 > .6 * (edge - below.x0))
+        if (not opens and max(g.x1 for g in last) >= edge - 1.5 * height and -.5 * height <= below.y0 - last[0].y1 <= .8 * height
                 and -3 <= below.x0 - first.x0 <= 2 * height):
             above.lines += item.lines
             above.name += item.name
@@ -1556,7 +1562,9 @@ def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
             span = _cell(group.bands[column], centre(piece))
             found = [(c, i) for c, i in in_column[column]
                      if _cell(group.bands[column], centre(parsed[c][0][i][1])) == span]
-            if len(found) == 1 and not (nearest is not None and nearest.module.owner(tokens, piece, centre) is not None):
+            if (len(found) == 1 and TOTAL.search(normalize(text(piece))) is None
+                    and (found[0][0] == cell or centre(parsed[found[0][0]][0][found[0][1]][1]) <= centre(piece) + .75 * (piece[0].y1 - piece[0].y0))
+                    and not (nearest is not None and nearest.module.owner(tokens, piece, centre) is not None)):
                 claimed[cell, position] = found[0]
     for (cell, position), owner_token in claimed.items():
         extra[owner_token].append(parsed[cell][1][position])
