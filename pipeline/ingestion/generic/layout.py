@@ -24,6 +24,10 @@ FOLIO = re.compile(r'[-－―][0-9]+[-－―]')
 HEAD_COUNT_END = re.compile(r'(?<![0-9,(])[0-9]+(?:,[0-9]{3})*人(?:\([0-9]+(?:,[0-9]{3})*人\))?※?$')
 
 
+def unparen(label: str) -> str | None:
+    return label[1:-1] if PAREN_LABEL.fullmatch(label) else None
+
+
 @lru_cache(maxsize=2 ** 16)
 def normalize(text: str) -> str:
     return re.sub(r'\s+', '', unicodedata.normalize('NFKC', text))
@@ -642,7 +646,16 @@ def kind_headings() -> tuple[str, ...]:
 
 
 def kind_heading(label: str, heading: str = '') -> str | None:
-    key, own = label.replace('及び', ''), normalize(heading).replace('及び', '')
+    own = normalize(heading).replace('及び', '')
+    for candidate in (label, unparen(label)):
+        if candidate is None:
+            continue
+        if (found := _kind_heading(candidate.replace('及び', ''), own)) is not None:
+            return found
+    return None
+
+
+def _kind_heading(key: str, own: str) -> str | None:
     for found in ([h for h in kind_headings() if h.replace('及び', '') == key],
                   [h for h in kind_headings() if len(key) >= 2 and h.replace('及び', '').startswith(key) and h.replace('及び', '') in own]):
         if found:
