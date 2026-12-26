@@ -1661,6 +1661,7 @@
         {
           "download_url": "https://www.city.arakawa.tokyo.jp/documents/46170/sumaimachizukuri.pdf",
           "sha256": "fdcd465529e20cccbc2169d09030d1c8ea4591433a58c4bb929b49f00308f31e",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
