@@ -6,17 +6,19 @@ from ingestion.generic.layout import normalize
 from ingestion.generic.tree import SETSU_NAME
 
 
-def check_names(document: dict, conversion: dict, tables) -> None:
+def check_names(document: dict, conversion: dict, tables) -> list[str]:
     origins = {item['sha256'] for item in conversion['inputs']}
     whole = {(entry['page'], entry['name']) for item in document['conversions']
              if origins & {source['sha256'] for source in item['inputs']} for entry in item.get('whole_names', ())}
     found = {(cut['page'], cut['name']): cut['next'] for cut in cut_names(tables.nodes, tables.amounts)}
+    problems = []
     if cut := sorted((*place, following) for place, following in found.items() if place not in whole):
-        raise ValueError(f'{len(cut)} names print no amount above an unnumbered row that has one; read the print, then join '
-                         f'the rows, or declare whole_names if the name ends there: '
-                         + '・'.join(f'{page}頁 「{name}」と「{following}」' for page, name, following in cut))
+        problems.append(f'{len(cut)} names print no amount above an unnumbered row that has one; read the print, then join '
+                        f'the rows, or declare whole_names if the name ends there: '
+                        + '・'.join(f'{page}頁 「{name}」と「{following}」' for page, name, following in cut))
     if unused := sorted({(entry['page'], entry['name']) for entry in conversion.get('whole_names', ())} - found.keys()):
-        raise ValueError(f'whole_names match no name that looks cut: {unused}')
+        problems.append(f'whole_names match no name that looks cut: {unused}')
+    return problems
 
 
 def cut_names(nodes: list[dict], amounts: list[dict]) -> list[dict]:

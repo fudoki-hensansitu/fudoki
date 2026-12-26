@@ -132,6 +132,7 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
     pending_direct = []
     coverage_failures = []
     unit_failures = []
+    name_failures = []
     unit_results = {}
     adopted = {}
     checked_pdf = []
@@ -171,8 +172,8 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
             if set(value) - {'node_tables', 'notes'} or not isinstance(value['node_tables'], node_tables.NodeTables):
                 raise ValueError('Node converter descriptor requires node_tables and optional notes only')
         if descriptors:
-            cut_name_checks.check_names(document, conversion, node_tables.combine_coverage_tables(
-                [value['node_tables'] for value in descriptors.values()]))
+            name_failures.extend(cut_name_checks.check_names(document, conversion, node_tables.combine_coverage_tables(
+                [value['node_tables'] for value in descriptors.values()])))
         for ident, value in descriptors.items():
             unit_results[ident] = unit_gate(document, conversion, ident, value['node_tables'])
             receipt, pair = node_receipt(document, conversion, ident, value['node_tables'], destination,
@@ -260,7 +261,9 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
         adopted[ident] = node_tables.with_annotations(file, migrated, raw_rows=raw_by_id[ident], adopted=peers[ident])
     peers = coverage_peers(document, adopted)
     for conversion, ident, *_ in checked_pdf:
-        cut_name_checks.check_names(document, conversion, peers[ident])
+        name_failures.extend(cut_name_checks.check_names(document, conversion, peers[ident]))
+    if name_failures:
+        raise ValueError('\n'.join(dict.fromkeys(name_failures)))
     store = recheck_store_path(document)
     recheck = digit_recheck.Recheck.from_store(store, ask_missing=ask_answers)
     jev_answers = {}
