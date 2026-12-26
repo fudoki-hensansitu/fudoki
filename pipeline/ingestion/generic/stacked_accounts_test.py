@@ -38,8 +38,9 @@ class StackedAccountsTest(unittest.TestCase):
     def test_only_the_rows_beside_the_label_are_read_on_both_pages(self):
         self.assertEqual(rows('介護保'), (['101', '102'], ['101', '102']))
 
-    def test_a_label_set_in_two_columns_is_read_from_the_right(self):
-        self.assertEqual(rows('光陽造成'), (['201', '202', '203'], ['201', '202', '203']))
+    def test_a_label_set_in_two_columns_is_read_from_either_side(self):
+        for label in ('光陽造成', '造成光陽'):
+            self.assertEqual(rows(label), (['201', '202', '203'], ['201', '202', '203']))
 
     def test_a_label_that_is_not_printed_stops_the_conversion(self):
         with self.assertRaises(ValueError):

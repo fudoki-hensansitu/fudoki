@@ -17,14 +17,15 @@ def letters(word: Word) -> list[Word]:
     return [Word(c, word.x0 + n * width, word.y0, word.x0 + (n + 1) * width, word.y1) for n, c in enumerate(word.text)]
 
 
-def upright(words: list[Word]) -> str:
+def upright(words: list[Word]) -> set[str]:
     columns: list[list[Word]] = []
     for letter in sorted((letter for word in words for letter in letters(word)), key=lambda w: -(w.x0 + w.x1)):
         if columns and columns[-1][0].x0 < (letter.x0 + letter.x1) / 2:
             columns[-1].append(letter)
         else:
             columns.append([letter])
-    return normalize(''.join(w.text for column in columns for w in sorted(column, key=lambda w: w.y0)))
+    read = [''.join(w.text for w in sorted(column, key=lambda w: w.y0)) for column in columns]
+    return {normalize(''.join(read)), normalize(''.join(reversed(read)))}
 
 
 def frame_of(page: Page) -> tuple:
@@ -48,7 +49,7 @@ def account_cell(page: Page, account: str) -> tuple[float, float, float] | None:
         inside = [w for w in page.words if left < (w.x0 + w.x1) / 2 < right]
         rows = sorted(r.y0 for r in rules if layout._covers(r, (left + right) / 2))
         found += [(right, top, end) for top, end in zip(rows, rows[1:])
-                  if upright([w for w in inside if top < (w.y0 + w.y1) / 2 < end]) == normalize(account)]
+                  if normalize(account) in upright([w for w in inside if top < (w.y0 + w.y1) / 2 < end])]
     if len(found) > 1:
         raise ValueError(f'Page {page.number}: the account {account} is printed over {len(found)} blocks of rows')
     return found[0] if found else None
@@ -56,7 +57,7 @@ def account_cell(page: Page, account: str) -> tuple[float, float, float] | None:
 
 def cut(page: Page, top: float, bottom: float, left: float | None = None) -> tuple[Page, list[dict]]:
     frame = frame_of(page)
-    x0, x1 = frame[:2]
+    x0, x1, _, end = frame[:4]
     start = layout._header_bottom(page, frame)
     rules = row_rules(page)
     if any(not any(abs(r.y0 - y) <= REACH for r in rules) for y in (top, bottom)):
@@ -67,8 +68,9 @@ def cut(page: Page, top: float, bottom: float, left: float | None = None) -> tup
     kept = [replace(r, y1=min(r.y1, bottom)) for r in page.rules if r.vertical and r.x0 >= left - REACH and r.y0 < bottom]
     kept += [replace(r, x0=max(r.x0, left)) for r in page.rules if not r.vertical and r.x1 > left
              and (r.y0 < start - REACH or top - REACH <= r.y0 <= bottom + REACH)]
-    above = [] if top - start <= REACH else [{'kind': '別の表', 'reason': REASON, 'page': page.number, 'bbox': [left, start, x1, top]}]
-    return Page(page.number, page.width, page.height, words, kept), above
+    others = [{'kind': '別の表', 'reason': REASON, 'page': page.number, 'bbox': [left, since, x1, until]}
+              for since, until in ((start, top), (bottom, end)) if until - since > REACH]
+    return Page(page.number, page.width, page.height, words, kept), others
 
 
 def read(pages, **options):
@@ -81,14 +83,14 @@ def read(pages, **options):
         cell = account_cell(page, account)
         if cell is not None:
             left, *facing = cell
-            taken, above = cut(page, *facing, left)
+            taken, others = cut(page, *facing, left)
         elif facing is not None:
-            taken, above = cut(page, *facing)
+            taken, others = cut(page, *facing)
             facing = None
         else:
             raise ValueError(f'Page {page.number}: no block of rows is labelled {account}')
         read_pages.append(taken)
-        regions += above
+        regions += others
     logicals = layout.logical_pages(read_pages, **options)
     for region in regions:
         next(logical for logical in logicals if region['page'] in logical.pages).excluded.append(region)
