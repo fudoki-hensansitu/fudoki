@@ -291,6 +291,20 @@ def note_breakdown(items: list['Item'], subject_starts: tuple[float, ...] = (), 
                 follower.hint = kind
 
 
+def _parenthesized(text: str) -> bool:
+    return len(text) >= 2 and text[0] in ('(', '（') and text[-1] in (')', '）')
+
+
+def _bracketed_amount(band: Band, money: list[Glyph]) -> bool:
+    middle = sum((g.y0 + g.y1) / 2 for g in money) / len(money)
+    page = money[0].page
+    opens = [g for g in band.words if g.page == page and g.text in ('(', '（')
+             and abs((g.y0 + g.y1) / 2 - middle) <= 2 and g.x1 <= money[0].x0]
+    closes = [g for g in band.words if g.page == page and g.text in (')', '）')
+              and abs((g.y0 + g.y1) / 2 - middle) <= 2 and g.x0 >= money[-1].x1]
+    return bool(opens and closes)
+
+
 def _stacked_word(glyph: Glyph) -> Glyph:
     if glyph.text == 'A':
         return replace(glyph, text='△')
@@ -3020,9 +3034,14 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     if band.lines:
                         index = stacked_lines[target.key]
                         name = target.lines[0][0] if target.lines and target.lines[0] else None
-                        if name is not None and name.page == money[0].page:
+                        middle = sum((g.y0 + g.y1) / 2 for g in money) / len(money)
+                        paren = [i for i, heading in enumerate(band.lines) if _parenthesized(heading)]
+                        if paren and len(paren) == 1 and _bracketed_amount(band, money):
+                            index = paren[0]
+                        elif paren and len(paren) == len(band.lines) - 1 and not _bracketed_amount(band, money):
+                            index = next(i for i in range(len(band.lines)) if i not in paren)
+                        elif name is not None and name.page == money[0].page:
                             step = band.line_pitch or .82 * (name.y1 - name.y0)
-                            middle = sum((g.y0 + g.y1) / 2 for g in money) / len(money)
                             if index < len(band.lines):
                                 index = min(max(index, round((middle - (name.y0 + name.y1) / 2) / step)), len(band.lines) - 1)
                         stacked_lines[target.key] = index + 1

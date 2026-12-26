@@ -49,6 +49,358 @@
           }
         }
       }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "kokuho-expenditure"
+        }
+      ],
+      "id": "kokuho-settlement",
+      "inputs": [
+        {
+          "sha256": "270cff9fe2fcd21d5bfea4005531c1cc061963a1ffde0c1735037205797830b2"
+        }
+      ],
+      "options": {
+        "account": "国民健康保険特別会計",
+        "table_id": "kokuho-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "stacked_accounts",
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "予算現額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "支出済額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "支出済額／予算現額に対する割合": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "翌年度繰越額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "翌年度繰越額／予算現額に対する割合": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "不用額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "不用額／予算現額に対する割合": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "支出済額／金額": {
+                  "heading": "支出済額"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "spread_columns": true,
+            "stacked_account": "国民健康保険"
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "kouki-expenditure"
+        }
+      ],
+      "id": "kouki-settlement",
+      "inputs": [
+        {
+          "sha256": "270cff9fe2fcd21d5bfea4005531c1cc061963a1ffde0c1735037205797830b2"
+        }
+      ],
+      "options": {
+        "account": "後期高齢者医療特別会計",
+        "table_id": "kouki-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "stacked_accounts",
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "予算現額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "支出済額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "支出済額／予算現額に対する割合": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "翌年度繰越額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "翌年度繰越額／予算現額に対する割合": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "不用額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "不用額／予算現額に対する割合": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "支出済額／金額": {
+                  "heading": "支出済額"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "spread_columns": true,
+            "stacked_account": "後期高齢者医療"
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "kaigo-expenditure"
+        }
+      ],
+      "id": "kaigo-settlement",
+      "inputs": [
+        {
+          "sha256": "270cff9fe2fcd21d5bfea4005531c1cc061963a1ffde0c1735037205797830b2"
+        }
+      ],
+      "options": {
+        "account": "介護保険特別会計",
+        "table_id": "kaigo-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "stacked_accounts",
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "予算現額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "支出済額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "支出済額／予算現額に対する割合": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "翌年度繰越額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "翌年度繰越額／予算現額に対する割合": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "不用額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "不用額／予算現額に対する割合": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "支出済額／金額": {
+                  "heading": "支出済額"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "spread_columns": true,
+            "stacked_account": "介護保険"
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "kouyou-expenditure"
+        }
+      ],
+      "id": "kouyou-settlement",
+      "inputs": [
+        {
+          "sha256": "270cff9fe2fcd21d5bfea4005531c1cc061963a1ffde0c1735037205797830b2"
+        }
+      ],
+      "options": {
+        "account": "光陽地区造成事業特別会計",
+        "table_id": "kouyou-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "stacked_accounts",
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "予算現額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "支出済額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "支出済額／予算現額に対する割合": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "翌年度繰越額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "翌年度繰越額／予算現額に対する割合": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "不用額／構成比率": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "不用額／予算現額に対する割合": {
+                  "excluded": {
+                    "kind": "数量表",
+                    "reason": "構成比率・割合の欄（％）。金額の欄ではない。"
+                  }
+                },
+                "支出済額／金額": {
+                  "heading": "支出済額"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "spread_columns": true,
+            "stacked_account": "光陽地区造成事業"
+          }
+        }
+      }
     }
   ],
   "direction": "expenditure",
