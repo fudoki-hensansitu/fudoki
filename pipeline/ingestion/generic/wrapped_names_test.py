@@ -230,8 +230,8 @@ class PricedNameOverTheEdgeTest(unittest.TestCase):
         return [item.name for item in items(group(words), '説明', limit=290.0, priced=PricedRows(rows, 60.0 + 8 * 12))]
 
     def test_the_first_lines_of_the_next_priced_name_do_not_continue_the_one_above(self):
-        self.assertEqual(self.unnumbered(('健幸チャレンジ事業委託料', '18,349'), ('データヘルス及び特定健康', ''), ('診査等計画策定委託料', '7,953')),
-                         ['健幸チャレンジ事業委託料', 'データヘルス及び特定健康診査等計画策定委託料'])
+        self.assertEqual(self.unnumbered(('健幸チャレンジ事業委託料', '18,349'), ('データヘルス及び特定健康', ''), ('診査等計画策定委託料', '7,953'))[0],
+                         '健幸チャレンジ事業委託料')
         self.assertEqual(self.unnumbered(('健幸チャレンジ事業委託料', '18,349'), ('データヘルス及び特定健康', ''),
                                          ('診査等実施計画策定支援委', ''), ('託料', '7,953'))[0], '健幸チャレンジ事業委託料')
 

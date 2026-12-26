@@ -81,6 +81,15 @@ def show_page(path, page, pattern=None):
                             if any(abs(o['bbox_pdf_pt'][1] - y) < 45 for y in at):
                                 print('  |', ' '.join(f'{v:.0f}' for v in o['bbox_pdf_pt']), o['raw_text'][:80])
     for sha, file in original_files(document, remote=True).items():
+        if pattern and pattern.startswith('@'):
+            box = subprocess.run(['pdftotext', '-bbox-layout', '-f', page, '-l', page, file, '-'], capture_output=True, text=True).stdout
+            found = [(float(m[1]), float(m[0]), float(m[2]), float(m[3]), re.sub('<[^>]+>|\\s', '', m[4])) for m in re.findall(
+                r'<line xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</line>', box, re.S)]
+            at = [r[0] for r in found if re.search(pattern[1:], r[4])]
+            for r in sorted(found):
+                if any(-25 < r[0] - y < 45 for y in at):
+                    print(f'>>> {path} p{page} {sha[:6]}  | {r[1]:.1f}-{r[2]:.1f} y{r[0]:.1f}-{r[3]:.1f} {r[4][:60]}')
+            continue
         text = subprocess.run(['pdftotext', '-layout', '-f', page, '-l', page, file, '-'], capture_output=True, text=True).stdout
         rows = [re.sub(' {3,}', '   ', r) for r in text.splitlines() if r.strip()]
         if pattern:
