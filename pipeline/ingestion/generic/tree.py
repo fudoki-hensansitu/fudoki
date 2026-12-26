@@ -1687,6 +1687,7 @@ class Built:
     repeated_codes: list = field(default_factory=list)
     repeated_amounts: list = field(default_factory=list)
     unpaid_rounds: list = field(default_factory=list)
+    head_counts: list = field(default_factory=list)
 
 
 def node_key(item: Item) -> str:
@@ -2076,6 +2077,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     departments: dict[tuple, str | None] = {}
     opened_departments: dict[str, tuple[str | None]] = {}
     opened_projects: dict[str, tuple[str, str, list[Glyph]]] = {}
+    head_counts: list[Glyph] = []
     detail_groups: dict[str, Group] = {}
     repeated_codes: list = []
     bracketed = quirk(document, 'bracketed_subjects')
@@ -2780,7 +2782,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     and (split := wrapped.module.split(item)) is not None:
                 item.name, item.department = split
             if not item.group.subject and (counts := quirk((layout or {}).get(item.group.axis), 'trailing_head_counts')) is not None:
-                item.name = counts.module.strip(item.name)
+                item.name, counted = counts.module.split(item)
+                head_counts += counted
             if not item.group.subject and (project := item.project or opened_projects.pop(item.group.axis, None)) is not None:
                 if item.code is not None:
                     unowned.append({'kind': 'project code without a name', 'page': item.page, 'text': project[0]})
@@ -3067,7 +3070,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     repeated_amounts = repeated_parent_rows(nodes, amounts, unowned, unowned_runs)
     if (cells := document_quirk('repeated_breakdown_cells')) is not None:
         repeated_amounts += cells.module.take(nodes, amounts)
-    return Built(nodes, _dedupe(amounts, unowned), unowned, notes, marked, skipped, repeated_codes, repeated_amounts, unpaid_rounds)
+    return Built(nodes, _dedupe(amounts, unowned), unowned, notes, marked, skipped, repeated_codes, repeated_amounts, unpaid_rounds,
+                 head_counts)
 
 
 def nest_by_rows(nodes: list[dict], placed: list[Item], layout: dict | None) -> None:

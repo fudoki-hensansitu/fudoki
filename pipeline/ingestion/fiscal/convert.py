@@ -10,7 +10,7 @@ import duckdb
 from ingestion.fiscal import conservation, manifest, unit_checks
 from ingestion.fiscal.storage import fetch_ocr
 from ingestion.generic.patterns import quirk
-from ingestion.lib import digit_recheck, node_tables, source_inconsistencies, tree_checks
+from ingestion.lib import digit_recheck, mixed_name_checks, node_tables, source_inconsistencies, tree_checks
 
 
 def inspect_table(path: Path, metadata: dict | None = None) -> int:
@@ -170,6 +170,7 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
         for ident, value in descriptors.items():
             if set(value) - {'node_tables', 'notes'} or not isinstance(value['node_tables'], node_tables.NodeTables):
                 raise ValueError('Node converter descriptor requires node_tables and optional notes only')
+            mixed_name_checks.check_names(document, ident, value['node_tables'].nodes)
             unit_results[ident] = unit_gate(document, conversion, ident, value['node_tables'])
             receipt, pair = node_receipt(document, conversion, ident, value['node_tables'], destination,
                                          notes=list(value.get('notes', [])), migrated=False)
@@ -255,6 +256,8 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
     for _, ident, migrated, _, file in checked_pdf:
         adopted[ident] = node_tables.with_annotations(file, migrated, raw_rows=raw_by_id[ident], adopted=peers[ident])
     peers = coverage_peers(document, adopted)
+    for _, ident, *_ in checked_pdf:
+        mixed_name_checks.check_names(document, ident, peers[ident].nodes)
     store = recheck_store_path(document)
     recheck = digit_recheck.Recheck.from_store(store, ask_missing=ask_answers)
     jev_answers = {}

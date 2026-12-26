@@ -33,8 +33,8 @@ def suspicious(name: str) -> bool:
 
 def check_names(nodes: list[dict], printed: list[dict]) -> None:
     declared = {rule['name'] for rule in printed}
-    found = {(node.get('physical_page'), node['name_text']) for node in nodes
-             if node.get('name_text') and suspicious(node['name_text'])}
+    found = {(node.get('physical_page'), name) for node in nodes for field in ('name_text', 'department_text')
+             if (name := node.get(field)) and suspicious(name)}
     if unread := sorted(((page or 0, name) for page, name in found if name not in declared)):
         raise ValueError(f'{len(unread)} names still hold characters OCR confuses; read the print, then declare '
                          f'name_corrections or printed_names: ' + '・'.join(f'{page}頁 {name}' for page, name in unread))

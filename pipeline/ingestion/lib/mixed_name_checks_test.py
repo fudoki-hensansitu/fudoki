@@ -1,0 +1,30 @@
+import unittest
+
+from ingestion.lib.mixed_name_checks import check_names
+
+
+class MixedNamesTest(unittest.TestCase):
+    def check(self, name: str, jurisdiction: str = '132144', axis: str = '説明') -> None:
+        check_names({'target': {'jurisdiction': jurisdiction, 'fiscal_year': 2026}}, 'general',
+                    [{'physical_page': 1, 'axis_header': axis, 'name_text': name}])
+
+    def test_a_project_code_or_a_head_count_in_a_name_stops_the_table(self):
+        for name in ('0126000障害福祉課日中一時支援事業に要する経費', '1,000,100保険年金課葬祭費', '職員人件費52人(1人)※', '街路事業費(補助)1人'):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, '1頁 '):
+                self.check(name)
+
+    def test_numbers_that_belong_to_a_name_pass(self):
+        for name in ('2030ビジョン推進事業経費', '110番非常通報装置', '1120歳のつどい事業', '89,600円×1人×12月', '1,234,000円×2回',
+                     '放課後児童クラブ(定員40人)', '日中一時支援事業に要する経費'):
+            with self.subTest(name):
+                self.check(name)
+        self.check('職員52人', axis='注記')
+
+    def test_a_jurisdiction_still_to_be_fixed_passes_only_for_what_it_is_listed_for(self):
+        self.check('職員人件費52人', '132128')
+        with self.assertRaisesRegex(ValueError, '1頁 '):
+            self.check('0126000日中一時支援事業', '132128')
+
+
+if __name__ == '__main__':
+    unittest.main()

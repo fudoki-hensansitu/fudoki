@@ -2,7 +2,7 @@ import unittest
 
 from ingestion.generic.detail_groups_test import details, note, subject
 
-SETTINGS = {'amount_brackets': True, 'wrap': 'amount_on_last_line', 'hang_chars': 1}
+SETTINGS = {'amount_brackets': True, 'bare_amounts': True, 'wrap': 'amount_on_last_line', 'hang_chars': 1}
 
 
 def coded(code: str, department: str, y: float, x: float = 240):
@@ -38,6 +38,11 @@ class CodedDepartmentLineTest(unittest.TestCase):
             *subject('1', '民生費', 110, '900'), *note('検査費用助成事業に要する経', 110, '500'), *note('費', 119),
             *coded('0120250', '障害福祉課', 131), *note('障害福祉課関係経費', 143, '400')], quirks=self.QUIRKS), [
                 (1, None, '検査費用助成事業に要する経費', None), (1, '0120250', '障害福祉課関係経費', '障害福祉課')])
+
+    def test_a_full_name_whose_amount_is_printed_lower_does_not_continue_the_name_above(self):
+        self.assertEqual([name for _, _, name, _ in read([
+            *subject('1', '民生費', 110, '757'), *note('機器設定変更作業業務委託料', 110, '427'), *note('配線設定変更作業委託料', 122),
+            *note('', 131, '330')[1:]], quirks=self.QUIRKS)], ['機器設定変更作業業務委託料', '配線設定変更作業委託料'])
 
 
 class TrailingHeadCountsTest(unittest.TestCase):

@@ -18,8 +18,8 @@ def continues(previous, label, money, code, following, edge=True) -> bool:
     first, last = previous.lines[0][0], previous.lines[-1][0]
     height = first.y1 - first.y0
     if isinstance(edge, dict):
-        return (label[0].page == last.page and MARK.match(label[0].text.strip()) is None
-                and len(normalize(text(previous.lines[-1]))) >= edge['full_line']
+        return (label[0].page == last.page and MARK.match(label[0].text.strip()) is None and following != []
+                and len(normalize(text(label))) < edge['full_line'] <= len(normalize(text(previous.lines[-1])))
                 and abs(label[0].x0 - first.x0) <= .8 * height and -.5 * height <= label[0].y0 - last.y1 <= .8 * height)
     if label[0].page != last.page or MARK.match(label[0].text.strip()) is not None \
             or not 0 <= label[0].y0 - last.y1 <= .8 * height:

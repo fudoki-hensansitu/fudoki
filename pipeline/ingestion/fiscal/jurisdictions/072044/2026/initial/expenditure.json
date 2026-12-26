@@ -1124,6 +1124,7 @@
                                     }
                                 },
                                 "quirks": {
+                                    "trailing_head_counts": true,
                                     "whole_name_notes": {
                                         "市債": "財源内訳"
                                     }
