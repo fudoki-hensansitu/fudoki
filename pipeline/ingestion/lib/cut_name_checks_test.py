@@ -1,6 +1,7 @@
 import unittest
 
-from ingestion.lib.cut_name_checks import cut_names
+from ingestion.lib.cut_name_checks import check_names, cut_names
+from ingestion.lib.node_tables import NodeTables
 
 
 def node(key: str, name: str, y0: float, code: str = '', x0: float = 60.0, x1: float = 160.0) -> dict:
@@ -39,6 +40,28 @@ class CutNamesTest(unittest.TestCase):
     def test_an_unnumbered_row_is_cut_only_when_it_fills_the_column(self):
         self.assertEqual(self.found([node('a', '指定管理', 100), node('b', '委託料', 112)], {'b'}), [('指定管理', '委託料')])
         self.assertEqual(self.found([node('a', '注', 100, x1=80), node('b', '委託料', 112)], {'b'}), [])
+
+
+class CheckNamesTest(unittest.TestCase):
+    ROWS = [node('a', '高齢者活用支援事', 100, '4'), node('b', '業費', 112, x0=68)]
+    WHOLE = [{'page': 1, 'name': '4高齢者活用支援事', 'reason': '見出し'}]
+
+    def check(self, priced: set[str], own: list[dict], sibling: list[dict], origin: str = 'a') -> str:
+        conversion = {'inputs': [{'sha256': 'a'}], 'whole_names': own}
+        document = {'conversions': [conversion, {'inputs': [{'sha256': origin}], 'whole_names': sibling}]}
+        return ''.join(check_names(document, conversion, NodeTables(self.ROWS, [{'node_key': key} for key in priced])))
+
+    def test_a_cut_name_is_reported(self):
+        self.assertIn('1頁 「4高齢者活用支援事」と「業費」', self.check({'b'}, [], []))
+
+    def test_a_name_declared_whole_passes_in_every_conversion_of_the_same_original(self):
+        self.assertEqual(self.check({'b'}, self.WHOLE, []), '')
+        self.assertEqual(self.check({'b'}, [], self.WHOLE), '')
+        self.assertIn('1頁', self.check({'b'}, [], self.WHOLE, origin='b'))
+
+    def test_a_declaration_that_matches_no_name_is_reported_by_its_conversion(self):
+        self.assertIn('whole_names match no name', self.check({'a', 'b'}, self.WHOLE, []))
+        self.assertEqual(self.check({'a', 'b'}, [], self.WHOLE), '')
 
 
 if __name__ == '__main__':

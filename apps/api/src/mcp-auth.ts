@@ -10,7 +10,7 @@ const RETRY_AFTER = { 'Retry-After': String(PLATFORM_RETRY_SECONDS) }
 
 export const PROTECTED_RESOURCE_PATHS = ['/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp']
 export const TOOL_META = { securitySchemes: [{ type: 'oauth2', scopes: SCOPES }] }
-export const UNVERIFIABLE_MESSAGE = 'ログインと無料枠を確かめられませんでした。時間をおいて試してください'
+export const UNVERIFIABLE_MESSAGE = 'ログインと残高を確かめられませんでした。時間をおいて試してください'
 
 const LOGIN_MESSAGE = '風土記へのログインが要ります。AI のアプリで風土記に接続し直し、ログインしてください'
 

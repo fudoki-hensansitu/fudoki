@@ -129,22 +129,38 @@ export const TEST_MCP_ENV = { MCP_RESOURCE: 'https://api.fudoki.dev/mcp', MCP_AU
 
 export const TEST_RESET_AT = '2027-01-01T00:00:00+09:00'
 
-export function platformStub({ used = 0, limit = 1000 } = {}) {
+export const TEST_FREE = 'free:2026-12'
+
+export function platformStub({ credits = { [TEST_FREE]: 100_000_000 }, priceMicros = 100_000 }: { credits?: Record<string, number>; priceMicros?: number } = {}) {
   const counts: CountCallRequest[] = []
   const verified: string[] = []
   const refunds: Call[] = []
-  const quota = () => ({ limit, used, resetTime: TEST_RESET_AT })
+  const left = { ...credits }
+  const remainingMicros = () => Object.values(left).reduce((sum, n) => sum + n, 0)
+  const balance = () => ({ remainingMicros: remainingMicros(), freeResetTime: TEST_RESET_AT })
+  const take = () => {
+    let unpaid = priceMicros
+    const taken: Call['taken'] = []
+    for (const [source, has] of Object.entries(left)) {
+      const amountMicros = Math.min(has, unpaid)
+      if (amountMicros === 0) continue
+      left[source] = has - amountMicros
+      unpaid -= amountMicros
+      taken.push({ source, amountMicros })
+    }
+    return taken
+  }
   return {
     counts,
     verified,
     refunds,
-    used: () => used,
+    remainingMicros,
     async countCall(request: CountCallRequest) {
       counts.push(request)
       if ('apiKey' in request ? request.apiKey !== TEST_API_KEY : request.accessToken !== TEST_ACCESS_TOKEN) return { code: 'UNAUTHENTICATED' }
-      if (used >= limit) return { code: 'RESOURCE_EXHAUSTED', organizationId: TEST_ORGANIZATION_ID, quota: quota() }
-      used += 1
-      return { code: 'OK', call: { organizationId: TEST_ORGANIZATION_ID, day: '2026-12-24', surface: request.surface }, quota: quota() }
+      if (remainingMicros() < priceMicros) return { code: 'RESOURCE_EXHAUSTED', organizationId: TEST_ORGANIZATION_ID, priceMicros, balance: balance() }
+      const call: Call = { organizationId: TEST_ORGANIZATION_ID, day: '2026-12-24', surface: request.surface, taken: take() }
+      return { code: 'OK', call, balance: balance() }
     },
     async verifyAccessToken({ accessToken }: { accessToken: string }) {
       verified.push(accessToken)
@@ -152,14 +168,14 @@ export function platformStub({ used = 0, limit = 1000 } = {}) {
     },
     async refundCall(call: Call) {
       refunds.push(call)
-      used -= 1
+      for (const { source, amountMicros } of call.taken) left[source] = (left[source] ?? 0) + amountMicros
     },
   } satisfies UsageRpc & Record<string, unknown>
 }
 
 export function authedApp() {
   const app = createApp()
-  const env = { PLATFORM: platformStub({ limit: Number.MAX_SAFE_INTEGER }), ...TEST_MCP_ENV }
+  const env = { PLATFORM: platformStub({ credits: { [TEST_FREE]: Number.MAX_SAFE_INTEGER } }), ...TEST_MCP_ENV }
   const withCredential = (path: string, init: RequestInit = {}) => {
     const headers = new Headers(init.headers)
     if (!headers.has('authorization')) headers.set('authorization', `Bearer ${path === '/mcp' ? TEST_ACCESS_TOKEN : TEST_API_KEY}`)
