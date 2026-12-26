@@ -1805,12 +1805,13 @@ def heading_names(logical: Logical) -> dict[tuple[str, str], str]:
 
 def join_last_lines(items_: list[Item], depth_of, amount_depth) -> list[Item]:
     kept: list[Item] = []
-    for item in items_:
+    for index, item in enumerate(items_):
         previous = kept[-1] if kept else None
         if (previous is not None and previous.role in ('node', 'note') and not previous.amounts
                 and not previous.heading
                 and item.role == 'node' and item.code is None and item.amounts and not item.decided
-                and amount_depth(item) == depth_of(previous) and depth_of(item) > depth_of(previous)):
+                and amount_depth(item) == depth_of(previous) and depth_of(item) > depth_of(previous)
+                and not _priced_sibling_follows(items_, index, depth_of, depth_of(previous))):
             previous.role = 'node'
             previous.lines += item.lines
             previous.name += item.name
@@ -1818,6 +1819,16 @@ def join_last_lines(items_: list[Item], depth_of, amount_depth) -> list[Item]:
             continue
         kept.append(item)
     return kept
+
+
+def _priced_sibling_follows(items_: list[Item], index: int, depth_of, floor: int) -> bool:
+    depth = depth_of(items_[index])
+    for following in items_[index + 1:]:
+        if depth_of(following) <= floor:
+            return False
+        if following.role == 'node' and following.amounts and depth_of(following) == depth:
+            return True
+    return False
 
 
 def owner(amount: list[Glyph], band: Band, ordered: list[Group], found: dict[int, list[Item]],
