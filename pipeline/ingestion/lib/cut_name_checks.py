@@ -7,7 +7,7 @@ from statistics import median
 from ingestion.generic.layout import SUBJECT_LEVELS, normalize
 from ingestion.generic.tree import SETSU_NAME, runs_on_below
 
-NOT_A_TAIL = re.compile(r'(?:課|室|館|局|センター)$|[0-9,]+(?:人|名|所|戸|件|台)$|^(?:特定財源|本年度|前年度|継続$|新規$|拡充$|参照)')
+NOT_A_TAIL = re.compile(r'(?:課|室|館|局|センター)$|[0-9,]+(?:人|名|所|戸|件|台)$|^(?:旅費|需用費|役務費|報償費|給料|報酬)$|^(?:特定財源|本年度|前年度|継続$|新規$|拡充$|参照)')
 LONE_TAIL = re.compile(r'(?:料|金|費|工事|事業)$')
 
 
@@ -64,7 +64,7 @@ def cut_names(nodes: list[dict], amounts: list[dict]) -> list[dict]:
 def _continues(name: str, shown: str) -> bool:
     if len(shown) == 1:
         return LONE_TAIL.search(name + shown) is not None
-    return (runs_on_below(name, shown) and not SETSU_NAME.fullmatch(shown) and NOT_A_TAIL.search(shown) is None
+    return (runs_on_below(name, shown) and NOT_A_TAIL.search(shown) is None
             and not (len(shown) > 3 and shown in name))
 
 

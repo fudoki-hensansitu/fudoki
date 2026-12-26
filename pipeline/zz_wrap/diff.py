@@ -79,10 +79,11 @@ def debug(path, pattern):
     plain_items = tree.items
     def shown_items(group, header, *rest, **options):
         found = plain_items(group, header, *rest, **options)
-        if '説明' not in header and '備考' not in header:
+        if '$' in pattern or '説明' not in header and '備考' not in header:
             for line in tree.lines([w for band in group.bands for w in band.words]):
                 if re.search(pattern, normalize(tree.text(line))):
-                    refs.append(f'  L p{line[0].page} {header} {[(g.text, round(g.x0, 1), round(g.y0, 1), round(g.y1, 1)) for g in line]}')
+                    near = [round(r, 1) for b in group.bands if b.x0 <= line[0].x1 and b.x1 >= line[0].x0 for r in b.rows if line[0].y0 - 30 < r < line[0].y1 + 30]
+                    refs.append(f'  L p{line[0].page} {header} 罫{near} {[(g.text, round(g.x0, 1), round(g.y0, 1), round(g.y1, 1)) for g in line]}')
             for i in found:
                 if re.search(pattern, normalize(i.name)) or any(re.search(pattern, normalize(tree.text(l))) for l in i.lines):
                     refs.append(f'  I p{i.page} {i.role} {i.code} {i.name} {len(i.lines)}行 {len(i.amounts)}額')
