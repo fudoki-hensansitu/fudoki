@@ -127,20 +127,22 @@ def turned_names(nodes: list[dict], dropped: list[dict]) -> list[dict]:
               if not normalize(node.get('code_text') or '') and node['node_key'] not in parents]
     columns = defaultdict(list)
     for node in placed:
-        columns[node['axis_header'], node.get('level_header')].append(node)
+        columns[node['axis_header']].append(node)
     found = []
     for page, line, shown in tails:
         if TURNED_TAIL.fullmatch(shown) is None:
             continue
         height = line['y1'] - line['y0']
         for rows in columns.values():
-            beside = [node for node in rows if node is not line and -6 <= line['x0'] - node['x0'] <= 4 * height]
-            if any(node['physical_page'] == page and node['y0'] < line['y0'] for node in beside):
-                continue
-            before = max((node for node in beside if 0 < page - node['physical_page'] <= 2),
+            others = [node for node in rows if node is not line]
+            before = max((node for node in others if 0 < page - node['physical_page'] <= 2),
                          key=lambda node: (node['physical_page'], node['y0']), default=None)
-            name = normalize(before.get('name_text') or '') if before is not None else ''
-            if wants_tail(name, shown):
+            if (before is None or not -6 <= line['x0'] - before['x0'] <= 4 * height
+                    or any(node['physical_page'] == page and node['y0'] < line['y0'] for node in others)):
+                continue
+            end = max(node['x1'] for node in others if node['physical_page'] % 2 == before['physical_page'] % 2 and abs(node['x0'] - before['x0']) <= 3)
+            name = normalize(before.get('name_text') or '')
+            if before['x1'] >= end - 1.5 * height and wants_tail(name, shown):
                 found.append({'page': before['physical_page'], 'name': normalize(before.get('code_text') or '') + name, 'next': shown})
     return found
 

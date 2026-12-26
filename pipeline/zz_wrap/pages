@@ -1,7 +1,16 @@
-092096/2025/settlement/revenue.json # 基金繰入$|^社会福祉基金繰入金
-131059/2025/initial/revenue.json =138
-133621/2023/settlement/expenditure.json =61
-130001/2026/initial/expenditure.json =293
-134015/2023/settlement/revenue.json =25
-131113/2023/settlement/revenue.json 30
-130001/2026/initial/revenue.json =78
+132217/2025/settlement/revenue.json # 利子割交付$
+133051/2025/settlement/expenditure.json # 機器賃借$
+133051/2025/settlement/expenditure.json 60 .
+133051/2025/settlement/expenditure.json 61 .
+133051/2024/settlement/expenditure.json # サービス使用$|設計業務委$
+131059/2026/initial/revenue.json # 地域力向上事業
+131059/2026/initial/revenue.json 100 .
+130001/2026/initial/revenue.json # クラウドイ
+130001/2026/initial/revenue.json 86 @クラウド
+130001/2026/initial/revenue.json 87 .
+132187/2023/initial/revenue.json # 施設等所在市
+132187/2023/initial/revenue.json 27 所在
+132187/2023/initial/revenue.json 28 .
+132187/2023/initial/revenue.json 29 .
+132055/2025/initial/expenditure.json 22 購入|通行
+131067/2024/initial/expenditure.json 201 @竜泉
