@@ -146,7 +146,17 @@
               }
             }
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p505-penalty-tail",
+            "page": 505,
+            "code": "1",
+            "observed_name": "延滞金、加算金及び",
+            "corrected_name": "延滞金、加算金及び過料",
+            "reason": "物理505頁の項は「延滞金、加算金及び」「過料」の2行で1つの名前。款の番号と同じ行から始まり、2行目が落ちる。"
+          }
+        ]
       },
       "expected_tables": [
         {

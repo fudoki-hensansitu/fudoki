@@ -707,6 +707,9 @@ class PricedRows:
     edge: float | None = None
     starts: list[tuple[float, float]] = field(default_factory=list)
 
+    def known_edge(self, start: float) -> bool:
+        return any(abs(x0 - start) <= 1.5 for x0, _ in self.starts)
+
     def edge_from(self, start: float) -> float:
         return next((edge for x0, edge in self.starts if abs(x0 - start) <= 1.5), self.edge or self.end)
 
@@ -764,7 +767,7 @@ class PricedRows:
         if normalize(text(label))[:1] in 'をるんっゃゅょぁぃぅぇぉー、。':
             return False
         if rest and rest[0][0] and not (self.reaches(label, 2)
-                                        or 1.9 * (max(g.x1 for g in label) - label[0].x0) >= self.edge_from(label[0].x0) - label[0].x0):
+                                        or not self.known_edge(label[0].x0) and 1.9 * (max(g.x1 for g in label) - label[0].x0) >= self.edge_from(label[0].x0) - label[0].x0):
             return False
         for below, money, code in (entry[:3] for entry in rest):
             if code is not None:

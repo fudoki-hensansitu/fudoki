@@ -22,7 +22,14 @@ def read(name):
     return out
 
 
+SUSPECT = re.compile(r'を計上?[0-9]|(?:繰入|負担|手数|分担|及び|及|並びに|負|業務委|務委|に要す|に係|に係る|に関す|のた|交付|支援員報|謝|補助及)$')
+
+
 def suspects(name):
+    for t, (nodes, money, _) in sorted(read(name).items()):
+        for n in nodes:
+            if n['node_key'] in money and SUSPECT.search(normalize(n['name_text'] or '')) and n['axis_header'] != '注記':
+                print(f"  SUSP {t} p{n['physical_page']} [{n['level_header'] or n['axis_header']}] {n.get('code_text') or ''}|{n['name_text'][-60:]}")
     from ingestion.lib.cut_name_checks import overrun_names
     d = tables.SETS / name
     for t, (nodes, _, amounts) in sorted(read(name).items()):

@@ -24,7 +24,17 @@
             "profile": "fiscal/jurisdictions/131075/layouts/text_budget/reading.json"
           },
           "components": []
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p91-consultation",
+            "page": 91,
+            "code": "(1)",
+            "observed_name": "法律相談、区民相談(外国人相談含む)、専門相談(行政書士、司法書士、",
+            "corrected_name": "法律相談、区民相談(外国人相談含む)、専門相談(行政書士、司法書士、社会保険労務士、税理士、宅地建物取引士)の実施",
+            "reason": "物理91頁の説明は2行で1つの名前。2行目が落ちる。"
+          }
+        ]
       },
       "expected_tables": [
         {

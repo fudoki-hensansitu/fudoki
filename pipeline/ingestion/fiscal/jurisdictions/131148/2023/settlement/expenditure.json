@@ -45,7 +45,17 @@
               }
             }
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p128-redemption",
+            "page": 128,
+            "code": "22",
+            "observed_name": "償還金利子",
+            "corrected_name": "償還金利子及び割引料",
+            "reason": "物理128頁の節は「償還金利子」「及び割引料」の2行で1つの名前。この表だけ行ごとに罫があり、2行目が離れる。"
+          }
+        ]
       },
       "expected_tables": [
         {

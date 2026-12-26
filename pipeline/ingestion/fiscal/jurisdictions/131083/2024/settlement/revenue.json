@@ -315,7 +315,36 @@
               }
             }
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p10-care-current",
+            "page": 10,
+            "code": null,
+            "observed_name": "5年分",
+            "corrected_name": "介護納付金分現年分",
+            "reason": "物理10頁の節は「介護納付金分現」「年分」の2行で1つの名前。2行目の「5 年分」が年の数に読まれ、番号が落ち、1行目が離れる。",
+            "corrected_code": "5"
+          },
+          {
+            "id": "p10-retired-medical-current",
+            "page": 10,
+            "code": null,
+            "observed_name": "1年分",
+            "corrected_name": "医療給付費分現年分",
+            "reason": "物理10頁の節は「医療給付費分現」「年分」の2行で1つの名前。2行目の「1 年分」が年の数に読まれ、番号が落ち、1行目が離れる。",
+            "corrected_code": "1"
+          },
+          {
+            "id": "p10-retired-care-current",
+            "page": 10,
+            "code": null,
+            "observed_name": "3年分",
+            "corrected_name": "介護納付金分現年分",
+            "reason": "物理10頁の節は「介護納付金分現」「年分」の2行で1つの名前。2行目の「3 年分」が年の数に読まれ、番号が落ち、1行目が離れる。",
+            "corrected_code": "3"
+          }
+        ]
       },
       "ocr_inputs": [
         {
@@ -367,6 +396,18 @@
         {
           "table_id": "nhi-revenue-detail"
         }
+      ],
+      "whole_names": [
+        {
+          "page": 10,
+          "name": "2後期高齢者支援金分現年分",
+          "reason": "名前はここで終わる。次の行は、番号が2行目に付く次の項目の名前の1行目。"
+        },
+        {
+          "page": 10,
+          "name": "4後期高齢者支援金分現年分特別徴収",
+          "reason": "名前はここで終わる。次の行は、番号が2行目に付く次の項目の名前の1行目。"
+        }
       ]
     },
     {
@@ -417,7 +458,35 @@
               }
             }
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p76-community-support",
+            "page": 76,
+            "code": null,
+            "observed_name": "地域支援事業費繰入",
+            "corrected_name": "地域支援事業費繰入金",
+            "reason": "物理76頁の目は2行で1つの名前。番号は2行の間にあり、2行目の「金」と番号「2」が落ちる。",
+            "corrected_code": "2"
+          },
+          {
+            "id": "p76-other-general",
+            "page": 76,
+            "code": null,
+            "observed_name": "その他一般会計繰入",
+            "corrected_name": "その他一般会計繰入金",
+            "reason": "物理76頁の目は2行で1つの名前。番号は2行の間にあり、2行目の「金」と番号「4」が落ちる。",
+            "corrected_code": "4"
+          },
+          {
+            "id": "p76-reserve-fund",
+            "page": 76,
+            "code": "1",
+            "observed_name": "繰入金",
+            "corrected_name": "介護給付費準備基金繰入金",
+            "reason": "物理76頁の目は2行で1つの名前。番号は2行の間にあり、1行目の「介護給付費準備基金」が離れる。"
+          }
+        ]
       },
       "ocr_inputs": [
         {
@@ -468,6 +537,13 @@
       "expected_tables": [
         {
           "table_id": "kaigo-revenue-detail"
+        }
+      ],
+      "whole_names": [
+        {
+          "page": 76,
+          "name": "2基金繰入金",
+          "reason": "名前はここで終わる。次の行は、番号が2行目に付く次の項目の名前の1行目。"
         }
       ]
     },
