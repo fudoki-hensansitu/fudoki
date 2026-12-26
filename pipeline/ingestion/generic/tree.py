@@ -93,6 +93,7 @@ class Group:
     kana: Quirk | None = field(default=None, compare=False, repr=False)
     numbers_right: Quirk | None = field(default=None, compare=False, repr=False)
     closing_department: tuple[str | None] | None = field(default=None, compare=False, repr=False)
+    closing_project: tuple[str, str, list[Glyph]] | None = field(default=None, compare=False, repr=False)
 
     @property
     def x0(self) -> float:
@@ -127,6 +128,7 @@ class Item:
     level_start: float | None = None
     department: str | None = None
     opened_department: tuple[str | None] | None = None
+    project: tuple[str, str, list[Glyph]] | None = None
     name_aligned: float = 0.0
     kinds: list[tuple[list[Glyph], list[Glyph], str]] = field(default_factory=list)
     shift: float = 0.0
@@ -866,6 +868,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     amount_first = quirk(settings, 'amount_first_wraps')
     above = quirk(settings, 'department_above')
     opened_department: tuple[str | None] | None = None
+    coded = quirk(settings, 'coded_department_line')
+    opened_project: tuple[str, str, list[Glyph]] | None = None
     last_at: dict[int, int] = {}
     for index, (label, money, code, name) in enumerate(entries):
         raw = normalize(text(label)) if label else ''
@@ -1002,6 +1006,9 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             result.append(item)
             continue
         previous = result[-1] if result else None
+        if coded is not None and label and not money and (project := coded.module.opens(label)) is not None:
+            opened_project = project
+            continue
         if roles is not None and code is None and index in roles and label:
             role = roles[index]
             label_text = normalize(text(label))
@@ -1127,7 +1134,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                                    == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
                               and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
                               and not (headings is not None and headings.module.indented_under(label, previous)))
-        if wrapped and not reassigned and opened_department is None and not bracketed_subject:
+        if wrapped and not reassigned and opened_department is None and opened_project is None and not bracketed_subject:
             previous.lines.append(label)
             previous.name += normalize(text(label))
             for run in money:
@@ -1158,11 +1165,13 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             continue
         item = Item(group, label[0].page, [label], code, name, 0)
         item.opened_department, opened_department = opened_department, None
+        item.project, opened_project = opened_project, None
         for run in money:
             item.amounts.append((header, run))
         measure(item, label, code)
         result.append(item)
     group.closing_department = opened_department
+    group.closing_project = opened_project
     if (starts := quirk(settings, 'line_starts')) is not None:
         starts.module.shift(result, starts.value)
     if (heads := quirk(settings, 'group_heads')) is not None:
@@ -1692,6 +1701,7 @@ class Built:
     repeated_codes: list = field(default_factory=list)
     repeated_amounts: list = field(default_factory=list)
     unpaid_rounds: list = field(default_factory=list)
+    head_counts: list = field(default_factory=list)
 
 
 def node_key(item: Item) -> str:
@@ -1997,7 +2007,8 @@ def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int
             previous.name = item.name + previous.name
             previous.indent = item.indent
             continue
-        if (previous and not previous.amounts and id(previous) not in column_amount_items and item.code is None and mark is None and not note
+        if (previous and not previous.amounts and id(previous) not in column_amount_items and item.code is None and item.project is None
+                and mark is None and not note
                 and item.role in ('node', 'note') and previous.role in ('node', 'note', 'annotation')
                 and (settings.get('wrap') == 'amount_on_last_line' or normalize(text(previous.lines[0])).startswith(prefixes))
                 and item.page == previous.page
@@ -2079,6 +2090,9 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     placed: list[Item] = []
     departments: dict[tuple, str | None] = {}
     opened_departments: dict[str, tuple[str | None]] = {}
+    opened_projects: dict[str, tuple[str, str, list[Glyph]]] = {}
+    closed_groups: set[int] = set()
+    head_counts: list[Glyph] = []
     detail_groups: dict[str, Group] = {}
     repeated_codes: list = []
     bracketed = quirk(document, 'bracketed_subjects')
@@ -2517,6 +2531,17 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
         if entry is not None and entry[1] is not None and SUPPLEMENT_ROUND.fullmatch(entry[1]):
             unpaid_rounds.extend(entry[2])
 
+    def nameless(project) -> dict:
+        return {'kind': 'project code without a name', 'page': project[2][0].page, 'text': project[0]}
+
+    def open_project(group: Group) -> None:
+        if group.closing_project is None or id(group) in closed_groups:
+            return
+        closed_groups.add(id(group))
+        if (left := opened_projects.get(group.axis)) is not None:
+            unowned.append(nameless(left))
+        opened_projects[group.axis] = group.closing_project
+
     def page_events(logical, ordered, found):
         events = sorted(((subject_row(item, logical)[0] if group.subject else item.anchor,
                           ordered.index(group), item.level or 0, item.anchor, item)
@@ -2551,11 +2576,17 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
         digit_set = quirk(document, 'digit_set_codes')
         joined = quirk(document, 'joined_repeated_codes')
         codeless_items = document_quirk('codeless_column_items')
+        headings_alone = [g for g in ordered if not g.subject and g.closing_project is not None and not found[id(g)]]
         for event_index, (_, _, item) in enumerate(events):
             above = detail_groups.get(item.group.axis)
             detail_groups[item.group.axis] = item.group
             if above is not None and above is not item.group and above.closing_department is not None:
                 opened_departments[item.group.axis] = above.closing_department
+            if above is not None and above is not item.group:
+                open_project(above)
+            for group in [g for g in headings_alone if g.axis == item.group.axis and ordered.index(g) < ordered.index(item.group)]:
+                headings_alone.remove(group)
+                open_project(group)
             if item.opened_department is not None:
                 opened_departments[item.group.axis] = item.opened_department
             if not item.group.subject and item.role in ('node', 'note') and row is not None \
@@ -2780,6 +2811,18 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     wrapped := quirk((layout or {}).get(item.group.axis), 'wrapped_departments')) is not None \
                     and (split := wrapped.module.split(item)) is not None:
                 item.name, item.department = split
+            if not item.group.subject and (counts := quirk((layout or {}).get(item.group.axis), 'trailing_head_counts')) is not None:
+                item.name, counted = counts.module.split(item)
+                head_counts += counted
+            carried_project = None if item.group.subject else opened_projects.pop(item.group.axis, None)
+            if item.project is not None and carried_project is not None:
+                unowned.append(nameless(carried_project))
+            if (project := item.project or carried_project) is not None:
+                if item.code is not None:
+                    unowned.append({'kind': 'project code without a name', 'page': item.page, 'text': project[0]})
+                item.code, item.department, line = project
+                if line[0].page == item.page:
+                    item.lines.append(line)
             item.key = node_key(item)
             placed.append(item)
             x0, y0, x1, y1 = _bbox(item.glyphs)
@@ -2790,6 +2833,10 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                                            if item.group.subject else None),
                           'code_text': item.code, 'name_text': item.name or None, 'physical_page': item.page,
                           'x0': x0, 'y0': y0, 'x1': x1, 'y1': y1, 'department_text': item.department})
+        for group in headings_alone:
+            if (above := detail_groups.get(group.axis)) is not None:
+                open_project(above)
+            open_project(group)
         for logical_, ordered_, found_ in [(logical, ordered, found)]:
             for item in (i for g in ordered for i in found[id(g)]):
                 if item.role not in ('node', 'repeat') or item.key is None:
@@ -3062,10 +3109,14 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                        'heading': remark['heading'], 'label': remark['label'], 'runs': remark['runs'],
                        'unit': remark['unit'], 'hint': remark.get('hint')})
     nest_by_rows(nodes, placed, layout)
+    for group in detail_groups.values():
+        open_project(group)
+    unowned.extend(nameless(project) for project in opened_projects.values())
     repeated_amounts = repeated_parent_rows(nodes, amounts, unowned, unowned_runs)
     if (cells := document_quirk('repeated_breakdown_cells')) is not None:
         repeated_amounts += cells.module.take(nodes, amounts)
-    return Built(nodes, _dedupe(amounts, unowned), unowned, notes, marked, skipped, repeated_codes, repeated_amounts, unpaid_rounds)
+    return Built(nodes, _dedupe(amounts, unowned), unowned, notes, marked, skipped, repeated_codes, repeated_amounts, unpaid_rounds,
+                 head_counts)
 
 
 def nest_by_rows(nodes: list[dict], placed: list[Item], layout: dict | None) -> None:

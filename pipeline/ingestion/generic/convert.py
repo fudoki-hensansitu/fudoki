@@ -199,6 +199,8 @@ def excluded_regions(built, logicals, codes, observed) -> list[dict]:
                                 reason='名前のない行（予備費の節の行）。印字された金額はすべて、直上の款・項・目の同じ列の金額と一致する。親の金額の繰り返しで、新しい金額ではない。')
     regions += coverage_regions([(g.page, g.original, g.text) for g in built.unpaid_rounds], kind='本文',
                                 reason='金額が印字されていない補正の回次の見出し（第２次補正）。回次の数字で、金額ではない。')
+    regions += coverage_regions([(g.page, g.original, g.text) for g in built.head_counts], kind='職員',
+                                reason='名前の右に印字した職員数（52人(1人)※）。人数で、金額ではない。')
     regions += coverage_regions(funding_words(observed), kind='財源内訳',
                                 reason='事業の行の下に括弧で印字された財源の内訳（（特定財源 400 一般財源 40,694））。上の行の金額を財源別に分けた数字で、取り込まない。')
     regions += coverage_regions(zero_marks(logicals), kind='本文',
