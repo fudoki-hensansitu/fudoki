@@ -81,9 +81,9 @@ def align(logical, group, kept, alignment):
         staircase = band is not None and item.code is not None and narrow and item.level in right_set and across is None
         if staircase and logical.ocr and scan:
             item.indent = band.x0
-        elif run_into is not None and codes_set_right and item.code is not None and run_into.module.set_right(item):
+        elif across is None and run_into is not None and codes_set_right and item.code is not None and run_into.module.set_right(item):
             item.indent += one_width if len(item.code) == 2 else 0
-        elif run_into is None and codes_set_right and item.code is not None and re.fullmatch(r'[0-9]{1,2}', digits_of(lead)):
+        elif across is None and run_into is None and codes_set_right and item.code is not None and re.fullmatch(r'[0-9]{1,2}', digits_of(lead)):
             item.indent += one_width if 2 in (len(item.code), len(digits_of(lead))) else 0
         elif staircase:
             item.indent = band.x0
