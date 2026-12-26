@@ -437,6 +437,26 @@
                   "end": 16
                 }
               ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 30,
+                  "end": 30
+                }
+              ]
+            },
+            {
+              "account": "介護保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 31,
+                  "end": 31
+                }
+              ]
             }
           ]
         }
