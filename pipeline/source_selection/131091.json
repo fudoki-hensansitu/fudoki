@@ -1739,6 +1739,7 @@
         {
           "download_url": "https://www.city.shinagawa.tokyo.jp/ct/pdf/202502hosei_2.pdf",
           "sha256": "2fd5c993e4cafdac72108adbb30bbf90a95714ebf98f2f3027ff616be85b1011",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [

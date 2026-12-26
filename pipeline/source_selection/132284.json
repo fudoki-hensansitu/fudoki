@@ -886,6 +886,7 @@
         {
           "download_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000004/4005/R05kessansho.pdf",
           "sha256": "effdecf87658290befd47a4bd864c0f7c5c09ea67c8632250862e18ca6ee3ac5",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [
@@ -1034,6 +1035,7 @@
         {
           "download_url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000004/4005/R05kessansho_gesui.pdf",
           "sha256": "2b14056941c3edd9aa8baed0375ff3cda4630118250fdff83b339a8560f38068",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "scope": [
