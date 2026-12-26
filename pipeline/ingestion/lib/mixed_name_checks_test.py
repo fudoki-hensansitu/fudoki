@@ -9,7 +9,8 @@ class MixedNamesTest(unittest.TestCase):
                     [{'physical_page': 1, 'axis_header': axis, 'name_text': name}])
 
     def test_a_project_code_or_a_head_count_in_a_name_stops_the_table(self):
-        for name in ('0126000障害福祉課日中一時支援事業に要する経費', '1,000,100保険年金課葬祭費', '職員人件費52人(1人)※', '街路事業費(補助)1人'):
+        for name in ('0126000障害福祉課日中一時支援事業に要する経費', '1,000,100保険年金課葬祭費', '職員人件費52人(1人)※', '職員人件費1,234人(1,000人)※',
+                     '街路事業費(補助)1人'):
             with self.subTest(name), self.assertRaisesRegex(ValueError, '1頁 '):
                 self.check(name)
 
