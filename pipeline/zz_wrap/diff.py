@@ -76,6 +76,18 @@ def debug(path, pattern):
             refs.append(f'  # {got} {name[-20:]} | {shown} end={self.end:.1f} x1={max(g.x1 for g in last):.1f} x0={item.lines[0][0].x0:.1f} lx={label[0].x0:.1f} y={last[0].y1:.1f}/{label[0].y0:.1f} h={last[0].y1-last[0].y0:.1f} amounts={len(item.amounts)} kinds={item.kinds} decided={item.decided} code={item.code}/{code} opens={self.opens_name(label, rest)} below={tree.runs_on_below(item.name, shown)}')
         return got
     tree.PricedRows.runs_over = traced
+    plain_items = tree.items
+    def shown_items(group, header, *rest, **options):
+        found = plain_items(group, header, *rest, **options)
+        if '説明' not in header and '備考' not in header:
+            for line in tree.lines([w for band in group.bands for w in band.words]):
+                if re.search(pattern, normalize(tree.text(line))):
+                    refs.append(f'  L p{line[0].page} {header} {[(g.text, round(g.x0, 1), round(g.y0, 1), round(g.y1, 1)) for g in line]}')
+            for i in found:
+                if re.search(pattern, normalize(i.name)) or any(re.search(pattern, normalize(tree.text(l))) for l in i.lines):
+                    refs.append(f'  I p{i.page} {i.role} {i.code} {i.name} {len(i.lines)}行 {len(i.amounts)}額')
+        return found
+    tree.items = shown_items
     file = PIPELINE / 'ingestion/fiscal/jurisdictions' / path
     reason = tables.convert_one(file, upload=False) if hasattr(tables, 'convert_one') else tables.convert_group([file], False)
     print(f'>>> debug {path} {str(reason)[:300]}')

@@ -22,6 +22,7 @@ SETSU_NAME = re.compile(
     r'(?:報酬|給料|職員手当等|共済費|災害補償費|恩給及び退職年金|報償費|旅費|交際費|需用費|役務費|委託料|使用料及び賃借料|工事請負費|原材料費'
     r'|公有財産購入費|備品購入費|負担金、?補助及び交付金|扶助費|貸付金|補償、?補填及び賠償金|償還金、?利子及び割引料|投資及び出資金|積立金|寄附金'
     r'|公課費|繰出金)[0-9,.()]*')
+BULLET = re.compile(r'[・･•●○◎■□◆◇]')
 HEAD_COUNT_LINE = re.compile(r'^(?:職員数|委員|議員|職員)?[0-9,]+[人名]|者数[0-9,]+人')
 CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
 ABOLISHED = re.compile(r'[(（]廃([款項目節])整理[)）]')
@@ -701,6 +702,10 @@ def _signed_amounts(words: list[Glyph]) -> list[Glyph]:
 class PricedRows:
     rows: list[tuple[bool, float, bool]] = field(default_factory=list)
     end: float = 0
+    edge: float | None = None
+
+    def reaches(self, line: list[Glyph], slack: float) -> bool:
+        return max(g.x1 for g in line) >= (self.edge or self.end) - slack * (line[0].y1 - line[0].y0)
 
     def fills(self, line: list[Glyph]) -> bool:
         return max(g.x1 for g in line) >= self.end - 2 * (line[0].y1 - line[0].y0)
@@ -737,21 +742,22 @@ class PricedRows:
             return False
         shown, last = normalize(text(label)), item.lines[-1]
         height = last[0].y1 - last[0].y0
-        return (runs_on_below(item.name, shown) and max(g.x1 for g in last) >= self.end - height and label[0].page == last[0].page
+        hanging = 2 * height if BULLET.match(normalize(text(item.lines[0]))) else height + 3
+        return (runs_on_below(item.name, shown) and self.reaches(last, 1.5) and label[0].page == last[0].page
                 and -.5 * height <= label[0].y0 - last[0].y1 <= .8 * height
-                and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + height + 3)
+                and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + hanging)
 
     def opens_name(self, label: list[Glyph], rest: list[tuple]) -> bool:
         height, above = label[0].y1 - label[0].y0, None
-        if rest and rest[0][0] and not (
-                self.fills(label) or 2 * (max(g.x1 for g in label) - label[0].x0) >= self.end - label[0].x0):
+        if rest and rest[0][0] and not (self.reaches(label, 2)
+                                        or 2 * (max(g.x1 for g in label) - label[0].x0) >= (self.edge or self.end) - label[0].x0):
             return False
         for below, money, code in (entry[:3] for entry in rest):
             if code is not None:
                 return False
             if not below:
                 return bool(money)
-            if not -height <= below[0].x0 - label[0].x0 <= 2.5 * height or above is not None and not self.fills(above):
+            if not -height <= below[0].x0 - label[0].x0 <= 2.5 * height or above is not None and not self.reaches(above, 2):
                 return False
             if money:
                 return True
@@ -764,6 +770,28 @@ def runs_on_below(name: str, shown: str) -> bool:
                 or TOTAL.search(shown) or shown.endswith(('内訳', '科目存置')) or HEAD_COUNT_LINE.search(shown)
                 or TRANSFER.search(name + shown) or TRANSFER.search(shown) or name.endswith(('へ', 'から'))
                 or any(SETSU_NAME.fullmatch(shape) for shape in (name.replace('・', '、'), name[:-1])))
+
+
+def join_heads_above_codes(found: list[Item]) -> list[Item]:
+    joined: list[Item] = []
+    for item in found:
+        above, lines_ = joined[-1] if joined else None, item.lines
+        if (above is None or item.code is None or len(lines_) < 2 or not lines_[0] or not lines_[1] or not above.lines
+                or not all(g.text.rstrip('.．').isdigit() for g in lines_[0]) or above.amounts and above.code is None
+                or above.role != 'node' or item.role != 'node'):
+            joined.append(item)
+            continue
+        code, below, head = lines_[0][0], lines_[1][0], max(above.lines, key=lambda line: line[0].y0)
+        height, shown = below.y1 - below.y0, normalize(text(head))
+        rise, drop = code.y0 + code.y1 - head[0].y0 - head[0].y1, below.y0 + below.y1 - code.y0 - code.y1
+        if (code.page == head[0].page and rise > 0 and drop > 0 and abs(rise - drop) <= .5 * height and rise + drop <= 4 * height
+                and abs(head[0].x0 - below.x0) <= 3 and above.name.endswith(shown) and (above.code is None or above.name != shown)):
+            item.lines, item.name = [lines_[0], head, *lines_[1:]], shown + item.name
+            above.lines, above.name = [line for line in above.lines if line is not head], above.name[:-len(shown)]
+            if not above.lines:
+                joined.pop()
+        joined.append(item)
+    return joined
 
 
 def heads_list(following, start: float, child: float) -> bool:
@@ -803,6 +831,10 @@ def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str
                     rows.append((label, money, _split_code(normalize(text(label)))[0]))
             printed.append((group, rows))
             found[group.axis].end = max([found[group.axis].end, *(max(g.x1 for g in label) for label, money, _ in rows if label and money)])
+    for axis, column in found.items():
+        reached = sorted((max(g.x1 for g in label) for group, rows in printed if group.axis == axis
+                          for label, money, _ in rows if label and money), reverse=True)
+        column.edge = next((x1 for x1 in reached if sum(abs(x1 - other) <= 1.5 for other in reached) >= max(3, .01 * len(reached))), None)
     for group, rows in printed:
         for index, (label, money, code) in enumerate(rows):
             if not label or BRACKETED.fullmatch(normalize(text(label))):
@@ -2210,7 +2242,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                 group_items = subject_items(group, quirk(document, 'marked_subjects') or quirk(document, 'bracketed_subjects'),
                                             quirk(document, 'codeless_beside_repeated_code'))
             if not group.subject:
-                group_items = join_transfer_tails(group_items, layout)
+                group_items = join_heads_above_codes(join_transfer_tails(group_items, layout))
                 if (between := quirk(document, 'code_between_name_lines')) is not None:
                     group_items = between.module.join(group_items)
                 if (centered := quirk((layout or {}).get(group.axis), 'centered_codes')) is not None:

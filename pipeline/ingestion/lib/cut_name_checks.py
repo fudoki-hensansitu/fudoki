@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import re
 from collections import defaultdict
-
 from statistics import median
 
 from ingestion.generic.layout import SUBJECT_LEVELS, normalize
 from ingestion.generic.tree import SETSU_NAME, runs_on_below
+
+NOT_A_TAIL = re.compile(r'(?:課|室|館|局|センター)$|[0-9,]+(?:人|名|所|戸|件|台)$|^(?:特定財源|本年度|前年度|継続$|新規$|拡充$|参照)')
+LONE_TAIL = re.compile(r'(?:料|金|費|工事|事業)$')
 
 
 def check_names(document: dict, conversion: dict, tables, dropped: list[dict] = ()) -> list[str]:
@@ -58,6 +61,13 @@ def cut_names(nodes: list[dict], amounts: list[dict]) -> list[dict]:
     return found
 
 
+def _continues(name: str, shown: str) -> bool:
+    if len(shown) == 1:
+        return LONE_TAIL.search(name + shown) is not None
+    return (runs_on_below(name, shown) and not SETSU_NAME.fullmatch(shown) and NOT_A_TAIL.search(shown) is None
+            and not (len(shown) > 3 and shown in name))
+
+
 def overrun_names(nodes: list[dict], amounts: list[dict], dropped: list[dict]) -> list[dict]:
     priced = {amount['node_key'] for amount in amounts}
     parents = {node.get('parent_node_key') for node in nodes}
@@ -83,7 +93,7 @@ def overrun_names(nodes: list[dict], amounts: list[dict], dropped: list[dict]) -
             continue
         for line, shown in lines[node['physical_page']]:
             if (-.3 * height <= line['y0'] - node['y1'] <= .8 * height and node['x0'] - 3 <= line['x0'] <= node['x0'] + 4 * height
-                    and line['x1'] <= node['x1'] + height and runs_on_below(name, shown)):
+                    and line['x1'] <= node['x1'] + height and _continues(name, shown)):
                 found.append({'page': node['physical_page'], 'name': normalize(node.get('code_text') or '') + name, 'next': shown})
                 break
     return found
