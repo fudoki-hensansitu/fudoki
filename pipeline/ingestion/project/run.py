@@ -52,7 +52,7 @@ def sheet_sources(declared: list[dict], selections: Path = SELECTIONS) -> list[d
                             **({'ocr': entry['ocr'].get('observations', {}).get(file['sha256'])} if 'ocr' in entry else {}),
                             'directions': entry.get('directions', {}),
                             'title': item['title'], 'landing_url': item['landing_url'], 'url': file['download_url'],
-                            'sha256': file['sha256'], 'format': file['format'],
+                            'sha256': file['sha256'], 'format': file['format'], 'unavailable_since': file.get('unavailable_since'),
                             'reference': {'key': origin_key(file['sha256'], file['format']), 'sha256': file['sha256']}})
     return out
 
@@ -196,7 +196,8 @@ def load(*, remote: bool = False, jurisdictions: set[str] | None = None, page_te
             continue
         read_origins[origin['sha256']] = origin
         tables['project_origin'].append((origin_id(origin), origin['jurisdiction'], origin['fiscal_year'],
-                                            origin['title'], origin['url'], origin['landing_url'], origin['sha256']))
+                                            origin['title'], origin['url'], origin['landing_url'], origin['sha256'],
+                                            origin.get('unavailable_since')))
         for item in sheets:
             if 'fiscal_year' in item and item['fiscal_year'] != origin['fiscal_year']:
                 raise ValueError(f'評価シートの実施年度が選定と違う: p{item["page"]} {item["fiscal_year"]}')
@@ -225,7 +226,7 @@ def load(*, remote: bool = False, jurisdictions: set[str] | None = None, page_te
 
 SCHEMAS = {
     'project_origin': 'origin_id varchar, jurisdiction_code varchar, fiscal_year integer, '
-                         'title varchar, url varchar, landing_url varchar, sha256 varchar',
+                         'title varchar, url varchar, landing_url varchar, sha256 varchar, url_unavailable_since varchar',
     'project_evaluation_sheet': 'origin_id varchar, page integer, position integer, evaluation_year integer, name varchar, account_name varchar, '
                         'kan varchar, kou varchar, moku varchar, jigyo varchar, '
                         'kan_code varchar, kou_code varchar, moku_code varchar, jigyo_code varchar, '

@@ -2397,6 +2397,7 @@
         {
           "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/00_R7hyoukaichiran.pdf",
           "sha256": "34acfa2a670143dabb507bce45fcf1787b10063c47aeea00f8e97f82f2a8cb03",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -2404,6 +2405,7 @@
         {
           "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/01_R7kikakuzaiseibu.pdf",
           "sha256": "58d93d1970e16301b0a52862e996d81f3f48116dbef48cd581a627a4accf09b5",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -2411,6 +2413,7 @@
         {
           "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/02_R7soumubu.pdf",
           "sha256": "fa088a66b4dc605582104fe48a0827d66e69a1f2f5ffca2114f15cc7026bae1e",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -2418,6 +2421,7 @@
         {
           "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/03_R7kuminbu.pdf",
           "sha256": "788f372cff68e7781e30fec1270604b8e41ed99dac1527ee06e2a2a7dd8f6ae4",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -2425,6 +2429,7 @@
         {
           "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/04_R7bunkasangyoukankoubu.pdf",
           "sha256": "317eb79b58ecc77e4ed62f464c66bbbce61c8bba1267cde201df83ae36166c21",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -2432,6 +2437,7 @@
         {
           "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/05_R7fukushibu.pdf",
           "sha256": "dadaf8e1abf9bb26eb5a57914988159298a9bf1f9eb8b13b8ff71690b2b0d50f",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -2439,6 +2445,7 @@
         {
           "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/06_R7kenkoubu.pdf",
           "sha256": "f7cce6b57034721eb1b670a750daab8d7f8b60ef74cff8598f757a712e6d6a3e",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -2446,6 +2453,7 @@
         {
           "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/07_R7kankyouseisoubu.pdf",
           "sha256": "7d3aa40a25179d4d2a3efe6332567823704f603710da39aaec9c1fc0ef377858",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -2453,6 +2461,7 @@
         {
           "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/08_R7tosidukuribu.pdf",
           "sha256": "15495cde91e4efc54d6d136e4bc50fc468614b4fc5653a6a94ace1ebe05c853b",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -2460,6 +2469,7 @@
         {
           "download_url": "https://www.city.taito.lg.jp/kusei/kunokeikaku/gyouseihyouka/R07gyouseihyouka.files/09_R7kyouikuiinkai.pdf",
           "sha256": "fc0f7f4b77b212823c4e93d4c3cf5c5f8f4e37f8e81631d0c7e0c5be7262b700",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null

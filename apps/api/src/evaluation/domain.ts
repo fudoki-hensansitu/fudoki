@@ -36,6 +36,7 @@ export const EvaluationOrigin = z
     url: z.url().describe('ファイルそのものの URL。自治体のサイトから消えた資料は Wayback Machine（web.archive.org）の写し'),
     landing_url: z.url().nullable().describe('ファイルを載せた自治体の頁の URL。url が web.archive.org のときは、引用にこちらを示す'),
     sha256: z.string().regex(/^[0-9a-f]{64}$/).describe('風土記が保存したファイルの SHA-256'),
+    url_unavailable_since: z.iso.date().nullable().describe('自治体が url の公開をやめたのを風土記が確かめた日。null は出典を選んだ時点で開けたもの。開けなくなっても url と sha256 は変わらない'),
   })
   .meta({ id: 'EvaluationOrigin', description: '事業評価の出典（評価シートの冊）。' })
 

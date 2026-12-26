@@ -1995,6 +1995,7 @@
         {
           "download_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/kessan/R7kessan.files/R7shuyosesaku.pdf",
           "sha256": "628b02ba7d8faafa8476a45d353a2ff850e275d5b0e941b0a80ef66bf3ec98b5",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -2002,6 +2003,7 @@
         {
           "download_url": "https://www.city.tokyo-nakano.lg.jp/kusei/zaisei/kessan/R7kessan.files/R7shuyosesaku-bessatsu.pdf",
           "sha256": "f3b089e84c0b3bc3d1189f125028d9be28427f4652ae9f40d120bd5e8beb9e5c",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null

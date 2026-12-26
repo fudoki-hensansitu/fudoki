@@ -5583,6 +5583,7 @@
         {
           "download_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/787/1annzennannsinn.pdf",
           "sha256": "38a02f3a55c2e036fa104a8400719dac90dbf774ecf9ee106bbb884bfaac6e44",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -5590,6 +5591,7 @@
         {
           "download_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/787/2_sasaeaisonntyou.pdf",
           "sha256": "d194e47b5edb38cf5e7faf064bfc9d3de5633b486e9aed46201018465ee94924",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -5597,6 +5599,7 @@
         {
           "download_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/787/3miraiwoninau.pdf",
           "sha256": "fb09ded10b72c42843104c2ae14bd187c2564f795b428c7bf2c942dd1cdd919a",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -5611,6 +5614,7 @@
         {
           "download_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/787/5kannkyouhuka.pdf",
           "sha256": "4c9dbf41a811f7a76fb0228f77a26e01f11bdeba69d3dd99d3c38516af280799",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -5618,6 +5622,7 @@
         {
           "download_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/787/6kaitekiribenn.pdf",
           "sha256": "645c05a85d61503d0b2cc914648913f2b0babef744225635563f50abda227121",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -5625,6 +5630,7 @@
         {
           "download_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/787/7seikatuwosasae.pdf",
           "sha256": "244754c314329bbe9acb11c4d97eaf25a845a7a5a439bf1692ca17bec360dffc",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -5632,6 +5638,7 @@
         {
           "download_url": "https://www.city.akishima.lg.jp/_res/projects/default_project/_page_/001/011/787/8keikakujitugenn.pdf",
           "sha256": "72c6e52a9e3bc35d58c743d4cc987712e37dbd768d9f5233fbe8b77d55bdfcf4",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null

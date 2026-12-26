@@ -1556,6 +1556,14 @@
             "type": "string",
             "pattern": "^[0-9a-f]{64}$",
             "description": "風土記が保存したファイルの SHA-256"
+          },
+          "url_unavailable_since": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "自治体が url の公開をやめたのを風土記が確かめた日。null は出典を選んだ時点で開けたもの。開けなくなっても url と sha256 は変わらない"
           }
         },
         "required": [
@@ -1563,7 +1571,8 @@
           "title",
           "url",
           "landing_url",
-          "sha256"
+          "sha256",
+          "url_unavailable_since"
         ],
         "additionalProperties": false,
         "description": "事業評価の出典（評価シートの冊）。"
@@ -1940,6 +1949,14 @@
                 "type": "string",
                 "pattern": "^[0-9a-f]{64}$",
                 "description": "風土記が保存したファイルの SHA-256"
+              },
+              "url_unavailable_since": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date",
+                "description": "自治体が url の公開をやめたのを風土記が確かめた日。null は出典を選んだ時点で開けたもの。開けなくなっても url と sha256 は変わらない"
               }
             },
             "required": [
@@ -1947,7 +1964,8 @@
               "title",
               "url",
               "landing_url",
-              "sha256"
+              "sha256",
+              "url_unavailable_since"
             ],
             "additionalProperties": false,
             "description": "この頁が載っている資料。引用するときは資料名・URL・頁を示す"

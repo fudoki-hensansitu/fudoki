@@ -1778,6 +1778,7 @@
         {
           "download_url": "https://www.city.bunkyo.lg.jp/documents/8570/r8senryakutenken.pdf",
           "sha256": "fac1d68e1692167272801634dae1abe0794193eacab4155fe1d99197c3b07f17",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "text",
           "pages": null
@@ -1818,6 +1819,7 @@
         {
           "download_url": "https://www.city.bunkyo.lg.jp/documents/8570/zenntaiban20250228.pdf",
           "sha256": "a53712732d3be805818a1da93b7b4a2345d0fb4253f12a6c491f095af612f99a",
+          "unavailable_since": "2026-12-26",
           "format": "pdf",
           "pdf_type": "scan",
           "pages": null

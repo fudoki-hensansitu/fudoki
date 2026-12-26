@@ -417,6 +417,26 @@
                   "end": 39
                 }
               ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 14,
+                  "end": 14
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険特別会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 15,
+                  "end": 16
+                }
+              ]
             }
           ]
         }

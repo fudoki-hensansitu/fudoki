@@ -45,6 +45,9 @@ models:
     data_type: varchar
     description: 読んだ PDF の sha256。
     data_tests: [not_null]
+  - name: url_unavailable_since
+    data_type: varchar
+    description: 自治体が url の公開をやめたのを風土記が確かめた日（YYYY-MM-DD）。url はそのまま残す。NULL は、出典を選んだ時点で開けたもの。
 - name: evaluation_sheet
   description: 事務事業評価シート。1枚（1事業）が1行。金額は出典の印字（千円・円）を円にしたもの。文章の欄（目的・取組・課題）は持たない。
   config:

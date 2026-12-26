@@ -6,13 +6,13 @@ const SHA = 'a'.repeat(64)
 const EVALUATION = charId('e')
 const SHEET = charId('5')
 const NAME = `jurisdictions/131091/evaluations/${EVALUATION}/sheets/${SHEET}`
-const ORIGIN = { origin_id: SHA, title: '評価シート', url: 'https://city.example.jp/a.pdf', landing_url: null, sha256: SHA }
+const ORIGIN = { origin_id: SHA, title: '評価シート', url: 'https://city.example.jp/a.pdf', landing_url: null, sha256: SHA, url_unavailable_since: '2026-12-26' }
 
 function setup(pages: string[], truncated = false) {
   const { db, sqlite } = testDb()
   sqlite
-    .query(`INSERT INTO evaluation_origin (origin_id, evaluation_id, jurisdiction_code, fiscal_year, title, url, landing_url, sha256) VALUES (?,?,?,?,?,?,?,?)`)
-    .run(SHA, EVALUATION, '131091', 2026, ORIGIN.title, ORIGIN.url, null, SHA)
+    .query(`INSERT INTO evaluation_origin (origin_id, evaluation_id, jurisdiction_code, fiscal_year, title, url, landing_url, sha256, url_unavailable_since) VALUES (?,?,?,?,?,?,?,?,?)`)
+    .run(SHA, EVALUATION, '131091', 2026, ORIGIN.title, ORIGIN.url, null, SHA, ORIGIN.url_unavailable_since)
   sqlite
     .query(`INSERT INTO evaluation_sheet (sheet_id, evaluation_id, origin_id, jurisdiction_code, fiscal_year, page, name) VALUES (?,?,?,?,?,?,?)`)
     .run(SHEET, EVALUATION, SHA, '131091', 2026, 2, '子育て')
