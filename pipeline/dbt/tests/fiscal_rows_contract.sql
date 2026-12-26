@@ -36,7 +36,7 @@ where node_kind is null or name is null or name = '' or axis_header is null or a
 union all
 select min(source_table_key), 'cross_table_subject_disagreement' from rows
 where axis_header = subject_axis and node_kind in ('款', '項', '目') and not is_amendment
-group by jurisdiction_code, fiscal_year, document_kind, account_name, kan_code, kou_code, moku_code, node_id
+group by jurisdiction_code, fiscal_year, document_kind, account_name, node_id
 having case when count(amount_yen) > 0 then count(distinct name) filter (where amount_yen is not null)
             else count(distinct name) end <> 1
     or count(distinct amount_yen) filter (where division is null) > 1
