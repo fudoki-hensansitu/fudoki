@@ -70,7 +70,7 @@ def track_origin(origins: dict, target: dict, direction: str, original: dict, do
     selected = manifest.selection_for(document)
     origin = (origin_id, target['jurisdiction'], target['fiscal_year'], target['document_kind'],
               target.get('amendment_number'), selected['title'], original['download_url'],
-              original['format'], original['sha256'])
+              original.get('unavailable_since'), original['format'], original['sha256'])
     if origin_id in origins and origins[origin_id] != origin:
         raise ValueError('Original SHA identifies conflicting source targets')
     origins[origin_id] = origin
@@ -220,8 +220,8 @@ def prepare(warehouse: Path, *, remote: bool = False,
                              for key, printed, children, factor in
                              ((key, printed, children, None if printed is None else declared_factor(con, paths[prefix], key))
                               for prefix, key, printed, children in inconsistencies)])
-        con.execute('create or replace table ingestion.origin (origin_id varchar, jurisdiction_code varchar, fiscal_year integer, document_kind varchar, amendment_number integer, title varchar, url varchar, format varchar, sha256 varchar)')
-        con.executemany('insert into ingestion.origin values (?,?,?,?,?,?,?,?,?)', list(origins.values()))
+        con.execute('create or replace table ingestion.origin (origin_id varchar, jurisdiction_code varchar, fiscal_year integer, document_kind varchar, amendment_number integer, title varchar, url varchar, url_unavailable_since varchar, format varchar, sha256 varchar)')
+        con.executemany('insert into ingestion.origin values (?,?,?,?,?,?,?,?,?,?)', list(origins.values()))
         registry = load_jurisdictions(JURISDICTIONS)
         con.execute('create or replace table ingestion.jurisdiction (jurisdiction_code varchar, name varchar, ocd_id varchar, official_url varchar, '
                     'slug varchar, prefecture_slug varchar)')
