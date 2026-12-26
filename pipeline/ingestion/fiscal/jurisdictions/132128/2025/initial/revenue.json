@@ -58,7 +58,33 @@
             "deducted_formulas": true,
             "unnumbered_abolished_names": true
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p43-zaisei",
+            "page": 43,
+            "code": "2",
+            "observed_name": "財政調整基金金繰入",
+            "corrected_name": "財政調整基金繰入金",
+            "reason": "2行目を字の間を空けて印字し、読む順がずれた。頁の印字のとおりに直す。"
+          },
+          {
+            "id": "p43-kankyo",
+            "page": 43,
+            "code": "3",
+            "observed_name": "環境緑化基金金繰入",
+            "corrected_name": "環境緑化基金繰入金",
+            "reason": "2行目を字の間を空けて印字し、読む順がずれた。頁の印字のとおりに直す。"
+          },
+          {
+            "id": "p43-kiko",
+            "page": 43,
+            "code": "5",
+            "observed_name": "気候変動対事業基策金金繰入",
+            "corrected_name": "気候変動対策事業基金繰入金",
+            "reason": "2行目を字の間を空けて印字し、読む順がずれた。頁の印字のとおりに直す。"
+          }
+        ]
       },
       "expected_tables": [
         {

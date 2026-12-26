@@ -1746,6 +1746,16 @@
             "amount": "627",
             "reason": "原画で確かめた細節「手数料」の金額 627。"
           }
+        ],
+        "name_corrections": [
+          {
+            "id": "p68-care-management",
+            "page": 68,
+            "code": "1",
+            "observed_name": "包括的・継続的ケアマネジメント",
+            "corrected_name": "包括的・継続的ケアマネジメント支援事業費",
+            "reason": "物理68頁の説明は2行で1つの名前。2行目が離れる。"
+          }
         ]
       },
       "expected_tables": [

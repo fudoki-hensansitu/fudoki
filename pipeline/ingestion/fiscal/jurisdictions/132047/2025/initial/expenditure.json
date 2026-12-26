@@ -347,7 +347,6 @@
             "glued_subject_codes": true,
             "letter_spaced_lines": true,
             "list_cut": true,
-            "names_in_own_column": true,
             "padded_runs": true,
             "spread_columns": true,
             "stacked_tables_apart": true,

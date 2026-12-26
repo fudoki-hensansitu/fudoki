@@ -53,7 +53,6 @@
             }
           },
           "quirks": {
-            "names_in_own_column": true,
             "rule_ink": true,
             "gapped_column_rules": true
           }
@@ -243,7 +242,6 @@
             }
           },
           "quirks": {
-            "names_in_own_column": true,
             "rule_ink": true,
             "gapped_column_rules": true
           }
@@ -432,7 +430,6 @@
             }
           },
           "quirks": {
-            "names_in_own_column": true,
             "rule_ink": true,
             "gapped_column_rules": true
           }
@@ -625,7 +622,6 @@
             }
           },
           "quirks": {
-            "names_in_own_column": true,
             "rule_ink": true,
             "gapped_column_rules": true
           }
@@ -749,7 +745,6 @@
             }
           },
           "quirks": {
-            "names_in_own_column": true,
             "rule_ink": true,
             "gapped_column_rules": true
           }
@@ -849,7 +844,6 @@
             }
           },
           "quirks": {
-            "names_in_own_column": true,
             "rule_ink": true,
             "gapped_column_rules": true
           }

@@ -62,6 +62,16 @@
             22,
             57
           ]
+        ],
+        "name_corrections": [
+          {
+            "id": "p27-facility-grant",
+            "page": 27,
+            "code": "1",
+            "observed_name": "国有提供施設等所在市",
+            "corrected_name": "国有提供施設等所在市町村助成交付金",
+            "reason": "名前の終わりの「町村助成交付金」を次の見開きの頁の頭に印字し、表の見出しの行として落とした。頁の印字のとおりに直す。"
+          }
         ]
       },
       "expected_tables": [

@@ -107,6 +107,16 @@
             8,
             97
           ]
+        ],
+        "name_corrections": [
+          {
+            "id": "p52-school-facility",
+            "page": 52,
+            "code": "7",
+            "observed_name": "学校施設環境改善交付",
+            "corrected_name": "学校施設環境改善交付金",
+            "reason": "名前の最後の「金」を次の表の頁の頭に印字し、表の見出しの行として落とした。頁の印字のとおりに直す。"
+          }
         ]
       },
       "expected_tables": [
@@ -203,6 +213,16 @@
             5,
             23
           ]
+        ],
+        "name_corrections": [
+          {
+            "id": "p12-copayment",
+            "page": 12,
+            "code": "1",
+            "observed_name": "一般被保険者一部負担",
+            "corrected_name": "一般被保険者一部負担金",
+            "reason": "名前の最後の「金」を次の表の頁の頭に印字し、表の見出しの行として落とした。頁の印字のとおりに直す。"
+          }
         ]
       },
       "expected_tables": [
