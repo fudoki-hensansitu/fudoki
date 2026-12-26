@@ -764,6 +764,93 @@
           }
         }
       }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "kotegomori-initial"
+        }
+      ],
+      "id": "kotegomori-initial",
+      "inputs": [
+        {
+          "sha256": "97bde1d34747eda8996ea65a41f56442f4f7da00621fb1ede72620b898565593"
+        }
+      ],
+      "options": {
+        "account": "小手森財産区特別会計",
+        "excluded_boxes": [],
+        "name_corrections": [],
+        "pages": [
+          [
+            302,
+            303
+          ]
+        ],
+        "table_id": "kotegomori-initial",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "節": {
+                "pattern": "shape"
+              }
+            },
+            "subject": {
+              "pattern": "bands"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "前年度": {
+                  "heading": "前年度",
+                  "kind": "amount"
+                },
+                "本年度": {
+                  "heading": "本年度",
+                  "kind": "amount"
+                },
+                "比較": {
+                  "kind": "amount"
+                },
+                "節／金額": {
+                  "kind": "amount"
+                },
+                "説明": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の説明は節の金額の注記（収入の内容・積算根拠など）で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+                  }
+                },
+                "充当経費／款": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "充当経費の款は歳入の充当先（歳出の款）で、歳入の款・項・目・節の木ではない。説明の頁の欄なので歳入の説明として外す。"
+                  }
+                },
+                "充当経費／名称": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "充当経費の名称は歳入の充当先（歳出の目）で、歳入の款・項・目・節の木ではない。説明の頁の欄なので歳入の説明として外す。"
+                  }
+                }
+              },
+              "header": {
+                "title_amount": "本年度予算額"
+              }
+            },
+            "pattern": "running_titles"
+          },
+          "quirks": {
+            "glued_subject_codes": true,
+            "titles_on_one_line": true
+          }
+        }
+      }
     }
   ],
   "direction": "revenue",
