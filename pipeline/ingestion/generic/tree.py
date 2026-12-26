@@ -1248,6 +1248,19 @@ def _measure(item: Item, label: list[Glyph], code: str | None, joined: bool = Fa
             item.level = at_rule.module.level(first.x0, item.group.bands, item.level, first.y1 - first.y0)
 
 
+_ACCOUNT_CODE = r'[0-9]+(?:-[0-9]+){2,3}'
+
+
+def transfer_note(item: Item) -> bool:
+    value = normalize((item.code or '') + item.name)
+    return re.fullmatch(rf'{_ACCOUNT_CODE}[へか]ら?(?:{_ACCOUNT_CODE}[へか]ら?)?', value) is not None
+
+
+def transfer_side(item: Item, tail: str) -> bool:
+    value = normalize((item.code or '') + item.name)
+    return value.endswith(tail) and re.fullmatch(r'[0-9]+(?:-[0-9]+){2,3}', value[:-len(tail)]) is not None
+
+
 def join_transfer_tails(items_: list[Item], layout: dict | None) -> list[Item]:
     result: list[Item] = []
     for item in items_:
@@ -1261,6 +1274,17 @@ def join_transfer_tails(items_: list[Item], layout: dict | None) -> list[Item]:
                 and not is_plain_name(layout, previous)):
             previous.name += item.name
             previous.lines += item.lines
+            continue
+        if (previous is not None and previous.code is not None and not previous.amounts and item.amounts
+                and item.lines and previous.lines and not is_plain_name(layout, previous)
+                and transfer_side(previous, 'から') and transfer_side(item, 'へ')
+                and abs(item.lines[0][0].x0 - previous.lines[0][0].x0) <= 2
+                and 0 < item.lines[0][0].y0 - previous.lines[-1][0].y0 <= 2.5 * (previous.lines[-1][0].y1 - previous.lines[-1][0].y0)):
+            previous.name = previous.code + previous.name + (item.code or '') + item.name
+            previous.code = None
+            previous.lines += item.lines
+            previous.amounts += item.amounts
+            previous.kinds += item.kinds
             continue
         if (previous is not None and previous.code is not None and not previous.amounts and item.code is None
                 and item.amounts and item.lines and previous.lines and not is_plain_name(layout, previous)
@@ -2380,6 +2404,17 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
             elif previous is not None and (tail := quirk((layout or {}).get(group.axis), 'name_tails_over_pages')) is not None:
                 while mine and tail.module.runs_on(previous, mine[0]):
                     previous.name += mine.pop(0).name
+            if (previous is not None and previous.code is not None and not previous.amounts and mine
+                    and mine[0].amounts and previous.lines and mine[0].lines
+                    and transfer_side(previous, 'から') and transfer_side(mine[0], 'へ')
+                    and mine[0].page == previous.page + 1 and not is_plain_name(layout, previous)
+                    and abs(mine[0].lines[0][0].x0 - previous.lines[0][0].x0) <= 2):
+                first = mine.pop(0)
+                previous.name = previous.code + previous.name + (first.code or '') + first.name
+                previous.code = None
+                previous.lines += first.lines
+                previous.amounts += first.amounts
+                previous.kinds += first.kinds
             if mine:
                 tails[group.axis] = mine[-1]
     for axis, hints in (layout or {}).items():
@@ -2510,8 +2545,9 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
             if item.opened_department is not None:
                 opened_departments[item.group.axis] = item.opened_department
             if not item.group.subject and item.role in ('node', 'note') and row is not None \
-                    and (row[0].depth < subject_depth or item.code is None) and id(item) not in numbered_names \
-                    and row[1] - .5 <= item.anchor <= row[2] + .5 \
+                    and (row[0].depth < subject_depth or item.code is None or transfer_note(item)) and id(item) not in numbered_names \
+                    and (row[1] - .5 <= item.anchor <= row[2] + .5
+                         or (transfer_note(item) and row[1] - .5 <= item.anchor)) \
                     and not (id(item) in column_amount_items and codeless_items is not None) \
                     and (not item.amounts or (kind_of(item.name, words=True) is not None
                                               and not is_plain_name(layout, item))):
