@@ -1,29 +1,4 @@
-131202/2023/settlement/revenue.json =8
-131202/2024/settlement/revenue.json =7
-131202/2024/settlement/revenue.json =8
-131164/2023/settlement/revenue.json =42
-131164/2023/settlement/revenue.json =48
-131083/2024/settlement/revenue.json =10
-131148/2023/settlement/expenditure.json =128
-400009/2026/initial/revenue.json =87
-400009/2026/initial/revenue.json =104
-400009/2024/initial/revenue.json =55
-131041/2024/initial/expenditure.json =80
-132071/2020/settlement/revenue.json =502
-132071/2020/settlement/revenue.json # ^過料$
-132071/2021/settlement/revenue.json =505
-132250/2024/initial/expenditure.json =18
-132250/2024/initial/expenditure.json # ^療養給付費$|退職被保険者等$
-131211/2023/settlement/revenue.json =508
-131211/2023/settlement/revenue.json =510
-131211/2023/settlement/revenue.json =512
-131211/2024/settlement/revenue.json =10
-131211/2024/settlement/revenue.json =12
-131211/2024/settlement/revenue.json =14
-132055/2023/initial/expenditure.json =41
-131181/2026/initial/expenditure.json =400
-132039/2023/initial/expenditure.json =13
-132039/2023/initial/expenditure.json =7
-072052/2025/settlement/revenue.json =54
-131181/2025/initial/expenditure.json =283
-131202/2023/settlement/revenue.json =7
+131211/2024/settlement/revenue.json 10 @日常生活支援総合
+131211/2023/settlement/revenue.json # 日常生活支援総合|^事業以外|^事業.$
+132071/2020/settlement/revenue.json # 延滞金、|過料
+132187/2026/initial/revenue.json 28 @過料

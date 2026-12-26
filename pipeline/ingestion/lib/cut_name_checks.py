@@ -90,10 +90,10 @@ def overrun_names(nodes: list[dict], amounts: list[dict], dropped: list[dict]) -
     found = []
     for node in placed:
         name, height = normalize(node.get('name_text') or ''), min(node['y1'] - node['y0'], 1.4 * size[column(node)])
-        if (node['node_key'] not in priced or not name or node['y1'] - node['y0'] > 1.6 * size[column(node)] or node['x1'] < ends[column(node)] - 1.2 * height):
+        if (node['node_key'] not in priced or not name or node['y1'] - node['y0'] > min(1.6 * size[column(node)], node['x1'] - node['x0']) or node['x1'] < ends[column(node)] - 1.2 * height):
             continue
         for line, shown in lines[node['physical_page']]:
-            if (-.3 * height <= line['y0'] - node['y1'] <= 1.1 * height and node['x0'] - 3 <= line['x0'] <= node['x0'] + 4 * height
+            if (-.3 * height <= line['y0'] - node['y1'] <= (1.1 if LONE_TAIL.search(shown) else .8) * height and node['x0'] - 3 <= line['x0'] <= node['x0'] + 4 * height
                     and line['x1'] <= node['x1'] + height and _continues(name, shown)):
                 found.append({'page': node['physical_page'], 'name': normalize(node.get('code_text') or '') + name, 'next': shown})
                 break

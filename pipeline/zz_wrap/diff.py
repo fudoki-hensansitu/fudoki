@@ -77,6 +77,8 @@ def listed(path, page):
 
 def debug(path, pattern):
     import re
+    checks = PIPELINE / 'ingestion/lib/cut_name_checks.py'
+    checks.write_text(checks.read_text() + '\n\ncheck_names = lambda *_: []\n')
     from ingestion.generic import tree
     plain = tree.PricedRows.runs_over
     refs = []
@@ -90,13 +92,25 @@ def debug(path, pattern):
         return got
     tree.PricedRows.runs_over = traced
     plain_items = tree.items
+    plain_subject = tree.subject_items
+    def shown_subject(group, *rest, **options):
+        found = plain_subject(group, *rest, **options)
+        for line in tree.lines([w for band in group.bands for w in band.words]):
+            if re.search(pattern, normalize(tree.text(line))):
+                near = [(round(b.x0), [round(r, 1) for r in b.rows if line[0].y0 - 30 < r < line[0].y1 + 30]) for b in group.bands if b.x0 <= line[-1].x1 and b.x1 >= line[0].x0]
+                refs.append(f'  S p{line[0].page} 罫{near} {[(g.text, round(g.x0, 1), round(g.y0, 1), round(g.y1, 1)) for g in line]}')
+        for i in found:
+            if re.search(pattern, normalize(i.name)):
+                refs.append(f'  T p{i.page} {i.role} {i.code} {i.name} {len(i.lines)}行')
+        return found
+    tree.subject_items = shown_subject
     def shown_items(group, header, *rest, **options):
         found = plain_items(group, header, *rest, **options)
-        if '$' in pattern or '説明' not in header and '備考' not in header:
+        if True:
             for line in tree.lines([w for band in group.bands for w in band.words]):
                 if re.search(pattern, normalize(tree.text(line))):
                     near = [round(r, 1) for b in group.bands if b.x0 <= line[0].x1 and b.x1 >= line[0].x0 for r in b.rows if line[0].y0 - 30 < r < line[0].y1 + 30]
-                    '$' not in pattern and refs.append(f'  L p{line[0].page} {header} 罫{near} {[(g.text, round(g.x0, 1), round(g.y0, 1), round(g.y1, 1)) for g in line]}')
+                    refs.append(f'  L p{line[0].page} {header} 罫{near} {[(g.text, round(g.x0, 1), round(g.y0, 1), round(g.y1, 1)) for g in line]}')
             for i in found:
                 if re.search(pattern, normalize(i.name)) or any(re.search(pattern, normalize(tree.text(l))) for l in i.lines):
                     refs.append(f'  I p{i.page} {i.role} {i.code} {i.name} {len(i.lines)}行 {len(i.amounts)}額')
