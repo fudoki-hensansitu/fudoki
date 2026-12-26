@@ -4,7 +4,7 @@ import re
 from collections import defaultdict
 from statistics import median
 
-from ingestion.generic.layout import SUBJECT_LEVELS, normalize
+from ingestion.generic.layout import normalize
 from ingestion.generic.tree import ENDS_PAID, SETSU_NAME, ends_above, full_starts, runs_on_below, wants_tail
 
 NOT_A_TAIL = re.compile(r'(?:課|室|館|局|センター)$|[0-9,]+(?:人|名|所|戸|件|台)$|^(?:旅費|需用費|役務費|報償費|給料|報酬|繰越明許費|運搬費|[ァ-ヶー]{1,2})$|^(?:特定財源|本年度|前年度|継続$|予備$|新規$|拡充$|参照)')
@@ -106,10 +106,13 @@ def overrun_names(nodes: list[dict], amounts: list[dict], dropped: list[dict]) -
         if node['node_key'] not in priced or not name or not tall and node['y1'] - node['y0'] > node['x1'] - node['x0']:
             continue
         reaches = not tall and node['x1'] >= end_of(node) - 1.2 * height
+        hanging = (2.9 if normalize(node.get('code_text') or '') else 2) * height
         for line, shown in lines[node['physical_page']]:
-            if (-.3 * height <= line['y0'] - node['y1'] <= (1.1 if len(shown) <= 5 and LONE_TAIL.search(shown) else .8) * height and node['x0'] - 3 <= line['x0'] <= node['x0'] + (2.9 if normalize(node.get('code_text') or '') else 2) * height
-                    and line['x1'] <= node['x1'] + height and _continues(name, shown)
-                    and (reaches and not ends_above(name, shown, narrow(node)) or wants_tail(name, shown) and every(node, line))):
+            below = 1.1 if len(shown) <= 5 and LONE_TAIL.search(shown) else .8
+            if (not -.3 * height <= line['y0'] - node['y1'] <= below * height or not -3 <= line['x0'] - node['x0'] <= hanging
+                    or line['x1'] > node['x1'] + height or not _continues(name, shown)):
+                continue
+            if reaches and not ends_above(name, shown, narrow(node)) or wants_tail(name, shown) and every(node, line):
                 found.append({'page': node['physical_page'], 'name': normalize(node.get('code_text') or '') + name, 'next': shown})
                 break
     return found

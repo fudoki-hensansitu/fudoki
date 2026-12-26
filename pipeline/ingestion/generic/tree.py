@@ -753,23 +753,25 @@ class PricedRows:
         if item is None or not item.amounts or item.kinds or item.decided or not item.lines or not label or money or code is not None \
                 or not unclosed(item.name) and self.opens_name(label, rest):
             return False
-        shown, last = normalize(text(label)), item.lines[-1]
+        shown, last, first = normalize(text(label)), item.lines[-1], item.lines[0][0].x0
         height = max(g.y1 - g.y0 for g in last)
         hanging = 2 * height if LEADING_MARK.match(normalize(text(item.lines[0]))) else height + 3
-        first = item.lines[0][0].x0
-        each = item.code is None and abs(label[0].x0 - first) <= 3 and self.prices_each_line(first - item.group.x0)
-        if ends_above(item.name, shown, self.edge_from(first) < (self.edge or self.end) - height):
+        narrow = self.edge_from(first) < (self.edge or self.end) - height
+        if (label[0].page != last[0].page or not -.3 * height <= label[0].y0 - last[0].y1 <= 1.1 * height
+                or not first - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + hanging
+                or not runs_on_below(item.name, shown) or ends_above(item.name, shown, narrow)):
             return False
-        return (runs_on_below(item.name, shown) and (wants_tail(item.name, shown) and (each or LONE_TAIL.fullmatch(shown) is not None) or max(g.x1 for g in last) - last[0].x0 >= 7.5 * height and self.reaches(last, 1.2, first)) and label[0].page == last[0].page
-                and -.3 * height <= label[0].y0 - last[0].y1 <= 1.1 * height
-                and first - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + hanging)
+        if max(g.x1 for g in last) - last[0].x0 >= 7.5 * height and self.reaches(last, 1.2, first):
+            return True
+        every_line_priced = item.code is None and abs(label[0].x0 - first) <= 3 and self.prices_each_line(first - item.group.x0)
+        return wants_tail(item.name, shown) and (every_line_priced or LONE_TAIL.fullmatch(shown) is not None)
 
     def opens_name(self, label: list[Glyph], rest: list[tuple]) -> bool:
-        height, above = label[0].y1 - label[0].y0, None
+        height, start, above = label[0].y1 - label[0].y0, label[0].x0, None
         if normalize(text(label))[:1] in 'をるんっゃゅょぁぃぅぇぉー、。':
             return False
-        if rest and rest[0][0] and not (self.reaches(label, 2)
-                                        or not self.known_edge(label[0].x0) and 1.9 * (max(g.x1 for g in label) - label[0].x0) >= self.edge_from(label[0].x0) - label[0].x0):
+        half = not self.known_edge(start) and 1.9 * (max(g.x1 for g in label) - start) >= self.edge_from(start) - start
+        if rest and rest[0][0] and not self.reaches(label, 2) and not half:
             return False
         for below, money, code in (entry[:3] for entry in rest):
             if code is not None:
@@ -803,10 +805,14 @@ def wants_tail(name: str, shown: str) -> bool:
 
 
 def runs_on_below(name: str, shown: str) -> bool:
-    return not (shown == name or NAMED_DEPARTMENT.search(name) or not unclosed(name) and SAID_OF_NAME.search(shown) or OPENS_ITEM.match(shown) or shown[:1] in '・(（[［【〔《' or FUNDING_NOTE.match(shown) or FORMULA.search(shown)
-                or TOTAL.search(shown) or shown.endswith(('内訳', '科目存置')) or HEAD_COUNT_LINE.search(shown)
-                or TRANSFER.search(name + shown) or TRANSFER.search(shown) or name.endswith(('へ', 'から', ']', '】', '〕'))
-                or any(SETSU_NAME.fullmatch(shape) for shape in (name.replace('・', '、'), name[:-1])))
+    if shown == name or NAMED_DEPARTMENT.search(name) or name.endswith(('へ', 'から', ']', '】', '〕')):
+        return False
+    if (OPENS_ITEM.match(shown) or shown[:1] in '・(（[［【〔《' or shown.endswith(('内訳', '科目存置'))
+            or not unclosed(name) and SAID_OF_NAME.search(shown)
+            or FUNDING_NOTE.match(shown) or FORMULA.search(shown) or TOTAL.search(shown) or HEAD_COUNT_LINE.search(shown)
+            or TRANSFER.search(name + shown) or TRANSFER.search(shown)):
+        return False
+    return not any(SETSU_NAME.fullmatch(shape) for shape in (name.replace('・', '、'), name[:-1]))
 
 
 def join_heads_above_codes(found: list[Item]) -> list[Item]:
