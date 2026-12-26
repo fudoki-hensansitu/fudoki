@@ -136,7 +136,7 @@ selected_amounts as (
 ), keyed as (
     select n.*, case when k.jurisdiction_code is not null or n.kan_code is null then 'name:' || n.kan_name
                      else n.kan_code end as kan_key,
-        case when kk.jurisdiction_code is not null or n.kou_code is null then 'name:' || n.kou_name
+        case when kk.jurisdiction_code is not null then 'name:' || n.kou_name
              else n.kou_code end as kou_key
     from siblings n
     left join {{ ref('fiscal_kan_name_identity') }} k
