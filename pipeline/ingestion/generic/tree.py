@@ -786,6 +786,7 @@ class PricedRows:
 
 NAMED_DEPARTMENT = re.compile(r'[(（][^()（）]*(?:部|課|局|室|係)[)）]$')
 SAID_OF_NAME = re.compile(r'^(?:参照|給付件数|件数|完了予定|所在地)|対象.*[0-9]|[0-9]回|、.*、|を計上$|[0-9](?:地区|校|か所|箇所|所|件|種目|日|商店会|㎡|m2)$')
+ENDS_PAID = re.compile(r'(?:費|料|(?<![基資])金|税|助成|報酬|謝礼)(?:[(（][^()（）]*[)）])?$')
 ENDS_ITSELF = re.compile(r'(?:費|料|(?<![基資])金|税|事業|業務|工事|助成|報酬|謝礼|補助|改修|サービス|支援)(?:[(（][^()（）]*[)）])?$')
 
 
@@ -794,7 +795,7 @@ def ends_itself(name: str, shown: str) -> bool:
 
 
 def wants_tail(name: str, shown: str) -> bool:
-    return len(name) >= 5 and ENDS_ITSELF.search(name) is None and re.search(r'(?:料|金|費|事業|報酬)$', shown) is not None
+    return len(name) >= 5 and ENDS_PAID.search(name) is None and re.search(r'(?:料|金|費|事業|報酬)$', shown) is not None
 
 
 def runs_on_below(name: str, shown: str) -> bool:
