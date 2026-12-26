@@ -437,6 +437,93 @@
                     "table_id": "cemetery-revenue"
                 }
             ]
+        },
+        {
+            "id": "market-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "inputs": [
+                {
+                    "sha256": "df6976e47108da9698105a08a1a44767752228f6980d2cb937f15554c0c36ad3"
+                }
+            ],
+            "options": {
+                "account": "\u6803\u6728\u770c\u5357\u5730\u65b9\u5378\u58f2\u5e02\u5834\u7279\u5225\u4f1a\u8a08",
+                "table_id": "market-revenue",
+                "workflow": {
+                    "layout": {
+                        "pattern": "facing_pages",
+                        "options": {
+                            "columns": {
+                                "\u672c\u5e74\u5ea6": {
+                                    "kind": "amount",
+                                    "heading": "\u672c\u5e74\u5ea6"
+                                },
+                                "\u524d\u5e74\u5ea6": {
+                                    "kind": "amount",
+                                    "heading": "\u524d\u5e74\u5ea6"
+                                },
+                                "\u6bd4\u8f03": {
+                                    "kind": "amount"
+                                },
+                                "\u8aac\u660e": {
+                                    "excluded": {
+                                        "kind": "\u6b73\u5165\u306e\u8aac\u660e",
+                                        "reason": "\u6b73\u5165\u306e\u8aac\u660e\u306f\u7bc0\u306e\u91d1\u984d\u306e\u6ce8\u8a18\uff08\u53ce\u5165\u306e\u5185\u5bb9\u30fb\u7a4d\u7b97\u306a\u3069\uff09\u3067\u3001\u7bc0\u306e\u5185\u8a33\u3067\u306f\u306a\u3044\u3002\u6b73\u5165\u306f\u6b3e\u30fb\u9805\u30fb\u76ee\u30fb\u7bc0\u3067\u53d6\u308a\u8fbc\u3080\u3002"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "indent",
+                            "codes": "right"
+                        },
+                        "breakdown": {
+                            "\u7bc0": {
+                                "pattern": "shape"
+                            }
+                        }
+                    },
+                    "quirks": {
+                        "glued_subject_codes": true
+                    }
+                },
+                "pages": [
+                    [
+                        312,
+                        313
+                    ]
+                ],
+                "name_corrections": [
+                    {
+                        "id": "market-initial-p312-abolished-kou",
+                        "page": 312,
+                        "code": null,
+                        "observed_name": ".\u9810\u91d1\u5229\u5b50",
+                        "corrected_name": "\u25cb\u9810\u91d1\u5229\u5b50",
+                        "reason": "\u5370\u5b57\u306f\u300c\u25cb\uff0e\u9810\u91d1\u5229\u5b50\u300d\uff08\u5ec3\u9805\uff09\u3060\u304c\u3001\u25cb\u304c\u843d\u3061\u3066\u70b9\u3060\u3051\u6b8b\u3063\u3066\u8aad\u307e\u308c\u305f\u3002\u9752\u6885\u5e02\u306f\u5ec3\u76ee\u3092 \u25cb \u3092\u6b8b\u3057\u3066\u8f09\u305b\u3066\u3044\u308b\u524d\u4f8b\u304c\u3042\u308b\u3002\u756a\u53f7\u306e\u7121\u3044\u9805\u306f\u540d\u524d\u304b\u3089\u516c\u958b ID \u3092\u4f5c\u308b\u305f\u3081\u3001\u516c\u958b\u524d\u306b\u76f4\u3059\u3002",
+                        "y": 510.65
+                    },
+                    {
+                        "id": "market-initial-p312-abolished-moku",
+                        "page": 312,
+                        "code": null,
+                        "observed_name": ".\u9810\u91d1\u5229\u5b50",
+                        "corrected_name": "\u25cb\u9810\u91d1\u5229\u5b50",
+                        "reason": "\u5370\u5b57\u306f\u300c\u25cb\uff0e\u9810\u91d1\u5229\u5b50\u300d\uff08\u5ec3\u76ee\uff09\u3060\u304c\u3001\u25cb\u304c\u843d\u3061\u3066\u70b9\u3060\u3051\u6b8b\u3063\u3066\u8aad\u307e\u308c\u305f\u3002\u9752\u6885\u5e02\u306f\u5ec3\u76ee\u3092 \u25cb \u3092\u6b8b\u3057\u3066\u8f09\u305b\u3066\u3044\u308b\u524d\u4f8b\u304c\u3042\u308b\u3002\u756a\u53f7\u306e\u7121\u3044\u76ee\u306f\u540d\u524d\u304b\u3089\u516c\u958b ID \u3092\u4f5c\u308b\u305f\u3081\u3001\u516c\u958b\u524d\u306b\u76f4\u3059\u3002",
+                        "y": 527.09
+                    }
+                ]
+            },
+            "expected_tables": [
+                {
+                    "table_id": "market-revenue"
+                }
+            ]
         }
     ]
 }
