@@ -761,7 +761,7 @@ class PricedRows:
         if ends_above(item.name, shown, self.edge_from(first) < (self.edge or self.end) - height):
             return False
         return (runs_on_below(item.name, shown) and (wants_tail(item.name, shown) and (each or LONE_TAIL.fullmatch(shown) is not None) or max(g.x1 for g in last) - last[0].x0 >= 7.5 * height and self.reaches(last, 1.2, first)) and label[0].page == last[0].page
-                and -.5 * height <= label[0].y0 - last[0].y1 <= 1.1 * height
+                and -.3 * height <= label[0].y0 - last[0].y1 <= 1.1 * height
                 and first - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + hanging)
 
     def opens_name(self, label: list[Glyph], rest: list[tuple]) -> bool:

@@ -55,6 +55,16 @@ class OverrunNamesTest(unittest.TestCase):
     def test_letters_dropped_under_a_short_name_are_not(self):
         self.assertEqual(self.found('補充用', 172), [])
 
+    def test_a_line_that_explains_a_whole_name_is_not(self):
+        rows = [node('a', '児童養護施設の運営委託費', 100), node('b', '窓口案内板の借上料', 140)]
+        dropped = [{'page': 1, 'text': text, 'x0': 60.0, 'y0': 112, 'x1': 120.0, 'y1': 120} for text in ('児童養護施設', '公園の改修工事')]
+        self.assertEqual(overrun_names(rows, [{'node_key': key} for key in 'ab'], dropped), [])
+
+    def test_letters_under_a_short_name_are_its_rest_where_every_line_is_priced(self):
+        rows = [node(str(index), f'消耗品{index}', 200 + 12 * index, x1=90) for index in range(20)] + [node('a', '財政調整基金', 100, x1=100)]
+        dropped = [{'page': 1, 'text': '積立金', 'x0': 60.0, 'y0': 112, 'x1': 80.0, 'y1': 120}]
+        self.assertEqual([item['next'] for item in overrun_names(rows, [{'node_key': row['node_key']} for row in rows], dropped)], ['積立金'])
+
     def test_a_department_a_heading_and_a_misread_mark_are_not(self):
         self.assertEqual([self.found(text) for text in ('保険年金課', '特定財源の説明', '工', '・機器の点検')], [[]] * 4)
 
