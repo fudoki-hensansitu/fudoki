@@ -135,21 +135,26 @@ selected_amounts as (
         sibling as (sibling_group order by origin_id, physical_page, y0, x0, node_key)
 ), keyed as (
     select n.*, case when k.jurisdiction_code is not null or n.kan_code is null then 'name:' || n.kan_name
-                     else n.kan_code end as kan_key
+                     else n.kan_code end as kan_key,
+        case when kk.jurisdiction_code is not null or n.kou_code is null then 'name:' || n.kou_name
+             else n.kou_code end as kou_key
     from siblings n
     left join {{ ref('fiscal_kan_name_identity') }} k
       on n.direction = 'expenditure' and k.jurisdiction_code = n.jurisdiction_code and k.fiscal_year = n.fiscal_year
      and k.account_name = n.account_name
+    left join {{ ref('fiscal_kou_name_identity') }} kk
+      on kk.jurisdiction_code = n.jurisdiction_code and kk.fiscal_year = n.fiscal_year
+     and kk.account_name = n.account_name
 ), identified as (
-    select n.* exclude (kan_key),
+    select n.* exclude (kan_key, kou_key),
         sha256(to_json({{ fiscal_subject_key('') }})) as node_id,
         null::varchar as parent_node_id
     from keyed n where parent_node_key is null
     union all
-    select n.* exclude (kan_key),
+    select n.* exclude (kan_key, kou_key),
         case when n.axis_header = n.subject_axis and n.node_kind = '款'
              then sha256(to_json({{ fiscal_subject_key('n.') }}))
-             when n.axis_header = n.subject_axis and n.node_kind = '項' and n.kou_code is not null
+             when n.axis_header = n.subject_axis and n.node_kind = '項' and n.kou_key is not null
              then sha256(to_json({{ fiscal_subject_key('n.') }}))
              when n.axis_header = n.subject_axis and n.node_kind = '目' and n.moku_code is not null
              then sha256(to_json({{ fiscal_subject_key('n.') }}))
