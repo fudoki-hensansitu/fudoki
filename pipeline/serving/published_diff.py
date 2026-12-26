@@ -1,6 +1,6 @@
 """build した marts と、公開中の中身（前回の同期の写し）の差を Markdown にする。D1 は読まない。
 
-    uv run python -m serving.published_diff --snapshot <file> --output <md> [--warehouse <file> ...] [--jurisdiction 131202 ...]
+    uv run python -m serving.published_diff --snapshot <file> --output <md> [--warehouse <file> ...] [--jurisdiction 131202 ...] [--priority-jurisdiction 131202 ...]
 
 ふだんは `publish --report <md>` から呼び、PR の check が PR のコメントに出す。
 行の ID は名前から作るので、名前が変わると ID も変わる。ID が消えた行と増えた行が、同じ出典の同じ位置に1つずつあれば、同じ行の変更として並べる。
@@ -187,7 +187,8 @@ def _dropped_document(code: str, year: str, slot: str, direction: str, table_id:
     return kind, account
 
 
-def name_warnings(con: duckdb.DuckDBPyConnection, jurisdictions: Sequence[str]) -> dict[str, list[dict] | int]:
+def name_warnings(con: duckdb.DuckDBPyConnection, jurisdictions: Sequence[str],
+                    priority: Sequence[str] = ()) -> dict[str, list[dict] | int]:
     subject = _dicts(con.execute(
         'select a.jurisdiction_code, a.fiscal_year, a.document_kind, a.direction, a.account_name, a.line, '
         's.level, a.name, a.source_page, a.source_line from after_lines a '
@@ -200,7 +201,9 @@ def name_warnings(con: duckdb.DuckDBPyConnection, jurisdictions: Sequence[str]) 
     before = {item[0] for item in con.execute('select name from before_names').fetchall()}
     unseen = unseen_names(after, before)
     dropped, dropped_total = dropped_chars(jurisdictions)
-    return {'suffix': suffix, 'unseen': unseen, 'dropped': dropped, 'dropped_total': dropped_total}
+    first = set(priority)
+    order = lambda items: sorted(items, key=lambda item: item.get('jurisdiction_code') not in first)
+    return {'suffix': order(suffix), 'unseen': order(unseen), 'dropped': order(dropped), 'dropped_total': dropped_total}
 
 
 def warnings_section(warnings: dict[str, list[dict] | int], names: dict[str, str]) -> list[str]:
@@ -289,11 +292,11 @@ def diff_section(con: duckdb.DuckDBPyConnection, counts: list[tuple[str, int, in
 
 
 def render(con: duckdb.DuckDBPyConnection, counts: list[tuple[str, int, int]], reshaped: list[str],
-           jurisdictions: Sequence[str] = ()) -> str:
+           jurisdictions: Sequence[str] = (), priority: Sequence[str] = ()) -> str:
     out = ['### 公開中の数字との差', '']
     if reshaped:
         out += [f'写しと列が違う表: {", ".join(f"`{name}`" for name in reshaped)}（この表の行数は比べていない）', '']
-    warnings = name_warnings(con, jurisdictions)
+    warnings = name_warnings(con, jurisdictions, priority)
     names = dict(con.execute('select jurisdiction_code, name from main.jurisdiction').fetchall())
     if not counts and not reshaped:
         if not any(warnings.values()):
@@ -305,7 +308,8 @@ def render(con: duckdb.DuckDBPyConnection, counts: list[tuple[str, int, int]], r
     return '\n'.join([*out, NOTE, ''])
 
 
-def report(warehouses: Sequence[Path], snapshot: Path, jurisdictions: Sequence[str] = ()) -> str:
+def report(warehouses: Sequence[Path], snapshot: Path, jurisdictions: Sequence[str] = (),
+           priority: Sequence[str] = ()) -> str:
     if not snapshot.is_file():
         return '### 公開中の数字との差\n\n公開中の写し（前回の同期が残す cache）が無く、比べられなかった。main の同期が1回通った後に流し直す。\n'
     con = duckdb.connect(config={'memory_limit': MEMORY_LIMIT, 'temp_directory': str(WAREHOUSE.parent / 'duckdb-tmp')})
@@ -325,7 +329,7 @@ def report(warehouses: Sequence[Path], snapshot: Path, jurisdictions: Sequence[s
             if not reshaped:
                 raise
             return f'### 公開中の数字との差\n\n写しと列が違う表があり、行を比べられなかった: {", ".join(f"`{name}`" for name in reshaped)}\n'
-        return render(con, counts, reshaped, jurisdictions)
+        return render(con, counts, reshaped, jurisdictions, priority)
     finally:
         con.close()
 
@@ -336,9 +340,11 @@ def main() -> None:
     parser.add_argument('--snapshot', type=Path, required=True, help='前回の同期の写し')
     parser.add_argument('--output', type=Path, required=True, help='Markdown の書き出し先')
     parser.add_argument('--jurisdiction', action='append', default=[], metavar='CODE', help='その自治体の行だけを比べる（複数指定可）')
+    parser.add_argument('--priority-jurisdiction', action='append', default=[], metavar='CODE',
+                        help='怪しい行の一覧でこの自治体を先に出す（複数可）')
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(report(args.warehouse or [WAREHOUSE], args.snapshot, args.jurisdiction), encoding='utf-8')
+    args.output.write_text(report(args.warehouse or [WAREHOUSE], args.snapshot, args.jurisdiction, args.priority_jurisdiction), encoding='utf-8')
     print(args.output.read_text(encoding='utf-8'))
 
 

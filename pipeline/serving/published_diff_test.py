@@ -43,8 +43,8 @@ class PublishedDiffTest(unittest.TestCase):
             con.execute(statement)
         con.close()
 
-    def report(self, *jurisdictions: str) -> str:
-        return published_diff.report([self.warehouse], self.snapshot, jurisdictions)
+    def report(self, *jurisdictions: str, priority: tuple[str, ...] = ()) -> str:
+        return published_diff.report([self.warehouse], self.snapshot, jurisdictions, priority)
 
     def test_same_contents_report_nothing(self):
         self.assertIn('差は無い', self.report())
@@ -125,6 +125,16 @@ class PublishedDiffTest(unittest.TestCase):
         self.assertIn('末尾の警告 **1** 行', report)
         self.assertIn('特別支援学', report)
         self.assertIn('1頁', report)
+
+    def test_priority_jurisdiction_warnings_come_first(self):
+        self.change("update expenditure_subject set name = '特別支援学', level = 'kou' where subject_id = 's1-132195'",
+                    "update expenditure_subject set name = '特別支援学', level = 'kou' where subject_id = 's1-131024'")
+        plain_report = self.report()
+        section = plain_report[plain_report.index('### 怪しい行'):]
+        self.assertLess(section.index('| 中央区 |'), section.index('| 狛江市 |'))
+        priority_report = self.report(priority=('132195',))
+        section = priority_report[priority_report.index('### 怪しい行'):]
+        self.assertLess(section.index('| 狛江市 |'), section.index('| 中央区 |'))
 
     def test_new_name_seen_nowhere_is_listed(self):
         self.change("insert into expenditure_subject (subject_id, expenditure_id, name, amount_yen, origin_id, level) "
