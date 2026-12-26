@@ -1,25 +1,25 @@
 #:schema https://fnox.jdx.dev/schema.json
 # 手元で使う secret。値は age で recipients 全員の公開鍵宛てに暗号化して commit する（平文は置かない）。
-# 鍵は fudoki 専用（個人の他の secret を開ける鍵は使わない）。手順は home repo（fudoki-hensansitu/home）の secrets skill を参照。
+# 鍵は 1 人 1 本を fudoki-hensansitu の repo で共用する（個人の他の secret を開ける鍵は使わない）。手順は home repo（fudoki-hensansitu/home）の secrets skill を参照。
 # CI・deploy の secret は GitHub secret / Cloudflare の Worker secret に置き、ここには入れない。
 default_provider = "age"
 # fnox activate の shell には export せず、fnox exec の command にだけ渡す
 env = "exec"
 
-# 各自の fudoki 用の age 秘密鍵は OS の keychain（service = fnox-fudoki、account = age-key）に置く。
+# 各自の fudoki-hensansitu 用の age 秘密鍵（1 人 1 本。org の repo で共用）は OS の keychain（service = fnox-fudoki-hensansitu、account = age-key）に置く。
 [providers.keychain]
 type = "keychain"
-service = "fnox-fudoki"
+service = "fnox-fudoki-hensansitu"
 
 [providers.age]
 type = "age"
 # 1 行 1 人。行末のコメントで誰の鍵かを示す（fnox 1.46 は名前付きの表を読めない）。
 # メンバーを足す・外したら `fnox reencrypt -p age` で暗号文を作り直す。
 recipients = [
-  "age1uttkatf0fgm70rpa6lx734kfzvvunqdf4fk3xg7tdfe3h8ccwgtsc5h34r", # yuito（fudoki 専用）
+  "age1uttkatf0fgm70rpa6lx734kfzvvunqdf4fk3xg7tdfe3h8ccwgtsc5h34r", # yuito
   "age1jzmrmcmuh7wxlczs880pm28zf9tlqd7f9l8e2mh984633m9cca6snarwtj", # ai（cloud agent 用。cloud 環境の FNOX_AGE_KEY）
-  "age1tq5j4cpdv2e0jvedmlhx4jzyx89qqh9k4nleec7dvawsqc2ppsxqcfyvx4", # mu（fudoki 専用）
-  "age1l3r3l375jz4hu2227xjytz7uf68sl5s5fsjawy076z62he83nurq807n50", # muse（fudoki 専用）
+  "age1tq5j4cpdv2e0jvedmlhx4jzyx89qqh9k4nleec7dvawsqc2ppsxqcfyvx4", # mu
+  "age1l3r3l375jz4hu2227xjytz7uf68sl5s5fsjawy076z62he83nurq807n50", # muse
 ]
 # 復号の鍵は keychain から読む。FNOX_AGE_KEY が export されているとそちらが優先される。
 identity = { provider = "keychain", value = "age-key" }
