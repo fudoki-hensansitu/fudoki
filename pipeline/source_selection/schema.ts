@@ -68,9 +68,11 @@ export const candidateFileSchema = z.discriminatedUnion('format', [
   z.object({ ...pdfFileFields, sha256: sha256Schema.nullable(), scope: pdfContentsSchema.nullable() }).strict(),
 ])
 
+const selectedFileFields = { sha256: sha256Schema, unavailable_since: z.iso.date().optional() }
+
 export const selectedFileSchema = z.discriminatedUnion('format', [
-  z.object({ ...csvFileFields, sha256: sha256Schema, scope: csvScopeSchema }).strict(),
-  z.object({ ...pdfFileFields, sha256: sha256Schema, scope: pdfContentsSchema }).strict(),
+  z.object({ ...csvFileFields, ...selectedFileFields, scope: csvScopeSchema }).strict(),
+  z.object({ ...pdfFileFields, ...selectedFileFields, scope: pdfContentsSchema }).strict(),
 ])
 export type SelectedFile = z.infer<typeof selectedFileSchema>
 
