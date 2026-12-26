@@ -342,6 +342,34 @@
         "options": {
           "type": "object"
         },
+        "whole_names": {
+          "description": "切れた名前の検査（lib/cut_name_checks.py）が疑うが、印字を見て、そこで終わる名前と確かめたもの。name は番号も付けて、検査のエラーに出る文字のまま書く。疑われない名前を書くと止める。",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "page",
+              "name",
+              "reason"
+            ],
+            "properties": {
+              "page": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
         "statement_kind": {
           "description": "Printed accounting statement form. Omitted means ordinary (歳入歳出決算の事項別明細); public-enterprise has a separate accounting form, without the ordinary executed-subject check.",
           "enum": [
