@@ -478,7 +478,6 @@ FUNDING_HEADINGS = {'その他', '一般会計繰入金', '一般財源', '国�
 
 def is_amount_kind(label: str) -> bool:
     known = {header for _, header in phase_dictionary()} - FUNDING_HEADINGS
-    label = label.strip('()（）')
     return label in known or re.fullmatch(r'(翌年度)?(繰越明許費?|事故繰越し?|継続費逓次繰越|不用額|本年度支出額|支出済額)', label) is not None
 
 
@@ -676,7 +675,7 @@ def stacked_heading(line: list[Glyph]) -> list[Glyph]:
 
 def amount_kind_heading(line: list[Glyph]) -> list[Glyph]:
     for end in range(len(line), 0, -1):
-        if is_amount_kind(normalize(text(line[:end]))) and any(
+        if is_amount_kind(normalize(text(line[:end])).strip('()（）')) and any(
                 is_amount(g.text) for g in line[end:]):
             return line[:end]
     return []
