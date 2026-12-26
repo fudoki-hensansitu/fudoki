@@ -93,6 +93,7 @@ class Group:
     kana: Quirk | None = field(default=None, compare=False, repr=False)
     numbers_right: Quirk | None = field(default=None, compare=False, repr=False)
     closing_department: tuple[str | None] | None = field(default=None, compare=False, repr=False)
+    closing_project: tuple[str, str, list[Glyph]] | None = field(default=None, compare=False, repr=False)
 
     @property
     def x0(self) -> float:
@@ -127,6 +128,7 @@ class Item:
     level_start: float | None = None
     department: str | None = None
     opened_department: tuple[str | None] | None = None
+    project: tuple[str, str, list[Glyph]] | None = None
     name_aligned: float = 0.0
     kinds: list[tuple[list[Glyph], list[Glyph], str]] = field(default_factory=list)
     shift: float = 0.0
@@ -852,6 +854,8 @@ def items(group: Group, header: str, margins: set[int] | None = None,
     amount_first = quirk(settings, 'amount_first_wraps')
     above = quirk(settings, 'department_above')
     opened_department: tuple[str | None] | None = None
+    coded = quirk(settings, 'coded_department_line')
+    opened_project: tuple[str, str, list[Glyph]] | None = None
     last_at: dict[int, int] = {}
     for index, (label, money, code, name) in enumerate(entries):
         raw = normalize(text(label)) if label else ''
@@ -988,6 +992,9 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             result.append(item)
             continue
         previous = result[-1] if result else None
+        if coded is not None and label and not money and (project := coded.module.opens(label)) is not None:
+            opened_project = project
+            continue
         if roles is not None and code is None and index in roles and label:
             role = roles[index]
             label_text = normalize(text(label))
@@ -1113,7 +1120,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
                                    == _cell(band_of(previous.lines[-1][0]), previous.lines[-1][0].y0))
                               and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
                               and not (headings is not None and headings.module.indented_under(label, previous)))
-        if wrapped and not reassigned and opened_department is None and not bracketed_subject:
+        if wrapped and not reassigned and opened_department is None and opened_project is None and not bracketed_subject:
             previous.lines.append(label)
             previous.name += normalize(text(label))
             for run in money:
@@ -1144,11 +1151,13 @@ def items(group: Group, header: str, margins: set[int] | None = None,
             continue
         item = Item(group, label[0].page, [label], code, name, 0)
         item.opened_department, opened_department = opened_department, None
+        item.project, opened_project = opened_project, None
         for run in money:
             item.amounts.append((header, run))
         measure(item, label, code)
         result.append(item)
     group.closing_department = opened_department
+    group.closing_project = opened_project
     if (starts := quirk(settings, 'line_starts')) is not None:
         starts.module.shift(result, starts.value)
     if (heads := quirk(settings, 'group_heads')) is not None:
@@ -1983,7 +1992,8 @@ def apply_layout(items: list[Item], settings: dict, column_amount_items: set[int
             previous.name = item.name + previous.name
             previous.indent = item.indent
             continue
-        if (previous and not previous.amounts and id(previous) not in column_amount_items and item.code is None and mark is None and not note
+        if (previous and not previous.amounts and id(previous) not in column_amount_items and item.code is None and item.project is None
+                and mark is None and not note
                 and item.role in ('node', 'note') and previous.role in ('node', 'note', 'annotation')
                 and (settings.get('wrap') == 'amount_on_last_line' or normalize(text(previous.lines[0])).startswith(prefixes))
                 and item.page == previous.page
@@ -2065,6 +2075,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     placed: list[Item] = []
     departments: dict[tuple, str | None] = {}
     opened_departments: dict[str, tuple[str | None]] = {}
+    opened_projects: dict[str, tuple[str, str, list[Glyph]]] = {}
     detail_groups: dict[str, Group] = {}
     repeated_codes: list = []
     bracketed = quirk(document, 'bracketed_subjects')
@@ -2542,6 +2553,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
             detail_groups[item.group.axis] = item.group
             if above is not None and above is not item.group and above.closing_department is not None:
                 opened_departments[item.group.axis] = above.closing_department
+            if above is not None and above is not item.group and above.closing_project is not None:
+                opened_projects[item.group.axis] = above.closing_project
             if item.opened_department is not None:
                 opened_departments[item.group.axis] = item.opened_department
             if not item.group.subject and item.role in ('node', 'note') and row is not None \
@@ -2766,6 +2779,14 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     wrapped := quirk((layout or {}).get(item.group.axis), 'wrapped_departments')) is not None \
                     and (split := wrapped.module.split(item)) is not None:
                 item.name, item.department = split
+            if not item.group.subject and (counts := quirk((layout or {}).get(item.group.axis), 'trailing_head_counts')) is not None:
+                item.name = counts.module.strip(item.name)
+            if not item.group.subject and (project := item.project or opened_projects.pop(item.group.axis, None)) is not None:
+                if item.code is not None:
+                    unowned.append({'kind': 'project code without a name', 'page': item.page, 'text': project[0]})
+                item.code, item.department, line = project
+                if line[0].page == item.page:
+                    item.lines.append(line)
             item.key = node_key(item)
             placed.append(item)
             x0, y0, x1, y1 = _bbox(item.glyphs)

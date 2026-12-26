@@ -6,7 +6,7 @@ import sys
 import time
 from pathlib import Path
 
-from ingestion.lib import cut_name_checks, node_tables, ocr_lookalikes, text_checks
+from ingestion.lib import cut_name_checks, mixed_name_checks, node_tables, ocr_lookalikes, text_checks
 
 OCR_READING_CONVERTERS = frozenset({'fiscal/layouts/generic_scan/convert.py'})
 STATEMENT_READING_CONVERTERS = frozenset({'fiscal/layouts/settlement_statement/convert.py'})
@@ -43,6 +43,7 @@ def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, ta
             agreed={kind for entry in declared for kind in entry.get('unread_text', ())},
             respell=lambda page, text: ocr_lookalikes.read_as_printed(text) if page in ocr_pages else text)
         result['cut_names'] = cut_name_checks.cut_names(tables.nodes, tables.amounts)
+        result['mixed_names'] = mixed_name_checks.mixed_names(tables.nodes)
         result['ocr_pages'] = ocr_pages
         result['reading'] = reading
     except Exception as error:
@@ -62,6 +63,8 @@ def warn_text_conservation(target: dict, table_id: str, result: dict) -> None:
     else:
         for cut in result.get('cut_names', ()):
             warn('名前の切れ', f'{name} {cut["page"]}頁: 「{cut["name"]}」に金額が無く、次の行「{cut["next"]}」に番号が無い')
+        if mixed := result.get('mixed_names'):
+            warn('名前の混ざり', f'{name} {len(mixed)}件: ' + '・'.join(f'{page}頁「{text}」' for page, text in mixed[:40]))
         dropped, invented = result['totals']['dropped'], result['totals']['invented']
         if not dropped and not invented:
             return
