@@ -273,6 +273,114 @@
           }
         }
       }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "ushiroda-property-district-expenditure"
+        }
+      ],
+      "id": "ushiroda-property-district-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "後田財産区特別会計",
+        "table_id": "ushiroda-property-district-expenditure",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "funatsu-property-district-expenditure"
+        }
+      ],
+      "id": "funatsu-property-district-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "舟津財産区特別会計",
+        "table_id": "funatsu-property-district-expenditure",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
     }
   ],
   "direction": "expenditure",

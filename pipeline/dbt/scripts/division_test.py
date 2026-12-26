@@ -17,7 +17,7 @@ def render(path: str) -> str:
 
 
 class DivisionTest(unittest.TestCase):
-    def run_model(self, rows, tables, excerpts=()):
+    def run_model(self, rows, tables, excerpts=(), kou_identities=()):
         con = duckdb.connect()
         typed = ', '.join(f'{c}::bigint as {c}' if c == 'amount_yen' else f'{c}::integer as {c}'
                           if c == 'physical_page' else f'{c}::varchar as {c}' for c in COLUMNS)
@@ -35,6 +35,9 @@ class DivisionTest(unittest.TestCase):
             1 as nodes_row_count from (values ('a', '甲局'), ('b', '乙局'), ('w', null)) t(source_table_key, division)
             where source_table_key in ({})'''.format(', '.join(f"'{t}'" for t in tables)))
         con.execute('create table fiscal_kan_name_identity (jurisdiction_code varchar, fiscal_year integer, account_name varchar)')
+        con.execute('create table fiscal_kou_name_identity (jurisdiction_code varchar, fiscal_year integer, account_name varchar)')
+        for identity in kou_identities:
+            con.execute('insert into fiscal_kou_name_identity values (?, ?, ?)', identity)
         con.execute('create table fiscal_subject_excerpt (jurisdiction_code varchar, fiscal_year integer, document_kind varchar, account_name varchar)')
         for excerpt in excerpts:
             con.execute('insert into fiscal_subject_excerpt values (?, ?, ?, ?)', excerpt)
@@ -61,6 +64,14 @@ class DivisionTest(unittest.TestCase):
         self.assertEqual(got, {'K': 150, 'M': 150, 'S1': 130, 'S2': 20})
         boxes = dict(con.execute('select node_id, amount_source_page from nodes').fetchall())
         self.assertEqual(boxes, {'K': None, 'M': None, 'S1': None, 'S2': 7})
+
+    def test_name_identified_kou_disagreement_across_coded_and_uncoded_rows(self):
+        rows = [
+            ('a', 'k', 'K', None, 'K', None, '科目', '項', '1', '給水収益', '2', '1', None, 100, 'o1', 14),
+            ('b', 'k', 'K', None, 'K', None, '科目', '項', None, '給水収益', '2', None, None, 200, 'o2', 14),
+        ]
+        con, failures = self.run_model(rows, ['a', 'b'], kou_identities=[('fixture', 2025, '一般会計')])
+        self.assertEqual(failures, [('a', 'cross_table_subject_disagreement')])
 
     def test_a_whole_table_stands_for_the_node_and_the_shares_must_add_up_to_it(self):
         whole = [('w', 'k', None, None, 'K', None, '科目', '款', '1', '総務費', '1', None, None, 150, 'o0', 6)]

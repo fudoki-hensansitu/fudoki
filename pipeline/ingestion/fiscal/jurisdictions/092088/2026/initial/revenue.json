@@ -102,6 +102,140 @@
                     "table_id": "general-revenue"
                 }
             ]
+        },
+        {
+            "id": "national-health-insurance-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "inputs": [
+                {
+                    "sha256": "df6976e47108da9698105a08a1a44767752228f6980d2cb937f15554c0c36ad3"
+                }
+            ],
+            "options": {
+                "account": "\u56fd\u6c11\u5065\u5eb7\u4fdd\u967a\u7279\u5225\u4f1a\u8a08",
+                "table_id": "national-health-insurance-revenue",
+                "workflow": {
+                    "layout": {
+                        "pattern": "facing_pages",
+                        "options": {
+                            "columns": {
+                                "\u672c\u5e74\u5ea6": {
+                                    "kind": "amount",
+                                    "heading": "\u672c\u5e74\u5ea6"
+                                },
+                                "\u524d\u5e74\u5ea6": {
+                                    "kind": "amount",
+                                    "heading": "\u524d\u5e74\u5ea6"
+                                },
+                                "\u6bd4\u8f03": {
+                                    "kind": "amount"
+                                },
+                                "\u8aac\u660e": {
+                                    "excluded": {
+                                        "kind": "\u6b73\u5165\u306e\u8aac\u660e",
+                                        "reason": "\u6b73\u5165\u306e\u8aac\u660e\u306f\u7bc0\u306e\u91d1\u984d\u306e\u6ce8\u8a18\uff08\u53ce\u5165\u306e\u5185\u5bb9\u30fb\u7a4d\u7b97\u306a\u3069\uff09\u3067\u3001\u7bc0\u306e\u5185\u8a33\u3067\u306f\u306a\u3044\u3002\u6b73\u5165\u306f\u6b3e\u30fb\u9805\u30fb\u76ee\u30fb\u7bc0\u3067\u53d6\u308a\u8fbc\u3080\u3002"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "indent",
+                            "codes": "right"
+                        },
+                        "breakdown": {
+                            "\u7bc0": {
+                                "pattern": "shape"
+                            }
+                        }
+                    },
+                    "quirks": {
+                        "glued_subject_codes": true
+                    }
+                },
+                "pages": [
+                    [
+                        196,
+                        201
+                    ]
+                ]
+            },
+            "expected_tables": [
+                {
+                    "table_id": "national-health-insurance-revenue"
+                }
+            ]
+        },
+        {
+            "id": "care-insurance-initial",
+            "converter": "fiscal/layouts/generic_text/convert.py",
+            "inputs": [
+                {
+                    "sha256": "df6976e47108da9698105a08a1a44767752228f6980d2cb937f15554c0c36ad3"
+                }
+            ],
+            "options": {
+                "account": "\u4ecb\u8b77\u4fdd\u967a\u7279\u5225\u4f1a\u8a08",
+                "table_id": "care-insurance-revenue",
+                "workflow": {
+                    "layout": {
+                        "pattern": "facing_pages",
+                        "options": {
+                            "columns": {
+                                "\u672c\u5e74\u5ea6": {
+                                    "kind": "amount",
+                                    "heading": "\u672c\u5e74\u5ea6"
+                                },
+                                "\u524d\u5e74\u5ea6": {
+                                    "kind": "amount",
+                                    "heading": "\u524d\u5e74\u5ea6"
+                                },
+                                "\u6bd4\u8f03": {
+                                    "kind": "amount"
+                                },
+                                "\u8aac\u660e": {
+                                    "excluded": {
+                                        "kind": "\u6b73\u5165\u306e\u8aac\u660e",
+                                        "reason": "\u6b73\u5165\u306e\u8aac\u660e\u306f\u7bc0\u306e\u91d1\u984d\u306e\u6ce8\u8a18\uff08\u53ce\u5165\u306e\u5185\u5bb9\u30fb\u7a4d\u7b97\u306a\u3069\uff09\u3067\u3001\u7bc0\u306e\u5185\u8a33\u3067\u306f\u306a\u3044\u3002\u6b73\u5165\u306f\u6b3e\u30fb\u9805\u30fb\u76ee\u30fb\u7bc0\u3067\u53d6\u308a\u8fbc\u3080\u3002"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "headers": {
+                        "pattern": "standard"
+                    },
+                    "hierarchy": {
+                        "subject": {
+                            "pattern": "indent",
+                            "codes": "right"
+                        },
+                        "breakdown": {
+                            "\u7bc0": {
+                                "pattern": "shape"
+                            }
+                        }
+                    },
+                    "quirks": {
+                        "glued_subject_codes": true
+                    }
+                },
+                "pages": [
+                    [
+                        228,
+                        233
+                    ]
+                ]
+            },
+            "expected_tables": [
+                {
+                    "table_id": "care-insurance-revenue"
+                }
+            ]
         }
     ]
 }
