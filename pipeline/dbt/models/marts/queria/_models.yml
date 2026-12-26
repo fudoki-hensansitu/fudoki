@@ -109,12 +109,6 @@ models:
   - name: is_leaf
     description: 子の科目を持たないか（目と、目の無い項）。is_leaf の和が歳出の総額（神戸市 2025 一般会計は 170,000 円足りない）。
     data_tests: [not_null]
-  - name: cofog_status
-    description: 目に付けた COFOG の判断（assigned・tentative・unclassifiable・out_of_scope）。風土記の判断。
-    data_tests:
-    - accepted_values: {arguments: {values: [assigned, tentative, unclassifiable, out_of_scope]}}
-  - name: cofog_code
-    description: 目に割り当てた COFOG（政府支出の機能別分類）のコード。風土記の判断。
   - &interfund
     name: is_interfund_transfer
     description: 他の会計への繰出か。風土記の判断で、網羅ではありません。

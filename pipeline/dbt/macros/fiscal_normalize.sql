@@ -10,11 +10,6 @@
     regexp_replace({{ trim_cell(col) }}, '\s+', '', 'g')
 {%- endmacro %}
 
-{% macro fiscal_cofog_name(col) -%}
-    regexp_replace(translate({{ fiscal_match_text(col) }}, 'ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ', 'あいうえおつやゆよわアイウエオツヤユヨワカケ'),
-                   '([ア-ヺ])一', '\1ー', 'g')
-{%- endmacro %}
-
 {% macro fiscal_setsu_strip(col) -%}
     replace(regexp_replace(regexp_replace({{ col }}, '^[(（][0-9]+[)）]', ''), '[、，,､・･·.．\s　]+', '', 'g'), 'および', '及び')
 {%- endmacro %}
