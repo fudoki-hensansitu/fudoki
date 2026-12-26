@@ -7,7 +7,7 @@ from statistics import median
 from ingestion.generic.layout import normalize
 from ingestion.generic.tree import ENDS_PAID, SETSU_NAME, ends_above, full_starts, runs_on_below, wants_tail
 
-NOT_A_TAIL = re.compile(r'(?:課|室|館|局|センター)$|[0-9,]+(?:人|名|所|戸|件|台)$|^(?:旅費|需用費|役務費|報償費|給料|報酬|繰越明許費|運搬費|[ァ-ヶー]{1,2})$|^(?:特定財源|本年度|前年度|継続$|予備$|新規$|拡充$|参照)')
+NOT_A_TAIL = re.compile(r'(?:課|室|館|局|センター)$|[0-9,]+(?:人|名|所|戸|件|台)$|^(?:旅費|需用費|役務費|報償費|給料|報酬|繰越明許費|運搬費|耗品|[ァ-ヶー]{1,2})$|^(?:特定財源|本年度|前年度|継続$|予備$|新規$|拡充$|参照)')
 LONE_TAIL = re.compile(r'(?:料|金|費|工事|事業)$')
 
 

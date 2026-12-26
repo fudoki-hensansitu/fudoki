@@ -1611,7 +1611,7 @@ def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
             span = _cell(group.bands[column], centre(piece))
             found = [(c, i) for c, i in in_column[column]
                      if _cell(group.bands[column], centre(parsed[c][0][i][1])) == span]
-            if (len(found) == 1 and (TOTAL.search(normalize(text(piece))) is None or len(piece) == 1 and any(
+            if (len(found) == 1 and (TOTAL.search(normalize(text(piece))) is None or normalize(text(piece)) == '計' and any(
                     abs(piece[0].x0 - g.x0) <= 1.5 for g in parsed[found[0][0]][0][found[0][1]][1]))
                     and (found[0][0] == cell or centre(parsed[found[0][0]][0][found[0][1]][1]) <= centre(piece) + .75 * (piece[0].y1 - piece[0].y0))
                     and not (nearest is not None and nearest.module.owner(tokens, piece, centre) is not None)):
