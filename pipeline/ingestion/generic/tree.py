@@ -24,7 +24,7 @@ SETSU_NAME = re.compile(
     r'|公課費|繰出金)[0-9,.()]*')
 LONE_TAIL = re.compile(r'料|金|費|酬|担金|助金|付金|託料|事業|業費')
 LEADING_MARK = re.compile(r'[・･•●○◎■□◆◇]')
-HEAD_COUNT_LINE = re.compile(r'^(?:職員数|委員|議員|職員|一般職員|特別職)?[0-9,]+[人名]|数[0-9,]+人')
+HEAD_COUNT_LINE = re.compile(r'^(?:職員数|委員|議員|職員|一般職員|特別職|延)?[0-9,]+[人名]|数[0-9,]+人')
 CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
 FORMULA = re.compile(r'[0-9,]+円?[×✕]|円.*[×✕+＋]|[×✕][0-9]')
 ABOLISHED = re.compile(r'[(（]廃([款項目節])整理[)）]')
@@ -751,7 +751,7 @@ class PricedRows:
 
     def runs_over(self, item: Item | None, label: list[Glyph], money: list[list[Glyph]], code: str | None, rest: list[tuple]) -> bool:
         if item is None or not item.amounts or item.kinds or item.decided or not item.lines or not label or money or code is not None \
-                or not unclosed(item.name) and self.opens_name(label, rest):
+                or not unclosed(item.name) and not UNFINISHED.search(item.name) and self.opens_name(label, rest):
             return False
         shown, last, first = normalize(text(label)), item.lines[-1], item.lines[0][0].x0
         height = max(g.y1 - g.y0 for g in last)
@@ -761,7 +761,7 @@ class PricedRows:
                 or not first - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + hanging
                 or not runs_on_below(item.name, shown) or ends_above(item.name, shown, narrow)):
             return False
-        if max(g.x1 for g in last) - last[0].x0 >= 7.5 * height and self.reaches(last, 1.2, first):
+        if UNFINISHED.search(item.name) or max(g.x1 for g in last) - last[0].x0 >= 7.5 * height and self.reaches(last, 1.2, first):
             return True
         every_line_priced = item.code is None and abs(label[0].x0 - first) <= 3 and self.prices_each_line(first - item.group.x0)
         return wants_tail(item.name, shown) and (every_line_priced or LONE_TAIL.fullmatch(shown) is not None)
@@ -790,12 +790,15 @@ NAMED_DEPARTMENT = re.compile(r'[(（](?:[^()（）]*(?:部|課|局|室|係)|翌
 SAID_OF_NAME = re.compile(r'^(?:参照|給付件数|件数|完了予定|所在地)|対象.*[0-9]|[0-9]回|、.*、|を計上$|[0-9](?:地区|校|か所|箇所|所|件|種目|日|商店会|㎡|m2)$')
 ENDS_PAID = re.compile(r'(?:費|料|(?<![基資])金|税|報酬|謝礼)(?:[(（][^()（）]*[)）])?$')
 ENDS_WORK = re.compile(r'(?:事業|業務|工事|助成|補助)(?:[(（][^()（）]*[)）])?$')
+UNFINISHED = re.compile(r'(?:及び|並びに|、)$')
 PAID_TAIL = re.compile(r'(?:料|金|費|酬)$')
 
 
 def ends_above(name: str, shown: str, narrow: bool) -> bool:
     if len(shown) <= 3:
         return False
+    if name.endswith('費') and shown.endswith('費') and len(shown) >= 8:
+        return True
     return (ENDS_PAID.search(name) is not None and (narrow or PAID_TAIL.search(shown) is None)
             or ENDS_WORK.search(name) is not None and PAID_TAIL.search(shown) is None)
 
@@ -808,7 +811,7 @@ def runs_on_below(name: str, shown: str) -> bool:
     if shown == name or NAMED_DEPARTMENT.search(name) or name.endswith(('へ', 'から', ']', '】', '〕')):
         return False
     if (OPENS_ITEM.match(shown) or shown[:1] in '・(（[［【〔《' or shown.endswith(('内訳', '科目存置'))
-            or not unclosed(name) and SAID_OF_NAME.search(shown)
+            or not unclosed(name) and not UNFINISHED.search(name) and SAID_OF_NAME.search(shown)
             or FUNDING_NOTE.match(shown) or FORMULA.search(shown) or TOTAL.search(shown) or HEAD_COUNT_LINE.search(shown)
             or TRANSFER.search(name + shown) or TRANSFER.search(shown)):
         return False

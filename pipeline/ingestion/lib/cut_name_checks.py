@@ -5,7 +5,7 @@ from collections import defaultdict
 from statistics import median
 
 from ingestion.generic.layout import normalize
-from ingestion.generic.tree import ENDS_PAID, SETSU_NAME, ends_above, full_starts, runs_on_below, wants_tail
+from ingestion.generic.tree import ENDS_PAID, SETSU_NAME, UNFINISHED, ends_above, full_starts, runs_on_below, wants_tail
 
 NOT_A_TAIL = re.compile(r'(?:課|室|館|局|センター)$|[0-9,]+(?:人|名|所|戸|件|台)$|^(?:旅費|需用費|役務費|報償費|給料|報酬|繰越明許費|運搬費|耗品|[ァ-ヶー]{1,2})$|^(?:特定財源|本年度|前年度|継続$|予備$|新規$|拡充$|参照)')
 LONE_TAIL = re.compile(r'(?:料|金|費|工事|事業)$')
@@ -105,7 +105,7 @@ def overrun_names(nodes: list[dict], amounts: list[dict], dropped: list[dict]) -
         tall = node['y1'] - node['y0'] > 1.6 * size[column(node)]
         if node['node_key'] not in priced or not name or not tall and node['y1'] - node['y0'] > node['x1'] - node['x0']:
             continue
-        reaches = not tall and node['x1'] >= end_of(node) - 1.2 * height
+        reaches = UNFINISHED.search(name) is not None or not tall and node['x1'] >= end_of(node) - 1.2 * height
         hanging = (2.9 if normalize(node.get('code_text') or '') else 2) * height
         for line, shown in lines[node['physical_page']]:
             below = 1.1 if len(shown) <= 5 and LONE_TAIL.search(shown) else .8
