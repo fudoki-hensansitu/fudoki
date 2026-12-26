@@ -173,8 +173,8 @@ export const evaluationCandidateSchema = z.object({
 }).strict().superRefine(rejectDuplicateFiles)
 
 export const selectedEvaluationFileSchema = z.discriminatedUnion('format', [
-  z.object({ ...evaluationPdfFields, sha256: sha256Schema }).strict(),
-  z.object({ ...evaluationCsvFields, sha256: sha256Schema }).strict(),
+  z.object({ ...evaluationPdfFields, ...selectedFileFields }).strict(),
+  z.object({ ...evaluationCsvFields, ...selectedFileFields }).strict(),
 ])
 
 export const evaluationSelectionSchema = z.discriminatedUnion('status', [

@@ -15,7 +15,7 @@ const PAGE_TEXT_TABLE = 'source_page_text'
 
 export type SheetCountResult = { counts: { outlook: z.infer<typeof Outlook>; size: number }[] }
 
-export const ORIGIN = { table: EVALUATION_ORIGIN_TABLE, columns: ['origin_id', 'title', 'url', 'landing_url', 'sha256'] }
+export const ORIGIN = { table: EVALUATION_ORIGIN_TABLE, columns: ['origin_id', 'title', 'url', 'landing_url', 'sha256', 'url_unavailable_since'] }
 export const S = EVALUATION_SHEET_TABLE
 const rows = (table: string, results: Record<string, unknown>[]) => results.map((r) => toRow(columnsOf(table), r))
 const L = EVALUATION_SHEET_PROJECT_TABLE
@@ -25,7 +25,7 @@ const projectsOf = (results: Record<string, unknown>[]) => {
   return out
 }
 
-const ORIGIN_FIELDS = ['origin_id', 'title', 'url', 'landing_url', 'sha256']
+const ORIGIN_FIELDS = ['origin_id', 'title', 'url', 'landing_url', 'sha256', 'url_unavailable_since']
 
 async function evaluationsWhere(ctx: Ctx, where: string, params: unknown[], limit: number, offset: number, parent?: ParentCheck): Promise<Evaluation[]> {
   const ordered = (columns: string) => `SELECT ${columns} FROM ${EVALUATION_TABLE} e WHERE ${where} ORDER BY e."jurisdiction_code", e."fiscal_year", e."evaluation_id" LIMIT ? OFFSET ?`
