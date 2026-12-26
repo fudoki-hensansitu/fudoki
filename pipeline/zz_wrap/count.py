@@ -10,6 +10,59 @@ def where(t):
     return f"{t['j']} {t['y']} {t['k'][:4]} {t['d'][:3]} {t['t'][:28]} {t['conv'][8:]}"
 
 
+DATA = KNOWN = None
+
+
+def scan(at):
+    t, known = DATA[at], KNOWN
+    out = []
+    add = lambda kind, key, value: out.append((kind, key, value))
+    base = (t['j'], t['y'], t['k'], t['d'])
+    rows = sorted(t['rows'])
+    memo = {}
+
+    def k(name):
+        if name not in memo:
+            memo[name] = known(name, t)
+        return memo[name]
+    heads, tails = {}, {}
+    for i, m in enumerate(rows):
+        page, y0, y1, x0, x1, code, name, axis, level, priced, parent = m
+        if not name:
+            continue
+        km = k(name)
+        if name not in heads:
+            heads[name] = [(name[:c], name[c:]) for c in range(1, min(len(name) - 1, 16)) if k(name[c:]) > km]
+            tails[name] = [(name[:-c], name[-c:]) for c in range(1, min(len(name) - 1, 16)) if k(name[:-c]) > km]
+        for n in reversed(rows[max(0, i - 12):i]):
+            a = n[6]
+            if n[0] not in (page, page - 1) or not a:
+                continue
+            h = min(n[2] - n[1], y1 - y0) or 8
+            if not ((n[0] == page and y0 - n[2] <= 2.2 * h and n[3] <= x0 + 60) or (n[0] == page - 1 and i < 8)):
+                continue
+            ka = k(a)
+            for p, s in heads[name]:
+                if k(a + p) > ka:
+                    add('A 次の名前に付く', (*base, page, a, name), (where(t), page, f'{a} | {name} => {a+p} / {s}', level or axis, k(a + p), k(s)))
+            for p, s in tails[a]:
+                if k(s + name) > km:
+                    add('B 前の名前に付く', (*base, page, a, name), (where(t), page, f'{a} | {name} => {p} / {s+name}', level or axis, k(s + name), k(p)))
+            if not code and n[0] == page and not n[10] and k(a + name) > max(ka, km if not priced else 0):
+                add('C 2行目が別の行', (*base, page, a, name), (where(t), page, f'{a}{"*" if n[9] else ""} | {name}{"*" if priced else ""}', level or axis, k(a + name), 0))
+    for e in t['dropped']:
+        text = re.sub(r'[0-9,.()△\-]', '', e['text'])
+        if not re.search(r'[\u3040-\u30ff\u4e00-\u9fff]', text) or len(text) > 24 or e['kinds']:
+            continue
+        for n in rows:
+            if n[0] == e['page'] and n[6] and -2 <= e['y'] - n[1] and e['y'] - n[2] <= 1.2 * min(n[2] - n[1], 14) and k(n[6] + text):
+                add('D 末尾が落ちる(既知)', (*base, n[0], n[6], text), (where(t), n[0], f'{n[6]} + {text}', n[8] or n[7], k(n[6] + text), k(n[6])))
+                break
+        else:
+            add('E 落ちた字(その他)', (*base, e['page'], text), (where(t), e['page'], text, '', 0, 0))
+    return out
+
+
 def main():
     data = load()
     seen = defaultdict(set)      # name -> {(j, y, k)}
@@ -25,49 +78,13 @@ def main():
             return 0
         return len({p[0] for p in ps} - {t['j']}) + (1 if any(p[0] == t['j'] and p[1:] != (t['y'], t['k']) for p in ps) else 0)
     hits = defaultdict(dict)
-    for t in data:
-        rows = sorted(t['rows'])
-        for i, m in enumerate(rows):
-            page, y0, y1, x0, x1, code, name, axis, level, priced, parent = m
-            if not name:
-                continue
-            for n in reversed(rows[max(0, i - 12):i]):
-                if n[0] not in (page, page - 1) or not n[6]:
-                    continue
-                h = min(n[2] - n[1], y1 - y0) or 8
-                near = (n[0] == page and y0 - n[2] <= 2.2 * h and n[3] <= x0 + 60) or (n[0] == page - 1 and (i < 8))
-                if not near:
-                    continue
-                a = n[6]
-                ka, km = known(a, t), known(name, t)
-                for cut in range(1, min(len(name) - 1, 16)):
-                    p, s = name[:cut], name[cut:]
-                    if len(s) < 2:
-                        break
-                    whole, rest = known(a + p, t), known(s, t)
-                    if whole and rest and whole > ka and rest > km:
-                        hits['A 次の名前に付く'].setdefault((t['j'], t['y'], t['k'], t['d'], page, a, name), (where(t), page, f'{a} | {name} => {a+p} / {s}', level or axis, whole, rest))
-                for cut in range(1, min(len(a) - 1, 16)):
-                    p, s = a[:-cut], a[-cut:]
-                    if len(p) < 2:
-                        break
-                    whole, rest = known(s + name, t), known(p, t)
-                    if whole and rest and whole > km and rest > ka:
-                        hits['B 前の名前に付く'].setdefault((t['j'], t['y'], t['k'], t['d'], page, a, name), (where(t), page, f'{a} | {name} => {p} / {s+name}', level or axis, whole, rest))
-                if not code and n[0] == page and known(a + name, t) > max(ka, km if not priced else 0) and not n[10] :
-                    hits['C 2行目が別の行'].setdefault((t['j'], t['y'], t['k'], t['d'], page, a, name), (where(t), page, f'{a}{"*" if n[9] else ""} | {name}{"*" if priced else ""}', level or axis, known(a + name, t), 0))
-        for e in t['dropped']:
-            text = re.sub(r'[0-9,.()△\-]', '', e['text'])
-            if not re.search(r'[぀-ヿ一-鿿]', text) or len(text) > 24 or e['kinds']:
-                continue
-            for n in rows:
-                if n[0] == e['page'] and n[6] and -2 <= e['y'] - n[1] and e['y'] - n[2] <= 1.2 * min(n[2] - n[1], 14):
-                    k = known(n[6] + text, t)
-                    if k:
-                        hits['D 末尾が落ちる(既知)'].setdefault((t['j'], t['y'], t['k'], t['d'], n[0], n[6], text), (where(t), n[0], f'{n[6]} + {text}', n[8] or n[7], k, known(n[6], t)))
-                        break
-            else:
-                hits['E 落ちた字(その他)'].setdefault((t['j'], t['y'], t['k'], t['d'], e['page'], text), (where(t), e['page'], text, '', 0, 0))
+    global DATA, KNOWN
+    DATA, KNOWN = data, known
+    import multiprocessing as mp
+    with mp.get_context('fork').Pool(4) as pool:
+        for part in pool.imap_unordered(scan, range(len(data)), chunksize=8):
+            for kind, key, value in part:
+                hits[kind].setdefault(key, value)
     print('\n== 件数（自治体）')
     for kind, found in sorted(hits.items()):
         by = Counter(k[0] for k in found)

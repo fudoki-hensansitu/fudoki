@@ -2,7 +2,7 @@ name: zz-wrap
 on:
   push:
     branches: [claude/fix-wrapped-names-cxlp2r]
-    paths: [pipeline/zz_wrap/command]
+    paths: [pipeline/zz_wrap/**]
 permissions:
   contents: read
 concurrency:
