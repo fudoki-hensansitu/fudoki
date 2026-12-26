@@ -83,6 +83,23 @@ seeds:
     columns:
       - name: basis
         data_tests: [not_null]
+  - name: fiscal_kou_name_identity
+    meta:
+      role: judgment-rule
+    description: |
+      項を番号でなく名前で同定する自治体・年度・会計。**fudoki の判断。** 項の id（node_id）は項の番号から作るが、
+      出典が項の番号を印字しない会計では、その年度・会計のすべての資料（当初予算・決算）で項の名前から作る。番号を印字しない項（code が空）の id は、
+      ここに無い会計でも項の名前から作る。金額が 0 でない番号の無い項は、ここで宣言した会計でだけ許す
+      （tests/fiscal_rows_contract.sql）。金額 0 の番号の無い項（その年度で無くなり、前年度の額と並べて印字される項）は宣言なしで許す。
+    config:
+      column_types:
+        jurisdiction_code: varchar
+        fiscal_year: integer
+        account_name: varchar
+        basis: varchar
+    columns:
+      - name: basis
+        data_tests: [not_null]
   - name: fiscal_subject_name_fill
     meta:
       role: judgment-rule
