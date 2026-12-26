@@ -90,6 +90,22 @@
         },
         "name_corrections": [
           {
+            "id": "general-settlement-p129-wrapped-kou-4",
+            "page": 129,
+            "code": "4",
+            "observed_name": "特別支援学",
+            "corrected_name": "特別支援学校費",
+            "reason": "印字は「特別支援学」＋折り返し「校費」の2行で1つの項「特別支援学校費」。折り返しの「校費」は目の名前の先頭に付いて読まれ、項の名前から落ちた。"
+          },
+          {
+            "id": "general-settlement-p129-wrapped-moku-1",
+            "page": 129,
+            "code": "1",
+            "observed_name": "校費学校管理費",
+            "corrected_name": "学校管理費",
+            "reason": "印字は1行の目「学校管理費」。名前の先頭の「校費」は、その上の項「特別支援学校費」の折り返しの行が目の名前に付いて読まれたもの。"
+          },
+          {
             "id": "general-settlement-p138-wrapped-name",
             "page": 138,
             "code": "1",
