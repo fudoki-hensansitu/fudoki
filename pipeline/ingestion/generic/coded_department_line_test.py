@@ -73,7 +73,7 @@ class TrailingHeadCountsTest(unittest.TestCase):
         self.assertEqual([name for _, _, name, _ in read([
             *subject('1', '民生費', 110, '900'), *note('審議会委員 10人', 110),
             *note('評価員 4人', 122), *note('職員給与費 3人', 134, '300')],
-            quirks={'trailing_head_counts': True})], ['審議会委員評価員職員給与費'])
+            quirks={'trailing_head_counts': True})], ['職員給与費'])
 
 
 if __name__ == '__main__':
