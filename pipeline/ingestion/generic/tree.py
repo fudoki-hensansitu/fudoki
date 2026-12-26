@@ -481,6 +481,11 @@ def is_amount_kind(label: str) -> bool:
     return label in known or re.fullmatch(r'(翌年度)?(繰越明許費?|事故繰越し?|継続費逓次繰越|不用額|本年度支出額|支出済額)', label) is not None
 
 
+def amount_kind_label(label: str) -> str:
+    bare = unparen(label)
+    return label if is_amount_kind(label) else bare if bare is not None else label
+
+
 def code_margins(logicals: list[Logical]) -> dict[str, set[int]]:
     votes: dict[tuple[str, int], list[int]] = defaultdict(lambda: [0, 0])
     for logical in logicals:
@@ -2928,7 +2933,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                         if unpaid and SUPPLEMENT_ROUND.fullmatch(stacked[0]):
                             unpaid_rounds.extend(stacked_label)
                         cell = _cell(band, sum((g.y0 + g.y1) / 2 for g in heading) / len(heading))
-                        stacked = (normalize(text(heading)).strip('()（）'), cell)
+                        stacked = (amount_kind_label(normalize(text(heading))), cell)
                         stacked_label = heading
                         stacked_owner = None
                         unpaid = True

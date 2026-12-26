@@ -1,7 +1,7 @@
 import unittest
 
 from ingestion.generic.layout import Glyph, kind_heading
-from ingestion.generic.tree import amount_kind_heading
+from ingestion.generic.tree import amount_kind_heading, amount_kind_label
 
 
 def glyphs(texts: list[str]) -> list[Glyph]:
@@ -25,6 +25,11 @@ class ParenKindHeadingTest(unittest.TestCase):
         self.assertEqual([g.text for g in amount_kind_heading(glyphs(['(当初予算額)', '1,000']))],
                          ['(当初予算額)'])
         self.assertEqual(kind_heading('(計)'), '計')
+
+    def test_a_stacked_label_keeps_a_known_paren_wrapped_heading(self):
+        self.assertEqual(amount_kind_label('(未還付額)'), '(未還付額)')
+        self.assertEqual(amount_kind_label('(当初予算額)'), '当初予算額')
+        self.assertEqual(amount_kind_label('計)'), '計)')
 
 
 if __name__ == '__main__':
