@@ -795,6 +795,27 @@ def join_heads_above_codes(found: list[Item]) -> list[Item]:
     return joined
 
 
+def join_codeless_tails(found: list[Item], priced: set[int]) -> list[Item]:
+    joined: list[Item] = []
+    for item in found:
+        above = joined[-1] if joined else None
+        if (above is None or above.code is not None or item.code is not None or id(above) not in priced or id(item) in priced
+                or item.amounts or not above.lines or not item.lines or above.page != item.page or above.level == -1
+                or not runs_on_below(above.name, item.name)):
+            joined.append(item)
+            continue
+        first, last, below = above.lines[0][0], above.lines[-1], item.lines[0][0]
+        height = last[0].y1 - last[0].y0
+        edge = max(g.x1 for other in found if other.lines and abs(other.lines[0][0].x0 - first.x0) <= 2 * height for g in other.glyphs)
+        if (max(g.x1 for g in last) >= edge - 1.5 * height and -.5 * height <= below.y0 - last[0].y1 <= .8 * height
+                and -3 <= below.x0 - first.x0 <= 2 * height):
+            above.lines += item.lines
+            above.name += item.name
+            continue
+        joined.append(item)
+    return joined
+
+
 def heads_list(following, start: float, child: float) -> bool:
     last = True
     for label, money, code in following:
@@ -2326,6 +2347,8 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     prefixes = note_prefixes(layout.get(note_target.group.axis, {})) if note_target is not None else ()
                     if note_target is not None and normalize(text(note_target.lines[0])).startswith(prefixes):
                         column_amount_items.add(id(note_target))
+        if subject is not None:
+            found[id(subject)] = join_codeless_tails(found[id(subject)], column_amount_items)
         all_items.append((logical, ordered, found))
     subject_pattern = load_pattern("subject", pattern)
     alignment = (subject_pattern.alignment(all_items, codes_right, quirk(document, 'glued_subject_codes'))

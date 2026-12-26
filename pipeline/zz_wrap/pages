@@ -1,11 +1,3 @@
-132284/2025/initial/expenditure.json 16 @退職被保険者
-132217/2024/initial/revenue.json 18 @教育基金繰
-132217/2024/initial/revenue.json 1 @介護保険災
-132187/2026/initial/revenue.json 28 @感染症対策地
-132110/2026/initial/revenue.json 55 @冷暖房設備整備
-132128/2023/initial/revenue.json 41 @職員退職手当
-132292/2025/initial/revenue.json 1 @建物附属
-132055/2023/initial/expenditure.json 41 @市民税等|資産税
-281000/2026/initial/expenditure.json 8 @選挙臨時
-130001/2025/initial/revenue.json 109 @公営企業会計
-132284/2023/initial/expenditure.json 66 @非課税世帯
+131041/2024/initial/revenue.json # 行旅死病|旧法による|扱費
+131091/2025/initial/revenue.json # 公害健康|予防事業費|担金|無電柱化
+131024/2026/initial/expenditure.json # 職員の給与費|政策企画課|$^
