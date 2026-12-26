@@ -13,7 +13,7 @@ from ingestion.generic.notes import annotation_keyword, kind_of, reads_as_note
 from ingestion.lib.node_tables import amount_phase, phase_dictionary
 from shared.amount import number
 from ingestion.generic.layout import (SIGNS, SUBJECT_LEVELS, UNIT_CELL, Band, Glyph, Logical, is_amount, kind_heading, lines,
-                                      normalize, runs, text)
+                                      normalize, runs, text, unparen)
 
 OPENS_ITEM = re.compile(r'(?![0-9,]+人$|[0-9]+号線)[0-9]|[〇○●◎□■◇◆]')
 BRACKETED = re.compile(r'[(（][^()（）]*[)）]')
@@ -675,7 +675,9 @@ def stacked_heading(line: list[Glyph]) -> list[Glyph]:
 
 def amount_kind_heading(line: list[Glyph]) -> list[Glyph]:
     for end in range(len(line), 0, -1):
-        if is_amount_kind(normalize(text(line[:end])).strip('()（）')) and any(
+        label = normalize(text(line[:end]))
+        bare = unparen(label)
+        if (is_amount_kind(label) or (bare is not None and is_amount_kind(bare))) and any(
                 is_amount(g.text) for g in line[end:]):
             return line[:end]
     return []
