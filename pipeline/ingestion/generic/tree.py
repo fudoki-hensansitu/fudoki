@@ -731,7 +731,6 @@ class PricedRows:
                 and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + slack
                 and (item.code is not None and BRACKETED.fullmatch(shown) is not None or self.expects_amount(item)))
 
-
     def runs_over(self, item: Item | None, label: list[Glyph], money: list[list[Glyph]], code: str | None, rest: list[tuple]) -> bool:
         if item is None or not item.amounts or item.kinds or item.decided or not item.lines or not label or money or code is not None \
                 or self.opens_name(label, rest):
@@ -742,7 +741,6 @@ class PricedRows:
                 and -.5 * height <= label[0].y0 - last[0].y1 <= .8 * height
                 and item.lines[0][0].x0 - 3 <= label[0].x0 <= max(item.indent, _name_start(item)) + height + 3)
 
-
     def opens_name(self, label: list[Glyph], rest: list[tuple]) -> bool:
         if not rest or rest[0][2] is not None:
             return False
@@ -750,7 +748,8 @@ class PricedRows:
         if not below:
             return bool(money)
         priced = money or len(rest) > 1 and not rest[1][0] and rest[1][1]
-        return bool(priced) and abs(below[0].x0 - label[0].x0) <= label[0].y1 - label[0].y0 and (
+        height = label[0].y1 - label[0].y0
+        return bool(priced) and -height <= below[0].x0 - label[0].x0 <= 2.5 * height and (
             self.fills(label) or 2 * (max(g.x1 for g in label) - label[0].x0) >= self.end - label[0].x0)
 
 
