@@ -1,17 +1,7 @@
-131113/2023/settlement/revenue.json 30 @^[0-9]+ 7[0-9][0-9]
-131075/2024/settlement/revenue.json =63
-131075/2024/settlement/revenue.json =212
-132128/2025/initial/revenue.json =43
-132136/2024/settlement/revenue.json =102
-132217/2025/settlement/revenue.json =33
-092096/2025/settlement/revenue.json =24
-092096/2025/settlement/revenue.json =78
-131059/2025/initial/revenue.json =138
-131059/2023/initial/revenue.json =52
-133621/2023/settlement/expenditure.json =61
-134015/2023/settlement/revenue.json =25
-130001/2026/initial/expenditure.json =293
-130001/2026/initial/revenue.json =78
-131067/2024/initial/expenditure.json =201
-130001/2024/initial/revenue.json =113
-132225/2024/initial/expenditure.json =229
+092096/2025/settlement/revenue.json # 基金繰入$|^金$
+131059/2025/initial/revenue.json # 利用保護者負担$|^金$
+133621/2023/settlement/expenditure.json # 協議会分担|^金$
+130001/2026/initial/expenditure.json # 免費用負$|^担金$
+134015/2023/settlement/revenue.json # 関係手数$|^料$
+130001/2026/initial/revenue.json 78 @^
+131113/2023/settlement/revenue.json 30 数料|認定
