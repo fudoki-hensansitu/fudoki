@@ -343,6 +343,15 @@
             "corrected_name": "介護納付金分現年分",
             "reason": "物理10頁の節は「介護納付金分現」「年分」の2行で1つの名前。2行目の「3 年分」が年の数に読まれ、番号が落ち、1行目が離れる。",
             "corrected_code": "3"
+          },
+          {
+            "id": "p18-stability-fund",
+            "page": 18,
+            "code": null,
+            "observed_name": "財政安定化基金交付",
+            "corrected_name": "財政安定化基金交付金",
+            "reason": "物理18頁の目は2行で1つの名前。番号は2行の間にあり、2行目の「金」と番号「1」が落ちる。",
+            "corrected_code": "1"
           }
         ]
       },
@@ -588,7 +597,27 @@
               }
             }
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "p124-relief",
+            "page": 124,
+            "code": null,
+            "observed_name": "保険料軽減措置繰入",
+            "corrected_name": "保険料軽減措置繰入金",
+            "reason": "物理124頁の目は2行で1つの名前。番号は2行の間にあり、2行目の「金」と番号「3」が落ちる。",
+            "corrected_code": "3"
+          },
+          {
+            "id": "p124-other-general",
+            "page": 124,
+            "code": null,
+            "observed_name": "その他一般会計繰入",
+            "corrected_name": "その他一般会計繰入金",
+            "reason": "物理124頁の目は2行で1つの名前。番号は2行の間にあり、2行目の「金」と番号「5」が落ちる。",
+            "corrected_code": "5"
+          }
+        ]
       },
       "ocr_inputs": [
         {
