@@ -12,8 +12,8 @@
 - 著作権は自治体にある。事業評価の頁の文字には必ず出典を付け、予算書・決算書の頁は配らない。出典の PDF は中継せず、公式の URL を案内する
 - 歳出の根を丸ごと返す get は作らない（内訳が最大約9,300行ある）。MCP は tool だけを出し、UI は持たない
 - 認証は `Authorization: Bearer` だけで受け、CORS は付けない。REST は API キー、MCP は WorkOS の token。内部の RPC は求めない
-- キーと token の確認・上限・回数は platform が持つ。検索の前に `PLATFORM` の `Usage` へ毎回聞き、REST と MCP を合わせて WorkOS の organization ごとに日本時間の1か月で数え、失敗したら1度だけ取り消す。聞けなければ 503
-- MCP は入口で token を確かめるだけにし、tool の中で数えて取り消す。応答は tool が終わる前に返り始めるので、`next()` の後では成否が分からない
+- キーと token の確認・値段・残高・使用量は platform が持つ。検索の前に `PLATFORM` の `Usage` へ料金の種類を添えて毎回聞き、WorkOS の organization の残高から引く。失敗したら、受け取った `call` を1度だけそのまま返して取り消す。聞けなければ 503
+- MCP は入口で token を確かめるだけにし、tool の中で引いて取り消す。応答は tool が終わる前に返り始めるので、`next()` の後では成否が分からない
 - 呼び出し方の制限は全 IP 同じ値の WAF だけ。`FreeTierCounter` は使っておらず、後で消す
 - GA4 に IP も組織 ID も送らない。呼び出し元は、組織 ID の `API_CALLER_KEY` による HMAC にし、Google に渡る `GA_API_SECRET` とは別の値にする
 

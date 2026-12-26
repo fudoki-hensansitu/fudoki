@@ -5,7 +5,7 @@ import { routePath } from 'hono/route'
 import type { Context } from 'hono'
 import { clientName, sendApiCall, type ApiCall } from './api-analytics'
 import { credentialInQuery, invalidKey, requireApiKey } from './auth'
-import { exceededBody, freeTierHeaders, jstDay, retryAfter, type Quota } from './free-tier'
+import { insufficientBalanceBody, jstDay, retryAfter, yenOf } from './free-tier'
 import iconSvg from './favicon.svg?raw'
 import {
   accessTokenOf,
@@ -128,7 +128,7 @@ function mcpServer(ctx: Ctx, meter: Meter): McpServer {
     const counted = await meter.count()
     if (counted.code === 'UNAUTHENTICATED') return loginRequiredResult(meter.login)
     if (counted.code === 'UNAVAILABLE') return errorResult(errorBody('API_KEY_UNVERIFIABLE', UNVERIFIABLE_MESSAGE, { retrySeconds: PLATFORM_RETRY_SECONDS }))
-    if (counted.code === 'RESOURCE_EXHAUSTED') return errorResult(exceededBody(counted.quota, Date.now()))
+    if (counted.code === 'RESOURCE_EXHAUSTED') return errorResult(insufficientBalanceBody(counted, Date.now()))
     try {
       const out = await op.run(ctx, args)
       return { content: [{ type: 'text' as const, text: JSON.stringify(out) }], structuredContent: out as Record<string, unknown> }
@@ -176,10 +176,6 @@ function waitUntil(c: Context, promise: Promise<unknown>) {
   } catch {
     promise.catch(() => {})
   }
-}
-
-function setHeaders(c: Context, headers: Record<string, string>) {
-  for (const [name, value] of Object.entries(headers)) c.res.headers.set(name, value)
 }
 
 type RootEnv = AppEnv & { Bindings: Env; Variables: { apiKey: string; mcp: { login: McpLogin; accessToken: string; organizationId: string } } }
@@ -268,18 +264,18 @@ export function createApp() {
     const counted = await countCall(c.env.PLATFORM, { apiKey: c.get('apiKey'), surface: 'rest' })
     if (counted.code === 'UNAUTHENTICATED') return invalidKey(c)
     if (counted.code === 'UNAVAILABLE')
-      return c.json(errorBody('API_KEY_UNVERIFIABLE', 'API キーと無料枠を確かめられませんでした。時間をおいて試してください', { retrySeconds: PLATFORM_RETRY_SECONDS }), 503, { 'Retry-After': String(PLATFORM_RETRY_SECONDS) })
-    const quota: Quota = { ...counted.quota }
+      return c.json(errorBody('API_KEY_UNVERIFIABLE', 'API キーと残高を確かめられませんでした。時間をおいて試してください', { retrySeconds: PLATFORM_RETRY_SECONDS }), 503, { 'Retry-After': String(PLATFORM_RETRY_SECONDS) })
+    let { remainingMicros } = counted.balance
     if (counted.code === 'RESOURCE_EXHAUSTED') {
-      c.res = c.json(exceededBody(quota, now), 429, retryAfter(quota, now))
+      c.res = c.json(insufficientBalanceBody(counted, now), 429, retryAfter(counted.balance, now))
     } else {
       await next()
       if (!c.res.ok) {
-        quota.used -= 1
+        for (const { amountMicros } of counted.call.taken) remainingMicros += amountMicros
         waitUntil(c, refundCall(c.env.PLATFORM, counted.call))
       }
     }
-    setHeaders(c, freeTierHeaders(quota, now))
+    c.res.headers.set('Fudoki-Remaining-Yen', yenOf(remainingMicros))
     const route = routePath(c, -1)
     waitUntil(
       c,
