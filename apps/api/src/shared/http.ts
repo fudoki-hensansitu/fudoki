@@ -20,7 +20,7 @@ const ErrorDetail = z.discriminatedUnion('@type', [
     '@type': typeOf('ErrorInfo'),
     reason: z.enum(ERROR_REASONS).describe('誤りの理由。細かい分岐にはこの値を使う。'),
     domain: z.literal(ERROR_DOMAIN),
-    metadata: z.record(z.string(), z.string()).describe('message に入る値。無料枠を使い切ったときは limit・used・window・time_zone・reset_time、見つからないときは name。'),
+    metadata: z.record(z.string(), z.string()).describe('message に入る値。残高が足りないときは remaining_yen・price_yen・free_reset_time、見つからないときは name。'),
   }).meta({ id: 'ErrorInfo', description: '誤りの理由。必ず1つ入る。' }),
   z.object({
     '@type': typeOf('BadRequest'),
@@ -47,8 +47,8 @@ export const getErrors = {
   400: { description: '入力が不正', content: json(ErrorBody) },
   401: { description: 'API キーが無い・無効', content: json(ErrorBody) },
   404: { description: '見つからない', content: json(ErrorBody) },
-  429: { description: '今月の無料枠を使い切った（https://docs.fudoki.dev/limits）', content: json(ErrorBody) },
-  503: { description: '提供を止めている、または API キーと無料枠を確かめられない', content: json(ErrorBody) },
+  429: { description: '残高が、この呼び出しの値段に足りない（https://docs.fudoki.dev/limits）', content: json(ErrorBody) },
+  503: { description: '提供を止めている、または API キーと残高を確かめられない', content: json(ErrorBody) },
 }
 
 export const postErrors = {

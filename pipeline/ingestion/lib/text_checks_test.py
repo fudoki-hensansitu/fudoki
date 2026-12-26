@@ -81,6 +81,22 @@ class TextConservationTests(unittest.TestCase):
                           corrections=[{'page': 1, 'observed_name': '総務管理賞', 'corrected_name': '総務管理費'}])
         self.assertEqual((result['totals']['dropped'], result['totals']['invented']), (0, 0))
 
+    def test_two_corrections_with_the_same_name_are_told_apart_by_y(self):
+        chars = printed(((60.0, 268.4, 67.0, 274.6), '1'),
+                        ((67.9, 268.4, 105.2, 274.6), '原子力災害'),
+                        ((73.8, 279.0, 100.0, 285.2), '復旧費'),
+                        ((66.0, 275.8, 73.0, 282.0), '1'),
+                        ((73.8, 275.8, 125.0, 282.0), '原子力災害'),
+                        ((73.8, 293.9, 100.0, 300.1), '復旧費'))
+        nodes = [node('原子力災害復旧費', (67.9, 268.4, 105.2, 274.6), code='1'),
+                 node('原子力災害復旧費', (73.8, 275.8, 150.0, 297.0), code='1')]
+        corrections = [{'page': 1, 'observed_name': '復旧費原子力災害復旧費',
+                        'corrected_name': '原子力災害復旧費', 'y': 275.8},
+                       {'page': 1, 'observed_name': '原子力災害',
+                        'corrected_name': '原子力災害復旧費', 'y': 268.4}]
+        result = conserve(chars, nodes, [], page_sizes=SIZES, corrections=corrections)
+        self.assertEqual((result['totals']['dropped'], result['totals']['invented']), (0, 0))
+
     def test_halfwidth_kana_with_voiced_marks_match_the_composed_name(self):
         chars = printed(((100, 100, 160, 110), 'ｶﾞｷﾞｸﾞ'))
         result = conserve(chars, [node('ガギグ', (100, 100, 160, 110))], [], page_sizes=SIZES)
