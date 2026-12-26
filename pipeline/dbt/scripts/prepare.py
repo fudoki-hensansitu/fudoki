@@ -265,7 +265,7 @@ def main() -> None:
         built = subprocess.run(['dbt', 'build', '--project-dir', str(DBT), '--profiles-dir', str(DBT),
                                 '--target-path', str(build_dir / 'dbt'), '--log-path', str(build_dir / 'logs'),
                                 '--select', 'marts.expenditure+', '+marts.expenditure', '+marts.revenue', '+marts.fiscal', 'fiscal_revenue_category', '+jurisdiction',
-                                'evaluation_settled_exception', 'fiscal_account_imbalance', 'fiscal_subject_excerpt', '+marts.evaluation', '+marts.project', '+marts.source',
+                                'evaluation_settled_exception', 'fiscal_account_imbalance', 'fiscal_subject_excerpt', 'fiscal_kou_name_identity', '+marts.evaluation', '+marts.project', '+marts.source',
                                 *(['--vars', json.dumps({'only_jurisdictions': sorted(args.jurisdiction)})] if args.jurisdiction else [])],
                                cwd=DBT, env={**os.environ, 'FUDOKI_BUILD_DIR': str(build_dir)}, stdout=sys.stderr, check=False)
         if built.returncode:

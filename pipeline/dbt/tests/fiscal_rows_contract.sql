@@ -25,7 +25,10 @@ select source_table_key, 'invalid_node' from rows
 where node_kind is null or name is null or name = '' or axis_header is null or axis_header = ''
    or (parent_node_key is null and (node_kind <> '款' or axis_header <> subject_axis))
    or (axis_header = subject_axis and (node_kind not in ('款','項','目')
-       or (code_text is null and node_kind = '項' and coalesce(amount_yen, 0) <> 0)
+       or (code_text is null and node_kind = '項' and coalesce(amount_yen, 0) <> 0 and not exists (
+           select 1 from {{ ref('fiscal_kou_name_identity') }} k
+           where k.jurisdiction_code = rows.jurisdiction_code and k.fiscal_year = rows.fiscal_year
+             and k.account_name = rows.account_name))
        or (code_text is null and node_kind = '款' and coalesce(amount_yen, 0) <> 0 and not exists (
            select 1 from {{ ref('fiscal_kan_name_identity') }} k
            where k.jurisdiction_code = rows.jurisdiction_code and k.fiscal_year = rows.fiscal_year
@@ -33,7 +36,7 @@ where node_kind is null or name is null or name = '' or axis_header is null or a
 union all
 select min(source_table_key), 'cross_table_subject_disagreement' from rows
 where axis_header = subject_axis and node_kind in ('款', '項', '目') and not is_amendment
-group by jurisdiction_code, fiscal_year, document_kind, account_name, kan_code, kou_code, moku_code, node_id
+group by jurisdiction_code, fiscal_year, document_kind, account_name, node_id
 having case when count(amount_yen) > 0 then count(distinct name) filter (where amount_yen is not null)
             else count(distinct name) end <> 1
     or count(distinct amount_yen) filter (where division is null) > 1

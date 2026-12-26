@@ -272,9 +272,9 @@
         "document_kind": "settlement"
       },
       "status": "selected",
-      "title": "令和5年度決算概要／令和5年度各会計歳入歳出決算書",
+      "title": "令和5年度決算概要／令和5年度各会計歳入歳出決算書／令和5年度会津若松市公営企業会計決算審査意見書",
       "landing_url": "https://www.city.aizuwakamatsu.fukushima.jp/docs/2024092500017/",
-      "inspected_at": "2026-12-24T03:52:00+00:00",
+      "inspected_at": "2026-12-26T08:45:56+00:00",
       "files": [
         {
           "download_url": "https://www.city.aizuwakamatsu.fukushima.jp/docs/2024092500017/file_contents/01_R5sainyu.pdf",
@@ -455,6 +455,98 @@
                 {
                   "start": 31,
                   "end": 31
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "download_url": "https://www.city.aizuwakamatsu.fukushima.jp/docs/2024052700020/file_contents/r5koueikigyoukaikeiikennsyo2.pdf",
+          "format": "pdf",
+          "pdf_type": "text",
+          "sha256": "352c3590a09cdaa31ea46f0b4aa99e3d994ab99c7299fe5026c21b4ccf0de4a8",
+          "scope": [
+            {
+              "account": "水道事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 5,
+                  "end": 5
+                },
+                {
+                  "start": 7,
+                  "end": 7
+                }
+              ]
+            },
+            {
+              "account": "水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 6,
+                  "end": 6
+                },
+                {
+                  "start": 8,
+                  "end": 8
+                }
+              ]
+            },
+            {
+              "account": "簡易水道事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 14,
+                  "end": 14
+                },
+                {
+                  "start": 16,
+                  "end": 16
+                }
+              ]
+            },
+            {
+              "account": "簡易水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 15,
+                  "end": 15
+                },
+                {
+                  "start": 16,
+                  "end": 16
+                }
+              ]
+            },
+            {
+              "account": "下水道事業会計",
+              "direction": "revenue",
+              "pages": [
+                {
+                  "start": 24,
+                  "end": 24
+                },
+                {
+                  "start": 26,
+                  "end": 26
+                }
+              ]
+            },
+            {
+              "account": "下水道事業会計",
+              "direction": "expenditure",
+              "pages": [
+                {
+                  "start": 25,
+                  "end": 25
+                },
+                {
+                  "start": 27,
+                  "end": 27
                 }
               ]
             }
