@@ -1,4 +1,10 @@
-131211/2024/settlement/revenue.json 10 @日常生活支援総合
-131211/2023/settlement/revenue.json # 日常生活支援総合|^事業以外|^事業.$
-132071/2020/settlement/revenue.json # 延滞金、|過料
-132187/2026/initial/revenue.json 28 @過料
+132039/2025/initial/expenditure.json # ^議長|議員共済会事務|施設型・地域|吉祥寺まちづくり$|^交際費|育給付
+131091/2025/initial/revenue.json # 創業支援|^担金
+131041/2024/initial/expenditure.json 80 @交付金|負担金補助
+131083/2024/settlement/revenue.json =76
+131211/2024/settlement/revenue.json =10
+400009/2026/initial/revenue.json # ^12
+131181/2025/initial/expenditure.json =289
+131181/2025/initial/expenditure.json =345
+131181/2025/initial/expenditure.json =311
+131181/2025/initial/expenditure.json =313

@@ -740,7 +740,7 @@ class PricedRows:
 
     def runs_over(self, item: Item | None, label: list[Glyph], money: list[list[Glyph]], code: str | None, rest: list[tuple]) -> bool:
         if item is None or not item.amounts or item.kinds or item.decided or not item.lines or not label or money or code is not None \
-                or self.opens_name(label, rest):
+                or not unclosed(item.name) and self.opens_name(label, rest):
             return False
         shown, last = normalize(text(label)), item.lines[-1]
         height = max(g.y1 - g.y0 for g in last)
