@@ -1,53 +1,6 @@
 version: 2
 
 seeds:
-  - name: cofog_rules
-    meta:
-      role: judgment-rule
-    description: |
-      COFOG の割り当て規則。**fudoki の判断そのもの**なのでデータとして持つ。
-      自治体限定規則を先に当て、次に共通規則を当てる。各群は priority の小さい順に採る。
-      applies_to が空の規則は自治体共通の語彙辞書で、どの自治体にも効く。
-      ⚠️ **名称で当たらない自治体がある。** 狛江市は款・項・目に名称の列が出典に無いので、
-      名称を条件にした規則は1本も当たらない。名称を捏造せず `match_kan_code` で当て、
-      何の款かとその出所を basis に書く。
-      `tentative` が true の規則が当たった目は、コードを付けたまま `cofog_status` を `tentative` にする。人が確かめたら印を外せば `assigned` に戻る。
-    config:
-      column_types:
-        priority: integer
-        rule_id: varchar
-        applies_to: varchar
-        match_fund: varchar
-        match_account_kind: varchar
-        match_kan: varchar
-        match_kou: varchar
-        match_kan_code: varchar
-        match_moku: varchar
-        moku_mode: varchar
-        match_setsu: varchar
-        status: varchar
-        cofog_code: varchar
-        consolidation: varchar
-        decided_at_level: varchar
-        counterpart_fund: varchar
-        basis: varchar
-        tentative: boolean
-    columns:
-      - name: rule_id
-        data_tests: [unique, not_null]
-      - name: priority
-        data_tests: [unique, not_null]
-      - name: status
-        data_tests:
-          - accepted_values:
-              values: [assigned, unclassifiable, out-of-scope]
-      - name: tentative
-        data_tests: [not_null]
-      - name: consolidation
-        data_tests:
-          - accepted_values:
-              values: [retained, eliminated]
-
   - name: account_kind_map
     meta:
       role: judgment-rule

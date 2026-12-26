@@ -6,7 +6,7 @@ from serving.publish import (BUILD_PACKAGES, BUILD_TOOLS, ROOT, build_modules, b
 SEEDS = {
     'pipeline/dbt/seeds/fiscal/fiscal_detail_breakdown.csv': {'131016'},
     'pipeline/dbt/seeds/evaluation/evaluation_sheet_link.csv': {'132098', '131016'},
-    'pipeline/dbt/seeds/cofog/cofog_master.csv': None,
+    'pipeline/dbt/seeds/fiscal/setsu_master.csv': None,
 }
 
 
@@ -30,7 +30,7 @@ class ClassifyTest(unittest.TestCase):
         ), {'mode': 'jurisdictions', 'jurisdictions': ['131016', '132021', '132098']})
 
     def test_seed_without_jurisdiction_column_is_full(self):
-        self.assertEqual(scope('pipeline/dbt/seeds/cofog/cofog_master.csv')['mode'], 'full')
+        self.assertEqual(scope('pipeline/dbt/seeds/fiscal/setsu_master.csv')['mode'], 'full')
 
     def test_shared_inputs_are_full(self):
         for path in (
@@ -60,7 +60,7 @@ class ClassifyTest(unittest.TestCase):
     def test_pipeline_typescript_does_nothing(self):
         self.assertEqual(scope(
             'pipeline/source_selection/archive.ts',
-            'pipeline/dbt/scripts/generate_cofog_master.ts',
+            'pipeline/dbt/scripts/generate_setsu_master.ts',
             'pipeline/verify/boundaries.ts',
         ), {'mode': 'none', 'jurisdictions': []})
 
@@ -75,8 +75,8 @@ class ClassifyTest(unittest.TestCase):
     def test_full_keeps_the_scoped_jurisdictions(self):
         self.assertEqual(scope(
             'pipeline/ingestion/fiscal/jurisdictions/131016/2024/settlement/expenditure.json',
-            'pipeline/dbt/seeds/cofog/cofog_master.csv',
-        ), {'mode': 'full', 'jurisdictions': ['131016'], 'reason': 'pipeline/dbt/seeds/cofog/cofog_master.csv'})
+            'pipeline/dbt/seeds/fiscal/setsu_master.csv',
+        ), {'mode': 'full', 'jurisdictions': ['131016'], 'reason': 'pipeline/dbt/seeds/fiscal/setsu_master.csv'})
 
     def test_unknown_input_falls_to_full(self):
         self.assertEqual(scope('pipeline/something_new/thing.toml')['mode'], 'full')
