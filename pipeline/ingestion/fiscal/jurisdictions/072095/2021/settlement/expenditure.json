@@ -49,6 +49,282 @@
           }
         }
       }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "kokuho-expenditure"
+        }
+      ],
+      "id": "kokuho-settlement",
+      "inputs": [
+        {
+          "sha256": "8f583fee240e64dee888ed1d3340b52978c28b8afc46666944c54197cc1b436c"
+        }
+      ],
+      "options": {
+        "account": "国民健康保険特別会計",
+        "table_id": "kokuho-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "stacked_accounts",
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "予算現額／構成比率": {
+                  "kind": "ignore"
+                },
+                "支出済額／構成比率": {
+                  "kind": "ignore"
+                },
+                "支出済額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "翌年度繰越額／構成比率": {
+                  "kind": "ignore"
+                },
+                "翌年度繰越額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "不用額／構成比率": {
+                  "kind": "ignore"
+                },
+                "不用額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "支出済額／金額": {
+                  "heading": "支出済額"
+                }
+              },
+              "header": {
+                "account_label": "国民健康保険"
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "kouki-expenditure"
+        }
+      ],
+      "id": "kouki-settlement",
+      "inputs": [
+        {
+          "sha256": "8f583fee240e64dee888ed1d3340b52978c28b8afc46666944c54197cc1b436c"
+        }
+      ],
+      "options": {
+        "account": "後期高齢者医療特別会計",
+        "table_id": "kouki-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "stacked_accounts",
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "予算現額／構成比率": {
+                  "kind": "ignore"
+                },
+                "支出済額／構成比率": {
+                  "kind": "ignore"
+                },
+                "支出済額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "翌年度繰越額／構成比率": {
+                  "kind": "ignore"
+                },
+                "翌年度繰越額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "不用額／構成比率": {
+                  "kind": "ignore"
+                },
+                "不用額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "支出済額／金額": {
+                  "heading": "支出済額"
+                }
+              },
+              "header": {
+                "account_label": "後期高齢者医療"
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "kaigo-expenditure"
+        }
+      ],
+      "id": "kaigo-settlement",
+      "inputs": [
+        {
+          "sha256": "8f583fee240e64dee888ed1d3340b52978c28b8afc46666944c54197cc1b436c"
+        }
+      ],
+      "options": {
+        "account": "介護保険特別会計",
+        "table_id": "kaigo-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "stacked_accounts",
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "予算現額／構成比率": {
+                  "kind": "ignore"
+                },
+                "支出済額／構成比率": {
+                  "kind": "ignore"
+                },
+                "支出済額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "翌年度繰越額／構成比率": {
+                  "kind": "ignore"
+                },
+                "翌年度繰越額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "不用額／構成比率": {
+                  "kind": "ignore"
+                },
+                "不用額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "支出済額／金額": {
+                  "heading": "支出済額"
+                }
+              },
+              "header": {
+                "account_label": "介護保険"
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "kouyou-expenditure"
+        }
+      ],
+      "id": "kouyou-settlement",
+      "inputs": [
+        {
+          "sha256": "8f583fee240e64dee888ed1d3340b52978c28b8afc46666944c54197cc1b436c"
+        }
+      ],
+      "options": {
+        "account": "光陽地区造成事業特別会計",
+        "table_id": "kouyou-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "stacked_accounts",
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "予算現額／構成比率": {
+                  "kind": "ignore"
+                },
+                "支出済額／構成比率": {
+                  "kind": "ignore"
+                },
+                "支出済額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "翌年度繰越額／構成比率": {
+                  "kind": "ignore"
+                },
+                "翌年度繰越額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "不用額／構成比率": {
+                  "kind": "ignore"
+                },
+                "不用額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "支出済額／金額": {
+                  "heading": "支出済額"
+                }
+              },
+              "header": {
+                "account_label": "光陽地区造成事業"
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "spread_columns": true
+          }
+        }
+      }
     }
   ],
   "direction": "expenditure",

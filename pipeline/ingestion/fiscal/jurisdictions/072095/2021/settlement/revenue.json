@@ -56,6 +56,318 @@
           }
         }
       }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "kokuho-revenue"
+        }
+      ],
+      "id": "kokuho-settlement",
+      "inputs": [
+        {
+          "sha256": "8f583fee240e64dee888ed1d3340b52978c28b8afc46666944c54197cc1b436c"
+        }
+      ],
+      "options": {
+        "account": "国民健康保険特別会計",
+        "table_id": "kokuho-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "stacked_accounts",
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "予算現額／構成比率": {
+                  "kind": "ignore"
+                },
+                "調定額／構成比率": {
+                  "kind": "ignore"
+                },
+                "調定額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入済額／構成比率": {
+                  "kind": "ignore"
+                },
+                "収入済額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入済額／調定額に対する割合": {
+                  "kind": "ignore"
+                },
+                "不納欠損額／構成比率": {
+                  "kind": "ignore"
+                },
+                "不納欠損額／調定額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入未済額／構成比率": {
+                  "kind": "ignore"
+                },
+                "収入未済額／調定額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入済額／金額": {
+                  "heading": "収入済額"
+                }
+              },
+              "header": {
+                "account_label": "国民健康保険"
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "kouki-revenue"
+        }
+      ],
+      "id": "kouki-settlement",
+      "inputs": [
+        {
+          "sha256": "8f583fee240e64dee888ed1d3340b52978c28b8afc46666944c54197cc1b436c"
+        }
+      ],
+      "options": {
+        "account": "後期高齢者医療特別会計",
+        "table_id": "kouki-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "stacked_accounts",
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "予算現額／構成比率": {
+                  "kind": "ignore"
+                },
+                "調定額／構成比率": {
+                  "kind": "ignore"
+                },
+                "調定額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入済額／構成比率": {
+                  "kind": "ignore"
+                },
+                "収入済額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入済額／調定額に対する割合": {
+                  "kind": "ignore"
+                },
+                "不納欠損額／構成比率": {
+                  "kind": "ignore"
+                },
+                "不納欠損額／調定額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入未済額／構成比率": {
+                  "kind": "ignore"
+                },
+                "収入未済額／調定額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入済額／金額": {
+                  "heading": "収入済額"
+                }
+              },
+              "header": {
+                "account_label": "後期高齢者医療"
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "kaigo-revenue"
+        }
+      ],
+      "id": "kaigo-settlement",
+      "inputs": [
+        {
+          "sha256": "8f583fee240e64dee888ed1d3340b52978c28b8afc46666944c54197cc1b436c"
+        }
+      ],
+      "options": {
+        "account": "介護保険特別会計",
+        "table_id": "kaigo-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "stacked_accounts",
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "予算現額／構成比率": {
+                  "kind": "ignore"
+                },
+                "調定額／構成比率": {
+                  "kind": "ignore"
+                },
+                "調定額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入済額／構成比率": {
+                  "kind": "ignore"
+                },
+                "収入済額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入済額／調定額に対する割合": {
+                  "kind": "ignore"
+                },
+                "不納欠損額／構成比率": {
+                  "kind": "ignore"
+                },
+                "不納欠損額／調定額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入未済額／構成比率": {
+                  "kind": "ignore"
+                },
+                "収入未済額／調定額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入済額／金額": {
+                  "heading": "収入済額"
+                }
+              },
+              "header": {
+                "account_label": "介護保険"
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "kouyou-revenue"
+        }
+      ],
+      "id": "kouyou-settlement",
+      "inputs": [
+        {
+          "sha256": "8f583fee240e64dee888ed1d3340b52978c28b8afc46666944c54197cc1b436c"
+        }
+      ],
+      "options": {
+        "account": "光陽地区造成事業特別会計",
+        "table_id": "kouyou-revenue",
+        "workflow": {
+          "layout": {
+            "pattern": "stacked_accounts",
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "予算現額／構成比率": {
+                  "kind": "ignore"
+                },
+                "調定額／構成比率": {
+                  "kind": "ignore"
+                },
+                "調定額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入済額／構成比率": {
+                  "kind": "ignore"
+                },
+                "収入済額／予算現額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入済額／調定額に対する割合": {
+                  "kind": "ignore"
+                },
+                "不納欠損額／構成比率": {
+                  "kind": "ignore"
+                },
+                "不納欠損額／調定額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入未済額／構成比率": {
+                  "kind": "ignore"
+                },
+                "収入未済額／調定額に対する割合": {
+                  "kind": "ignore"
+                },
+                "収入済額／金額": {
+                  "heading": "収入済額"
+                }
+              },
+              "header": {
+                "account_label": "光陽地区造成事業"
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "spread_columns": true
+          }
+        }
+      }
     }
   ]
 }
