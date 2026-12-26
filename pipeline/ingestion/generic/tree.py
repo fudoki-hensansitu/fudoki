@@ -2077,6 +2077,7 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     departments: dict[tuple, str | None] = {}
     opened_departments: dict[str, tuple[str | None]] = {}
     opened_projects: dict[str, tuple[str, str, list[Glyph]]] = {}
+    closed_groups: set[int] = set()
     head_counts: list[Glyph] = []
     detail_groups: dict[str, Group] = {}
     repeated_codes: list = []
@@ -2516,6 +2517,17 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
         if entry is not None and entry[1] is not None and SUPPLEMENT_ROUND.fullmatch(entry[1]):
             unpaid_rounds.extend(entry[2])
 
+    def nameless(project) -> dict:
+        return {'kind': 'project code without a name', 'page': project[2][0].page, 'text': project[0]}
+
+    def open_project(group: Group) -> None:
+        if group.closing_project is None or id(group) in closed_groups:
+            return
+        closed_groups.add(id(group))
+        if (left := opened_projects.get(group.axis)) is not None:
+            unowned.append(nameless(left))
+        opened_projects[group.axis] = group.closing_project
+
     def page_events(logical, ordered, found):
         events = sorted(((subject_row(item, logical)[0] if group.subject else item.anchor,
                           ordered.index(group), item.level or 0, item.anchor, item)
@@ -2550,13 +2562,17 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
         digit_set = quirk(document, 'digit_set_codes')
         joined = quirk(document, 'joined_repeated_codes')
         codeless_items = document_quirk('codeless_column_items')
+        headings_alone = [g for g in ordered if not g.subject and g.closing_project is not None and not found[id(g)]]
         for event_index, (_, _, item) in enumerate(events):
             above = detail_groups.get(item.group.axis)
             detail_groups[item.group.axis] = item.group
             if above is not None and above is not item.group and above.closing_department is not None:
                 opened_departments[item.group.axis] = above.closing_department
-            if above is not None and above is not item.group and above.closing_project is not None:
-                opened_projects[item.group.axis] = above.closing_project
+            if above is not None and above is not item.group:
+                open_project(above)
+            for group in [g for g in headings_alone if g.axis == item.group.axis and ordered.index(g) < ordered.index(item.group)]:
+                headings_alone.remove(group)
+                open_project(group)
             if item.opened_department is not None:
                 opened_departments[item.group.axis] = item.opened_department
             if not item.group.subject and item.role in ('node', 'note') and row is not None \
@@ -2784,7 +2800,10 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
             if not item.group.subject and (counts := quirk((layout or {}).get(item.group.axis), 'trailing_head_counts')) is not None:
                 item.name, counted = counts.module.split(item)
                 head_counts += counted
-            if not item.group.subject and (project := item.project or opened_projects.pop(item.group.axis, None)) is not None:
+            carried_project = None if item.group.subject else opened_projects.pop(item.group.axis, None)
+            if item.project is not None and carried_project is not None:
+                unowned.append(nameless(carried_project))
+            if (project := item.project or carried_project) is not None:
                 if item.code is not None:
                     unowned.append({'kind': 'project code without a name', 'page': item.page, 'text': project[0]})
                 item.code, item.department, line = project
@@ -2800,6 +2819,10 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                                            if item.group.subject else None),
                           'code_text': item.code, 'name_text': item.name or None, 'physical_page': item.page,
                           'x0': x0, 'y0': y0, 'x1': x1, 'y1': y1, 'department_text': item.department})
+        for group in headings_alone:
+            if (above := detail_groups.get(group.axis)) is not None:
+                open_project(above)
+            open_project(group)
         for logical_, ordered_, found_ in [(logical, ordered, found)]:
             for item in (i for g in ordered for i in found[id(g)]):
                 if item.role not in ('node', 'repeat') or item.key is None:
@@ -3067,6 +3090,9 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                        'heading': remark['heading'], 'label': remark['label'], 'runs': remark['runs'],
                        'unit': remark['unit'], 'hint': remark.get('hint')})
     nest_by_rows(nodes, placed, layout)
+    for group in detail_groups.values():
+        open_project(group)
+    unowned.extend(nameless(project) for project in opened_projects.values())
     repeated_amounts = repeated_parent_rows(nodes, amounts, unowned, unowned_runs)
     if (cells := document_quirk('repeated_breakdown_cells')) is not None:
         repeated_amounts += cells.module.take(nodes, amounts)

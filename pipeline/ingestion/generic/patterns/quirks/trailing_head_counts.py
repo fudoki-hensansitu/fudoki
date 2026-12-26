@@ -4,7 +4,7 @@ from ingestion.generic.layout import normalize, text
 
 SCOPE = 'axis'
 OPTIONS = {'const': True}
-COUNT = re.compile(r'(?<![0-9(])[0-9]+人(?:\([0-9]+人\))?※?$')
+COUNT = re.compile(r'(?<![0-9,(])[0-9]+(?:,[0-9]{3})*人(?:\([0-9]+(?:,[0-9]{3})*人\))?※?$')
 
 
 def split(item) -> tuple[str, list]:

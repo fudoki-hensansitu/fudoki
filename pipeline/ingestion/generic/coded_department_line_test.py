@@ -33,6 +33,11 @@ class CodedDepartmentLineTest(unittest.TestCase):
             [*note('学校関係経費', 110, '400')], quirks=self.QUIRKS), [
                 (1, '0118300', '職員人件費その他', '職員課'), (1, '0118400', '学校関係経費', '学務課')])
 
+    def test_a_line_alone_on_its_page_belongs_to_the_first_name_of_the_next(self):
+        self.assertEqual(read(
+            [*subject('1', '民生費', 110, '400'), *coded('0118400', '学務課', 110)],
+            [*note('学校関係経費', 110, '400')], quirks=self.QUIRKS), [(1, '0118400', '学校関係経費', '学務課')])
+
     def test_the_tail_of_a_full_name_stays_with_the_name_above(self):
         self.assertEqual(read([
             *subject('1', '民生費', 110, '900'), *note('検査費用助成事業に要する経', 110, '500'), *note('費', 119),
@@ -49,7 +54,7 @@ class TrailingHeadCountsTest(unittest.TestCase):
     def test_the_staff_numbers_printed_after_a_name_are_not_part_of_it(self):
         self.assertEqual([name for _, _, name, _ in read([
             *subject('1', '民生費', 110, '900'), *note('職員人件費', 110, '300'), *note('52人(1人)※', 110, x=300),
-            *note('街路事業費(補助)', 122, '300'), *note('1人', 122, x=340), *note('障害者3人乗り車両費', 134, '300')],
+            *note('街路事業費(補助)', 122, '300'), *note('1,234人', 122, x=340), *note('障害者3人乗り車両費', 134, '300')],
             quirks={'trailing_head_counts': True})], ['職員人件費', '街路事業費(補助)', '障害者3人乗り車両費'])
 
 
