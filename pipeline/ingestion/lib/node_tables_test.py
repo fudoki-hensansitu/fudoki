@@ -341,6 +341,12 @@ class NodeTablesTests(unittest.TestCase):
         words=[{'page': 1, 'bbox': [1., 1., 90., 9.], 'text': '（1）初沢（3-4）地区工事負担金'}]
         self.assertEqual(check_digit_coverage(words, NodeTables(nodes, []))['counts'], {'label': 1})
 
+    def test_digit_coverage_covers_a_bulleted_project_name_with_a_number(self):
+        nodes=[{**node('a'), 'name_text': '第1号被保険者保険料還付金',
+                'x0': 1., 'y0': 1., 'x1': 100., 'y1': 9.}]
+        words=[{'page': 1, 'bbox': [1., 1., 90., 9.], 'text': '○第１号被保険者保険料還付金'}]
+        self.assertEqual(check_digit_coverage(words, NodeTables(nodes, []))['counts'], {'label': 1})
+
     def test_excerpt_allows_a_smaller_sum_and_never_a_larger_one(self):
         nodes=[node('p'), node('a','p','事業'), node('b','p','事業')]
         excerpt=[{'excerpt': True, 'axis': '事業', 'basis': '主な事業だけを印字する'}]
