@@ -493,7 +493,7 @@ def check_digit_coverage(words, tables, *, tolerance=0.5, exclusions=(), amount_
                 continue
             code = _word_key(str(node.get('code_text') or ''))
             printed = code + _word_key(str(node.get('name_text') or ''))
-            key = word['key'].rstrip('.') or word['key']
+            key = re.sub(r'^[〇○●◎□■◇◆]', '', word['key'].rstrip('.') or word['key'])
             if key and (key == code or key.removesuffix('件') + '件' in printed or not _amount_shaped(key) and (
                     key in printed or re.sub(r'[()（）]', '', key) in re.sub(r'[()（）]', '', printed)
                     or key in _level_marks(code, node.get('level_header')))):
