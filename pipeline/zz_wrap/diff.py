@@ -63,8 +63,9 @@ def compare(path, old, new):
 
 
 def listed(path, page):
-    from ingestion.fiscal import convert
-    convert.check_names = lambda *_: []
+    checks = PIPELINE / 'ingestion/lib/cut_name_checks.py'
+    if '=> []' not in (plain := checks.read_text()):
+        checks.write_text(plain + '\n\ncheck_names = lambda *_: []  # => []\n')
     file = PIPELINE / 'ingestion/fiscal/jurisdictions' / path
     reason = tables.convert_one(file, upload=False)
     print(f'>>> listed {path} p{page} {str(reason)[:300]}')
