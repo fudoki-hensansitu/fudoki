@@ -15,10 +15,11 @@ def check_names(document: dict, conversion: dict, tables, dropped: list[dict] = 
     origins = {item['sha256'] for item in conversion['inputs']}
     whole = {(entry['page'], entry['name']) for item in document['conversions']
              if origins & {source['sha256'] for source in item['inputs']} for entry in item.get('whole_names', ())}
-    found = {(cut['page'], cut['name']): cut['next'] for cut in cut_names(tables.nodes, tables.amounts)}
+    found = {(cut['page'], cut['name']): cut['next'] for cut in (*overrun_names(tables.nodes, tables.amounts, dropped),
+                                                                 *cut_names(tables.nodes, tables.amounts))}
     problems = []
     if cut := sorted((*place, following) for place, following in found.items() if place not in whole):
-        problems.append(f'{len(cut)} names print no amount above an unnumbered row that has one; read the print, then join '
+        problems.append(f'{len(cut)} names are cut from the line below them; read the print, then join '
                         f'the rows, or declare whole_names if the name ends there: '
                         + '・'.join(f'{page}頁 「{name}」と「{following}」' for page, name, following in cut))
     if unused := sorted({(entry['page'], entry['name']) for entry in conversion.get('whole_names', ())} - found.keys()):

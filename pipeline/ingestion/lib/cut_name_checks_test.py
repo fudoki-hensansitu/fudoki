@@ -1,6 +1,6 @@
 import unittest
 
-from ingestion.lib.cut_name_checks import check_names, cut_names
+from ingestion.lib.cut_name_checks import check_names, cut_names, overrun_names
 from ingestion.lib.node_tables import NodeTables
 
 
@@ -42,6 +42,23 @@ class CutNamesTest(unittest.TestCase):
         self.assertEqual(self.found([node('a', '注', 100, x1=80), node('b', '委託料', 112)], {'b'}), [])
 
 
+class OverrunNamesTest(unittest.TestCase):
+    ROWS = [node('a', '住民記録システム保守委', 100), node('b', '窓口案内板の借上料', 140), node('c', '消耗品', 160, x1=90)]
+
+    def found(self, text: str, y0: float = 112, x1: float = 80.0) -> list[tuple[str, str]]:
+        dropped = [{'page': 1, 'text': text, 'x0': 60.0, 'y0': y0, 'x1': x1, 'y1': y0 + 8}]
+        return [(item['name'], item['next']) for item in overrun_names(self.ROWS, [{'node_key': key} for key in 'abc'], dropped)]
+
+    def test_letters_dropped_under_a_name_that_fills_the_column_are_its_rest(self):
+        self.assertEqual(self.found('託料'), [('住民記録システム保守委', '託料')])
+
+    def test_letters_dropped_under_a_short_name_are_not(self):
+        self.assertEqual(self.found('補充用', 172), [])
+
+    def test_a_department_a_heading_and_a_misread_mark_are_not(self):
+        self.assertEqual([self.found(text) for text in ('保険年金課', '特定財源の説明', '工', '・機器の点検')], [[]] * 4)
+
+
 class CheckNamesTest(unittest.TestCase):
     ROWS = [node('a', '高齢者活用支援事', 100, '4'), node('b', '業費', 112, x0=68)]
     WHOLE = [{'page': 1, 'name': '4高齢者活用支援事', 'reason': '見出し'}]
@@ -53,6 +70,14 @@ class CheckNamesTest(unittest.TestCase):
 
     def test_a_cut_name_is_reported(self):
         self.assertIn('1頁 「4高齢者活用支援事」と「業費」', self.check({'b'}, [], []))
+
+    def test_dropped_letters_stop_and_whole_names_let_them_pass(self):
+        rows = [node('a', '住民記録システム保守委', 100)]
+        dropped = [{'page': 1, 'text': '託料', 'x0': 60.0, 'y0': 112, 'x1': 80.0, 'y1': 120}]
+        check = lambda **own: ''.join(check_names({'conversions': [c := {'inputs': [{'sha256': 'a'}], **own}]}, c,
+                                                  NodeTables(rows, [{'node_key': 'a'}]), dropped))
+        self.assertIn('「住民記録システム保守委」と「託料」', check())
+        self.assertEqual(check(whole_names=[{'page': 1, 'name': '住民記録システム保守委', 'reason': '見出し'}]), '')
 
     def test_a_name_declared_whole_passes_in_every_conversion_of_the_same_original(self):
         self.assertEqual(self.check({'b'}, self.WHOLE, []), '')

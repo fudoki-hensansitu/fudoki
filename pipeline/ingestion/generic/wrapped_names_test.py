@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from ingestion.generic.layout import Band, Glyph, normalize, text
 from ingestion.generic.patterns import building
-from ingestion.generic.tree import Group, Item, PricedRows, items, join_transfer_tails, priced_rows, subject_items
+from ingestion.generic.tree import Group, Item, PricedRows, items, join_codeless_tails, join_heads_above_codes, join_transfer_tails, priced_rows, subject_items
 
 
 def glyph(text: str, x0: float, y0: float, height: float = 8.0) -> Glyph:
@@ -200,6 +200,36 @@ class SubjectColumnsTest(unittest.TestCase):
         self.assertEqual(self.names([glyph('3', 52.0, 66.0, 6.0), glyph('土木施設災', 58.0, 66.0, 6.0), glyph('害復旧費', 58.0, 80.0, 6.0)],
                                     [glyph('1', 92.0, 78.0, 6.0), glyph('道路橋りょう災害', 98.0, 78.0, 6.0), glyph('復旧費', 98.0, 92.0, 6.0)]),
                          [('3', '土木施設災害復旧費'), ('1', '道路橋りょう災害復旧費')])
+
+    def test_the_second_line_of_an_unnumbered_name_with_an_amount_continues_it(self):
+        words = [glyph('退職被保険者等療', 60.0, 66.0), glyph('養給付費', 60.0, 78.0), glyph('退職被保険者等療', 60.0, 90.0), glyph('養費', 60.0, 102.0)]
+        held = Group([Band(50.0, 170.0, 1, ('目',), [60.0, 160.0], 60.0, 160.0, words=words, kind='label')], '目', True, 'bands', 2)
+        found = subject_items(held)
+        self.assertEqual([item.name for item in join_codeless_tails(found, {id(found[0]), id(found[2])})],
+                         ['退職被保険者等療養給付費', '退職被保険者等療養費'])
+
+
+class NumberBetweenNameLinesTest(unittest.TestCase):
+    def names(self, code_y: float) -> list[tuple[str | None, str]]:
+        words = [glyph('1', 60.0, 100.0), glyph('都市計画費', 72.0, 100.0), glyph('保健衛生費', 72.0, 113.0), glyph('2', 60.0, code_y),
+                 glyph('負担金', 72.0, 127.0)]
+        return [(item.code, item.name) for item in join_heads_above_codes(items(group(words), '節'))]
+
+    def test_the_line_above_a_number_printed_between_two_lines_opens_its_name(self):
+        self.assertEqual(self.names(120.0), [('1', '都市計画費'), ('2', '保健衛生費負担金')])
+
+
+class RuleThroughTextTest(unittest.TestCase):
+    def names(self, rule: float) -> list[str]:
+        words = [glyph('3公害健康被害', 60.0, 100.0), glyph('予防事業費', 68.0, 114.0)]
+        band = Band(50.0, 300.0, 1, ('節',), [90.0, rule, 130.0], 90.0, 130.0, words=words, kind='label')
+        return [item.name for item in items(Group([band], '節', False), '節')]
+
+    def test_a_rule_through_a_line_does_not_part_the_name(self):
+        self.assertEqual(self.names(117.0), ['公害健康被害予防事業費'])
+
+    def test_a_rule_between_the_lines_parts_them(self):
+        self.assertEqual(self.names(111.0), ['公害健康被害', '予防事業費'])
 
 
 class PricedNameOverTheEdgeTest(unittest.TestCase):
