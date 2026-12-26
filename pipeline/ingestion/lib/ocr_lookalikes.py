@@ -98,9 +98,10 @@ def read_as_printed(name: str) -> str:
 def correct(nodes: list[dict]) -> list[str]:
     changed = []
     for node in nodes:
-        if (name := node.get('name_text')) and (fixed := read_as_printed(name)) != name:
-            node['name_text'] = fixed
-            changed.append(f'{node.get("physical_page")}頁 {name}→{fixed}')
+        for field in ('name_text', 'department_text'):
+            if (name := node.get(field)) and (fixed := read_as_printed(name)) != name:
+                node[field] = fixed
+                changed.append(f'{node.get("physical_page")}頁 {name}→{fixed}')
     return changed
 
 

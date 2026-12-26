@@ -10,7 +10,7 @@ import duckdb
 from ingestion.fiscal import conservation, manifest, unit_checks
 from ingestion.fiscal.storage import fetch_ocr
 from ingestion.generic.patterns import quirk
-from ingestion.lib import cut_name_checks, digit_recheck, node_tables, source_inconsistencies, tree_checks
+from ingestion.lib import cut_name_checks, digit_recheck, mixed_name_checks, node_tables, source_inconsistencies, tree_checks
 
 
 def inspect_table(path: Path, metadata: dict | None = None) -> int:
@@ -176,6 +176,7 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
             name_failures.extend(cut_name_checks.check_names(document, conversion, node_tables.combine_coverage_tables(
                 [value['node_tables'] for value in descriptors.values()])))
         for ident, value in descriptors.items():
+            mixed_name_checks.check_names(document, ident, value['node_tables'].nodes)
             unit_results[ident] = unit_gate(document, conversion, ident, value['node_tables'])
             receipt, pair = node_receipt(document, conversion, ident, value['node_tables'], destination,
                                          notes=list(value.get('notes', [])), migrated=False)
@@ -261,6 +262,8 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
     for _, ident, migrated, _, file in checked_pdf:
         adopted[ident] = node_tables.with_annotations(file, migrated, raw_rows=raw_by_id[ident], adopted=peers[ident])
     peers = coverage_peers(document, adopted)
+    for _, ident, *_ in checked_pdf:
+        mixed_name_checks.check_names(document, ident, peers[ident].nodes)
     for conversion, ident, *_ in checked_pdf:
         name_failures.extend(cut_name_checks.check_names(document, conversion, peers[ident]))
     if name_failures:

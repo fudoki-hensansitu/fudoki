@@ -485,7 +485,11 @@
                       "reason": "原画の「基金積立金 688,929」は、続く2つの事業の金額をまとめた見出しで（金額は2事業の和）、事業と同じ位置から印字されている。"
                     }
                   ],
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
@@ -1626,7 +1630,11 @@
                       "reason": "原画の「東日本大震災の支援等に要する経費 58」は、続く1つの事業の金額をまとめた見出しで（金額は1事業の和）、事業と同じ位置から印字されている。"
                     }
                   ],
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
@@ -2928,7 +2936,11 @@
                       "reason": "原画の「基幹統計調査等に要する経費 2,810」は、続く6つの事業の金額をまとめた見出しで（金額は6事業の和）、事業と同じ位置から印字されている。"
                     }
                   ],
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
@@ -3510,7 +3522,11 @@
                 },
                 "quirks": {
                   "column_edge": true,
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
@@ -3899,7 +3915,11 @@
                       "shift": 6,
                       "reason": "役務費の内訳の行「通信運搬費」は、OCR が名前の左の余白を広く箱に入れたので名前が他の内訳（ゆうちょ銀行取扱手数料ほか、253.6pt）より6pt左（247.3pt）から始まり、一段浅く読まれる。原画では同じ位置に刷られている。"
                     }
-                  ]
+                  ],
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
@@ -4228,7 +4248,11 @@
                 },
                 "quirks": {
                   "column_edge": true,
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }

@@ -488,7 +488,11 @@
                       "reason": "原画の「基金積立金 756,042」は、続く2つの事業の金額をまとめた見出しで（金額は2事業の和）、事業と同じ位置から印字されている。"
                     }
                   ],
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
@@ -1615,7 +1619,11 @@
                       "reason": "原画の「市民防災に要する経費 6,443」は、続く4つの事業の金額をまとめた見出しで（金額は4事業の和）、事業と同じ位置から印字されている。"
                     }
                   ],
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
@@ -2832,7 +2840,11 @@
                       "reason": "原画の「基幹統計調査等に要する経費 98,953」は、続く5つの事業の金額をまとめた見出しで（金額は5事業の和）、事業と同じ位置から印字されている。"
                     }
                   ],
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
@@ -3471,7 +3483,11 @@
                 },
                 "quirks": {
                   "column_edge": true,
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
@@ -3965,7 +3981,11 @@
                 },
                 "quirks": {
                   "column_edge": true,
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
@@ -4340,7 +4360,11 @@
                 },
                 "quirks": {
                   "column_edge": true,
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }

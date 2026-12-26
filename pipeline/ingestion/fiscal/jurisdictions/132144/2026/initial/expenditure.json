@@ -717,7 +717,11 @@
                       "shift": -2.9,
                       "reason": "原画の「三市地区消防連絡協議会負担金」は上の行と同じ位置から始まる。OCR が名前の始まりを 3pt 右に置いた。"
                     }
-                  ]
+                  ],
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
@@ -1514,7 +1518,11 @@
                       "reason": "原画の「基幹統計調査等に要する経費 7,118」は、続く3つの事業の金額をまとめた見出しで（金額は3事業の和）、事業と同じ位置から印字されている。"
                     }
                   ],
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
@@ -2115,7 +2123,11 @@
                       "reason": "原画の「基金積立金 699,748」は、続く2つの事業の金額をまとめた見出しで（金額は2事業の和）、事業と同じ位置から印字されている。"
                     }
                   ],
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
@@ -2685,7 +2697,11 @@
                       "shift": 8,
                       "reason": "目「1 葬祭費」の説明の行「18 負担金補助及び交付金」は、OCR が番号の左の余白を広く箱に入れたので行が他の節の行（230pt前後）より8pt左（222.4pt）から始まり、事業の段に読まれる。原画では他の節の行と同じ位置に刷られている。"
                     }
-                  ]
+                  ],
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
@@ -3075,7 +3091,11 @@
                 },
                 "quirks": {
                   "column_edge": true,
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
@@ -3476,7 +3496,11 @@
                 },
                 "quirks": {
                   "column_edge": true,
-                  "opening_bracket_ink": true
+                  "opening_bracket_ink": true,
+                  "coded_department_line": true,
+                  "amount_first_wraps": {
+                    "full_line": 24
+                  }
                 }
               }
             }
