@@ -1635,6 +1635,16 @@
             6,
             8
           ]
+        ],
+        "name_corrections": [
+          {
+            "id": "p8-upper-house",
+            "page": 8,
+            "code": null,
+            "observed_name": "選挙臨時",
+            "corrected_name": "参議院議員選挙臨時啓発費",
+            "reason": "物理8頁の廃目は「参議院議員」「選挙臨時」「啓発費」の3行で1つの名前。金額が2行目の高さにあり、1行目と3行目が落ちる。"
+          }
         ]
       },
       "expected_tables": [

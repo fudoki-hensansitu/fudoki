@@ -63,6 +63,8 @@ def cut_names(nodes: list[dict], amounts: list[dict]) -> list[dict]:
 
 
 def _continues(name: str, shown: str) -> bool:
+    if name.endswith(shown):
+        return False
     if len(shown) == 1:
         return LONE_TAIL.search(name + shown) is not None
     return (runs_on_below(name, shown) and NOT_A_TAIL.search(shown) is None
