@@ -10,7 +10,8 @@ import duckdb
 from ingestion.fiscal import conservation, manifest, unit_checks
 from ingestion.fiscal.storage import fetch_ocr
 from ingestion.generic.patterns import quirk
-from ingestion.lib import cut_name_checks, digit_recheck, mixed_name_checks, node_tables, source_inconsistencies, tree_checks
+from ingestion.lib import (cut_name_checks, digit_recheck, mixed_name_checks, node_tables,
+                           note_drop_checks, source_inconsistencies, tree_checks)
 
 
 def inspect_table(path: Path, metadata: dict | None = None) -> int:
@@ -114,6 +115,13 @@ def coverage_peers(document: dict, converted: dict) -> dict:
     return {ident: pooled[origin] for ident, origin in origins.items()}
 
 
+def warn_note_drop(document: dict, ident: str, nodes: list[dict], amounts: list[dict]) -> None:
+    target = document['target']
+    name = f'{target.get("jurisdiction")}/{target.get("fiscal_year")} {ident}'
+    for item in note_drop_checks.check_note_drop(nodes, amounts, target['document_kind']):
+        conservation.warn('注記の検査', f'{name}: {note_drop_checks.describe(item)}')
+
+
 def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bool = False,
             conversion_ids: list[str] | None = None, persist_answers: bool = True, ask_answers: bool = True) -> dict:
     declared = manifest.read(path)
@@ -180,6 +188,7 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
             unit_results[ident] = unit_gate(document, conversion, ident, value['node_tables'])
             receipt, pair = node_receipt(document, conversion, ident, value['node_tables'], destination,
                                          notes=list(value.get('notes', [])), migrated=False)
+            warn_note_drop(document, ident, value['node_tables'].nodes, value['node_tables'].amounts)
             outputs[ident] = pair
             tables.append(receipt)
         generated = {ident: value for ident, value in generated.items() if ident not in descriptors}
@@ -261,6 +270,8 @@ def convert(path: Path, local_files: dict[str, str], output: Path, *, remote: bo
     raw_by_id = completed_by_id
     for _, ident, migrated, _, file in checked_pdf:
         adopted[ident] = node_tables.with_annotations(file, migrated, raw_rows=raw_by_id[ident], adopted=peers[ident])
+    for _, ident, *_ in checked_pdf:
+        warn_note_drop(document, ident, adopted[ident].nodes, adopted[ident].amounts)
     peers = coverage_peers(document, adopted)
     for _, ident, *_ in checked_pdf:
         mixed_name_checks.check_names(document, ident, peers[ident].nodes)
