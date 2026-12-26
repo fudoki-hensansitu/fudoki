@@ -1636,7 +1636,24 @@
             8
           ]
         ],
-        "name_corrections": []
+        "name_corrections": [
+          {
+            "id": "p8-upper-house-election",
+            "page": 8,
+            "code": null,
+            "observed_name": "選挙費",
+            "corrected_name": "参議院議員選挙費",
+            "reason": "物理8頁の廃目は「参議院議員」「選挙費」の2行で1つの名前。金額が2行目の高さにあり、1行目が離れる。"
+          },
+          {
+            "id": "p8-upper-house-awareness",
+            "page": 8,
+            "code": null,
+            "observed_name": "選挙臨時啓発費",
+            "corrected_name": "参議院議員選挙臨時啓発費",
+            "reason": "物理8頁の廃目は「参議院議員」「選挙臨時」「啓発費」の3行で1つの名前。金額が2行目の高さにあり、1行目が離れる。"
+          }
+        ]
       },
       "expected_tables": [
         {
