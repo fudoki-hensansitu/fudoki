@@ -81,7 +81,8 @@
                                 "quirks": {
                                     "whole_name_notes": {
                                         "\u5e02\u50b5": "\u8ca1\u6e90\u5185\u8a33"
-                                    }
+                                    },
+                                    "trailing_head_counts": true
                                 }
                             }
                         }
@@ -1684,7 +1685,8 @@
                                 "quirks": {
                                     "whole_name_notes": {
                                         "\u5e02\u50b5": "\u8ca1\u6e90\u5185\u8a33"
-                                    }
+                                    },
+                                    "trailing_head_counts": true
                                 }
                             }
                         }
@@ -2055,7 +2057,8 @@
                                 "quirks": {
                                     "whole_name_notes": {
                                         "\u5e02\u50b5": "\u8ca1\u6e90\u5185\u8a33"
-                                    }
+                                    },
+                                    "trailing_head_counts": true
                                 }
                             }
                         }
@@ -2850,7 +2853,8 @@
                                 "quirks": {
                                     "whole_name_notes": {
                                         "\u5e02\u50b5": "\u8ca1\u6e90\u5185\u8a33"
-                                    }
+                                    },
+                                    "trailing_head_counts": true
                                 }
                             }
                         }
@@ -3286,7 +3290,8 @@
                                 "quirks": {
                                     "whole_name_notes": {
                                         "\u5e02\u50b5": "\u8ca1\u6e90\u5185\u8a33"
-                                    }
+                                    },
+                                    "trailing_head_counts": true
                                 }
                             }
                         }
@@ -3508,7 +3513,8 @@
                                 "quirks": {
                                     "whole_name_notes": {
                                         "\u5e02\u50b5": "\u8ca1\u6e90\u5185\u8a33"
-                                    }
+                                    },
+                                    "trailing_head_counts": true
                                 }
                             }
                         }
