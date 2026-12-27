@@ -106,6 +106,31 @@
           "table_id": "kaigo-expenditure"
         }
       ]
+    },
+    {
+      "id": "oroshiuri-settlement",
+      "converter": "fiscal/layouts/workflow_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "7a66f890871511aa69de31dbad042bcf472b23e8d288a83f944326845d1fe066"
+        }
+      ],
+      "options": {
+        "account": "地方卸売市場特別会計",
+        "table_id": "oroshiuri-expenditure",
+        "workflow": {
+          "components": [],
+          "reading": {
+            "pattern": "turned_summary",
+            "profile": "fiscal/jurisdictions/072052/layouts/oroshiuri_expenditure_summary_2023.json"
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "oroshiuri-expenditure"
+        }
+      ]
     }
   ]
 }
