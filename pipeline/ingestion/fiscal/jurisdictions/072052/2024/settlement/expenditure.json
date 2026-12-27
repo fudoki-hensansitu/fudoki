@@ -158,7 +158,7 @@
       ]
     },
     {
-      "id": "ohya-settlement",
+      "id": "oya-settlement",
       "converter": "fiscal/layouts/workflow_text/convert.py",
       "inputs": [
         {
@@ -167,18 +167,18 @@
       ],
       "options": {
         "account": "大屋財産区特別会計",
-        "table_id": "ohya-expenditure",
+        "table_id": "oya-expenditure",
         "workflow": {
           "components": [],
           "reading": {
             "pattern": "turned_summary",
-            "profile": "fiscal/jurisdictions/072052/layouts/ohya_property_expenditure_summary_2024.json"
+            "profile": "fiscal/jurisdictions/072052/layouts/oya_property_expenditure_summary_2024.json"
           }
         }
       },
       "expected_tables": [
         {
-          "table_id": "ohya-expenditure"
+          "table_id": "oya-expenditure"
         }
       ]
     }
