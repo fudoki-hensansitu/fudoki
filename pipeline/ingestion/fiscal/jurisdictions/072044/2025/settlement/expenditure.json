@@ -96,6 +96,200 @@
      }
     }
    }
+  },
+  {
+   "converter": "fiscal/layouts/generic_text/convert.py",
+   "expected_tables": [
+    {
+     "table_id": "national-health-insurance-business-expenditure"
+    }
+   ],
+   "id": "national-health-insurance-business-settlement",
+   "inputs": [
+    {
+     "sha256": "33b6563c150bae3c74e4cdbe43de83bab9045a435997c02ce7511b0547c6322a"
+    }
+   ],
+   "options": {
+    "account": "国民健康保険事業特別会計（事業勘定）",
+    "pages": [
+     [
+      272,
+      285
+     ]
+    ],
+    "table_id": "national-health-insurance-business-expenditure",
+    "workflow": {
+     "headers": {
+      "pattern": "standard"
+     },
+     "hierarchy": {
+      "breakdown": {
+       "節": {
+        "pattern": "shape"
+       },
+       "備考": {
+        "pattern": "shape",
+        "options": {
+         "bare_amounts": true
+        }
+       }
+      },
+      "subject": {
+       "codes": "right",
+       "pattern": "indent"
+      }
+     },
+     "layout": {
+      "options": {
+       "columns": {
+        "不用額": {
+         "heading": "不用額",
+         "kind": "amount"
+        },
+        "予算現額／充用": {
+         "heading": "充用",
+         "kind": "amount"
+        },
+        "予算現額／当初予算額": {
+         "heading": "当初予算額",
+         "kind": "amount"
+        },
+        "予算現額／流用": {
+         "heading": "流用",
+         "kind": "amount"
+        },
+        "予算現額／繰越額": {
+         "heading": "繰越額",
+         "kind": "amount"
+        },
+        "予算現額／補正予算額": {
+         "heading": "補正予算額",
+         "kind": "amount"
+        },
+        "予算現額／計": {
+         "heading": "予算現額計",
+         "inline": true,
+         "kind": "amount"
+        },
+        "支出済額": {
+         "heading": "支出済額",
+         "kind": "amount"
+        },
+        "節／金額": {
+         "heading": "節／金額",
+         "kind": "amount"
+        },
+        "翌年度繰越額": {
+         "heading": "翌年度繰越額",
+         "kind": "amount"
+        }
+       }
+      },
+      "pattern": "facing_pages"
+     },
+     "quirks": {
+      "sibling_depth": true
+     }
+    }
+   }
+  },
+  {
+   "converter": "fiscal/layouts/generic_text/convert.py",
+   "expected_tables": [
+    {
+     "table_id": "national-health-insurance-clinic-expenditure"
+    }
+   ],
+   "id": "national-health-insurance-clinic-settlement",
+   "inputs": [
+    {
+     "sha256": "33b6563c150bae3c74e4cdbe43de83bab9045a435997c02ce7511b0547c6322a"
+    }
+   ],
+   "options": {
+    "account": "国民健康保険事業特別会計（直診勘定）",
+    "pages": [
+     [
+      294,
+      297
+     ]
+    ],
+    "table_id": "national-health-insurance-clinic-expenditure",
+    "workflow": {
+     "headers": {
+      "pattern": "standard"
+     },
+     "hierarchy": {
+      "breakdown": {
+       "節": {
+        "pattern": "shape"
+       },
+       "備考": {
+        "pattern": "shape",
+        "options": {
+         "bare_amounts": true
+        }
+       }
+      },
+      "subject": {
+       "codes": "right",
+       "pattern": "indent"
+      }
+     },
+     "layout": {
+      "options": {
+       "columns": {
+        "不用額": {
+         "heading": "不用額",
+         "kind": "amount"
+        },
+        "予算現額／充用": {
+         "heading": "充用",
+         "kind": "amount"
+        },
+        "予算現額／当初予算額": {
+         "heading": "当初予算額",
+         "kind": "amount"
+        },
+        "予算現額／流用": {
+         "heading": "流用",
+         "kind": "amount"
+        },
+        "予算現額／繰越額": {
+         "heading": "繰越額",
+         "kind": "amount"
+        },
+        "予算現額／補正予算額": {
+         "heading": "補正予算額",
+         "kind": "amount"
+        },
+        "予算現額／計": {
+         "heading": "予算現額計",
+         "inline": true,
+         "kind": "amount"
+        },
+        "支出済額": {
+         "heading": "支出済額",
+         "kind": "amount"
+        },
+        "節／金額": {
+         "heading": "節／金額",
+         "kind": "amount"
+        },
+        "翌年度繰越額": {
+         "heading": "翌年度繰越額",
+         "kind": "amount"
+        }
+       }
+      },
+      "pattern": "facing_pages"
+     },
+     "quirks": {
+      "sibling_depth": true
+     }
+    }
+   }
   }
  ],
  "direction": "expenditure",
