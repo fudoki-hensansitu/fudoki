@@ -6,7 +6,7 @@ from ingestion.generic.layout import normalize
 
 CODE = re.compile(r'^(?:[0-9]{6,}|[0-9]{1,3}(?:,[0-9]{3}){2,})(?=[^0-9,円])')
 HEAD_COUNT = re.compile(r'[0-9]人(?:\([0-9]+(?:,[0-9]{3})*人\))?※?$')
-DAI_NUMBER = re.compile(r'^第[0-9０-９]+[款項目節](?![款項目節])')
+DAI_NUMBER = re.compile(r'^第[0-9０-９]+[款項目節](?![款項目節のはをがでともやかへよま第])(?=\S)')
 DAI_NUMBERS_LEFT: frozenset = frozenset()
 CODES_LEFT = frozenset({'132276'})
 HEAD_COUNTS_LEFT = frozenset({

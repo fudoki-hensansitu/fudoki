@@ -22,7 +22,7 @@ class MixedNamesTest(unittest.TestCase):
     def test_numbers_that_belong_to_a_name_pass(self):
         for name in ('2030ビジョン推進事業経費', '110番非常通報装置', '1120歳のつどい事業', '89,600円×1人×12月', '1,234,000円×2回',
                      '放課後児童クラブ(定員40人)', '日中一時支援事業に要する経費', '第3子以降副食費無償化事業費', '第1号被保険者保険料還付金',
-                     '第1項目の整理'):
+                     '第1項目の整理', '第1款から第2款へ流用', '第1款の執行', '第1款'):
             with self.subTest(name):
                 self.check(name)
         self.check('職員52人', axis='注記')

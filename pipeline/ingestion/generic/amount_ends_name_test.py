@@ -31,6 +31,9 @@ class DaiCodeTest(unittest.TestCase):
         self.assertEqual(_split_code('第1号被保険者保険料還付金'), (None, '第1号被保険者保険料還付金'))
         self.assertEqual(_split_code('第1款から第2款へ流用'), (None, '第1款から第2款へ流用'))
         self.assertEqual(_split_code('第1款'), (None, '第1款'))
+        self.assertEqual(_split_code('第1項目の整理'), (None, '第1項目の整理'))
+        self.assertEqual(_split_code('第1款の執行'), (None, '第1款の執行'))
+        self.assertEqual(_split_code('第2項の見直し'), (None, '第2項の見直し'))
 
 
 class AmountEndsNameTest(unittest.TestCase):
