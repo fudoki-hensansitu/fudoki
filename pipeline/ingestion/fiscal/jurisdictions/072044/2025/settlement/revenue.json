@@ -539,6 +539,96 @@
      }
     }
    }
+  },
+  {
+   "converter": "fiscal/layouts/generic_text/convert.py",
+   "expected_tables": [
+    {
+     "table_id": "tochi-kukaku-seiri-business-revenue"
+    }
+   ],
+   "id": "tochi-kukaku-seiri-business-settlement",
+   "inputs": [
+    {
+     "sha256": "33b6563c150bae3c74e4cdbe43de83bab9045a435997c02ce7511b0547c6322a"
+    }
+   ],
+   "options": {
+    "account": "土地区画整理事業特別会計",
+    "pages": [
+     [
+      346,
+      351
+     ]
+    ],
+    "table_id": "tochi-kukaku-seiri-business-revenue",
+    "workflow": {
+     "headers": {
+      "pattern": "standard"
+     },
+     "hierarchy": {
+      "breakdown": {
+       "節": {
+        "pattern": "shape"
+       }
+      },
+      "subject": {
+       "codes": "right",
+       "pattern": "indent"
+      }
+     },
+     "layout": {
+      "options": {
+       "columns": {
+        "不納欠損額": {
+         "heading": "不納欠損額",
+         "kind": "amount"
+        },
+        "予算現額／当初予算額": {
+         "heading": "当初予算額",
+         "kind": "amount"
+        },
+        "予算現額／補正予算額": {
+         "heading": "補正予算額",
+         "kind": "amount"
+        },
+        "予算現額／繰越額": {
+         "heading": "繰越額",
+         "kind": "amount"
+        },
+        "予算現額／計": {
+         "heading": "予算現額計",
+         "kind": "amount",
+         "inline": true
+        },
+        "備考": {
+         "excluded": {
+          "kind": "歳入の説明",
+          "reason": "歳入の備考の欄は、節ごとの積算の基や事業債の内訳・収入済額中未還付額の注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+         }
+        },
+        "収入未済額": {
+         "heading": "収入未済額",
+         "kind": "amount"
+        },
+        "収入済額": {
+         "heading": "収入済額",
+         "kind": "amount"
+        },
+        "節／金額": {
+         "heading": "節／金額",
+         "kind": "amount"
+        },
+        "調定額": {
+         "heading": "調定額",
+         "kind": "amount"
+        }
+       }
+      },
+      "pattern": "facing_pages"
+     }
+    }
+   }
   }
  ],
  "direction": "revenue",
