@@ -2,10 +2,10 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from ingestion.generic.layout import Band, Glyph, _header_bottom, normalize, text
+from ingestion.generic.layout import Band, Glyph, Logical, _header_bottom, normalize, text
 from ingestion.generic.observe import Page, Rule, Word
 from ingestion.generic.patterns import building
-from ingestion.generic.tree import Group, Item, PricedRows, items, join_codeless_tails, join_heads_above_codes, join_last_lines, join_page_tails, join_transfer_tails, priced_rows, subject_items
+from ingestion.generic.tree import Group, Item, PricedRows, items, join_codeless_tails, join_heads_above_codes, join_last_lines, join_page_tails, join_transfer_tails, priced_rows, subject_items, text_edges
 
 
 def glyph(text: str, x0: float, y0: float, height: float = 8.0) -> Glyph:
@@ -417,6 +417,16 @@ class WrapReachesEdgeTest(unittest.TestCase):
         self.assertEqual(found[0].name, 'あ' * 30 + '事業')
         self.assertEqual([(header, normalize(text(run))) for header, run in found[0].amounts],
                          [('説明', '13,984')])
+
+
+class TextEdgesTest(unittest.TestCase):
+    def test_department_lines_do_not_set_the_name_edge(self):
+        words = [glyph('あ' * 15, 611.0, 100.0), glyph('あ' * 15, 611.0, 112.0), glyph('あ' * 15, 611.0, 124.0),
+                 glyph('【生活部保険給付課】', 701.0, 136.0), glyph('【生活部保険給付課】', 701.0, 148.0),
+                 glyph('【生活部保険給付課】', 701.0, 160.0), glyph('【生活部保険給付課】', 701.0, 172.0),
+                 glyph('【生活部保険給付課】', 701.0, 184.0)]
+        band = Band(540.0, 810.0, 1, ('説明',), [100.0, 200.0], 90.0, 200.0, words=words, kind='label')
+        self.assertEqual(text_edges([Logical([1], [band], None, [])]), {'説明': 731.0})
 
 
 if __name__ == '__main__':
