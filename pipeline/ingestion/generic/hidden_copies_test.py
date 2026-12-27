@@ -1,7 +1,41 @@
 import unittest
 from pathlib import Path
 
-from ingestion.generic.pdf_words import Word, drop_hidden_copies
+from ingestion.generic.pdf_words import Word, _collapse_near_duplicates, _hidden_shift, _shift_pairs, drop_hidden_copies
+
+
+def _shifted_page() -> list[Word]:
+    words = []
+    for row in range(60):
+        y = 100.0 + row * 24
+        words += [Word(f'科目{row}', 40.0, y, 80.0, y + 8), Word(f'科目{row}', 40.0, y + 11.2, 80.0, y + 19.2),
+                  Word(f'科目{row}', 54.3, y + 11.2, 94.3, y + 19.2)]
+    return words
+
+
+class DiagonalShiftTest(unittest.TestCase):
+    def test_diagonal_and_vertical_shifts_are_detected(self):
+        words = _shifted_page()
+        found = _hidden_shift(words, 595.0)
+        self.assertIsNotNone(found)
+        self.assertIn(found[0], [(14.3, 11.2), (0.0, 11.2), (14.3, 0.0)])
+        self.assertEqual(len(found[1]), 60)
+
+    def test_shift_pairs_cover_both_halves(self):
+        words = _shifted_page()
+        pairs = _shift_pairs(words, 595.0, (0.0, 11.2))
+        self.assertEqual(len(pairs), 60)
+
+
+class NearDuplicateTest(unittest.TestCase):
+    def test_same_text_at_almost_the_same_place_collapses(self):
+        words = [Word('円', 543.9, 77.0, 553.9, 93.2), Word('円', 544.0, 80.5, 553.9, 90.4),
+                 Word('円', 749.4, 77.0, 759.4, 93.2)]
+        self.assertEqual(_collapse_near_duplicates(words), [words[0], words[2]])
+
+    def test_same_text_on_neighbouring_lines_is_kept(self):
+        words = [Word('円', 100.0, 100.0, 110.0, 108.0), Word('円', 100.0, 116.0, 110.0, 124.0)]
+        self.assertEqual(_collapse_near_duplicates(words), words)
 
 
 class TwinAmountColumnsTest(unittest.TestCase):

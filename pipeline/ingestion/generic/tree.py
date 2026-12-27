@@ -336,7 +336,7 @@ def _dai_run_matches(label: list[Glyph], prefix: str) -> bool:
     return bool(first) and normalize(text(first[0])).strip('()（）[.．') == prefix
 
 
-def _split_code(line_text: str, label: list[Glyph] | None = None) -> tuple[str | None, str]:
+def _split_code(line_text: str, label: list[Glyph] | None = None, *, dai: bool = True) -> tuple[str | None, str]:
     found = CODE.match(line_text)
     if found and line_text[found.end():found.end() + 1] in ('～', '〜', '~'):
         return None, line_text
@@ -346,11 +346,11 @@ def _split_code(line_text: str, label: list[Glyph] | None = None) -> tuple[str |
         return None, line_text
     if found and READING.match(line_text, found.end()):
         return None, line_text
-    if not found:
-        dai = DAI_CODE.match(line_text)
-        if dai and int(unicodedata.normalize('NFKC', dai.group(1))) != 0:
-            if label is None or _dai_run_matches(label, line_text[:dai.end()]):
-                return dai.group(1), line_text[dai.end():].strip()
+    if not found and dai:
+        found_dai = DAI_CODE.match(line_text)
+        if found_dai and int(unicodedata.normalize('NFKC', found_dai.group(1))) != 0:
+            if label is None or _dai_run_matches(label, line_text[:found_dai.end()]):
+                return found_dai.group(1), line_text[found_dai.end():].strip()
     if found and int(unicodedata.normalize('NFKC', found.group(1))) == 0 and document_quirk('zero_codes') is not None:
         return found.group(1), line_text[found.end():].strip()
     if not found or int(unicodedata.normalize('NFKC', found.group(1))) == 0:
@@ -508,7 +508,7 @@ def code_margins(logicals: list[Logical]) -> dict[str, set[int]]:
             if group.subject:
                 continue
             labels = [label for label in (_split_line(line)[0] for line in lines([w for band in group.bands for w in band.words])) if label]
-            coded = [_split_code(normalize(text(label)))[0] is not None for label in labels]
+            coded = [_split_code(normalize(text(label)), dai=False)[0] is not None for label in labels]
             centre = lambda label: sum((g.y0 + g.y1) / 2 for g in label) / len(label)
             cells: dict[tuple, list[float]] = defaultdict(list)
             for label, numbered in zip(labels, coded):
@@ -571,7 +571,7 @@ def entries_of(group: Group, margins: set[int] | None = None, amount_brackets: b
         line_text = normalize(text(label))
         if label and not money and UNIT_NOTATION.fullmatch(line_text):
             continue
-        code, name = _split_code(line_text, label)
+        code, name = _split_code(line_text, label, dai=group.subject)
         gap = narrow.module.GAP if (narrow := document_quirk('narrow_number_gaps')) is not None else 2
         if (code is None and len(label) > 1 and margins is not None and margins & set(_margins(label))
                 and re.fullmatch(r'[0-9]{1,4}', normalize(label[0].text)) and label[1].x0 - label[0].x1 >= gap
@@ -973,7 +973,7 @@ def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str
             for line in lines([w for band in group.bands for w in band.words]):
                 label, money = _split_line(line, bool(settings.get('amount_brackets')), bool(settings.get('bare_amounts')))
                 if not UNIT_CELL.match(normalize(text(label))):
-                    rows.append((label, money, _split_code(normalize(text(label)))[0]))
+                    rows.append((label, money, _split_code(normalize(text(label)), dai=False)[0]))
             printed.append((group, rows))
             found[group.axis].end = max([found[group.axis].end, *(max(g.x1 for g in label) for label, money, _ in rows if label and money)])
     for group, rows in printed:
@@ -1737,7 +1737,7 @@ def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
             if nearest is not None and (found := nearest.module.owner(tokens, piece, centre)) is not None:
                 owner_of[position] = found
         for index, (band, piece) in enumerate(tokens):
-            code, name = _split_code(normalize(text(piece)), piece)
+            code, name = _split_code(normalize(text(piece)), piece, dai=group.subject)
             own = [piece]
             mine = [names[p] for p, i in owner_of.items() if i == index] + extra.get((cell, index), [])
             if mine:

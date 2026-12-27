@@ -2,7 +2,7 @@ import unittest
 
 from ingestion.generic.layout import Band, Glyph
 from ingestion.generic.scan import read_ink
-from ingestion.generic.tree import Group, _split_code, items
+from ingestion.generic.tree import Group, _split_code, entries_of, items
 
 
 def glyph(text: str, x0: float, y0: float, height: float = 8.0) -> Glyph:
@@ -53,6 +53,18 @@ class DaiCodeTest(unittest.TestCase):
     def test_a_dai_phrase_without_a_gap_stays_in_the_name(self):
         self.assertEqual(_split_code('第1款に係る経費', [glyph('第1款', 0, 0), glyph('に係る経費', 25, 0)]), (None, '第1款に係る経費'))
         self.assertEqual(_split_code('第1款及び第2款', [glyph('第1款及び第2款', 0, 0)]), (None, '第1款及び第2款'))
+
+    def test_a_dai_prefix_in_a_note_column_is_not_a_code(self):
+        self.assertEqual(_split_code('第1款資本的支出', dai=False), (None, '第1款資本的支出'))
+        self.assertEqual(_split_code('第3款 国民健康保険事業費納付金', dai=False), (None, '第3款 国民健康保険事業費納付金'))
+        self.assertEqual(_split_code('補充した科目及び金額第2款 保険給付費', dai=False), (None, '補充した科目及び金額第2款 保険給付費'))
+
+    def test_notes_in_a_non_subject_group_keep_their_full_text(self):
+        band = Band(400.0, 560.0, 1, ('備考',), [90.0, 130.0], 90.0, 130.0,
+                    words=[glyph('第3款', 402.0, 100.0), glyph('国民健康保険事業費納付金', 430.0, 100.0)], kind='label')
+        group = Group([band], '備考', False)
+        found = [(code, name) for _, _, code, name in entries_of(group)]
+        self.assertEqual(found, [(None, '第3款国民健康保険事業費納付金')])
 
 
 class AmountEndsNameTest(unittest.TestCase):
