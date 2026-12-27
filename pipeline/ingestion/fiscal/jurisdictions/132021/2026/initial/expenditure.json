@@ -129,7 +129,8 @@
                   }
                 },
                 "quirks": {
-                  "head_counts": true
+                  "head_counts": true,
+                  "trailing_head_counts": true
                 }
               }
             }
