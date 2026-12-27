@@ -3036,13 +3036,19 @@
               ]
             },
             {
-              "account": "国民健康保険事業特別会計",
+              "account": "国民健康保険事業特別会計（事業勘定）",
               "direction": "revenue",
               "pages": [
                 {
                   "start": 262,
                   "end": 271
-                },
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計（直診勘定）",
+              "direction": "revenue",
+              "pages": [
                 {
                   "start": 288,
                   "end": 293
@@ -3050,13 +3056,19 @@
               ]
             },
             {
-              "account": "国民健康保険事業特別会計",
+              "account": "国民健康保険事業特別会計（事業勘定）",
               "direction": "expenditure",
               "pages": [
                 {
                   "start": 272,
                   "end": 285
-                },
+                }
+              ]
+            },
+            {
+              "account": "国民健康保険事業特別会計（直診勘定）",
+              "direction": "expenditure",
+              "pages": [
                 {
                   "start": 294,
                   "end": 297
