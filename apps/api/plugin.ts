@@ -1,9 +1,12 @@
+import { resolve } from 'node:path'
+import { $ } from 'bun'
 import { tools } from './src/tools'
 
-const VERSION = '0.17.0'
+const VERSION = '0.17.1'
 
 const RELEASE_NOTES = [
-  '0.17.0: MCP にログインが要るようにした。初めてつなぐと Google のログインが開く。無料枠は、REST と合わせて1つの組織ごとに月で数える。',
+  '0.17.1: ChatGPT でつなぐときにログインの画面へ進むよう、MCP の認証の設定を OAuth にした。質問の例と審査用のテストを今の収録に合わせた。tool と skill の動きは変わらない。',
+  '0.17.0: MCP にログインが要るようにした。初めてつなぐと Google のログインが開く。',
   '0.16.3: 説明の冒頭の紹介文を、風土記のトップページと同じ短い2文にした。tool と skill の動きは変わらない。',
   '0.16.2: 説明の冒頭の紹介文を、データを集めて整理し、配ることが伝わる文にした。tool と skill の動きは変わらない。',
   '0.16.1: 説明の冒頭を、風土記のトップページと同じ紹介文にした。tool と skill の動きは変わらない。',
@@ -69,32 +72,32 @@ const POSITIVE: [TestCase, TestCase, TestCase, TestCase, TestCase] = [
     expected_behavior: 'list_expenditures を parent=jurisdictions/131148 で引き、中野区の収録範囲を返す。返却された年度・資料区分・会計・出典URLだけを案内し、未収録をゼロ円としない。',
   },
   {
-    description: '条件付きの検索。中野区2025年度決算一般会計は2026-10-14に収録を確認。',
+    description: '条件付きの検索。公開データのみ、ログインが要る。結果は2026-12-27に確認。',
     prompt: '中野区の2025年度決算、一般会計の目を、金額の大きい順に3件見せて。',
     tools_triggered: 'list_jurisdictions, list_expenditures, search_expenditure_subjects',
     expected_behavior:
-      'search_expenditure_subjects を parent=jurisdictions/131148/expenditures/- で、document_kind=settlement、fiscal_year=min/max 2025、account_name=一般会計、level=mokuに絞り、amount_yen降順で3件。円単位と出典を示す。',
+      'search_expenditure_subjects を parent=jurisdictions/131148/expenditures/- で、document_kind=settlement、fiscal_year=min/max 2025、account_name=一般会計、level=mokuに絞り、amount_yen降順で3件。保育園・幼稚園費 20,712,681,454円、積立金 17,376,222,066円、生活援護費 16,626,069,412円を、出典とともに示す。',
   },
   {
-    description: '明細の内訳と出典確認。公開データのみ、ログインが要る。中野区2025年度決算一般会計は2026-10-14に収録を確認。',
-    prompt: '中野区の2025年度決算、一般会計で金額が最も大きい目について、内訳を事業・節の切り口ごとに見せて。あわせて、その目の資料名、URL、PDFファイルの頁番号を教えて。',
+    description: '明細の内訳と出典確認。公開データのみ、ログインが要る。結果は2026-12-27に確認。',
+    prompt: '中野区の2025年度決算、一般会計で金額が最も大きい目について、内訳を節ごとに見せて。あわせて、その目の資料名、URL、PDFファイルの頁番号を教えて。',
     tools_triggered: 'search_expenditure_subjects, list_expenditure_details, get_expenditure',
     expected_behavior:
-      'parent=jurisdictions/131148/expenditures/- で document_kind=settlement、fiscal_year=2025、account_name=一般会計、level=moku、amount_yen降順で1件を検索する。返された科目の name の歳出を parent、科目の name を subject にして list_expenditure_details で内訳を一覧する。内訳をbreakdown別に示し、異なるbreakdownと親子を合算しない。get_expenditure の origins から origin_id に対応する資料名・URL を、location の name と amount の page を示し、ファイル頁と紙面頁を区別する。',
+      'parent=jurisdictions/131148/expenditures/- で document_kind=settlement、fiscal_year=2025、account_name=一般会計、level=moku、amount_yen降順で1件を検索する。返された科目の name の歳出を parent、科目の name を subject にして list_expenditure_details で内訳を一覧する。保育園・幼稚園費の内訳は節だけの11件で、最も大きいのは扶助費 17,588,572,813円。親子を合算しない。get_expenditure の origins から origin_id に対応する資料名・URL を、location の name と amount の page を示し、ファイル頁と紙面頁を区別する。',
   },
   {
-    description: '一つの款の下の目の集計。検索上限に達したら総額を断言しない。中野区2025年度決算一般会計の子ども教育費は2026-12-22に収録を確認。',
+    description: '一つの款の下の目の集計。検索上限に達したら総額を断言しない。公開データのみ、ログインが要る。結果は2026-12-27に確認。',
     prompt: '中野区の2025年度決算一般会計について、子ども教育費の目を集計し、款の額と合うかも確かめて。',
     tools_triggered: 'list_jurisdictions, list_expenditures, search_expenditure_subjects',
     expected_behavior:
-      '同じ自治体・年度・資料区分・会計の目（level=moku）に限定し、kan_name=子ども教育費で検索する。next_page_tokenを辿って目の額を足し、level=kanの子ども教育費の額と比べる。款と目の額を足し合わせない。全件取得できなければ取得分の小計と明記する。',
+      '同じ自治体・年度・資料区分・会計の目（level=moku）に限定し、kan_name=子ども教育費で検索する。next_page_tokenを辿って目の額を足し、level=kanの子ども教育費の額と比べる。目は10件で、合計は款と同じ 58,443,843,520円。款と目の額を足し合わせない。全件取得できなければ取得分の小計と明記する。',
   },
   {
-    description: '事業評価の評価シートを引く。収録は list_evaluations にある自治体・年度のみ。公開データのみ、ログインが要る。',
-    prompt: '品川区の2024年度の事業評価で、評価がCの事業を教えて。',
+    description: '事業評価の評価シートを引く。収録は list_evaluations にある自治体・年度のみ。公開データのみ、ログインが要る。結果は2026-12-27に確認。',
+    prompt: '品川区の2024年度の事業評価で、評価がDの事業を教えて。',
     tools_triggered: 'list_evaluations, search_evaluation_sheets',
     expected_behavior:
-      'list_evaluations を parent=jurisdictions/131091 で引いて品川区の2024年度の事業評価があるか確かめ、search_evaluation_sheets を parent=jurisdictions/131091/evaluations/- で fiscal_year=2024、direction_code を C にまとまる区分（improve・resize・reduce）で絞る（返った outlook.grade が C）。事業名と出典の資料名・物理頁を示し、評価で自治体どうしを順位付けせず、評価シートの金額を歳出に足さない。',
+      'list_evaluations を parent=jurisdictions/131091 で引いて品川区の2024年度の事業評価があるか確かめ、search_evaluation_sheets を parent=jurisdictions/131091/evaluations/- で fiscal_year=2024、direction_code を D にまとまる区分（merge・complete・end・consider_end）で絞る（返った outlook.grade が D）。該当は26件。事業名と出典の資料名・物理頁を示し、評価で自治体どうしを順位付けせず、評価シートの金額を歳出に足さない。',
   },
 ]
 
@@ -154,7 +157,7 @@ const pluginJson = {
         supportURL: 'https://docs.fudoki.dev/support',
         privacyPolicyURL: 'https://docs.fudoki.dev/privacy',
         termsOfServiceURL: 'https://docs.fudoki.dev/terms',
-        defaultPrompt: ['中野区で収録されている年度・資料区分・会計を教えて', '中野区の2025年度決算一般会計の目を金額の大きい順に3件見せて', '品川区の2024年度の事業評価で、評価がCの事業を教えて'],
+        defaultPrompt: ['中野区で収録されている年度・資料区分・会計を教えて', '中野区の2025年度決算一般会計の目を金額の大きい順に3件見せて', '品川区の2024年度の事業評価で、評価がDの事業を教えて'],
         logo: './assets/icon.png',
         composerIcon: './assets/icon.png',
       },
@@ -222,7 +225,29 @@ export function pluginFiles(): Record<string, string> {
   }
 }
 
+const OPENAI_AUTH = {
+  type: 'oauth',
+  authorizationUrl: 'https://courteous-moth-08.authkit.app/oauth2/authorize',
+  tokenUrl: 'https://courteous-moth-08.authkit.app/oauth2/token',
+  baseScopes: ['offline_access'],
+  client: { mode: 'cimd' },
+}
+
+type McpJson = { mcpServers: { fudoki: Record<string, unknown> } }
+
+async function zipForOpenAI(root: string) {
+  const mcp: McpJson = await Bun.file(`${root}/plugins/fudoki/mcp.json`).json()
+  mcp.mcpServers.fudoki.extensions = { 'com.openai': { auth: OPENAI_AUTH } }
+  const out = `${root}/apps/api/dist/fudoki-${VERSION}`
+  await $`rm -rf ${out} ${out}.zip && mkdir -p ${out}`
+  await $`git -C ${root} archive HEAD:plugins/fudoki | tar -x -C ${out}`
+  await Bun.write(`${out}/mcp.json`, json(mcp))
+  await $`zip -qr ${out}.zip .`.cwd(out)
+  console.log(`${out}.zip`)
+}
+
 if (import.meta.main) {
-  const root = new URL('../../', import.meta.url)
-  for (const [path, content] of Object.entries(pluginFiles())) await Bun.write(new URL(path, root), content)
+  const root = resolve(import.meta.dir, '../..')
+  if (process.argv.includes('--zip')) await zipForOpenAI(root)
+  else for (const [path, content] of Object.entries(pluginFiles())) await Bun.write(`${root}/${path}`, content)
 }
