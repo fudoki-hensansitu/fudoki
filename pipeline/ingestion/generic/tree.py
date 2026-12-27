@@ -29,6 +29,7 @@ CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
 FORMULA = re.compile(r'[0-9,]+円?[×✕]|円.*[×✕+＋]|[×✕][0-9]')
 ABOLISHED = re.compile(r'[(（]廃([款項目節])整理[)）]')
 CODE = re.compile(r'^[(（]?([0-9０-９]{1,4})(?:[)）](?:[.．](?=[^0-9０-９]|$))?|(?:[.．](?=[^0-9０-９]|$))?(?=[^0-9)）]|$))')
+DAI_CODE = re.compile(r'^第([0-9０-９]{1,4})[款項目節](?![かへよま])(?=\S)')
 UNIT_NOTATION = re.compile(r'[(（]単位[:：][^()（）]*[)）]')
 BARE_CODE = re.compile(r'^[0-9０-９]{1,4}$')
 READING = re.compile(r'[(（][ァ-ヶー]+[)）]')
@@ -340,6 +341,10 @@ def _split_code(line_text: str) -> tuple[str | None, str]:
         return None, line_text
     if found and READING.match(line_text, found.end()):
         return None, line_text
+    if not found:
+        dai = DAI_CODE.match(line_text)
+        if dai and int(unicodedata.normalize('NFKC', dai.group(1))) != 0:
+            return dai.group(1), line_text[dai.end():].strip()
     if found and int(unicodedata.normalize('NFKC', found.group(1))) == 0 and document_quirk('zero_codes') is not None:
         return found.group(1), line_text[found.end():].strip()
     if not found or int(unicodedata.normalize('NFKC', found.group(1))) == 0:
@@ -1144,7 +1149,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         if not label:
             return True
         raw = normalize(''.join(g.text for g in label))
-        found = CODE.match(raw)
+        found = CODE.match(raw) or DAI_CODE.match(raw)
         start, consumed, name_start = label[0].x0, 0, label[-1].x1
         for glyph in label:
             if found and consumed + len(glyph.text) > found.end():
@@ -1463,7 +1468,7 @@ def _measure(item: Item, label: list[Glyph], code: str | None, joined: bool = Fa
     if code is not None:
         consumed, offset = 0, None
         raw = ''.join(g.text for g in label)
-        found = CODE.match(normalize(raw))
+        found = CODE.match(normalize(raw)) or DAI_CODE.match(normalize(raw))
         length = found.end() if found else 0
         length = code_length(label, length)
         for glyph in label:

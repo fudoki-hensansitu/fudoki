@@ -18,6 +18,21 @@ class CenturyTest(unittest.TestCase):
         self.assertEqual(_split_code('(2)世紀の森使用料'), ('2', '世紀の森使用料'))
 
 
+class DaiCodeTest(unittest.TestCase):
+    def test_a_dai_kan_kou_moku_setsu_prefix_is_a_code(self):
+        self.assertEqual(_split_code('第1款資本的支出'), ('1', '資本的支出'))
+        self.assertEqual(_split_code('第1項建設改良費'), ('1', '建設改良費'))
+        self.assertEqual(_split_code('第2項企業債償還金'), ('2', '企業債償還金'))
+        self.assertEqual(_split_code('第1目給水収益'), ('1', '給水収益'))
+        self.assertEqual(_split_code('第1節水道使用料'), ('1', '水道使用料'))
+
+    def test_a_dai_prefix_without_a_subject_name_stays_in_the_name(self):
+        self.assertEqual(_split_code('第3子以降副食費無償化事業費'), (None, '第3子以降副食費無償化事業費'))
+        self.assertEqual(_split_code('第1号被保険者保険料還付金'), (None, '第1号被保険者保険料還付金'))
+        self.assertEqual(_split_code('第1款から第2款へ流用'), (None, '第1款から第2款へ流用'))
+        self.assertEqual(_split_code('第1款'), (None, '第1款'))
+
+
 class AmountEndsNameTest(unittest.TestCase):
     def group(self, words: list[Glyph]) -> Group:
         band = Band(50.0, 170.0, 1, ('節', '区分'), [90.0, 130.0], 90.0, 130.0, words=words, kind='label')
