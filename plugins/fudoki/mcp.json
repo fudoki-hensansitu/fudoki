@@ -3,7 +3,22 @@
   "mcpServers": {
     "fudoki": {
       "type": "streamable-http",
-      "url": "https://api.fudoki.dev/mcp"
+      "url": "https://api.fudoki.dev/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://courteous-moth-08.authkit.app/oauth2/authorize",
+            "tokenUrl": "https://courteous-moth-08.authkit.app/oauth2/token",
+            "baseScopes": [
+              "offline_access"
+            ],
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
     }
   }
 }
