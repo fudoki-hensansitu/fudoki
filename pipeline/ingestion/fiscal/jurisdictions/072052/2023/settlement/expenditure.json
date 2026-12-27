@@ -31,6 +31,31 @@
           "table_id": "general-expenditure"
         }
       ]
+    },
+    {
+      "id": "kokuho-settlement",
+      "converter": "fiscal/layouts/workflow_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "7a66f890871511aa69de31dbad042bcf472b23e8d288a83f944326845d1fe066"
+        }
+      ],
+      "options": {
+        "account": "国民健康保険特別会計",
+        "table_id": "kokuho-expenditure",
+        "workflow": {
+          "components": [],
+          "reading": {
+            "pattern": "turned_summary",
+            "profile": "fiscal/jurisdictions/072052/layouts/kokuho_expenditure_summary_2023.json"
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "kokuho-expenditure"
+        }
+      ]
     }
   ]
 }
