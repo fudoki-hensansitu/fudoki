@@ -278,6 +278,7 @@
     "spread_stacked_tables": "ingestion.generic.patterns.quirks.spread_stacked_tables",
     "stacked_account": "ingestion.generic.patterns.quirks.stacked_account",
     "stacked_tables_apart": "ingestion.generic.patterns.quirks.stacked_tables_apart",
+    "staff_counts": "ingestion.generic.patterns.quirks.staff_counts",
     "sum_levels": "ingestion.generic.patterns.quirks.sum_levels",
     "title_depths": "ingestion.generic.patterns.quirks.title_depths",
     "titles_on_one_line": "ingestion.generic.patterns.quirks.titles_on_one_line",
