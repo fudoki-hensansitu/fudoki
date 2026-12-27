@@ -13,7 +13,7 @@ from ingestion.generic.notes import annotation_keyword, kind_of, reads_as_note
 from ingestion.lib.node_tables import amount_phase, phase_dictionary
 from shared.amount import number
 from ingestion.generic.layout import (SIGNS, SUBJECT_LEVELS, UNIT_CELL, Band, Glyph, Logical, is_amount, kind_heading, lines,
-                                      HEAD_COUNT_END, normalize, runs, text, unparen)
+                                      DEPARTMENT_LINE, HEAD_COUNT_END, normalize, runs, text, unparen)
 
 OPENS_ITEM = re.compile(r'(?![0-9,]+人$|[0-9]+号線)[0-9]|[〇○●◎□■◇◆]')
 BRACKETED = re.compile(r'[(（][^()（）]*[)）]')
@@ -1016,7 +1016,8 @@ def text_edges(logicals: list[Logical]) -> dict[str, float]:
                 continue
             for line in lines([w for band in group.bands for w in band.words]):
                 label, money = _split_line(line)
-                if label and not UNIT_CELL.match(normalize(text(label))):
+                if label and not UNIT_CELL.match(normalize(text(label))) \
+                        and not DEPARTMENT_LINE.match(normalize(text(label))):
                     ends[group.axis].append(max(g.x1 for g in label))
     edges = {}
     for axis, values in ends.items():

@@ -560,7 +560,93 @@
             "unnumbered_titles": true
           }
         },
-        "pages": [[52, 53]]
+        "pages": [
+          [
+            52,
+            53
+          ]
+        ]
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "nhi-revenue"
+        }
+      ],
+      "id": "nhi-initial",
+      "inputs": [
+        {
+          "sha256": "a531b19b60fe403619698c2cafd715ab17ed3f37c070a29de95e0cd0bd7abf9f"
+        }
+      ],
+      "options": {
+        "account": "国民健康保険特別会計",
+        "excluded_boxes": [],
+        "table_id": "nhi-revenue",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "節": {
+                "pattern": "shape",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
+              }
+            },
+            "subject": {
+              "pattern": "bands"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "前年度": {
+                  "heading": "前年度"
+                },
+                "本年度": {
+                  "heading": "本年度",
+                  "kind": "amount"
+                },
+                "比較": {
+                  "heading": "比較"
+                },
+                "説明": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の説明の欄は節の額の算定の内訳（調定見込額・収納率・課税の内訳など）で、節の額を分ける内訳として揃っていない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              },
+              "excerpt": {
+                "axis": "説明",
+                "basis": "歳入の説明の欄は節の額の算定の内訳で、節の額を分ける内訳として揃っていない。歳入は款・項・目・節で取り込む。例：p60 医療給付費分現年課税分 848,720千円に対し、説明欄の特別徴収分 127,308千円と普通徴収分 721,412千円の和は節の額と一致する。p61 保険給付費等交付金 5,462,481千円に対し、節の普通交付金 5,408,476千円と特別交付金 54,005千円の和は目の額と一致する。款の合計は予算書の歳入合計 7,408,702千円と一致する。"
+              },
+              "header": {
+                "carried_names": true,
+                "staircase": true,
+                "title_amount": "本年度"
+              },
+              "text_layer": {
+                "crop_box": true
+              }
+            },
+            "pattern": "running_titles"
+          },
+          "quirks": {
+            "unnumbered_titles": true
+          }
+        },
+        "pages": [
+          [
+            60,
+            65
+          ]
+        ]
       }
     }
   ],
@@ -571,4 +657,4 @@
     "fiscal_year": 2026,
     "jurisdiction": "072079"
   }
-    }
+}
