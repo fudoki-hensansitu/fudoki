@@ -753,6 +753,89 @@
           }
         }
       }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "boshi-fushi-kafu-expenditure"
+        }
+      ],
+      "id": "boshi-fushi-kafu-settlement",
+      "inputs": [
+        {
+          "sha256": "a65c0f1315f3b3d37f441d85817e9b47e4199f7513ffe18f2201c1d9b2779cf8"
+        }
+      ],
+      "options": {
+        "account": "母子父子寡婦福祉資金貸付事業費特別会計",
+        "table_id": "boshi-fushi-kafu-expenditure",
+        "pages": [
+          [
+            185,
+            185
+          ]
+        ],
+        "workflow": {
+          "layout": {
+            "pattern": "running_titles",
+            "options": {
+              "columns": {
+                "予算現額／現額計": {
+                  "heading": "予算現額",
+                  "kind": "amount"
+                },
+                "支出済額": {
+                  "heading": "支出済額"
+                },
+                "翌年度繰越額": {
+                  "heading": "翌年度繰越額"
+                },
+                "不用額": {
+                  "heading": "不用額"
+                },
+                "名称": {
+                  "heading": "科目"
+                }
+              },
+              "header": {
+                "title_amount": "支出済額"
+              },
+              "text_layer": {
+                "crop_box": true
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "bands"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "shape"
+              },
+              "備考": {
+                "pattern": "indent",
+                "options": {
+                  "bare_amounts": true,
+                  "marks": {
+                    "○": 1
+                  },
+                  "wrap": "amount_on_last_line",
+                  "indent_chars": 1,
+                  "name_start_slack": 10
+                }
+              }
+            }
+          },
+          "quirks": {
+            "codeless_column_items": true
+          }
+        }
+      }
     }
   ]
 }
