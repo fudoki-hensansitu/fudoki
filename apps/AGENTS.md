@@ -27,6 +27,7 @@
 ## plugin（`plugins/fudoki`）
 
 - plugin と marketplace の JSON は `bun run --cwd apps/api plugin` で生成し、手で直さない。中身を変えて配るときは `plugin.ts` の version を上げる
+- OpenAI に出す ZIP は `bun run --cwd apps/api plugin:zip` で commit 済みの中身から作る。ログインの設定（`extensions`）は ZIP の `mcp.json` だけに足す。repo の `mcp.json` に書くと Codex CLI の plugin から MCP が消える
 - MCP の tool 定義を変えたら、ChatGPT の app 設定で「ツールを更新」を押す。押さないと旧い定義のまま動く
 - 公式ディレクトリの申請元 repo は後から変えられない。repo を移したら申請を出し直す
 - Claude の custom connector をつなぎ直すと、掲載名と認証の選択が初期値に戻る。提出前に見直す

@@ -1,9 +1,11 @@
+import { resolve } from 'node:path'
+import { $ } from 'bun'
 import { tools } from './src/tools'
 
 const VERSION = '0.17.1'
 
 const RELEASE_NOTES = [
-  '0.17.1: ChatGPT でつなぐときに Google のログインへ進むよう、MCP の認証の設定を OAuth にした。質問の例と審査用のテストを今の収録に合わせた。tool と skill の動きは変わらない。',
+  '0.17.1: ChatGPT でつなぐときにログインの画面へ進むよう、MCP の認証の設定を OAuth にした。質問の例と審査用のテストを今の収録に合わせた。tool と skill の動きは変わらない。',
   '0.17.0: MCP にログインが要るようにした。初めてつなぐと Google のログインが開く。',
   '0.16.3: 説明の冒頭の紹介文を、風土記のトップページと同じ短い2文にした。tool と skill の動きは変わらない。',
   '0.16.2: 説明の冒頭の紹介文を、データを集めて整理し、配ることが伝わる文にした。tool と skill の動きは変わらない。',
@@ -223,7 +225,29 @@ export function pluginFiles(): Record<string, string> {
   }
 }
 
+const OPENAI_AUTH = {
+  type: 'oauth',
+  authorizationUrl: 'https://courteous-moth-08.authkit.app/oauth2/authorize',
+  tokenUrl: 'https://courteous-moth-08.authkit.app/oauth2/token',
+  baseScopes: ['offline_access'],
+  client: { mode: 'cimd' },
+}
+
+type McpJson = { mcpServers: { fudoki: Record<string, unknown> } }
+
+async function zipForOpenAI(root: string) {
+  const mcp: McpJson = await Bun.file(`${root}/plugins/fudoki/mcp.json`).json()
+  mcp.mcpServers.fudoki.extensions = { 'com.openai': { auth: OPENAI_AUTH } }
+  const out = `${root}/apps/api/dist/fudoki-${VERSION}`
+  await $`rm -rf ${out} ${out}.zip && mkdir -p ${out}`
+  await $`git -C ${root} archive HEAD:plugins/fudoki | tar -x -C ${out}`
+  await Bun.write(`${out}/mcp.json`, json(mcp))
+  await $`zip -qr ${out}.zip .`.cwd(out)
+  console.log(`${out}.zip`)
+}
+
 if (import.meta.main) {
-  const root = new URL('../../', import.meta.url)
-  for (const [path, content] of Object.entries(pluginFiles())) await Bun.write(new URL(path, root), content)
+  const root = resolve(import.meta.dir, '../..')
+  if (process.argv.includes('--zip')) await zipForOpenAI(root)
+  else for (const [path, content] of Object.entries(pluginFiles())) await Bun.write(`${root}/${path}`, content)
 }
