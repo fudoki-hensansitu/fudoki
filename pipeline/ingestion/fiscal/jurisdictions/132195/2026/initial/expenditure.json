@@ -140,7 +140,8 @@
                     "stop_ends_number": true
                   },
                   "department_amounts": true,
-                  "heading_repeated_over_code": true
+                  "heading_repeated_over_code": true,
+                  "trailing_head_counts": true
                 }
               }
             }
