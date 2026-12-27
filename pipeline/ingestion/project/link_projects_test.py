@@ -96,6 +96,38 @@ class LinkPreviousTest(unittest.TestCase):
         self.assertEqual(ids['c1'], ids['d1'])
         self.assertNotEqual(ids['c2'], ids['d2'])
 
+    def test_親が結ばれなくても_親の並びが同じ内訳は前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2025, ['福祉事業']),
+            row('a1', 2025, ['福祉事業', '委託料'], 'a'),
+            row('a1a', 2025, ['福祉事業', '委託料', '配食委託'], 'a1'),
+            row('a2', 2025, ['福祉事業', '委託料'], 'a', order=1),
+            row('a2b', 2025, ['福祉事業', '委託料', '送迎委託'], 'a2'),
+            row('b', 2026, ['福祉事業']),
+            row('b1', 2026, ['福祉事業', '委託料'], 'b'),
+            row('b1a', 2026, ['福祉事業', '委託料', '配食委託'], 'b1'),
+            row('b2', 2026, ['福祉事業', '委託料'], 'b', order=1),
+            row('b2b', 2026, ['福祉事業', '委託料', '送迎委託'], 'b2'),
+        ])
+        self.assertEqual(ids['a1a'], ids['b1a'])
+        self.assertEqual(ids['a2b'], ids['b2b'])
+
+    def test_親が結ばれなくても_所管課が変わる内訳は前の年度と結ばない(self):
+        ids = self.ids([
+            row('a', 2025, ['福祉事業']),
+            row('a1', 2025, ['福祉事業', '委託料'], 'a'),
+            row('a1a', 2025, ['福祉事業', '委託料', '配食委託'], 'a1', department='生活福祉課'),
+            row('a2', 2025, ['福祉事業', '委託料'], 'a', order=1),
+            row('a2b', 2025, ['福祉事業', '委託料', '送迎委託'], 'a2'),
+            row('b', 2026, ['福祉事業']),
+            row('b1', 2026, ['福祉事業', '委託料'], 'b'),
+            row('b1a', 2026, ['福祉事業', '委託料', '配食委託'], 'b1', department='介護支援室'),
+            row('b2', 2026, ['福祉事業', '委託料'], 'b', order=1),
+            row('b2b', 2026, ['福祉事業', '委託料', '送迎委託'], 'b2'),
+        ])
+        self.assertNotEqual(ids['a1a'], ids['b1a'])
+        self.assertEqual(ids['a2b'], ids['b2b'])
+
     def test_名前の末尾に所管課でない括弧があっても外した所管課と結ぶ(self):
         ids = self.ids([
             row('a', 2024, ['積立金(積増分)(図書館)']),

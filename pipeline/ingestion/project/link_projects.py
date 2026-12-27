@@ -184,8 +184,7 @@ def counted_out(line: Line) -> str:
     return without_counts(line.name)
 
 
-def with_department(line: Line) -> str:
-    base = normalize(line.name)
+def department_of(line: Line) -> str:
     department = line.department
     if not department:
         found = TRAILING_PAREN.search(line.name)
@@ -193,6 +192,12 @@ def with_department(line: Line) -> str:
             parts = PAREN_SEPARATOR.split(found.group(1)) if found.group(1) else []
             if parts and all(len(p) >= 3 and PAREN_PART.search(p) and not PAREN_PLACE.search(p) for p in parts):
                 department = found.group(1)
+    return department or ''
+
+
+def with_department(line: Line) -> str:
+    base = normalize(line.name)
+    department = department_of(line)
     if not department:
         return base
     if base.endswith('(' + department + ')'):
@@ -228,21 +233,15 @@ def link_children(linked: list[Year]) -> None:
         queue += pair(parent.children, parent.previous.children, lambda x, name: name)
 
 
-def root_of(year: Year) -> Year:
-    while year.parent is not None:
-        year = year.parent
-    return year
-
-
 def link_previous(current: list[Year], previous: list[Year]) -> None:
     roots = [y for y in current if y.parent is None]
     linked = pair(roots, [y for y in previous if y.parent is None], lambda x, name: (x.scope, name))
     link_children(linked)
-    linked_roots = {id(y) for y in linked}
-    linked_previous = {id(y.previous) for y in linked}
-    link_children(pair([y for y in current if y.parent is not None and id(root_of(y)) not in linked_roots],
-                       [y for y in previous if y.parent is not None and id(root_of(y)) not in linked_previous],
-                       lambda x, name: (x.scope, x.names[:-1], name)))
+    used = {id(y.previous) for y in current if y.previous}
+    linked_more = pair([y for y in current if y.parent is not None and y.parent.previous is None],
+                       [y for y in previous if y.parent is not None and id(y.parent) not in used],
+                       lambda x, name: (x.scope, x.names[:-1], name, department_of(x)))
+    link_children(linked_more)
 
 
 def project_id(line: Line, *salt: object) -> str:
