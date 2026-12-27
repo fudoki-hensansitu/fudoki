@@ -181,6 +181,31 @@
           "table_id": "oya-revenue"
         }
       ]
+    },
+    {
+      "id": "higasawa-settlement",
+      "converter": "fiscal/layouts/workflow_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "7a66f890871511aa69de31dbad042bcf472b23e8d288a83f944326845d1fe066"
+        }
+      ],
+      "options": {
+        "account": "樋ヶ沢財産区特別会計",
+        "table_id": "higasawa-revenue",
+        "workflow": {
+          "components": [],
+          "reading": {
+            "pattern": "turned_summary",
+            "profile": "fiscal/jurisdictions/072052/layouts/higasawa_property_revenue_summary_2023.json"
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "higasawa-revenue"
+        }
+      ]
     }
   ]
 }
