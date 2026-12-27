@@ -228,10 +228,20 @@ def link_children(linked: list[Year]) -> None:
         queue += pair(parent.children, parent.previous.children, lambda x, name: name)
 
 
+def root_of(year: Year) -> Year:
+    while year.parent is not None:
+        year = year.parent
+    return year
+
+
 def link_previous(current: list[Year], previous: list[Year]) -> None:
     roots = [y for y in current if y.parent is None]
-    link_children(pair(roots, [y for y in previous if y.parent is None], lambda x, name: (x.scope, name)))
-    link_children(pair([y for y in current if y.parent is not None], [y for y in previous if y.parent is not None],
+    linked = pair(roots, [y for y in previous if y.parent is None], lambda x, name: (x.scope, name))
+    link_children(linked)
+    linked_roots = {id(y) for y in linked}
+    linked_previous = {id(y.previous) for y in linked}
+    link_children(pair([y for y in current if y.parent is not None and id(root_of(y)) not in linked_roots],
+                       [y for y in previous if y.parent is not None and id(root_of(y)) not in linked_previous],
                        lambda x, name: (x.scope, x.names[:-1], name)))
 
 

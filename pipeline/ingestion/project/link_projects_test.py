@@ -84,6 +84,18 @@ class LinkPreviousTest(unittest.TestCase):
         self.assertEqual(ids['b'], ids['a'])
         self.assertNotIn(ids['b2'], {ids['a'], ids['a2']})
 
+    def test_親が結ばれた内訳は所管課が変われば前の年度と結ばない(self):
+        ids = self.ids([
+            row('p', 2024, ['親事業']),
+            row('c1', 2024, ['親事業', '子事業'], 'p', department='高齢福祉課'),
+            row('c2', 2024, ['親事業', '子事業'], 'p', department='介護支援室', order=1),
+            row('q', 2025, ['親事業']),
+            row('d1', 2025, ['親事業', '子事業'], 'q', department='高齢福祉課'),
+            row('d2', 2025, ['親事業', '子事業'], 'q', department='生活福祉課', order=1),
+        ])
+        self.assertEqual(ids['c1'], ids['d1'])
+        self.assertNotEqual(ids['c2'], ids['d2'])
+
     def test_名前の末尾に所管課でない括弧があっても外した所管課と結ぶ(self):
         ids = self.ids([
             row('a', 2024, ['積立金(積増分)(図書館)']),
