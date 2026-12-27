@@ -1129,6 +1129,166 @@
           "table_id": "kouki-expenditure"
         }
       ]
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "septic-expenditure"
+        }
+      ],
+      "id": "septic-initial",
+      "inputs": [
+        {
+          "sha256": "a531b19b60fe403619698c2cafd715ab17ed3f37c070a29de95e0cd0bd7abf9f"
+        }
+      ],
+      "options": {
+        "account": "特定地域戸別合併処理浄化槽整備事業特別会計",
+        "excluded_boxes": [],
+        "pages": [
+          [
+            16,
+            17
+          ]
+        ],
+        "table_id": "septic-expenditure",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "節": {
+                "pattern": "shape",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
+              },
+              "細節": {
+                "options": {
+                  "indent_chars": 1
+                },
+                "pattern": "indent",
+                "quirks": {
+                  "under": "節"
+                }
+              },
+              "説明": {
+                "options": {
+                  "bare_amounts": true,
+                  "indent_chars": 1,
+                  "marks": {
+                    "○": 1
+                  },
+                  "note_kinds": {
+                    "・": "内訳",
+                    "使用料及び手数料": "財源内訳",
+                    "分担金及び負担金": "財源内訳",
+                    "国庫支出金": "財源内訳",
+                    "国県支出金": "財源内訳",
+                    "地方債": "財源内訳",
+                    "寄附金": "財源内訳",
+                    "市債": "財源内訳",
+                    "特定財源内訳": "財源内訳",
+                    "県支出金": "財源内訳",
+                    "繰入金": "財源内訳",
+                    "繰越金": "財源内訳",
+                    "諸収入": "財源内訳",
+                    "財産収入": "財源内訳",
+                    "（委託料": "内訳",
+                    "（工事請負費": "内訳",
+                    "（負担金、補助及び交付金": "内訳"
+                  },
+                  "wrap": "amount_on_last_line"
+                },
+                "pattern": "indent",
+                "quirks": {
+                  "opening_bracket_ink": true,
+                  "wrap_reaches_edge": true
+                }
+              }
+            },
+            "subject": {
+              "pattern": "bands"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "前年度": {
+                  "heading": "前年度"
+                },
+                "前年度予算額": {
+                  "heading": "前年度"
+                },
+                "本年度": {
+                  "heading": "本年度",
+                  "kind": "amount"
+                },
+                "本年度予算額": {
+                  "heading": "本年度"
+                },
+                "本年度予算額の財源内訳／一般財源": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "財源内訳の欄は取り込まない。歳出の金額は本年度予算額で確かめる。"
+                  }
+                },
+                "本年度予算額の財源内訳／特定財源／その他": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "財源内訳の欄は取り込まない。歳出の金額は本年度予算額で確かめる。"
+                  }
+                },
+                "本年度予算額の財源内訳／特定財源／国県支出金": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "財源内訳の欄は取り込まない。歳出の金額は本年度予算額で確かめる。"
+                  }
+                },
+                "本年度予算額の財源内訳／特定財源／市債": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "財源内訳の欄は取り込まない。歳出の金額は本年度予算額で確かめる。"
+                  }
+                },
+                "比較": {
+                  "heading": "比較",
+                  "kind": "amount"
+                },
+                "節／金額": {
+                  "heading": "金額",
+                  "kind": "amount"
+                },
+                "財源内訳": {
+                  "excluded": {
+                    "kind": "財源内訳",
+                    "reason": "財源内訳の欄は取り込まない。歳出の金額は本年度予算額で確かめる。"
+                  }
+                }
+              },
+              "excerpt": {
+                "axis": "説明",
+                "basis": "歳出の説明の欄は、事業の下に（委託料）・（負担金、補助及び交付金）などの節の見出しとその内訳の行を印字するが、見出しの下の行の多くに金額が印字されていない。例：p16 施設管理費 4,347千円に対し、(1)戸別合併処理浄化槽維持管理事業 4,347千円と節の和（需用費 754千円、役務費 192千円、委託料 3,326千円、負担金、補助及び交付金 74千円、償還金、利子及び割引料 1千円）も目の額と一致する。印字された内訳の和だけでは事業の金額に届かないが、出典の印字どおりで、金額の推定や配賦はしない。款の合計は予算書の歳出合計 5,255千円と一致する。"
+              },
+              "header": {
+                "carried_names": true,
+                "staircase": true,
+                "title_amount": "本年度"
+              },
+              "text_layer": {
+                "crop_box": true
+              }
+            },
+            "pattern": "running_titles"
+          },
+          "quirks": {
+            "codeless_column_items": true,
+            "one_row_header": true
+          }
+        }
+      }
     }
   ]
 }
