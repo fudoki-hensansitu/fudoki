@@ -34,6 +34,25 @@ class DaiCodeTest(unittest.TestCase):
         self.assertEqual(_split_code('第1項目の整理'), (None, '第1項目の整理'))
         self.assertEqual(_split_code('第1款の執行'), (None, '第1款の執行'))
         self.assertEqual(_split_code('第2項の見直し'), (None, '第2項の見直し'))
+        self.assertEqual(_split_code('第1款に係る経費'), (None, '第1款に係る経費'))
+        self.assertEqual(_split_code('第1款及び第2款'), (None, '第1款及び第2款'))
+        self.assertEqual(_split_code('第1款又は第2款'), (None, '第1款又は第2款'))
+        self.assertEqual(_split_code('第1款若しくは第2款'), (None, '第1款若しくは第2款'))
+        self.assertEqual(_split_code('第1款並びに第2款'), (None, '第1款並びに第2款'))
+        self.assertEqual(_split_code('第1款ないし第2款'), (None, '第1款ないし第2款'))
+        self.assertEqual(_split_code('第1款乃至第2款'), (None, '第1款乃至第2款'))
+        self.assertEqual(_split_code('第1款または第2款'), (None, '第1款または第2款'))
+        self.assertEqual(_split_code('第1款あるいは第2款'), (None, '第1款あるいは第2款'))
+        self.assertEqual(_split_code('第1款或いは第2款'), (None, '第1款或いは第2款'))
+        self.assertEqual(_split_code('第1款もしくは第2款'), (None, '第1款もしくは第2款'))
+
+    def test_a_dai_prefix_set_apart_from_its_name_is_a_code(self):
+        self.assertEqual(_split_code('第1款資本的支出', [glyph('第1款', 0, 0), glyph('資本的支出', 30, 0)]), ('1', '資本的支出'))
+        self.assertEqual(_split_code('第1項建設改良費', [glyph('第1項', 0, 0), glyph('建設改良費', 30, 0)]), ('1', '建設改良費'))
+
+    def test_a_dai_phrase_without_a_gap_stays_in_the_name(self):
+        self.assertEqual(_split_code('第1款に係る経費', [glyph('第1款', 0, 0), glyph('に係る経費', 25, 0)]), (None, '第1款に係る経費'))
+        self.assertEqual(_split_code('第1款及び第2款', [glyph('第1款及び第2款', 0, 0)]), (None, '第1款及び第2款'))
 
 
 class AmountEndsNameTest(unittest.TestCase):

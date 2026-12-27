@@ -13,7 +13,7 @@ from ingestion.generic.notes import annotation_keyword, kind_of, reads_as_note
 from ingestion.lib.node_tables import amount_phase, phase_dictionary
 from shared.amount import number
 from ingestion.generic.layout import (SIGNS, SUBJECT_LEVELS, UNIT_CELL, Band, Glyph, Logical, is_amount, kind_heading, lines,
-                                      DEPARTMENT_LINE, HEAD_COUNT_END, normalize, runs, text, unparen)
+                                      DAI_FOLLOW, DEPARTMENT_LINE, HEAD_COUNT_END, normalize, runs, text, unparen)
 
 OPENS_ITEM = re.compile(r'(?![0-9,]+人$|[0-9]+号線)[0-9]|[〇○●◎□■◇◆]')
 BRACKETED = re.compile(r'[(（][^()（）]*[)）]')
@@ -29,7 +29,7 @@ CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
 FORMULA = re.compile(r'[0-9,]+円?[×✕]|円.*[×✕+＋]|[×✕][0-9]')
 ABOLISHED = re.compile(r'[(（]廃([款項目節])整理[)）]')
 CODE = re.compile(r'^[(（]?([0-9０-９]{1,4})(?:[)）](?:[.．](?=[^0-9０-９]|$))?|(?:[.．](?=[^0-9０-９]|$))?(?=[^0-9)）]|$))')
-DAI_CODE = re.compile(r'^第([0-9０-９]{1,4})[款項目節](?![款項目節のはをがでともやかへよま第])(?=\S)')
+DAI_CODE = re.compile(r'^第([0-9０-９]{1,4})[款項目節]' + DAI_FOLLOW)
 UNIT_NOTATION = re.compile(r'[(（]単位[:：][^()（）]*[)）]')
 BARE_CODE = re.compile(r'^[0-9０-９]{1,4}$')
 READING = re.compile(r'[(（][ァ-ヶー]+[)）]')
@@ -331,7 +331,12 @@ def _prolongs_katakana(before: list[Glyph], run: list[Glyph]) -> bool:
     return pitch is not None and abs(run[0].x0 - before[-1].x0 - pitch) <= 1
 
 
-def _split_code(line_text: str) -> tuple[str | None, str]:
+def _dai_run_matches(label: list[Glyph], prefix: str) -> bool:
+    first = runs(label)
+    return bool(first) and normalize(text(first[0])).strip('()（）[.．') == prefix
+
+
+def _split_code(line_text: str, label: list[Glyph] | None = None) -> tuple[str | None, str]:
     found = CODE.match(line_text)
     if found and line_text[found.end():found.end() + 1] in ('～', '〜', '~'):
         return None, line_text
@@ -344,7 +349,8 @@ def _split_code(line_text: str) -> tuple[str | None, str]:
     if not found:
         dai = DAI_CODE.match(line_text)
         if dai and int(unicodedata.normalize('NFKC', dai.group(1))) != 0:
-            return dai.group(1), line_text[dai.end():].strip()
+            if label is None or _dai_run_matches(label, line_text[:dai.end()]):
+                return dai.group(1), line_text[dai.end():].strip()
     if found and int(unicodedata.normalize('NFKC', found.group(1))) == 0 and document_quirk('zero_codes') is not None:
         return found.group(1), line_text[found.end():].strip()
     if not found or int(unicodedata.normalize('NFKC', found.group(1))) == 0:
@@ -565,7 +571,7 @@ def entries_of(group: Group, margins: set[int] | None = None, amount_brackets: b
         line_text = normalize(text(label))
         if label and not money and UNIT_NOTATION.fullmatch(line_text):
             continue
-        code, name = _split_code(line_text)
+        code, name = _split_code(line_text, label)
         gap = narrow.module.GAP if (narrow := document_quirk('narrow_number_gaps')) is not None else 2
         if (code is None and len(label) > 1 and margins is not None and margins & set(_margins(label))
                 and re.fullmatch(r'[0-9]{1,4}', normalize(label[0].text)) and label[1].x0 - label[0].x1 >= gap
@@ -1731,7 +1737,7 @@ def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
             if nearest is not None and (found := nearest.module.owner(tokens, piece, centre)) is not None:
                 owner_of[position] = found
         for index, (band, piece) in enumerate(tokens):
-            code, name = _split_code(normalize(text(piece)))
+            code, name = _split_code(normalize(text(piece)), piece)
             own = [piece]
             mine = [names[p] for p, i in owner_of.items() if i == index] + extra.get((cell, index), [])
             if mine:

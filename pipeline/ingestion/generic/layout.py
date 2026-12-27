@@ -23,6 +23,7 @@ HEADER_UNIT = re.compile(r'[(（](?:百万円|千円|円)[)）]$')
 FOLIO = re.compile(r'[-－―][0-9]+[-－―]')
 HEAD_COUNT_END = re.compile(r'(?<![0-9,(])[0-9]+(?:,[0-9]{3})*人(?:\([0-9]+(?:,[0-9]{3})*人\))?※?$')
 DEPARTMENT_LINE = re.compile(r'^(?:【[^【】]+】|】)(?:<[0-9,]+>)?$')
+DAI_FOLLOW = r'(?![款項目節のはをがでともやかへよまに第]|及び|並びに|又は|若しくは|ないし|乃至|または|あるいは|或いは|もしくは)(?=\S)'
 
 
 def unparen(label: str) -> str | None:
