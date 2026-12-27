@@ -387,6 +387,117 @@
      }
     }
    }
+  },
+  {
+   "converter": "fiscal/layouts/generic_text/convert.py",
+   "expected_tables": [
+    {
+     "table_id": "long-term-care-insurance-expenditure"
+    }
+   ],
+   "id": "long-term-care-insurance-settlement",
+   "inputs": [
+    {
+     "sha256": "33b6563c150bae3c74e4cdbe43de83bab9045a435997c02ce7511b0547c6322a"
+    }
+   ],
+   "options": {
+    "account": "介護保険特別会計",
+    "excluded_boxes": [
+     {
+      "id": "p333-moku-repeat-1",
+      "page": 333,
+      "bbox": [
+       258.695835,
+       550.382994,
+       399.088438,
+       560.297394
+      ],
+      "kind": "親の繰り返し",
+      "reason": "備考の欄の「○第１号被保険者保険料還付金」は、見開きの左頁の目（第1号被保険者保険料還付金）の繰り返しで、金額 3,312,800 は目の不用額として取り込むため、備考の繰り返しは取り込まない。"
+     }
+    ],
+    "pages": [
+     [
+      324,
+      335
+     ]
+    ],
+    "table_id": "long-term-care-insurance-expenditure",
+    "workflow": {
+     "headers": {
+      "pattern": "standard"
+     },
+     "hierarchy": {
+      "breakdown": {
+       "節": {
+        "pattern": "shape"
+       },
+       "備考": {
+        "pattern": "shape",
+        "options": {
+         "bare_amounts": true
+        }
+       }
+      },
+      "subject": {
+       "codes": "right",
+       "pattern": "indent"
+      }
+     },
+     "layout": {
+      "options": {
+       "columns": {
+        "不用額": {
+         "heading": "不用額",
+         "kind": "amount"
+        },
+        "予算現額／充用": {
+         "heading": "充用",
+         "kind": "amount"
+        },
+        "予算現額／当初予算額": {
+         "heading": "当初予算額",
+         "kind": "amount"
+        },
+        "予算現額／流用": {
+         "heading": "流用",
+         "kind": "amount"
+        },
+        "予算現額／繰越額": {
+         "heading": "繰越額",
+         "kind": "amount"
+        },
+        "予算現額／補正予算額": {
+         "heading": "補正予算額",
+         "kind": "amount"
+        },
+        "予算現額／計": {
+         "heading": "予算現額計",
+         "inline": true,
+         "kind": "amount"
+        },
+        "支出済額": {
+         "heading": "支出済額",
+         "kind": "amount"
+        },
+        "節／金額": {
+         "heading": "節／金額",
+         "kind": "amount"
+        },
+        "翌年度繰越額": {
+         "heading": "翌年度繰越額",
+         "kind": "amount"
+        }
+       }
+      },
+      "pattern": "facing_pages"
+     },
+     "quirks": {
+      "sibling_depth": true
+     }
+    }
+   }
   }
  ],
  "direction": "expenditure",
