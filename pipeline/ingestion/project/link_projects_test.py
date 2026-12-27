@@ -4,9 +4,9 @@ import unittest
 from ingestion.project.link_projects import link
 
 
-def row(detail_id, year, names, parent=None, kind='initial', order=0, moku='保育園費'):
+def row(detail_id, year, names, parent=None, kind='initial', order=0, moku='保育園費', department=''):
     return (detail_id, parent, '131091', year, kind, '一般会計', '民生費', '児童福祉費', moku,
-            json.dumps(names, ensure_ascii=False), names[-1], order)
+            json.dumps(names, ensure_ascii=False), names[-1], order, department)
 
 
 class LinkPreviousTest(unittest.TestCase):
@@ -35,6 +35,23 @@ class LinkPreviousTest(unittest.TestCase):
         ])
         self.assertEqual(ids['a1'], ids['b2'])
         self.assertEqual(ids['a2'], ids['b1'])
+
+    def test_名前から外した所管課は前の年度の括弧と結ぶ(self):
+        ids = self.ids([
+            row('a', 2024, ['図書館の運営に要する経費(図書館)']),
+            row('b', 2025, ['図書館の運営に要する経費'], department='図書館'),
+            row('c', 2024, ['施設管理経費(中央図書館)']),
+            row('d', 2025, ['施設管理経費'], department='北部図書館'),
+        ])
+        self.assertEqual(ids['a'], ids['b'])
+        self.assertNotEqual(ids['c'], ids['d'])
+
+    def test_名前の末尾に所管課でない括弧があっても外した所管課と結ぶ(self):
+        ids = self.ids([
+            row('a', 2024, ['積立金(積増分)(図書館)']),
+            row('b', 2025, ['積立金(積増分)'], department='図書館'),
+        ])
+        self.assertEqual(ids['a'], ids['b'])
 
     def test_数を除くと同じ名前が複数あれば結ばない(self):
         ids = self.ids([
@@ -139,8 +156,8 @@ class BuildYearsTest(unittest.TestCase):
         ids = {d: p for d, p, _ in link([
             row('a', 2025, ['施設10人']), row('a1', 2025, ['施設10人', '委託費100円'], 'a'),
             row('b', 2025, ['施設20人']), row('b1', 2025, ['施設20人', '委託費200円'], 'b'),
-            (*row('t', 2025, ['施設20人'], kind='settlement')[:-1], 0), (*row('t1', 2025, ['施設20人', '委託費300円'], 't', 'settlement')[:-1], 1),
-            (*row('s', 2025, ['施設10人'], kind='settlement')[:-1], 2), (*row('s1', 2025, ['施設10人', '委託費400円'], 's', 'settlement')[:-1], 3),
+            row('t', 2025, ['施設20人'], kind='settlement', order=0), row('t1', 2025, ['施設20人', '委託費300円'], 't', 'settlement', order=1),
+            row('s', 2025, ['施設10人'], kind='settlement', order=2), row('s1', 2025, ['施設10人', '委託費400円'], 's', 'settlement', order=3),
         ])}
         self.assertEqual(ids['a'], ids['s'])
         self.assertEqual(ids['b'], ids['t'])

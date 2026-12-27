@@ -51,6 +51,7 @@ class Line:
     key: tuple
     name: str
     print_order: int = 0
+    department: str = ''
     names: tuple = ()
 
     @property
@@ -79,8 +80,8 @@ class Year:
 
 def group_lines(rows) -> dict[str, dict[int, dict[str, list[Line]]]]:
     out: dict = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
-    for detail_id, parent, *key, name, print_order in rows:
-        line = Line(detail_id, parent, tuple(key), name, print_order)
+    for detail_id, parent, *key, name, print_order, department in rows:
+        line = Line(detail_id, parent, tuple(key), name, print_order, department)
         out[key[0]][key[1]][key[2]].append(line)
     return out
 
@@ -175,7 +176,30 @@ def printed(name: str) -> str:
     return re.sub(r'\s', '', unicodedata.normalize('NFKC', name))
 
 
-PASSES = (*product(('line', 'initial', 'settlement'), (normalize, without_counts)), ('line', printed))
+def normalized(line: Line) -> str:
+    return normalize(line.name)
+
+
+def counted_out(line: Line) -> str:
+    return without_counts(line.name)
+
+
+def with_department(line: Line) -> str:
+    if not line.department:
+        return normalize(line.name)
+    found = TRAILING_PAREN.search(line.name)
+    if found:
+        parts = PAREN_SEPARATOR.split(found.group(1)) if found.group(1) else []
+        if parts and all(len(p) >= 3 and PAREN_PART.search(p) and not PAREN_PLACE.search(p) for p in parts):
+            return normalize(line.name)
+    return normalize(line.name + '(' + line.department + ')')
+
+
+def printed_name(line: Line) -> str:
+    return printed(line.name)
+
+
+PASSES = (*product(('line', 'initial', 'settlement'), (normalized, counted_out, with_department)), ('line', printed_name))
 
 
 def pair(current: list[Year], previous: list[Year], key) -> list[Year]:
@@ -185,7 +209,7 @@ def pair(current: list[Year], previous: list[Year], key) -> list[Year]:
         used = {id(y.previous) for y in current if y.previous}
         rest = [y for y in current if line(y) and not y.previous]
         candidates = [p for p in previous if line(p) and id(p) not in used]
-        for y, p in unique_pairs(rest, candidates, lambda y: key(line(y), name(line(y).name))):
+        for y, p in unique_pairs(rest, candidates, lambda y: key(line(y), name(line(y)))):
             y.previous = p
             linked.append(y)
     return linked
