@@ -20,6 +20,50 @@ class LinkPreviousTest(unittest.TestCase):
         ])
         self.assertEqual(ids['a1'], ids['b1'])
 
+    def test_人数を名前から外した事業は前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2025, ['職員費']), row('a1', 2025, ['職員費', '職員費一般職290人再任用職等10人'], 'a'),
+            row('b', 2026, ['職員費']), row('b1', 2026, ['職員費', '職員費'], 'b'),
+        ])
+        self.assertEqual(ids['a1'], ids['b1'])
+
+    def test_人数の無い役職語だけが末尾に残る名前も前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2025, ['職員費']), row('a1', 2025, ['職員費', '職員費一般職130人再任用職等'], 'a'),
+            row('b', 2026, ['職員費']), row('b1', 2026, ['職員費', '職員費'], 'b'),
+        ])
+        self.assertEqual(ids['a1'], ids['b1'])
+
+    def test_区切りの内訳の人数は数を除いて前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2025, ['人件費']), row('a1', 2025, ['人件費', '一般職給82人・一般職12人・再任用6人'], 'a'),
+            row('b', 2026, ['人件費']), row('b1', 2026, ['人件費', '一般職給・一般職・再任用'], 'b'),
+        ])
+        self.assertEqual(ids['a1'], ids['b1'])
+
+    def test_人数の付かない役職語は除かない(self):
+        ids = self.ids([
+            row('a', 2025, ['人件費']), row('a1', 2025, ['人件費', '一般職人件費'], 'a'),
+            row('b', 2026, ['人件費']), row('b1', 2026, ['人件費', '人件費'], 'b'),
+        ])
+        self.assertNotEqual(ids['a1'], ids['b1'])
+
+    def test_所管課の括弧が付く人数付きの名前は括弧の付く前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a1', 2025, ['議員報酬及び期末手当等'], kind='settlement'),
+            row('a2', 2025, ['議員報酬及び期末手当等議員38人[庶務調査課]']),
+            row('b1', 2026, ['議員報酬及び期末手当等[庶務調査課]']),
+        ])
+        self.assertEqual(ids['b1'], ids['a2'])
+        self.assertNotEqual(ids['b1'], ids['a1'])
+
+    def test_所管課が変わった人数付きの名前は前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2025, ['職員費']), row('a1', 2025, ['職員費', '職員費一般職11人[労務課]'], 'a'),
+            row('b', 2026, ['職員費']), row('b1', 2026, ['職員費', '職員費[庶務課]'], 'b'),
+        ])
+        self.assertEqual(ids['a1'], ids['b1'])
+
     def test_名前の末尾の所管課が年度で変わる事業は前の年度と結ぶ(self):
         ids = self.ids([
             row('a', 2024, ['公園管理経費(公園緑地課)']), row('b', 2025, ['公園管理経費(緑と公園課、建築課)']),

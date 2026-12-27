@@ -22,6 +22,12 @@ KEY = ('jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'kan
 
 COUNT = re.compile(r'(?<![第0-9,.])(?:延べ?|約|定員)?[0-9][0-9,.]*(?:か所|箇所|ヶ所|カ所|世帯|施設|団体|園|人|件|校|名|回|台|戸|床|室|館|個|点|冊|枚|日|か月|ヶ月|月|年|千円|万円|円|kW|t|%)')
 
+STAFF_COUNT_RUN = re.compile(
+    r'(?:(?:特別職|一般職|再任用職等?|議員)[0-9][0-9,.]*人(?:\([0-9][0-9,.]*人\))?)+'
+    r'(?:特別職|一般職|再任用職等?|議員)?'
+    r'(?=$|\[[^\[\]]*\]$)'
+)
+
 
 TRAILING_NUMBERS = re.compile(r'(?<![第0-9,.])[0-9][0-9,.×=\s]*$')
 
@@ -168,14 +174,19 @@ def unique_pairs(current: list[Year], previous: list[Year], key) -> list[tuple[Y
 
 
 def without_counts(name: str) -> str:
-    return loose(normalize(name))
+    return loose(STAFF_COUNT_RUN.sub('', normalize(name)))
+
+
+def without_counts_bracketed(name: str) -> str:
+    text = re.sub(r'\s', '', re.sub(r'\(うち[^)]*\)', '', re.sub(r'【.*$', '', unicodedata.normalize('NFKC', name))))
+    return loose(STAFF_COUNT_RUN.sub('', text))
 
 
 def printed(name: str) -> str:
     return re.sub(r'\s', '', unicodedata.normalize('NFKC', name))
 
 
-PASSES = (*product(('line', 'initial', 'settlement'), (normalize, without_counts)), ('line', printed))
+PASSES = (*product(('line', 'initial', 'settlement'), (without_counts_bracketed, normalize, without_counts)), ('line', printed))
 
 
 def pair(current: list[Year], previous: list[Year], key) -> list[Year]:
