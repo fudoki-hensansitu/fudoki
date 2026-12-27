@@ -31,6 +31,31 @@
           "table_id": "general-revenue"
         }
       ]
+    },
+    {
+      "id": "kokuho-settlement",
+      "converter": "fiscal/layouts/workflow_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "863b242ac3b2470fcf6a03c22863f4c84f534a0723e8904334ff520e5d563410"
+        }
+      ],
+      "options": {
+        "account": "国民健康保険特別会計",
+        "table_id": "kokuho-revenue",
+        "workflow": {
+          "components": [],
+          "reading": {
+            "pattern": "turned_summary",
+            "profile": "fiscal/jurisdictions/072052/layouts/kokuho_revenue_summary_2024.json"
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "kokuho-revenue"
+        }
+      ]
     }
   ]
 }
