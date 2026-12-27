@@ -46,6 +46,44 @@ class LinkPreviousTest(unittest.TestCase):
         self.assertEqual(ids['a'], ids['b'])
         self.assertNotEqual(ids['c'], ids['d'])
 
+    def test_所管課が変わる事業は前の年度と結ばない(self):
+        ids = self.ids([
+            row('a', 2024, ['介護保険事務費'], department='高齢福祉課'),
+            row('a2', 2024, ['介護保険事務費'], department='介護支援室', order=1),
+            row('b', 2025, ['介護保険事務費'], department='介護支援課'),
+        ])
+        self.assertNotIn(ids['b'], {ids['a'], ids['a2']})
+
+    def test_所管課が一部変わる事業は変わった課だけ前の年度と結ばない(self):
+        ids = self.ids([
+            row('a', 2024, ['介護保険事務費'], department='高齢福祉課'),
+            row('a2', 2024, ['介護保険事務費'], department='介護支援室', order=1),
+            row('b', 2025, ['介護保険事務費'], department='生活福祉課'),
+            row('b2', 2025, ['介護保険事務費'], department='介護支援室', order=1),
+        ])
+        self.assertNotIn(ids['b'], {ids['a'], ids['a2']})
+        self.assertEqual(ids['b2'], ids['a2'])
+
+    def test_所管課が同じ事業は前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2024, ['介護保険事務費'], department='高齢福祉課'),
+            row('a2', 2024, ['介護保険事務費'], department='介護支援室', order=1),
+            row('b', 2025, ['介護保険事務費'], department='高齢福祉課'),
+            row('b2', 2025, ['介護保険事務費'], department='介護支援室', order=1),
+        ])
+        self.assertEqual(ids['b'], ids['a'])
+        self.assertEqual(ids['b2'], ids['a2'])
+
+    def test_名前の括弧から外した所管課は前の年度の括弧と結ぶ(self):
+        ids = self.ids([
+            row('a', 2024, ['介護保険事務費(高齢福祉課)']),
+            row('a2', 2024, ['介護保険事務費(生活福祉課)'], order=1),
+            row('b', 2025, ['介護保険事務費'], department='高齢福祉課'),
+            row('b2', 2025, ['介護保険事務費'], department='介護支援課', order=1),
+        ])
+        self.assertEqual(ids['b'], ids['a'])
+        self.assertNotIn(ids['b2'], {ids['a'], ids['a2']})
+
     def test_名前の末尾に所管課でない括弧があっても外した所管課と結ぶ(self):
         ids = self.ids([
             row('a', 2024, ['積立金(積増分)(図書館)']),
