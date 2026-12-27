@@ -5,7 +5,7 @@ from unittest.mock import patch
 from ingestion.generic.layout import Band, Glyph, _header_bottom, normalize, text
 from ingestion.generic.observe import Page, Rule, Word
 from ingestion.generic.patterns import building
-from ingestion.generic.tree import Group, Item, PricedRows, items, join_codeless_tails, join_heads_above_codes, join_page_tails, join_transfer_tails, priced_rows, subject_items
+from ingestion.generic.tree import Group, Item, PricedRows, items, join_codeless_tails, join_heads_above_codes, join_last_lines, join_page_tails, join_transfer_tails, priced_rows, subject_items
 
 
 def glyph(text: str, x0: float, y0: float, height: float = 8.0) -> Glyph:
@@ -95,6 +95,27 @@ class PageTailTest(unittest.TestCase):
 
     def test_a_finished_name_takes_nothing_from_the_next_page(self):
         self.assertEqual(self.names('社会福祉基金繰入金', '金', '寄附金'), [['社会福祉基金繰入金'], ['金', '寄附金']])
+
+
+class HeadCountLineTest(unittest.TestCase):
+    def test_a_head_count_line_under_a_name_without_its_amount_stays_apart(self):
+        words = [glyph('1', 60.0, 100.0), glyph('国民健康保険事業の運営に関する協議会経費', 72.0, 100.0),
+                 glyph('年１回', 90.0, 112.0), glyph('委員数', 120.0, 112.0), glyph('２４人', 145.0, 112.0)]
+        self.assertEqual([item.name for item in items(group(words), '説明')],
+                         ['国民健康保険事業の運営に関する協議会経費', '年1回委員数24人'])
+
+    def test_a_head_count_line_holding_the_amount_keeps_the_amount_with_the_name_above(self):
+        held = group([glyph('1', 60.0, 100.0), glyph('国民健康保険事業の運営に関する協議会経費', 72.0, 100.0)])
+        previous = Item(held, 1, [[glyph('1', 60.0, 100.0), glyph('国民健康保険事業の運営に関する協議会経費', 72.0, 100.0)]],
+                        '1', '国民健康保険事業の運営に関する協議会経費', 72.0)
+        line = Item(held, 1, [[glyph('年１回', 90.0, 112.0), glyph('委員数', 120.0, 112.0), glyph('２４人', 145.0, 112.0)]],
+                    None, '年1回委員数24人', 90.0, amounts=[('説明', [glyph('239', 260.0, 112.0, 4.0)])])
+        depths = {id(previous): 1, id(line): 3}
+        result = join_last_lines([previous, line], lambda item: depths[id(item)], lambda item: 1)
+        self.assertEqual([item.name for item in result], ['国民健康保険事業の運営に関する協議会経費', '年1回委員数24人'])
+        self.assertEqual([''.join(g.text for g in run) for _, run in result[0].amounts], ['239'])
+        self.assertEqual(result[1].role, 'note')
+        self.assertEqual(result[1].amounts, [])
 
 
 class AmountOnTheSecondLineTest(unittest.TestCase):

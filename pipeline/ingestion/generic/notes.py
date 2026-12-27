@@ -18,10 +18,27 @@ def dictionary() -> tuple[tuple[str, str], ...]:
                  if row['keyword'] not in OWN_CELL_KEYWORDS)
 
 
+NOTE_CONTINUES = frozenset('の増減額中分')
+
+
+def _continues_name(rest: str) -> bool:
+    if not rest or rest[0] in NOTE_CONTINUES or len(rest) == 1:
+        return False
+    return rest[0].isalpha()
+
+
 def annotation_keyword(label: str) -> str | None:
     key = normalize(label)
-    matches = [(found.end(), len(keyword), keyword) for keyword, kind in dictionary()
-               for found in re.finditer(re.escape(keyword), key)]
+    matches = []
+    for keyword, kind in dictionary():
+        start = 0
+        while True:
+            at = key.find(keyword, start)
+            if at < 0:
+                break
+            if at != 0 or not _continues_name(key[at + len(keyword):]):
+                matches.append((at + len(keyword), len(keyword), keyword))
+            start = at + 1
     return max(matches)[2] if matches else None
 
 
