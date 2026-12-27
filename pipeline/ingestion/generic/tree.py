@@ -1316,6 +1316,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         marked = marked or (lost is not None and lost.module.marked(label, previous))
         left_slack = remainder.module.slack(label) if label and remainder is not None else 3
         wrapped = (previous is not None and code is None and label and not previous.amounts and not marked
+                   and not HEAD_COUNT_END.search(shown)
                    and not ABOLISHED.fullmatch(label_text)
                    and not (breaks is not None and breaks.module.apart(previous.lines[-1], label))
                    and not (ending is not None and ending.module.ends(column_amounts, previous, label, limit))
@@ -1812,9 +1813,14 @@ def join_last_lines(items_: list[Item], depth_of, amount_depth) -> list[Item]:
                 and item.role == 'node' and item.code is None and item.amounts and not item.decided
                 and amount_depth(item) == depth_of(previous) and depth_of(item) > depth_of(previous)):
             previous.role = 'node'
+            previous.amounts += item.amounts
+            if item.lines and all(HEAD_COUNT_END.search(normalize(text(line))) for line in item.lines):
+                item.amounts = []
+                item.role = 'note'
+                kept.append(item)
+                continue
             previous.lines += item.lines
             previous.name += item.name
-            previous.amounts += item.amounts
             continue
         kept.append(item)
     return kept
