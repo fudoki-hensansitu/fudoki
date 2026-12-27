@@ -1136,7 +1136,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         y = (anchor.y0 + anchor.y1) / 2
         cells[_union_cell(band_of(anchor), y)].append(index)
     marks = tuple((settings or {}).get('marks') or ())
-    breaks = quirk(settings, 'blank_line_breaks')
+    breaks = quirk(settings, 'blank_line_breaks') or document_quirk('blank_line_breaks')
 
     def wraps(index: int, ix: list[int]) -> bool:
         code = next(i for i in ix if entries[i][2] is not None)

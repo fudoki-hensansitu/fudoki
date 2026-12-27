@@ -36,8 +36,10 @@ def validate_quirks(workflow: dict) -> None:
                for name, value in axis.get('quirks', {}).items()]
     for scope, name, value in scoped:
         module = load('quirks', name)
-        if module.SCOPE != scope:
-            raise ValueError(f'Quirk {name} applies to the {module.SCOPE}, not the {scope}')
+        scopes = module.SCOPE if isinstance(module.SCOPE, tuple) else (module.SCOPE,)
+        if scope not in scopes:
+            places = ' or '.join(f'the {place}' for place in scopes)
+            raise ValueError(f'Quirk {name} applies to {places}, not the {scope}')
         jsonschema.Draft202012Validator(module.OPTIONS).validate(value)
 
 
