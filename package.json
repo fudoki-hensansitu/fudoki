@@ -9,7 +9,7 @@
       "pipeline"
     ],
     "catalog": {
-      "@types/bun": "1.4.5",
+      "@types/bun": "1.5.0",
       "typescript": "7.0.2",
       "zod": "4.6.7",
       "@cloudflare/config": "1.2.0",

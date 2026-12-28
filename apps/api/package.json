@@ -27,8 +27,8 @@
     "yaml": "2.9.1"
   },
   "dependencies": {
-    "@hono/zod-openapi": "1.6.4",
-    "@modelcontextprotocol/server": "2.5.0",
+    "@hono/zod-openapi": "1.6.5",
+    "@modelcontextprotocol/server": "2.6.0",
     "hono": "catalog:",
     "zod": "catalog:"
   }
