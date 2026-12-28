@@ -49,5 +49,26 @@ class TwinAmountColumnsTest(unittest.TestCase):
         self.assertEqual(drop_hidden_copies(Path('/nonexistent.pdf'), 1, 595.0, words), words)
 
 
+class RowRepeatTest(unittest.TestCase):
+    def test_same_amount_on_consecutive_rows_is_not_a_hidden_copy(self):
+        words = []
+        for row, y in enumerate((163.2, 191.3, 219.4, 247.5)):
+            words += [Word('144,824,201,000', 62.0, y, 140.0, y + 8),
+                      Word('144,824,201,000', 144.4, y, 222.4, y + 8)]
+        self.assertIsNone(_hidden_shift(words, 841.89))
+        self.assertEqual(drop_hidden_copies(Path('/nonexistent.pdf'), 1, 841.89, words), words)
+
+    def test_repeated_rule_characters_are_not_a_hidden_copy(self):
+        words = []
+        for row in range(10):
+            y = 100.0 + row * 16
+            words += [Word('┃', 283.4, y, 287.4, y + 8), Word('0┃', 240.0, y, 280.0, y + 8),
+                      Word(f'科目{row}', 40.0, y, 80.0, y + 8)]
+        pairs = _shift_pairs(words, 595.3, (0.0, 16.0))
+        self.assertEqual(len(pairs), 9)
+        self.assertTrue(all(words[a].text == '0┃' for a, _ in pairs))
+        self.assertEqual(drop_hidden_copies(Path('/nonexistent.pdf'), 1, 595.3, words), words)
+
+
 if __name__ == '__main__':
     unittest.main()

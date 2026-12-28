@@ -43,8 +43,10 @@ def words(pdf: Path, first: int, last: int, character_map: dict[str, str] | None
     return pages
 
 
-FIGURE = re.compile(r'[\d,，.．△▲+＋\-－−‐―ー%％()（）円千万百億]*')
+FIGURE = re.compile(r'[\d,，.．△▲+＋\-－−‐―ー%％()（）円千万百億┃│┌┐└┘├┤┬┴┼╋━─═║]*')
+RULE = re.compile(r'^[┃│┌┐└┘├┤┬┴┼╋━─═║]+$')
 COPIED_TEXT_SHARE = .1
+MAX_COPY_DY = 20.0
 
 
 def _collapse_near_duplicates(items: list[Word]) -> list[Word]:
@@ -60,7 +62,8 @@ def _hidden_shift(items: list[Word], width: float, exclude: frozenset | None = N
     best = None
     best_count = 0
     for half in (False, True):
-        members = [index for index, word in enumerate(items) if (word.x0 > width / 2) == half]
+        members = [index for index, word in enumerate(items)
+                   if (word.x0 > width / 2) == half and not RULE.fullmatch(word.text)]
         slots = {(items[index].text, round(items[index].y0)) for index in members}
         by_text: dict[str, list[int]] = {}
         for index in members:
@@ -74,9 +77,9 @@ def _hidden_shift(items: list[Word], width: float, exclude: frozenset | None = N
                     dy = items[b].y0 - items[a].y0
                     if dy > 30:
                         break
-                    if 5 < dx < 80 and abs(dy) < 30:
+                    if 5 < dx < 80 and abs(dy) < MAX_COPY_DY:
                         shifts[(round(dx, 1), round(dy, 1))] += 1
-                    elif abs(dx) < .6 and 5 < dy < 30:
+                    elif abs(dx) < .6 and 5 < dy < MAX_COPY_DY:
                         shifts[(0.0, round(dy, 1))] += 1
         if not shifts:
             continue
@@ -104,7 +107,8 @@ def _shift_pairs(items: list[Word], width: float, vector: tuple[float, float]) -
     shift_x, shift_y = vector
     pairs = []
     for half in (False, True):
-        members = [index for index, word in enumerate(items) if (word.x0 > width / 2) == half]
+        members = [index for index, word in enumerate(items)
+                   if (word.x0 > width / 2) == half and not RULE.fullmatch(word.text)]
         by_text: dict[str, list[int]] = {}
         for index in members:
             by_text.setdefault(items[index].text, []).append(index)
@@ -126,7 +130,8 @@ def drop_hidden_copies(pdf: Path, number: int, width: float, items: list[Word]) 
 
     def apply(pairs: list[tuple[int, int]]) -> bool:
         nonlocal remaining, image
-        if sum(not FIGURE.fullmatch(remaining[a].text) for a, _ in pairs) < COPIED_TEXT_SHARE * len(pairs):
+        nonfig = sum(not FIGURE.fullmatch(remaining[a].text) for a, _ in pairs)
+        if nonfig < COPIED_TEXT_SHARE * len(pairs):
             return False
         if image is None:
             image = render(pdf, number, cropped=False)
@@ -140,12 +145,19 @@ def drop_hidden_copies(pdf: Path, number: int, width: float, items: list[Word]) 
             difference = ink(remaining[a]) - ink(remaining[b])
             if abs(difference) > .06:
                 votes[remaining[a].x0 > width / 2]['first' if difference > 0 else 'second'] += 1
+        total_votes = sum(sum(vote.values()) for vote in votes.values())
+        if total_votes < .5 * len(pairs):
+            return False
+        per_half = Counter()
+        for a, _ in pairs:
+            per_half[remaining[a].x0 > width / 2] += 1
         dropped = set()
         for a, b in pairs:
             vote = votes[remaining[a].x0 > width / 2]
-            if vote['first'] > 2 * vote['second']:
+            need = max(5, .1 * per_half[remaining[a].x0 > width / 2])
+            if vote['first'] > 2 * vote['second'] and vote['first'] >= need:
                 dropped.add(b)
-            elif vote['second'] > 2 * vote['first']:
+            elif vote['second'] > 2 * vote['first'] and vote['second'] >= need:
                 dropped.add(a)
         if not dropped:
             return False
