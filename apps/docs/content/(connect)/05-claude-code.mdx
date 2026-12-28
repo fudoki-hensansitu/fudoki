@@ -5,26 +5,30 @@ sidebar:
   icon: /icons/terminal-window.svg
 ---
 
-## plugin で入れる（おすすめ）
+## plugin をインストールする（おすすめ）
 
 MCP の接続に加えて、歳出を比べるときの手順（skill `compare-expenditure`）も入ります。
 
-```bash
-claude plugin marketplace add fudoki-hensansitu/fudoki
-claude plugin install fudoki@fudoki-plugins
-```
+1. plugin をインストールします。
 
-初めて使うときは、`/mcp` で風土記を選ぶとログインの画面が開きます。
+   ```bash
+   claude plugin marketplace add fudoki-hensansitu/fudoki
+   claude plugin install fudoki@fudoki-plugins
+   ```
 
-更新するときは、`claude plugin update fudoki@fudoki-plugins` を実行します。marketplace の自動更新は、既定で切れています。
+2. `/mcp` で風土記を選びます。ログインの画面が開くので、ログインします。
+
+marketplace の自動更新は、既定で切れています。plugin を更新するときは、`claude plugin update fudoki@fudoki-plugins` を実行します。
 
 ## MCP だけ登録する
+
+plugin をインストールしていれば、この登録は要りません。
 
 ```bash
 claude mcp add --transport http --scope user fudoki https://api.fudoki.dev/mcp
 ```
 
-ログインは、plugin と同じく `/mcp` から進めます。plugin を入れていれば、この登録は要りません。
+登録したら、plugin と同じく `/mcp` からログインします。
 
 :::tip[skill がすること]
 収録範囲を確かめてから、比べる対象（自治体や年度）以外の条件（会計、資料区分、粒度）を揃えます。親と子の金額や、切り口の違う金額を、二重に足しません。答えには出典を添えます。
