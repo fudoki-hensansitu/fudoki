@@ -1194,6 +1194,133 @@
         }
       ],
       "statement_kind": "public-enterprise"
+    },
+    {
+      "id": "gesuidou-shueki-expenditure",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a"
+        }
+      ],
+      "options": {
+        "account": "下水道事業会計",
+        "table_id": "gesuidou-shueki-expenditure",
+        "pages": [
+          [
+            284,
+            285
+          ]
+        ],
+        "workflow": {
+          "layout": {
+            "pattern": "titled_table",
+            "options": {
+              "spread": {
+                "gutter": 0.5
+              },
+              "columns": {
+                "区分": {
+                  "heading": "項目"
+                },
+                "予算／当初予算額": {
+                  "kind": "amount"
+                },
+                "予算／補正予算額": {
+                  "kind": "amount"
+                },
+                "予算／予備費支出額": {
+                  "kind": "amount"
+                },
+                "予算／流用増減額": {
+                  "kind": "amount"
+                },
+                "予算／地方公営企業法第24条第3項の規定による支出額": {
+                  "kind": "amount"
+                },
+                "予算／小計": {
+                  "kind": "amount"
+                },
+                "予算／地方公営企業法第26条第2項の規定による繰越額": {
+                  "kind": "amount"
+                },
+                "額／合計": {
+                  "kind": "amount",
+                  "within": "予算"
+                },
+                "決算額": {
+                  "kind": "amount"
+                },
+                "地方公営企業法第26条第2項の規定による繰越額": {
+                  "kind": "amount"
+                },
+                "不用額": {
+                  "kind": "amount"
+                },
+                "備考": {
+                  "excluded": {
+                    "kind": "経費内訳",
+                    "reason": "仮払消費税の注記を取り込まない。決算額で科目の和が合うため。"
+                  }
+                }
+              },
+              "header": {
+                "section": {
+                  "title": "支出",
+                  "continued": [
+                    285
+                  ],
+                  "table": 2
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "blank_line_breaks": true
+          }
+        },
+        "excluded_boxes": [
+          {
+            "id": "p285-heading-article-26",
+            "page": 285,
+            "bbox": [
+              292.77,
+              442.69,
+              301.65,
+              451.53
+            ],
+            "kind": "本文",
+            "reason": "繰越額の欄の見出し「地方公営企業法第26条第2項の規定による繰越額」の条の番号（26）。金額ではなく法令の条番号で、Jev も金額ではないと答えた（p 0.07）。欄が広く見出しの字間が開いているため、共通の notation 連結では「第26条」と読めず、網羅の検査が金額帯の内側の数字として止める。"
+          },
+          {
+            "id": "p285-heading-item-2",
+            "page": 285,
+            "bbox": [
+              284.0,
+              452.65,
+              288.44,
+              461.49
+            ],
+            "kind": "本文",
+            "reason": "繰越額の欄の見出し「地方公営企業法第26条第2項の規定による繰越額」の項の番号（2）。金額ではなく法令の項番号で、Jev も金額ではないと答えた（p 0.05）。欄が広く見出しの字間が開いているため、共通の notation 連結では「第2項」と読めず、網羅の検査が金額帯の内側の数字として止める。"
+          }
+        ]
+      },
+      "expected_tables": [
+        {
+          "table_id": "gesuidou-shueki-expenditure"
+        }
+      ],
+      "statement_kind": "public-enterprise"
     }
   ]
 }
