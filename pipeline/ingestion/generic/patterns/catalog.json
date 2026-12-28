@@ -296,6 +296,7 @@
     "blank_line_breaks": "ingestion.generic.patterns.quirks.blank_line_breaks",
     "stacked_subject_owner": "ingestion.generic.patterns.quirks.stacked_subject_owner",
     "uncounted_subject_lines": "ingestion.generic.patterns.quirks.uncounted_subject_lines",
-    "merged_subject_heading": "ingestion.generic.patterns.quirks.merged_subject_heading"
+    "merged_subject_heading": "ingestion.generic.patterns.quirks.merged_subject_heading",
+    "diagonal_header_cells": "ingestion.generic.patterns.quirks.diagonal_header_cells"
   }
 }
