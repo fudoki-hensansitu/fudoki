@@ -986,6 +986,110 @@
           "table_id": "public-land-expenditure"
         }
       ]
+    },
+    {
+      "id": "suido-shihon-expenditure",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a"
+        }
+      ],
+      "options": {
+        "account": "水道事業会計",
+        "table_id": "suido-shihon-expenditure",
+        "pages": [
+          [
+            246,
+            247
+          ]
+        ],
+        "workflow": {
+          "layout": {
+            "pattern": "titled_table",
+            "options": {
+              "spread": {
+                "gutter": 0.5
+              },
+              "columns": {
+                "区分": {
+                  "heading": "項目"
+                },
+                "予算／当初予算額": {
+                  "kind": "amount"
+                },
+                "予算／補正予算額": {
+                  "kind": "amount"
+                },
+                "予算／流用増減額": {
+                  "kind": "amount"
+                },
+                "予算／小計": {
+                  "kind": "amount"
+                },
+                "予算／地方公営企業法第26条の規定による繰越額": {
+                  "kind": "amount"
+                },
+                "予算／継続費逓次繰越額": {
+                  "kind": "amount"
+                },
+                "額／合計": {
+                  "kind": "amount",
+                  "within": "予算"
+                },
+                "決算額": {
+                  "kind": "amount"
+                },
+                "翌年度繰越額／地方公営企業法第26条の規定による繰越額": {
+                  "kind": "amount"
+                },
+                "翌年度繰越額／継続費逓次繰越額": {
+                  "kind": "amount"
+                },
+                "翌年度繰越額／合計": {
+                  "kind": "amount"
+                },
+                "不用額": {
+                  "kind": "amount"
+                },
+                "備考": {
+                  "excluded": {
+                    "kind": "経費内訳",
+                    "reason": "仮払消費税の注記を取り込まない。決算額で科目の和が合うため。"
+                  }
+                }
+              },
+              "header": {
+                "section": {
+                  "title": "支出",
+                  "continued": [
+                    247
+                  ],
+                  "table": 2
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "blank_line_breaks": true
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "suido-shihon-expenditure"
+        }
+      ],
+      "statement_kind": "public-enterprise"
     }
   ]
 }

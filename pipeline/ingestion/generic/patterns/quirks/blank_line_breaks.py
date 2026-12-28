@@ -1,4 +1,4 @@
-SCOPE = 'axis'
+SCOPE = ('axis', 'document')
 OPTIONS = {'const': True}
 
 
