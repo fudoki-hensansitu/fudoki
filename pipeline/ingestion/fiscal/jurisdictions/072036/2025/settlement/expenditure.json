@@ -386,6 +386,234 @@
       "converter": "fiscal/layouts/generic_text/convert.py",
       "expected_tables": [
         {
+          "table_id": "chushajo-expenditure"
+        }
+      ],
+      "id": "chushajo-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "駐車場事業特別会計",
+        "table_id": "chushajo-expenditure",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "saikaihatsu-expenditure"
+        }
+      ],
+      "id": "saikaihatsu-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "県中都市計画郡山駅西口市街地再開発事業特別会計",
+        "table_id": "saikaihatsu-expenditure",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "不用額": {
+                  "heading": "不用額",
+                  "kind": "amount"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "oroshiuri-expenditure"
+        }
+      ],
+      "id": "oroshiuri-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "総合地方卸売市場特別会計",
+        "table_id": "oroshiuri-expenditure",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "不用額": {
+                  "heading": "不用額",
+                  "kind": "amount"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "kogyodanchi-expenditure"
+        }
+      ],
+      "id": "kogyodanchi-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "工業団地開発事業特別会計",
+        "table_id": "kogyodanchi-expenditure",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "不用額": {
+                  "heading": "不用額",
+                  "kind": "amount"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
           "table_id": "tsukigata-property-district-expenditure"
         }
       ],
@@ -1018,6 +1246,122 @@
               "columns": {
                 "区分款": {
                   "heading": "款"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "atami-onsen-expenditure"
+        }
+      ],
+      "id": "atami-onsen-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "熱海温泉事業特別会計",
+        "table_id": "atami-onsen-expenditure",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "不用額": {
+                  "heading": "不用額",
+                  "kind": "amount"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "boshi-fushi-kafu-expenditure"
+        }
+      ],
+      "id": "boshi-fushi-kafu-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "母子父子寡婦福祉資金貸付金特別会計",
+        "table_id": "boshi-fushi-kafu-expenditure",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                },
+                "不用額": {
+                  "heading": "不用額",
+                  "kind": "amount"
                 }
               }
             },

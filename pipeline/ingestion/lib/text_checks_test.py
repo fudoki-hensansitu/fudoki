@@ -163,6 +163,30 @@ class TextConservationTests(unittest.TestCase):
         self.assertEqual(self.counts(chars, [joined])[1], 0)
         self.assertEqual(self.counts(chars, [{**joined, 'department_text': '指導課'}])[1], 3)
 
+    def test_a_frame_word_split_across_the_title_lines_is_the_page_frame(self):
+        chars = printed(((100, 22, 500, 32), '令和7年度福島市公設地方卸売市場事業費特別会計歳入歳出決算事項別明細'),
+                        ((500, 31, 510, 41), '書'),
+                        ((100, 100, 160, 110), '使用料及び手数料'), ((300, 100, 360, 110), '500'))
+        result = conserve(chars, [node('使用料及び手数料', (100, 100, 160, 110))],
+                          [amount('500', (300, 100, 360, 110))], page_sizes=SIZES)
+        self.assertEqual(result['totals']['dropped'], 0)
+
+    def test_a_frame_word_split_by_the_page_number_is_the_page_frame(self):
+        chars = printed(((100, 22, 500, 32), '令和7年度福島市公設地方卸売市場事業費特別会計歳入歳出決算事項別明細-156-'),
+                        ((500, 31, 510, 41), '書'),
+                        ((100, 100, 160, 110), '使用料及び手数料'), ((300, 100, 360, 110), '500'))
+        result = conserve(chars, [node('使用料及び手数料', (100, 100, 160, 110))],
+                          [amount('500', (300, 100, 360, 110))], page_sizes=SIZES)
+        self.assertEqual(result['totals']['dropped'], 0)
+
+    def test_a_lone_character_under_a_line_without_a_frame_word_is_dropped(self):
+        chars = printed(((100, 22, 300, 32), '令和7年度福島市'),
+                        ((300, 31, 310, 41), '書'),
+                        ((100, 100, 160, 110), '使用料及び手数料'), ((300, 100, 360, 110), '500'))
+        result = conserve(chars, [node('使用料及び手数料', (100, 100, 160, 110))],
+                          [amount('500', (300, 100, 360, 110))], page_sizes=SIZES)
+        self.assertEqual(result['totals']['dropped'], len('令和7年度福島市書'))
+
     def test_total_row_level_title_and_column_headings_are_the_frame_of_the_table(self):
         chars = printed(((100, 100, 300, 110), '4衛生費16,917,459千円'), ((100, 120, 160, 130), '科'), ((200, 120, 260, 130), '本年度予算額'),
                         ((100, 200, 160, 210), '衛生費'), ((200, 200, 260, 210), '500'), ((100, 400, 160, 410), '歳出合計'), ((200, 400, 260, 410), '9,000'))
