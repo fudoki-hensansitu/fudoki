@@ -10,7 +10,7 @@ sidebar:
 | --- | --- |
 | URL | `https://api.fudoki.dev/mcp` |
 | 通信 | Streamable HTTP |
-| 認証 | OAuth。初めてつなぐとログインの画面が開く。Google か、メールアドレスとパスワードで入る。API キーは使わない |
+| 認証 | OAuth。初めて繋ぐとログインの画面が開く。Google か、メールアドレスとパスワードで入る。API キーは使わない |
 
 クライアントごとの手順は [ChatGPT](/chatgpt)、[Claude](/claude)、[Codex](/codex)、[Claude Code](/claude-code)、[Cursor](/cursor) にあります。ほかのクライアントでも、リモートの MCP サーバーとして上の URL を登録すれば使えます。
 
@@ -18,13 +18,13 @@ sidebar:
 
 どの tool も読み取りだけをします（`readOnlyHint: true`）。入力と応答の schema は [API リファレンス](/reference)と同じです。
 
-どの行も `name`（`jurisdictions/132039/expenditures/{expenditure_id}/subjects/{subject_id}` の形）を持ちます。どの自治体の、どの資料の行かは `name` から分かります。
+どの行も `name`（`jurisdictions/132039/expenditures/{expenditure_id}/subjects/{subject_id}` の形）を持ちます。どの自治体の、どの資料の行かは `name` から分かります。`name` の渡し方は、tool の名前の頭で決まります。
 
-- `get_` の tool には、`name` を渡します。
+- `get_` の tool には、取得する行の `name` を渡します。
 - `list_` の tool には、親の `name` を `parent` に渡します。
 - `search_` の tool の `parent` は、省くとすべての自治体のすべての資料を指します（歳出なら `jurisdictions/-/expenditures/-`）。`jurisdictions/132039/expenditures/-` を渡すと、1つの自治体に絞れます。
 
-| tool | 使いどころ |
+| tool | できること |
 | --- | --- |
 | `list_jurisdictions`、`get_jurisdiction` | 自治体の `name`（`jurisdictions/{6桁のコード}`）、名前、slug（ローマ字）、都道府県を返す。`list_` は一覧、`get_` は1つ |
 | `list_expenditures`、`get_expenditure` | 収録している歳出と、その総額、出典を返す。歳出は、自治体、年度、資料区分、会計の組ごとに1つ。`list_expenditures` の `parent` に `jurisdictions/-` を渡すと、すべての自治体の歳出を返す |
@@ -38,12 +38,16 @@ sidebar:
 
 ## 使えないことと上限
 
+MCP サーバーには、次の制限があります。
+
 - POST だけを受け付けます。JSON-RPC の batch と `subscriptions/listen` は使えません。
-- リクエストの body は 16 KiB までです。
-- tool の呼び出しは、REST と同じ残高から引きます。残高には毎月の無料枠が入り、足りなくなると止まります（[料金と無料枠](/limits)）。
+- 要求の body は 16 KiB までです。
+- tool の呼び出しは、REST API と同じ残高から引きます。残高には毎月の無料枠が入り、足りなくなると止まります（[料金と無料枠](/limits)）。
 - 提供を止めているあいだと、ログインを確かめられないときは、HTTP 503 を返します。
 
 ## 繋がらないとき
+
+次の順に確かめます。
 
 1. クライアントの設定で、風土記の接続が有効になっているか確かめます。
 2. ログインを求められたら、クライアントから風土記にログインし直します。
