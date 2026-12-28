@@ -27,7 +27,7 @@ sidebar:
 | tool | 使いどころ |
 | --- | --- |
 | `list_jurisdictions`、`get_jurisdiction` | 自治体の `name`（`jurisdictions/{6桁のコード}`）、名前、slug（ローマ字）、都道府県を返す。`list_` は一覧、`get_` は1つ |
-| `list_expenditures`、`get_expenditure` | 収録している歳出と、その総額、出典を返す。歳出は、自治体、年度、資料区分、会計の組ごとに1つ。`list_expenditures` の `parent` に `jurisdictions/-` を渡すと、すべての自治体を返す |
+| `list_expenditures`、`get_expenditure` | 収録している歳出と、その総額、出典を返す。歳出は、自治体、年度、資料区分、会計の組ごとに1つ。`list_expenditures` の `parent` に `jurisdictions/-` を渡すと、すべての自治体の歳出を返す |
 | `list_expenditure_subjects`、`get_expenditure_subject` | 1つの歳出の科目（款・項・目）を印字の順に返す。段（`level`）や親の科目（`parent_subject`）で絞る |
 | `list_expenditure_details`、`get_expenditure_detail` | 1つの歳出の内訳（事業や節）を、科目（`subject`）、分け方、段の順に返す |
 | `search_expenditure_subjects`、`search_expenditure_details` | 自治体をまたいで、科目と内訳を探す。自治体、年度、会計、款項目の名前、所管課などで絞れる |
