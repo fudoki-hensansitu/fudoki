@@ -37,6 +37,14 @@ class NearDuplicateTest(unittest.TestCase):
         words = [Word('円', 100.0, 100.0, 110.0, 108.0), Word('円', 100.0, 116.0, 110.0, 124.0)]
         self.assertEqual(_collapse_near_duplicates(words), words)
 
+    def test_wrapped_name_ending_on_the_next_line_is_kept(self):
+        words = [Word('料', 526.35, 204.71, 530.27, 208.63), Word('料', 526.35, 209.15, 530.27, 213.07)]
+        self.assertEqual(_collapse_near_duplicates(words), words)
+
+    def test_same_text_on_adjacent_rows_with_touching_boxes_is_kept(self):
+        words = [Word('│', 59.64, 256.73, 60.64, 266.72), Word('│', 59.64, 266.69, 60.64, 276.68)]
+        self.assertEqual(_collapse_near_duplicates(words), words)
+
 
 class TwinAmountColumnsTest(unittest.TestCase):
     def test_equal_figures_in_neighbouring_columns_are_kept(self):

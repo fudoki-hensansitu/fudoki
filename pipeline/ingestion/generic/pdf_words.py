@@ -52,7 +52,9 @@ MAX_COPY_DY = 20.0
 def _collapse_near_duplicates(items: list[Word]) -> list[Word]:
     kept = []
     for word in items:
-        if any(other.text == word.text and abs(other.x0 - word.x0) < 1 and abs(other.y0 - word.y0) < 5 for other in kept):
+        if any(other.text == word.text and abs(other.x0 - word.x0) < 1
+               and min(word.y1, other.y1) - max(word.y0, other.y0) > .5 * min(word.y1 - word.y0, other.y1 - other.y0)
+               for other in kept):
             continue
         kept.append(word)
     return kept
