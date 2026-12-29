@@ -128,6 +128,19 @@ class LinkPreviousTest(unittest.TestCase):
         self.assertNotEqual(ids['a1a'], ids['b1a'])
         self.assertEqual(ids['a2b'], ids['b2b'])
 
+    def test_親が別の課の事業と先に結ばれても_課の同じ内訳は前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2024, ['予防接種'], department='保健総務課'),
+            row('a1', 2024, ['予防接種', '高齢者予防接種'], 'a', department='保健総務課'),
+            row('s', 2024, ['予防接種'], kind='settlement', department='保健総務課'),
+            row('s1', 2024, ['予防接種', '高齢者予防接種'], 's', 'settlement', department='保健総務課'),
+            row('b', 2025, ['予防接種'], department='健康医療政策課'),
+            row('c', 2025, ['予防接種'], department='保健総務課', order=1),
+            row('c1', 2025, ['予防接種', '高齢者予防接種'], 'c', department='保健総務課', order=1),
+            row('t', 2025, ['予防接種'], kind='settlement', department='健康医療政策課'),
+        ])
+        self.assertEqual(ids['a1'], ids['c1'])
+
     def test_名前の末尾に所管課でない括弧があっても外した所管課と結ぶ(self):
         ids = self.ids([
             row('a', 2024, ['積立金(積増分)(図書館)']),
