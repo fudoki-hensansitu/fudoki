@@ -16,6 +16,7 @@ SKEWED_REACH = 2
 PREFIXED = re.compile(r'^(?:[(（](款|項)[)）]|(款|項)(?=[0-9]))([0-9]+)[.．]?([^\d.．].*)$')
 SUFFIXED = re.compile(r'^第?([0-9]+)(款|項)(\D.*)$')
 ABOLISHED_TITLE = re.compile(r'^[(（]([^()（）]+)[)）]\s*廃(款|項|目)$')
+PAREN_LEVEL_TITLE = re.compile(r'^[(（](款|項)[)）]\s*([(（][^()（）]+[)）])$')
 ABOLISHED_MARK = re.compile(r'^廃[款項目]$')
 PAREN_NAME = re.compile(r'^[(（][^()（）]+[)）]$')
 PAGE_INDEX = re.compile(r'^款[0-9]+項[0-9]+目[0-9]*$')
@@ -84,6 +85,9 @@ def title(name: list[Glyph]) -> tuple[str, str | None, str] | None:
     match = ABOLISHED_TITLE.match(value)
     if match:
         return match.group(2), None, match.group(1)
+    match = PAREN_LEVEL_TITLE.match(value)
+    if match:
+        return match.group(1), None, match.group(2)
     match = PREFIXED.match(value)
     if match:
         return match.group(1) or match.group(2), match.group(3), match.group(4)

@@ -35,6 +35,12 @@ class TitleSegmentsTest(unittest.TestCase):
                          ('項', None, '地方道路譲与税'))
         self.assertEqual(title([g for run in segments[0] for g in run]), ('款', '2', '地方譲与税'))
 
+    def test_a_codeless_paren_level_title_is_its_own_title(self):
+        runs = [[glyph('（款）', 60.0, 100.0)], [glyph('（保健事業費）', 84.0, 100.0)]]
+        segments = title_segments(runs)
+        self.assertEqual(len(segments), 1)
+        self.assertEqual(title([g for run in segments[0] for g in run]), ('款', None, '(保健事業費)'))
+
 
 class CarriedNamesTest(unittest.TestCase):
     def test_an_amount_band_with_an_empty_header_does_not_crash(self):
