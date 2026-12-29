@@ -38,7 +38,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@eslint/markdown": "9.0.0",
+    "@eslint/markdown": "9.1.0",
     "@types/bun": "catalog:",
     "eslint": "10.17.0",
     "typescript": "catalog:"
