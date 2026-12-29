@@ -77,7 +77,8 @@
                   "bare_amounts": true
                 },
                 "quirks": {
-                  "spaced_project_codes": true
+                  "spaced_project_codes": true,
+                  "parenthesized_departments": true
                 }
               }
             }
@@ -187,7 +188,8 @@
                   "bare_amounts": true
                 },
                 "quirks": {
-                  "spaced_project_codes": true
+                  "spaced_project_codes": true,
+                  "parenthesized_departments": true
                 }
               }
             }
@@ -288,7 +290,8 @@
                   "bare_amounts": true
                 },
                 "quirks": {
-                  "spaced_project_codes": true
+                  "spaced_project_codes": true,
+                  "parenthesized_departments": true
                 }
               }
             }
@@ -388,7 +391,8 @@
                   "bare_amounts": true
                 },
                 "quirks": {
-                  "spaced_project_codes": true
+                  "spaced_project_codes": true,
+                  "parenthesized_departments": true
                 }
               }
             }
@@ -488,7 +492,8 @@
                   "bare_amounts": true
                 },
                 "quirks": {
-                  "spaced_project_codes": true
+                  "spaced_project_codes": true,
+                  "parenthesized_departments": true
                 }
               }
             }

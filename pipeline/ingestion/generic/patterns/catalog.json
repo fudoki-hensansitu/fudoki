@@ -243,6 +243,7 @@
     "numbers_set_right": "ingestion.generic.patterns.quirks.numbers_set_right",
     "office_departments": "ingestion.generic.patterns.quirks.office_departments",
     "wrapped_departments": "ingestion.generic.patterns.quirks.wrapped_departments",
+    "parenthesized_departments": "ingestion.generic.patterns.quirks.parenthesized_departments",
     "ocr_start_jitter": "ingestion.generic.patterns.quirks.ocr_start_jitter",
     "split_name_bands": "ingestion.generic.patterns.quirks.split_name_bands",
     "left_sheet_crop": "ingestion.generic.patterns.quirks.left_sheet_crop",
@@ -297,6 +298,7 @@
     "blank_line_breaks": "ingestion.generic.patterns.quirks.blank_line_breaks",
     "stacked_subject_owner": "ingestion.generic.patterns.quirks.stacked_subject_owner",
     "uncounted_subject_lines": "ingestion.generic.patterns.quirks.uncounted_subject_lines",
-    "merged_subject_heading": "ingestion.generic.patterns.quirks.merged_subject_heading"
+    "merged_subject_heading": "ingestion.generic.patterns.quirks.merged_subject_heading",
+    "diagonal_header_cells": "ingestion.generic.patterns.quirks.diagonal_header_cells"
   }
 }

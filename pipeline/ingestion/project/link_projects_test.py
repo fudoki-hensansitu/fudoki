@@ -4,9 +4,9 @@ import unittest
 from ingestion.project.link_projects import link
 
 
-def row(detail_id, year, names, parent=None, kind='initial', order=0, moku='保育園費'):
+def row(detail_id, year, names, parent=None, kind='initial', order=0, moku='保育園費', department=''):
     return (detail_id, parent, '131091', year, kind, '一般会計', '民生費', '児童福祉費', moku,
-            json.dumps(names, ensure_ascii=False), names[-1], order)
+            json.dumps(names, ensure_ascii=False), names[-1], order, department)
 
 
 class LinkPreviousTest(unittest.TestCase):
@@ -79,6 +79,118 @@ class LinkPreviousTest(unittest.TestCase):
         ])
         self.assertEqual(ids['a1'], ids['b2'])
         self.assertEqual(ids['a2'], ids['b1'])
+
+    def test_名前から外した所管課は前の年度の括弧と結ぶ(self):
+        ids = self.ids([
+            row('a', 2024, ['図書館の運営に要する経費(図書館)']),
+            row('b', 2025, ['図書館の運営に要する経費'], department='図書館'),
+            row('c', 2024, ['施設管理経費(中央図書館)']),
+            row('d', 2025, ['施設管理経費'], department='北部図書館'),
+        ])
+        self.assertEqual(ids['a'], ids['b'])
+        self.assertNotEqual(ids['c'], ids['d'])
+
+    def test_所管課が変わる事業は前の年度と結ばない(self):
+        ids = self.ids([
+            row('a', 2024, ['介護保険事務費'], department='高齢福祉課'),
+            row('a2', 2024, ['介護保険事務費'], department='介護支援室', order=1),
+            row('b', 2025, ['介護保険事務費'], department='介護支援課'),
+        ])
+        self.assertNotIn(ids['b'], {ids['a'], ids['a2']})
+
+    def test_所管課が一部変わる事業は変わった課だけ前の年度と結ばない(self):
+        ids = self.ids([
+            row('a', 2024, ['介護保険事務費'], department='高齢福祉課'),
+            row('a2', 2024, ['介護保険事務費'], department='介護支援室', order=1),
+            row('b', 2025, ['介護保険事務費'], department='生活福祉課'),
+            row('b2', 2025, ['介護保険事務費'], department='介護支援室', order=1),
+        ])
+        self.assertNotIn(ids['b'], {ids['a'], ids['a2']})
+        self.assertEqual(ids['b2'], ids['a2'])
+
+    def test_所管課が同じ事業は前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2024, ['介護保険事務費'], department='高齢福祉課'),
+            row('a2', 2024, ['介護保険事務費'], department='介護支援室', order=1),
+            row('b', 2025, ['介護保険事務費'], department='高齢福祉課'),
+            row('b2', 2025, ['介護保険事務費'], department='介護支援室', order=1),
+        ])
+        self.assertEqual(ids['b'], ids['a'])
+        self.assertEqual(ids['b2'], ids['a2'])
+
+    def test_名前の括弧から外した所管課は前の年度の括弧と結ぶ(self):
+        ids = self.ids([
+            row('a', 2024, ['介護保険事務費(高齢福祉課)']),
+            row('a2', 2024, ['介護保険事務費(生活福祉課)'], order=1),
+            row('b', 2025, ['介護保険事務費'], department='高齢福祉課'),
+            row('b2', 2025, ['介護保険事務費'], department='介護支援課', order=1),
+        ])
+        self.assertEqual(ids['b'], ids['a'])
+        self.assertNotIn(ids['b2'], {ids['a'], ids['a2']})
+
+    def test_親が結ばれた内訳は所管課が変われば前の年度と結ばない(self):
+        ids = self.ids([
+            row('p', 2024, ['親事業']),
+            row('c1', 2024, ['親事業', '子事業'], 'p', department='高齢福祉課'),
+            row('c2', 2024, ['親事業', '子事業'], 'p', department='介護支援室', order=1),
+            row('q', 2025, ['親事業']),
+            row('d1', 2025, ['親事業', '子事業'], 'q', department='高齢福祉課'),
+            row('d2', 2025, ['親事業', '子事業'], 'q', department='生活福祉課', order=1),
+        ])
+        self.assertEqual(ids['c1'], ids['d1'])
+        self.assertNotEqual(ids['c2'], ids['d2'])
+
+    def test_親が結ばれなくても_親の並びが同じ内訳は前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2025, ['福祉事業']),
+            row('a1', 2025, ['福祉事業', '委託料'], 'a'),
+            row('a1a', 2025, ['福祉事業', '委託料', '配食委託'], 'a1'),
+            row('a2', 2025, ['福祉事業', '委託料'], 'a', order=1),
+            row('a2b', 2025, ['福祉事業', '委託料', '送迎委託'], 'a2'),
+            row('b', 2026, ['福祉事業']),
+            row('b1', 2026, ['福祉事業', '委託料'], 'b'),
+            row('b1a', 2026, ['福祉事業', '委託料', '配食委託'], 'b1'),
+            row('b2', 2026, ['福祉事業', '委託料'], 'b', order=1),
+            row('b2b', 2026, ['福祉事業', '委託料', '送迎委託'], 'b2'),
+        ])
+        self.assertEqual(ids['a1a'], ids['b1a'])
+        self.assertEqual(ids['a2b'], ids['b2b'])
+
+    def test_親が結ばれなくても_所管課が変わる内訳は前の年度と結ばない(self):
+        ids = self.ids([
+            row('a', 2025, ['福祉事業']),
+            row('a1', 2025, ['福祉事業', '委託料'], 'a'),
+            row('a1a', 2025, ['福祉事業', '委託料', '配食委託'], 'a1', department='生活福祉課'),
+            row('a2', 2025, ['福祉事業', '委託料'], 'a', order=1),
+            row('a2b', 2025, ['福祉事業', '委託料', '送迎委託'], 'a2'),
+            row('b', 2026, ['福祉事業']),
+            row('b1', 2026, ['福祉事業', '委託料'], 'b'),
+            row('b1a', 2026, ['福祉事業', '委託料', '配食委託'], 'b1', department='介護支援室'),
+            row('b2', 2026, ['福祉事業', '委託料'], 'b', order=1),
+            row('b2b', 2026, ['福祉事業', '委託料', '送迎委託'], 'b2'),
+        ])
+        self.assertNotEqual(ids['a1a'], ids['b1a'])
+        self.assertEqual(ids['a2b'], ids['b2b'])
+
+    def test_親が別の課の事業と先に結ばれても_課の同じ内訳は前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2024, ['予防接種'], department='保健総務課'),
+            row('a1', 2024, ['予防接種', '高齢者予防接種'], 'a', department='保健総務課'),
+            row('s', 2024, ['予防接種'], kind='settlement', department='保健総務課'),
+            row('s1', 2024, ['予防接種', '高齢者予防接種'], 's', 'settlement', department='保健総務課'),
+            row('b', 2025, ['予防接種'], department='健康医療政策課'),
+            row('c', 2025, ['予防接種'], department='保健総務課', order=1),
+            row('c1', 2025, ['予防接種', '高齢者予防接種'], 'c', department='保健総務課', order=1),
+            row('t', 2025, ['予防接種'], kind='settlement', department='健康医療政策課'),
+        ])
+        self.assertEqual(ids['a1'], ids['c1'])
+
+    def test_名前の末尾に所管課でない括弧があっても外した所管課と結ぶ(self):
+        ids = self.ids([
+            row('a', 2024, ['積立金(積増分)(図書館)']),
+            row('b', 2025, ['積立金(積増分)'], department='図書館'),
+        ])
+        self.assertEqual(ids['a'], ids['b'])
 
     def test_数を除くと同じ名前が複数あれば結ばない(self):
         ids = self.ids([
@@ -183,8 +295,8 @@ class BuildYearsTest(unittest.TestCase):
         ids = {d: p for d, p, _ in link([
             row('a', 2025, ['施設10人']), row('a1', 2025, ['施設10人', '委託費100円'], 'a'),
             row('b', 2025, ['施設20人']), row('b1', 2025, ['施設20人', '委託費200円'], 'b'),
-            (*row('t', 2025, ['施設20人'], kind='settlement')[:-1], 0), (*row('t1', 2025, ['施設20人', '委託費300円'], 't', 'settlement')[:-1], 1),
-            (*row('s', 2025, ['施設10人'], kind='settlement')[:-1], 2), (*row('s1', 2025, ['施設10人', '委託費400円'], 's', 'settlement')[:-1], 3),
+            row('t', 2025, ['施設20人'], kind='settlement', order=0), row('t1', 2025, ['施設20人', '委託費300円'], 't', 'settlement', order=1),
+            row('s', 2025, ['施設10人'], kind='settlement', order=2), row('s1', 2025, ['施設10人', '委託費400円'], 's', 'settlement', order=3),
         ])}
         self.assertEqual(ids['a'], ids['s'])
         self.assertEqual(ids['b'], ids['t'])

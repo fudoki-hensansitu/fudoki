@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import re
 
-from ingestion.generic.layout import normalize
+from ingestion.generic.layout import DAI_FOLLOW, normalize
 
 CODE = re.compile(r'^(?:[0-9]{6,}|[0-9]{1,3}(?:,[0-9]{3}){2,})(?=[^0-9,円])')
 HEAD_COUNT = re.compile(r'[0-9]人(?:\([0-9]+(?:,[0-9]{3})*人\))?※?$')
-CODES_LEFT = frozenset({'132276'})
+DAI_NUMBER = re.compile(r'^第[0-9０-９]+[款項目節]' + DAI_FOLLOW)
+DAI_NUMBERS_LEFT: frozenset = frozenset()
+CODES_LEFT = frozenset({('132276', 2023), ('132276', 2024), ('132276', 2025)})
 HEAD_COUNTS_LEFT = frozenset({
     ('092037', 2023), ('092037', 2024), ('092037', 2025),
     ('092088', 2023), ('092088', 2025),
@@ -44,8 +46,9 @@ def check_names(document: dict, table_id: str, nodes: list[dict]) -> None:
     jurisdiction = document['target']['jurisdiction']
     year = document['target']['fiscal_year']
     for pattern, left, printed in ((CODE, CODES_LEFT, 'a project code before the name'),
-                                   (HEAD_COUNT, HEAD_COUNTS_LEFT, 'a head count after the name')):
-        key = (jurisdiction, year) if pattern is HEAD_COUNT else jurisdiction
+                                   (HEAD_COUNT, HEAD_COUNTS_LEFT, 'a head count after the name'),
+                                   (DAI_NUMBER, DAI_NUMBERS_LEFT, 'a 第N款/第N項 number before the name')):
+        key = (jurisdiction, year)
         if key not in left and (found := mixed_names(nodes, pattern)):
             raise ValueError(f'{table_id}: {len(found)} names hold {printed}: '
                              + '・'.join(f'{page}頁 {name}' for page, name in found[:20])

@@ -1,5 +1,5 @@
 with recursive business as (
-    select d.detail_id, d.parent_detail_id, d.subject_id, d.name, d.amount_yen,
+    select d.detail_id, d.parent_detail_id, d.subject_id, d.name, d.amount_yen, coalesce(d.department, '') as department,
         e.jurisdiction_code, e.fiscal_year, e.document_kind, e.account_name,
         coalesce(sp.kan_name, '') as kan_name, coalesce(sp.kou_name, '') as kou_name, coalesce(sp.moku_name, '') as moku_name,
         row_number() over (
@@ -29,6 +29,6 @@ paths as (
     from labeled c join paths p on c.parent_detail_id = p.detail_id
 )
 select l.detail_id, l.parent_detail_id, l.subject_id, l.jurisdiction_code, l.fiscal_year, l.document_kind, l.account_name,
-    l.kan_name, l.kou_name, l.moku_name, to_json(p.path)::varchar as path, len(p.path) as depth, l.name, l.amount_yen, l.print_order
+    l.kan_name, l.kou_name, l.moku_name, to_json(p.path)::varchar as path, len(p.path) as depth, l.name, l.amount_yen, l.print_order, l.department
 from labeled l
 join paths p using (detail_id)

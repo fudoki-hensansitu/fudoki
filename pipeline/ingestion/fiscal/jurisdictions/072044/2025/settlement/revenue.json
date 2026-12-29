@@ -1079,6 +1079,366 @@
      }
     }
    }
+  },
+  {
+   "converter": "fiscal/layouts/generic_text/convert.py",
+   "expected_tables": [
+    {
+     "table_id": "iwazaki-property-district-revenue"
+    }
+   ],
+   "id": "iwazaki-property-district-settlement",
+   "inputs": [
+    {
+     "sha256": "33b6563c150bae3c74e4cdbe43de83bab9045a435997c02ce7511b0547c6322a"
+    }
+   ],
+   "options": {
+    "account": "磐崎財産区特別会計",
+    "pages": [
+     [
+      416,
+      419
+     ]
+    ],
+    "table_id": "iwazaki-property-district-revenue",
+    "workflow": {
+     "headers": {
+      "pattern": "standard"
+     },
+     "hierarchy": {
+      "breakdown": {
+       "節": {
+        "pattern": "shape"
+       }
+      },
+      "subject": {
+       "codes": "right",
+       "pattern": "indent"
+      }
+     },
+     "layout": {
+      "options": {
+       "columns": {
+        "不納欠損額": {
+         "heading": "不納欠損額",
+         "kind": "amount"
+        },
+        "予算現額／当初予算額": {
+         "heading": "当初予算額",
+         "kind": "amount"
+        },
+        "予算現額／補正予算額": {
+         "heading": "補正予算額",
+         "kind": "amount"
+        },
+        "予算現額／繰越額": {
+         "heading": "繰越額",
+         "kind": "amount"
+        },
+        "予算現額／計": {
+         "heading": "予算現額計",
+         "kind": "amount",
+         "inline": true
+        },
+        "備考": {
+         "excluded": {
+          "kind": "歳入の説明",
+          "reason": "歳入の備考の欄は、節ごとの積算の基や事業債の内訳・収入済額中未還付額の注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+         }
+        },
+        "収入未済額": {
+         "heading": "収入未済額",
+         "kind": "amount"
+        },
+        "収入済額": {
+         "heading": "収入済額",
+         "kind": "amount"
+        },
+        "節／金額": {
+         "heading": "節／金額",
+         "kind": "amount"
+        },
+        "調定額": {
+         "heading": "調定額",
+         "kind": "amount"
+        }
+       }
+      },
+      "pattern": "facing_pages"
+     }
+    }
+   }
+  },
+  {
+   "converter": "fiscal/layouts/generic_text/convert.py",
+   "expected_tables": [
+    {
+     "table_id": "sawando-property-district-revenue"
+    }
+   ],
+   "id": "sawando-property-district-settlement",
+   "inputs": [
+    {
+     "sha256": "33b6563c150bae3c74e4cdbe43de83bab9045a435997c02ce7511b0547c6322a"
+    }
+   ],
+   "options": {
+    "account": "澤渡財産区特別会計",
+    "pages": [
+     [
+      426,
+      429
+     ]
+    ],
+    "table_id": "sawando-property-district-revenue",
+    "workflow": {
+     "headers": {
+      "pattern": "standard"
+     },
+     "hierarchy": {
+      "breakdown": {
+       "節": {
+        "pattern": "shape"
+       }
+      },
+      "subject": {
+       "codes": "right",
+       "pattern": "indent"
+      }
+     },
+     "layout": {
+      "options": {
+       "columns": {
+        "不納欠損額": {
+         "heading": "不納欠損額",
+         "kind": "amount"
+        },
+        "予算現額／当初予算額": {
+         "heading": "当初予算額",
+         "kind": "amount"
+        },
+        "予算現額／補正予算額": {
+         "heading": "補正予算額",
+         "kind": "amount"
+        },
+        "予算現額／繰越額": {
+         "heading": "繰越額",
+         "kind": "amount"
+        },
+        "予算現額／計": {
+         "heading": "予算現額計",
+         "kind": "amount",
+         "inline": true
+        },
+        "備考": {
+         "excluded": {
+          "kind": "歳入の説明",
+          "reason": "歳入の備考の欄は、節ごとの積算の基や事業債の内訳・収入済額中未還付額の注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+         }
+        },
+        "収入未済額": {
+         "heading": "収入未済額",
+         "kind": "amount"
+        },
+        "収入済額": {
+         "heading": "収入済額",
+         "kind": "amount"
+        },
+        "節／金額": {
+         "heading": "節／金額",
+         "kind": "amount"
+        },
+        "調定額": {
+         "heading": "調定額",
+         "kind": "amount"
+        }
+       }
+      },
+      "pattern": "facing_pages"
+     }
+    }
+   }
+  },
+  {
+   "converter": "fiscal/layouts/generic_text/convert.py",
+   "expected_tables": [
+    {
+     "table_id": "tabito-property-district-revenue"
+    }
+   ],
+   "id": "tabito-property-district-settlement",
+   "inputs": [
+    {
+     "sha256": "33b6563c150bae3c74e4cdbe43de83bab9045a435997c02ce7511b0547c6322a"
+    }
+   ],
+   "options": {
+    "account": "田人財産区特別会計",
+    "pages": [
+     [
+      436,
+      439
+     ]
+    ],
+    "table_id": "tabito-property-district-revenue",
+    "workflow": {
+     "headers": {
+      "pattern": "standard"
+     },
+     "hierarchy": {
+      "breakdown": {
+       "節": {
+        "pattern": "shape"
+       }
+      },
+      "subject": {
+       "codes": "right",
+       "pattern": "indent"
+      }
+     },
+     "layout": {
+      "options": {
+       "columns": {
+        "不納欠損額": {
+         "heading": "不納欠損額",
+         "kind": "amount"
+        },
+        "予算現額／当初予算額": {
+         "heading": "当初予算額",
+         "kind": "amount"
+        },
+        "予算現額／補正予算額": {
+         "heading": "補正予算額",
+         "kind": "amount"
+        },
+        "予算現額／繰越額": {
+         "heading": "繰越額",
+         "kind": "amount"
+        },
+        "予算現額／計": {
+         "heading": "予算現額計",
+         "kind": "amount",
+         "inline": true
+        },
+        "備考": {
+         "excluded": {
+          "kind": "歳入の説明",
+          "reason": "歳入の備考の欄は、節ごとの積算の基や事業債の内訳・収入済額中未還付額の注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+         }
+        },
+        "収入未済額": {
+         "heading": "収入未済額",
+         "kind": "amount"
+        },
+        "収入済額": {
+         "heading": "収入済額",
+         "kind": "amount"
+        },
+        "節／金額": {
+         "heading": "節／金額",
+         "kind": "amount"
+        },
+        "調定額": {
+         "heading": "調定額",
+         "kind": "amount"
+        }
+       }
+      },
+      "pattern": "facing_pages"
+     }
+    }
+   }
+  },
+  {
+   "converter": "fiscal/layouts/generic_text/convert.py",
+   "expected_tables": [
+    {
+     "table_id": "kawamae-property-district-revenue"
+    }
+   ],
+   "id": "kawamae-property-district-settlement",
+   "inputs": [
+    {
+     "sha256": "33b6563c150bae3c74e4cdbe43de83bab9045a435997c02ce7511b0547c6322a"
+    }
+   ],
+   "options": {
+    "account": "川前財産区特別会計",
+    "pages": [
+     [
+      446,
+      449
+     ]
+    ],
+    "table_id": "kawamae-property-district-revenue",
+    "workflow": {
+     "headers": {
+      "pattern": "standard"
+     },
+     "hierarchy": {
+      "breakdown": {
+       "節": {
+        "pattern": "shape"
+       }
+      },
+      "subject": {
+       "codes": "right",
+       "pattern": "indent"
+      }
+     },
+     "layout": {
+      "options": {
+       "columns": {
+        "不納欠損額": {
+         "heading": "不納欠損額",
+         "kind": "amount"
+        },
+        "予算現額／当初予算額": {
+         "heading": "当初予算額",
+         "kind": "amount"
+        },
+        "予算現額／補正予算額": {
+         "heading": "補正予算額",
+         "kind": "amount"
+        },
+        "予算現額／繰越額": {
+         "heading": "繰越額",
+         "kind": "amount"
+        },
+        "予算現額／計": {
+         "heading": "予算現額計",
+         "kind": "amount",
+         "inline": true
+        },
+        "備考": {
+         "excluded": {
+          "kind": "歳入の説明",
+          "reason": "歳入の備考の欄は、節ごとの積算の基や事業債の内訳・収入済額中未還付額の注記で、節の内訳ではない。歳入は款・項・目・節で取り込む。"
+         }
+        },
+        "収入未済額": {
+         "heading": "収入未済額",
+         "kind": "amount"
+        },
+        "収入済額": {
+         "heading": "収入済額",
+         "kind": "amount"
+        },
+        "節／金額": {
+         "heading": "節／金額",
+         "kind": "amount"
+        },
+        "調定額": {
+         "heading": "調定額",
+         "kind": "amount"
+        }
+       }
+      },
+      "pattern": "facing_pages"
+     }
+    }
+   }
   }
  ],
  "direction": "revenue",

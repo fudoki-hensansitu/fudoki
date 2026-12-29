@@ -22,12 +22,6 @@ KEY = ('jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'kan
 
 COUNT = re.compile(r'(?<![第0-9,.])(?:延べ?|約|定員)?[0-9][0-9,.]*(?:か所|箇所|ヶ所|カ所|世帯|施設|団体|園|人|件|校|名|回|台|戸|床|室|館|個|点|冊|枚|日|か月|ヶ月|月|年|千円|万円|円|kW|t|%)')
 
-STAFF_COUNT_RUN = re.compile(
-    r'(?:(?:特別職|一般職|再任用職等?|議員)[0-9][0-9,.]*人(?:\([0-9][0-9,.]*人\))?)+'
-    r'(?:特別職|一般職|再任用職等?|議員)?'
-    r'(?=$|\[[^\[\]]*\]$)'
-)
-
 
 TRAILING_NUMBERS = re.compile(r'(?<![第0-9,.])[0-9][0-9,.×=\s]*$')
 
@@ -57,6 +51,7 @@ class Line:
     key: tuple
     name: str
     print_order: int = 0
+    department: str = ''
     names: tuple = ()
 
     @property
@@ -85,8 +80,8 @@ class Year:
 
 def group_lines(rows) -> dict[str, dict[int, dict[str, list[Line]]]]:
     out: dict = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
-    for detail_id, parent, *key, name, print_order in rows:
-        line = Line(detail_id, parent, tuple(key), name, print_order)
+    for detail_id, parent, *key, name, print_order, department in rows:
+        line = Line(detail_id, parent, tuple(key), name, print_order, department)
         out[key[0]][key[1]][key[2]].append(line)
     return out
 
@@ -174,19 +169,48 @@ def unique_pairs(current: list[Year], previous: list[Year], key) -> list[tuple[Y
 
 
 def without_counts(name: str) -> str:
-    return loose(STAFF_COUNT_RUN.sub('', normalize(name)))
-
-
-def without_counts_bracketed(name: str) -> str:
-    text = re.sub(r'\s', '', re.sub(r'\(うち[^)]*\)', '', re.sub(r'【.*$', '', unicodedata.normalize('NFKC', name))))
-    return loose(STAFF_COUNT_RUN.sub('', text))
+    return loose(normalize(name))
 
 
 def printed(name: str) -> str:
     return re.sub(r'\s', '', unicodedata.normalize('NFKC', name))
 
 
-PASSES = (*product(('line', 'initial', 'settlement'), (without_counts_bracketed, normalize, without_counts)), ('line', printed))
+def normalized(line: Line) -> str:
+    return normalize(line.name)
+
+
+def counted_out(line: Line) -> str:
+    return without_counts(line.name)
+
+
+def department_of(line: Line) -> str:
+    department = line.department
+    if not department:
+        found = TRAILING_PAREN.search(line.name)
+        if found:
+            parts = PAREN_SEPARATOR.split(found.group(1)) if found.group(1) else []
+            if parts and all(len(p) >= 3 and PAREN_PART.search(p) and not PAREN_PLACE.search(p) for p in parts):
+                department = found.group(1)
+    return department or ''
+
+
+def with_department(line: Line) -> str:
+    base = normalize(line.name)
+    department = department_of(line)
+    if not department:
+        return base
+    if base.endswith('(' + department + ')'):
+        return base
+    return base + '(' + department + ')'
+
+
+def printed_name(line: Line) -> str:
+    return printed(line.name)
+
+
+PASSES = (*product(('line', 'initial', 'settlement'), (normalized, counted_out)), ('line', printed_name),
+          *product(('line', 'initial', 'settlement'), (with_department,)))
 
 
 def pair(current: list[Year], previous: list[Year], key) -> list[Year]:
@@ -196,7 +220,7 @@ def pair(current: list[Year], previous: list[Year], key) -> list[Year]:
         used = {id(y.previous) for y in current if y.previous}
         rest = [y for y in current if line(y) and not y.previous]
         candidates = [p for p in previous if line(p) and id(p) not in used]
-        for y, p in unique_pairs(rest, candidates, lambda y: key(line(y), name(line(y).name))):
+        for y, p in unique_pairs(rest, candidates, lambda y: key(line(y), name(line(y)))):
             y.previous = p
             linked.append(y)
     return linked
@@ -212,7 +236,7 @@ def link_children(linked: list[Year]) -> None:
 def link_previous(current: list[Year], previous: list[Year]) -> None:
     roots = [y for y in current if y.parent is None]
     link_children(pair(roots, [y for y in previous if y.parent is None], lambda x, name: (x.scope, name)))
-    link_children(pair(current, previous, lambda x, name: (x.scope, x.names[:-1], name)))
+    link_children(pair(current, previous, lambda x, name: (x.scope, x.names[:-1], name, department_of(x))))
 
 
 def project_id(line: Line, *salt: object) -> str:

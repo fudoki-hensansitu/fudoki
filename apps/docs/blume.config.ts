@@ -31,9 +31,9 @@ export default defineConfig({
     sidebar: [
       '/',
       { label: 'AI に繋ぐ', items: ['/start', '/mcp', '/chatgpt', '/claude', '/codex', '/claude-code', '/cursor'] },
-      { label: 'プログラムから使う', items: ['/rest'] },
+      { label: 'プログラムから使う', items: ['/rest', '/limits'] },
       { label: 'データ', items: ['/data', '/evaluations'] },
-      { label: 'ヘルプ', items: ['/support', '/privacy', '/terms'] },
+      { label: 'ヘルプ', items: ['/support', '/privacy', '/terms', '/commerce'] },
       { label: 'API リファレンス', root: '/reference', items: operationRoutes },
     ],
     repo: 'https://github.com/fudoki-hensansitu/fudoki',

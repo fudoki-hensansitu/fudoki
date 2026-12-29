@@ -7,7 +7,7 @@ sidebar:
 
 自治体ごとにばらばらのデータを、AI が読める形に。予算・決算・事業評価・議会を、出典つきで調べられます。
 
-MCP は、初めてつなぐときにログインの画面が開きます。REST は [API キー](https://platform.fudoki.dev)を発行して使います。
+AI からは MCP で、プログラムからは REST API で使います。MCP は、初めて繋ぐときにログインの画面が開きます。REST API は、[API キー](https://platform.fudoki.dev/api-keys)を発行して使います。
 
 ## AI に繋ぐ
 
@@ -23,12 +23,12 @@ https://api.fudoki.dev/mcp
   <Card title="Codex" href="/codex" icon="/icons/terminal-window.svg">plugin ディレクトリかコマンドで追加</Card>
   <Card title="Claude Code" href="/claude-code" icon="/icons/terminal-window.svg">コマンド 1 行で追加</Card>
   <Card title="Cursor" href="/cursor" icon="/icons/cursor.svg">`mcp.json` に追加</Card>
-  <Card title="その他のクライアント" href="/mcp" icon="/icons/plug.svg">URL・tool・制約</Card>
+  <Card title="その他のクライアント" href="/mcp" icon="/icons/plug.svg">URL、使える tool、上限</Card>
 </CardGroup>
 
-## 試してみる
+## 質問を試す
 
-繋いだら、たとえば次のように聞きます。
+風土記を繋いだ AI に、たとえば次のように聞きます。
 
 <Prompt description="品川区で収録されている年度と会計を教えて" actions={["copy"]}>品川区で収録されている年度と会計を教えて</Prompt>
 
@@ -44,5 +44,5 @@ https://api.fudoki.dev/mcp
 </CardGroup>
 
 :::note
-すべての行は出典（自治体が公開した資料）を指し、PDF なら金額が印字された頁も持ちます。年度をまたいだ事業のつながりなど、出典に無い対応は風土記の**判断**として列の説明で区別しています。
+どの行からも、出典（自治体が公開した資料）をたどれます。PDF なら、金額が印字された頁も分かります。年度をまたいだ事業のつながりのように、出典に書かれていない対応は風土記の**判断**です。出典の値と風土記の判断は、列の説明で区別しています。
 :::

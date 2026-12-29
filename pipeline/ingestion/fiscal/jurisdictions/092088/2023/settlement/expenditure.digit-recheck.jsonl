@@ -216,6 +216,12 @@
 {"fp":"f7f0fa453e710d34bd48356a9543f28a","p":0.1,"t":"general-expenditure"}
 {"fp":"fa89ca615fef155a9be18db1d30b14d8","p":0.09,"t":"general-expenditure"}
 {"fp":"fc1e3e19628c0c9b8f092fcac8e31533","p":0.1,"t":"general-expenditure"}
+{"fp":"3443d744acccc7c13311ec7901afc8d7","p":0.08,"t":"gesuidou-shihon-expenditure"}
+{"fp":"fe550f60acf6a11ba20bd9797cfc3eaa","p":0.09,"t":"gesuidou-shihon-expenditure"}
+{"fp":"12a6cdaafd0eb9f447ce2ab56eb49a73","p":0.05,"t":"gesuidou-shueki-expenditure"}
+{"fp":"28b1ee40558179b6ef1e07310690c4e3","p":0.06,"t":"gesuidou-shueki-expenditure"}
+{"fp":"47da783187826dfe0ac4c28e9ee5d11e","p":0.05,"t":"gesuidou-shueki-expenditure"}
+{"fp":"5765c9224f1023d102a5a75fffa000a7","p":0.06,"t":"gesuidou-shueki-expenditure"}
 {"fp":"1101eebe22e86788eaa468e6b4755ef6","p":0.07,"t":"long-term-care-expenditure"}
 {"fp":"11f933c6dab472ed7af57f530e31dadf","p":0.09,"t":"long-term-care-expenditure"}
 {"fp":"19dc100197a3e4f2a476b85a0ace1b24","p":0.11,"t":"long-term-care-expenditure"}
@@ -242,3 +248,9 @@
 {"fp":"c02a5405843970d5451fce06ae351b1b","p":0.15,"t":"national-health-insurance-expenditure"}
 {"fp":"e4b3903cae0bf05b50200175dbbff6d9","p":0.07,"t":"national-health-insurance-expenditure"}
 {"fp":"ed5f8bc9747ddb7d9712e46d633766bd","p":0.14,"t":"national-health-insurance-expenditure"}
+{"fp":"5ba722da6dccdb7d6e6e7d9a23364c21","p":0.08,"t":"suido-shihon-expenditure"}
+{"fp":"fda6066d7a180da0747996c64c0d62f5","p":0.09,"t":"suido-shihon-expenditure"}
+{"fp":"0f0fc015f3ae3b4a364ace31111b6dee","p":0.05,"t":"suido-shueki-expenditure"}
+{"fp":"5765c9224f1023d102a5a75fffa000a7","p":0.06,"t":"suido-shueki-expenditure"}
+{"fp":"d19220125743202faf579c1381696c94","p":0.07,"t":"suido-shueki-expenditure"}
+{"fp":"e778a568a1a390cda144f0235dd08dda","p":0.05,"t":"suido-shueki-expenditure"}
