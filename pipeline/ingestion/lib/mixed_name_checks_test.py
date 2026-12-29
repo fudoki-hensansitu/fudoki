@@ -31,7 +31,7 @@ class MixedNamesTest(unittest.TestCase):
         self.check('職員52人', axis='注記')
 
     def test_a_jurisdiction_still_to_be_fixed_passes_only_for_what_it_is_listed_for(self):
-        self.check('職員人件費52人', '132128')
+        self.check('職員人件費52人', '132128', year=2025)
         with self.assertRaisesRegex(ValueError, '1頁 '):
             self.check('0126000日中一時支援事業', '132128')
 
@@ -42,6 +42,8 @@ class MixedNamesTest(unittest.TestCase):
 
     def test_the_exemption_is_per_fiscal_year(self):
         self.check('職員人件費52人', '132128', year=2025)
+        with self.assertRaisesRegex(ValueError, '1頁 '):
+            self.check('職員人件費52人', '132128', year=2026)
         with self.assertRaisesRegex(ValueError, '1頁 '):
             self.check('職員人件費52人', '132128', year=2027)
         with self.assertRaisesRegex(ValueError, '1頁 '):
