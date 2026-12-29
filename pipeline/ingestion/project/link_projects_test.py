@@ -65,6 +65,14 @@ class LinkPreviousTest(unittest.TestCase):
         self.assertEqual(ids['b1'], ids['a2'])
         self.assertNotEqual(ids['b1'], ids['a1'])
 
+    def test_人数を外すと同じ名前でも_課の違う事業より課の同じ事業と結ぶ(self):
+        ids = self.ids([
+            row('a1', 2025, ['職員費一般職10人'], department='高齢福祉課'),
+            row('a2', 2025, ['職員費一般職'], department='介護支援室', order=1),
+            row('b', 2026, ['職員費一般職11人'], department='介護支援室'),
+        ])
+        self.assertEqual(ids['b'], ids['a2'])
+
     def test_所管課が変わった人数付きの名前は前の年度と結ぶ(self):
         ids = self.ids([
             row('a', 2025, ['職員費']), row('a1', 2025, ['職員費', '職員費一般職11人[労務課]'], 'a'),

@@ -236,14 +236,14 @@ def link_children(linked: list[Year]) -> None:
         queue += pair(parent.children, parent.previous.children, lambda x, name: name)
 
 
-def staff_out_printed(line: Line) -> str:
+def staff_out_printed(line: Line) -> tuple[str, str]:
     name = printed(line.name)
-    return STAFF_COUNTS.sub('', name) or name
+    return STAFF_COUNTS.sub('', name) or name, department_of(line)
 
 
 def staff_out_counted(line: Line) -> str:
     name = normalize(line.name)
-    return loose(STAFF_COUNTS.sub('', name) or name)
+    return loose(STAFF_COUNTS.sub('', name)) or loose(name)
 
 
 def link_staff(current: list[Year], previous: list[Year], name) -> None:
