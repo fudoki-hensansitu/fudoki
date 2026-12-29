@@ -104,7 +104,8 @@
                   }
                 },
                 "quirks": {
-                  "kana_set_apart": true
+                  "kana_set_apart": true,
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -240,7 +241,8 @@
                   }
                 },
                 "quirks": {
-                  "kana_set_apart": true
+                  "kana_set_apart": true,
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -376,7 +378,8 @@
                   }
                 },
                 "quirks": {
-                  "kana_set_apart": true
+                  "kana_set_apart": true,
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -512,7 +515,17 @@
                   }
                 },
                 "quirks": {
-                  "kana_set_apart": true
+                  "kana_set_apart": true,
+                  "trailing_head_counts": true,
+                  "staff_counts": [
+                    {
+                      "id": "p227-staff-counts",
+                      "page": 227,
+                      "observed_name": "清掃作業員等報酬延834人",
+                      "stripped_name": "清掃作業員等報酬",
+                      "reason": "歳出 p.227 の「清掃作業員等報酬」の内訳は清掃作業員 延834人の報酬（39,138千円）で、職員の延べ人数である。trailing_head_counts は「834人」だけを剥がして「延」が残るため、staff_counts で「延834人」ごと外し、「清掃作業員等報酬」だけにする。"
+                    }
+                  ]
                 }
               }
             }
