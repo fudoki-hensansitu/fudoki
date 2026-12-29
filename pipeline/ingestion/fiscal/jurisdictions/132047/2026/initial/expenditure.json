@@ -62,7 +62,10 @@
                 "pattern": "shape"
               },
               "説明": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "trailing_head_counts": true
+                }
               }
             }
           }
@@ -129,7 +132,10 @@
                 "pattern": "shape"
               },
               "説明": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "trailing_head_counts": true
+                }
               }
             }
           }
@@ -196,7 +202,10 @@
                 "pattern": "shape"
               },
               "説明": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "trailing_head_counts": true
+                }
               }
             }
           }
@@ -266,7 +275,8 @@
               "説明": {
                 "pattern": "indent",
                 "quirks": {
-                  "glued_number_stops": true
+                  "glued_number_stops": true,
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -350,7 +360,10 @@
                 "pattern": "shape"
               },
               "説明": {
-                "pattern": "indent"
+                "pattern": "indent",
+                "quirks": {
+                  "trailing_head_counts": true
+                }
               }
             }
           },
