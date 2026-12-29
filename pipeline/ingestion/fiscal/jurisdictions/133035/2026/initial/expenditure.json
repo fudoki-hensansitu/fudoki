@@ -335,6 +335,9 @@
                 "pattern": "position",
                 "options": {
                   "bare_amounts": true
+                },
+                "quirks": {
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -629,6 +632,9 @@
                 "pattern": "position",
                 "options": {
                   "bare_amounts": true
+                },
+                "quirks": {
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -923,6 +929,9 @@
                 "pattern": "position",
                 "options": {
                   "bare_amounts": true
+                },
+                "quirks": {
+                  "trailing_head_counts": true
                 }
               }
             }
