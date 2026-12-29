@@ -7,7 +7,7 @@ python = "3.13.18"
 uv = "0.13.10"
 # Reads text PDFs (ingestion/lib/poppler.py). The script lets conda-forge's build find its CJK data.
 "conda:poppler" = { version = "26.11.0", postinstall = "python3 \"{{config_root}}/pipeline/scripts/fix_poppler_datadir.py\"" }
-# workflow は release の発行元 workflow を固定する（mise 2026.9.2 以降で効く。CI の 2026.8.6 は無視するが、CI は fnox を使わない）
+# workflow は release の発行元 workflow を固定する（mise 2026.10.5 以降で効く。CI の 2026.8.6 は無視するが、CI は fnox を使わない）
 fnox = { version = "1.50.0", workflow = "release.yml" }
 
 [env]

@@ -38,7 +38,7 @@ bun run dev:api
 - コードにコメント・docstring を書かない。理由は PR 本文と commit message に書く
 - unit テストは、金額の正しさ・API の安全性・公開の契約のように、間違えると困るものだけに書く
 - 依存は exact ピン留めで、公開から7日未満の版は使わない。セキュリティ修正は直ちに入れ、例外を外せる日時を PR 本文に書いて、7日経ったら外す
-- secret は `fnox exec --if-missing error -- <command>` で渡し、値を画面や log に出さない。CI・deploy・本番の secret は `fnox.toml` に入れない。手順は home repo の `secrets` skill。`TYPESAFE_API_KEY` を使うと yuito の課金になる
+- secret は `fnox exec -P fudoki --if-missing error -- <command>` で渡し、値を画面や log に出さない。値は home repo の `fnox.toml` の profile `fudoki` にあり、この repo の `fnox.toml` には置かない。CI・deploy・本番の secret はどちらにも入れない。手順は home repo の `secrets` skill。`TYPESAFE_API_KEY` を使うと yuito の課金になる
 - 公開 API の ID は中身（自治体コード・会議日・セル全文など）から導出し、連番にしない。連番は衝突したときだけ足す
 - 配信の表に、別の行や表から求まる値を写さない。例外は一覧が返す根の総額だけ
 
