@@ -220,6 +220,384 @@
       "converter": "fiscal/layouts/generic_text/convert.py",
       "expected_tables": [
         {
+          "table_id": "igagawara-land-readjustment-revenue"
+        }
+      ],
+      "id": "igagawara-land-readjustment-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "県中都市計画伊賀河原土地区画整理事業特別会計",
+        "table_id": "igagawara-land-readjustment-revenue",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "tokutei-land-readjustment-revenue"
+        }
+      ],
+      "id": "tokutei-land-readjustment-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "県中都市計画徳定土地区画整理事業特別会計",
+        "table_id": "tokutei-land-readjustment-revenue",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "omachi-land-readjustment-revenue"
+        }
+      ],
+      "id": "omachi-land-readjustment-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "県中都市計画大町土地区画整理事業特別会計",
+        "table_id": "omachi-land-readjustment-revenue",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "chushajo-revenue"
+        }
+      ],
+      "id": "chushajo-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "駐車場事業特別会計",
+        "table_id": "chushajo-revenue",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "saikaihatsu-revenue"
+        }
+      ],
+      "id": "saikaihatsu-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "県中都市計画郡山駅西口市街地再開発事業特別会計",
+        "table_id": "saikaihatsu-revenue",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "oroshiuri-revenue"
+        }
+      ],
+      "id": "oroshiuri-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "総合地方卸売市場特別会計",
+        "table_id": "oroshiuri-revenue",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "kogyodanchi-revenue"
+        }
+      ],
+      "id": "kogyodanchi-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "工業団地開発事業特別会計",
+        "table_id": "kogyodanchi-revenue",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
           "table_id": "tsukigata-property-district-revenue"
         }
       ],
@@ -718,6 +1096,222 @@
       "options": {
         "account": "国民健康保険特別会計",
         "table_id": "national-health-insurance-revenue",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "elderly-medical-revenue"
+        }
+      ],
+      "id": "elderly-medical-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "後期高齢者医療特別会計",
+        "table_id": "elderly-medical-revenue",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "long-term-care-revenue"
+        }
+      ],
+      "id": "long-term-care-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "介護保険特別会計",
+        "table_id": "long-term-care-revenue",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "atami-onsen-revenue"
+        }
+      ],
+      "id": "atami-onsen-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "熱海温泉事業特別会計",
+        "table_id": "atami-onsen-revenue",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "備考": {
+                "pattern": "position"
+              },
+              "節": {
+                "pattern": "shape"
+              },
+              "計": {
+                "pattern": "indent"
+              }
+            },
+            "subject": {
+              "codes": "right",
+              "pattern": "indent"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "区分款": {
+                  "heading": "款"
+                }
+              }
+            },
+            "pattern": "ruled"
+          },
+          "quirks": {
+            "ratio_bands": true,
+            "spread_columns": true
+          }
+        }
+      }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "boshi-fushi-kafu-revenue"
+        }
+      ],
+      "id": "boshi-fushi-kafu-settlement",
+      "inputs": [
+        {
+          "sha256": "163e3a77a914bccc7ece2698a0734daeeb056e9ffec07add87c1016b7a6f38ea"
+        }
+      ],
+      "options": {
+        "account": "母子父子寡婦福祉資金貸付金特別会計",
+        "table_id": "boshi-fushi-kafu-revenue",
         "workflow": {
           "headers": {
             "pattern": "standard"

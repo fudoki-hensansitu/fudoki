@@ -1,6 +1,6 @@
 ---
 title: Codex
-description: Codex に風土記の plugin を入れる。
+description: Codex に風土記の plugin をインストールする。
 sidebar:
   icon: /icons/terminal-window.svg
 ---
@@ -9,24 +9,33 @@ MCP の接続に加えて、歳出を比べるときの手順（skill `compare-e
 
 ## ChatGPT デスクトップアプリの Codex
 
-[plugin ディレクトリの風土記](https://chatgpt.com/plugins/plugin_asdk_app_6ad87dc03a608191a13bba05310ea5d9)を開くか、Plugins で「風土記」と検索し、「＋」で入れます。[ChatGPT](/chatgpt) と同じ plugin です。
+[ChatGPT](/chatgpt) と同じ plugin をインストールします。
+
+1. [plugin ディレクトリの風土記](https://chatgpt.com/plugins/plugin_asdk_app_6ad87dc03a608191a13bba05310ea5d9)を開きます。**Plugins** で「風土記」と検索しても見つかります。
+2. **＋** を押します。
 
 ## Codex CLI
 
-```bash
-codex plugin marketplace add fudoki-hensansitu/fudoki
-codex plugin add fudoki@fudoki-plugins
-```
+1. plugin をインストールして、ログインします。最後のコマンドで、ブラウザにログインの画面が開きます。
 
-入れたら新しい session を始めます。`/plugins` で入っているか確かめられます。更新は `codex plugin marketplace upgrade fudoki-plugins` のあと、アプリを再起動します。
+   ```bash
+   codex plugin marketplace add fudoki-hensansitu/fudoki
+   codex plugin add fudoki@fudoki-plugins
+   codex mcp login fudoki
+   ```
+
+2. ログインしたら、新しいセッションを始めます。
+3. `/plugins` で、風土記が入っているか確かめます。
+
+plugin を更新するときは、`codex plugin marketplace upgrade fudoki-plugins` を実行してから、アプリを再起動します。
 
 ## MCP だけ登録する
+
+plugin をインストールしていれば、この登録は要りません。
 
 ```bash
 codex mcp add fudoki --url https://api.fudoki.dev/mcp
 codex mcp login fudoki
 ```
 
-ブラウザで Google のログインが開きます。
-
-plugin と重ねて登録する必要はありません。
+2行目のコマンドで、ブラウザにログインの画面が開きます。

@@ -394,7 +394,15 @@ def join_vertical(page: Page, report: Report, stacked_rows: bool = False, spaced
         return any(left.x1 - .5 <= r.x0 <= right.x0 + .5 and r.y0 <= middle <= r.y1 for r in verticals)
 
     def alone(word: Word) -> bool:
+        middle = (word.y0 + word.y1) / 2
         reach = 1.5 * (word.x1 - word.x0)
+        covering = [rule for rule in verticals if rule.y0 <= middle <= rule.y1]
+        right = [rule.x0 - word.x1 for rule in covering if rule.x0 >= word.x1]
+        left = [word.x0 - rule.x0 for rule in covering if rule.x0 <= word.x0]
+        if right:
+            reach = max(reach, min(right))
+        if left:
+            reach = max(reach, min(left))
         return not any(_same_line(word, other) and other is not word and not walled(word, other) and
                        (abs(other.x0 - word.x1) < reach or abs(word.x0 - other.x1) < reach
                         or (stacked_rows and load_pattern("repairs", "stacked_rows").row_neighbor(word, other))

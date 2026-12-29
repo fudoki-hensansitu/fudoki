@@ -49,7 +49,6 @@
 {"fp":"035a022aedbbd9a1f9ce5a965f543ebf","p":0.05,"t":"general-expenditure"}
 {"fp":"04a484bad66f6ded9a1a8dfbb866231c","p":0.05,"t":"general-expenditure"}
 {"fp":"052817878f4c9874aeef62042cc7307f","p":0.05,"t":"general-expenditure"}
-{"fp":"065901cf0a289ac11c8fe379bf2cf8c8","p":0.08,"t":"general-expenditure"}
 {"fp":"0769063013fde31978bb5b243baf7c06","p":0.06,"t":"general-expenditure"}
 {"fp":"09dde435e3942f8a382a39645d0c67c3","p":0.05,"t":"general-expenditure"}
 {"fp":"0ad9cc303953749c92059c917189b7a0","p":0.06,"t":"general-expenditure"}
@@ -77,7 +76,6 @@
 {"fp":"290ea328b376fdf819b6cf80df9b8f7f","p":0.06,"t":"general-expenditure"}
 {"fp":"2b492afb6fab1fa7008a0fcc734f6a34","p":0.06,"t":"general-expenditure"}
 {"fp":"2ead4834eb5efae3c3e593abb5af7fff","p":0.06,"t":"general-expenditure"}
-{"fp":"30a359b09a93f45f146ec6e2df69db80","p":0.15,"t":"general-expenditure"}
 {"fp":"30aa2529cd4ff9c6a36b83ea6c75443b","p":0.06,"t":"general-expenditure"}
 {"fp":"3173205c2701f35dd14ee1f879ee4790","p":0.06,"t":"general-expenditure"}
 {"fp":"32a36c485584c7a2ed1f075b42686b2c","p":0.07,"t":"general-expenditure"}
@@ -104,10 +102,10 @@
 {"fp":"4b8ab020832f8945caced1def614801c","p":0.08,"t":"general-expenditure"}
 {"fp":"4b95ead6101fd23796b5bdc9ab22e98e","p":0.07,"t":"general-expenditure"}
 {"fp":"4c478f3e5f5110d34107763c96807e96","p":0.07,"t":"general-expenditure"}
+{"fp":"4f0eca1a0910c18985989c26eda0da9f","p":0.16,"t":"general-expenditure"}
 {"fp":"507c2cfa0520b82e00119e8a35c09908","p":0.06,"t":"general-expenditure"}
 {"fp":"5133972574113bbaf2cb08775b49f58d","p":0.06,"t":"general-expenditure"}
 {"fp":"52e52dd243ad0aadf9f082ebadca947f","p":0.06,"t":"general-expenditure"}
-{"fp":"533f9a77cf7a312393de63ea5e4b3881","p":0.12,"t":"general-expenditure"}
 {"fp":"57d22bc6a70f6d596b6ca1c857ac3740","p":0.06,"t":"general-expenditure"}
 {"fp":"581e8bdf693cd7acffcd2c98ed42b619","p":0.06,"t":"general-expenditure"}
 {"fp":"58c697137d0341c366900caced72b698","p":0.06,"t":"general-expenditure"}
@@ -131,10 +129,11 @@
 {"fp":"652b6425e33b28ff898c9a5e40e59667","p":0.06,"t":"general-expenditure"}
 {"fp":"67bdd49da190c413c8bc567c72129147","p":0.05,"t":"general-expenditure"}
 {"fp":"683141587bf0aebbe0d801bbd5044672","p":0.06,"t":"general-expenditure"}
+{"fp":"690e3a1315b332b9b1348559443ccba6","p":0.5,"t":"general-expenditure"}
 {"fp":"696fe1709ac8c8ea0caad312cd98f59a","p":0.06,"t":"general-expenditure"}
-{"fp":"6b56f34ddf651a937475754a71084e95","p":0.08,"t":"general-expenditure"}
 {"fp":"6d77c565203ee6dbb58c0b99d3445010","p":0.14,"t":"general-expenditure"}
 {"fp":"6f1589e9e425fcfeed9f1a4e2561ed6a","p":0.06,"t":"general-expenditure"}
+{"fp":"6fc51c7e0fe5bb8769030c3530f7cb51","p":0.32,"t":"general-expenditure"}
 {"fp":"73b6a40d87b3e0ff735cd3de8e7aadb2","p":0.06,"t":"general-expenditure"}
 {"fp":"742f72b91518b54ed1ca28ac884d1e47","p":0.06,"t":"general-expenditure"}
 {"fp":"7691a701a5b57bf7dbf92e7fa44f2909","p":0.06,"t":"general-expenditure"}
@@ -145,7 +144,6 @@
 {"fp":"8249d43dba9f413c1fea35634a37f3aa","p":0.06,"t":"general-expenditure"}
 {"fp":"83087d4ee9f4f7bd0470fe37aa45bb93","p":0.06,"t":"general-expenditure"}
 {"fp":"83969cf74ede23a0f78837bf63a1665f","p":0.06,"t":"general-expenditure"}
-{"fp":"861dff0ed68565598cc9af89fec1b8e0","p":0.07,"t":"general-expenditure"}
 {"fp":"869edbd269f077ee5575b80828aa290b","p":0.06,"t":"general-expenditure"}
 {"fp":"88a1fbb71b5add8e958a9d10b7786f4b","p":0.06,"t":"general-expenditure"}
 {"fp":"8914000530e7111ee3553b005704bb5f","p":0.07,"t":"general-expenditure"}
@@ -157,7 +155,6 @@
 {"fp":"8e0648d23a89457c9ddb78ced6265b60","p":0.06,"t":"general-expenditure"}
 {"fp":"8e0aca910611131483854b4ebd59e38c","p":0.05,"t":"general-expenditure"}
 {"fp":"8f9cd2f86ab9e92a2e5747c75da06db2","p":0.06,"t":"general-expenditure"}
-{"fp":"913c44d684c072a26e87d97f7f6e0a84","p":0.14,"t":"general-expenditure"}
 {"fp":"923c71de907ed5a98572c6f312d8dea7","p":0.05,"t":"general-expenditure"}
 {"fp":"9344ff408eafe27618d4fca52b651746","p":0.05,"t":"general-expenditure"}
 {"fp":"9457630f790f536fb20850187dd4fbb5","p":0.06,"t":"general-expenditure"}
@@ -172,6 +169,7 @@
 {"fp":"a63e00fa2f3f5de8831e303fe6037834","p":0.06,"t":"general-expenditure"}
 {"fp":"a7fdd0f44fbe4b3cf336a6cfb502e1a8","p":0.06,"t":"general-expenditure"}
 {"fp":"a8e0fa5328f433b9b5b93acfd310e275","p":0.06,"t":"general-expenditure"}
+{"fp":"a97dfa6e55f1da4026680588df8a674a","p":0.51,"t":"general-expenditure"}
 {"fp":"a98620a6077a9f2301ef4546974ce197","p":0.05,"t":"general-expenditure"}
 {"fp":"a9e72bbba4d39df89edad2f44e60b754","p":0.06,"t":"general-expenditure"}
 {"fp":"aa844a2d13e2ad7d799bd7ba108a4e7d","p":0.07,"t":"general-expenditure"}
@@ -180,11 +178,11 @@
 {"fp":"ae9865ff1ee081aa40444ebf8528ea8e","p":0.06,"t":"general-expenditure"}
 {"fp":"b0581ac6c688eb17f52d0f99ce4bdc3e","p":0.06,"t":"general-expenditure"}
 {"fp":"b270faef7c11ebb9c3904479e11bf3d6","p":0.06,"t":"general-expenditure"}
-{"fp":"b55fd1c40375939bcab69ee102577064","p":0.15,"t":"general-expenditure"}
 {"fp":"b6b63ad927b41dee722973dcd9723c53","p":0.06,"t":"general-expenditure"}
 {"fp":"b747215aa4fb4c3ef51d7b8e42ec496c","p":0.07,"t":"general-expenditure"}
 {"fp":"b943c3d4ccb51828449b9b5e86f191ec","p":0.05,"t":"general-expenditure"}
 {"fp":"ba68c688b0548315156053f2df268aad","p":0.06,"t":"general-expenditure"}
+{"fp":"bbc8d6da916d1db0bb605e5931df034f","p":0.11,"t":"general-expenditure"}
 {"fp":"be654db883a77a7195f0c2d58507f05e","p":0.06,"t":"general-expenditure"}
 {"fp":"c0158924daa6c51eddc71a4419f65afe","p":0.06,"t":"general-expenditure"}
 {"fp":"c3304cef14dae48b85bb5256983168e3","p":0.06,"t":"general-expenditure"}
@@ -210,6 +208,7 @@
 {"fp":"da2fd258bc61b4c2934480be99768781","p":0.06,"t":"general-expenditure"}
 {"fp":"dbb8b412a7aea4298195336200439b13","p":0.06,"t":"general-expenditure"}
 {"fp":"dedb0b07091b409bd5bda7694b57cf28","p":0.06,"t":"general-expenditure"}
+{"fp":"e11495551caf30147f6cc166eceba239","p":0.5,"t":"general-expenditure"}
 {"fp":"e1799599a8eaa5dc36226ba2bba24bd8","p":0.08,"t":"general-expenditure"}
 {"fp":"e37dd6fa8a08486a33e107a8f8c60ce5","p":0.05,"t":"general-expenditure"}
 {"fp":"e4663ad722bb41f01f8570b85ff03e1d","p":0.06,"t":"general-expenditure"}
@@ -261,6 +260,7 @@
 {"fp":"f3b423465057f55146973e19771e85e3","p":0.06,"t":"late-elderly-medical-expenditure"}
 {"fp":"f8f62a199c6c5fb81a5f877e65a39461","p":0.06,"t":"late-elderly-medical-expenditure"}
 {"fp":"f952b25d7eb152c0df6d02fb7173e192","p":0.05,"t":"late-elderly-medical-expenditure"}
+{"fp":"06124e87b6ef24d6fad4db64ff70b053","p":0.11,"t":"national-health-insurance-expenditure"}
 {"fp":"11a3ca1a627afaf7c4f6e605ee205703","p":0.05,"t":"national-health-insurance-expenditure"}
 {"fp":"136036c1f7ed54949c2309c2953a977e","p":0.06,"t":"national-health-insurance-expenditure"}
 {"fp":"139bfd5234ca64420a3966274c8d6792","p":0.05,"t":"national-health-insurance-expenditure"}
@@ -283,7 +283,7 @@
 {"fp":"49d7597301e66d3677e70932634fa776","p":0.07,"t":"national-health-insurance-expenditure"}
 {"fp":"4a382e993c0143e464d0f12cfc9395b5","p":0.07,"t":"national-health-insurance-expenditure"}
 {"fp":"4eed2b54b2d25a94dae3cc8dce06f9bd","p":0.07,"t":"national-health-insurance-expenditure"}
-{"fp":"51482ae1cbabdd58301062a6cede2d79","p":0.07,"t":"national-health-insurance-expenditure"}
+{"fp":"530a92aaf0834c4056b32107e826d8fa","p":0.13,"t":"national-health-insurance-expenditure"}
 {"fp":"5497543fdfad6e82b88ab066234744ca","p":0.06,"t":"national-health-insurance-expenditure"}
 {"fp":"5faa27f888680ac9405c1e90b81e24eb","p":0.06,"t":"national-health-insurance-expenditure"}
 {"fp":"6430378985c37b543c36999f8bfe1302","p":0.05,"t":"national-health-insurance-expenditure"}
@@ -304,7 +304,6 @@
 {"fp":"c2840ebeeb7d166b4857684640a932f6","p":0.06,"t":"national-health-insurance-expenditure"}
 {"fp":"cbbfbe07d38c1a09f447d60d2e7cea1f","p":0.06,"t":"national-health-insurance-expenditure"}
 {"fp":"d25490482ab38af74239e5c6dcc5e92a","p":0.05,"t":"national-health-insurance-expenditure"}
-{"fp":"de920a317334a50c6bea84c652c5c774","p":0.07,"t":"national-health-insurance-expenditure"}
 {"fp":"e3c884df69d7816bc46635ffe27056b0","p":0.06,"t":"national-health-insurance-expenditure"}
 {"fp":"e477932ef31eb9e125a9137a444d4103","p":0.06,"t":"national-health-insurance-expenditure"}
 {"fp":"e76ab50e7e379f741db18ee2bbe8cb27","p":0.05,"t":"national-health-insurance-expenditure"}

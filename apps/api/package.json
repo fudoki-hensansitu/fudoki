@@ -11,14 +11,15 @@
     "typecheck": "tsc --noEmit",
     "inspect": "mcp-inspector --web --transport http --server-url https://api.fudoki.dev/mcp",
     "lint": "oxlint --report-unused-disable-directives-severity=error src",
-    "plugin": "bun plugin.ts"
+    "plugin": "bun plugin.ts",
+    "plugin:zip": "bun plugin.ts --zip"
   },
   "devDependencies": {
     "cf": "catalog:",
     "@cloudflare/config": "catalog:",
     "@cloudflare/vite-plugin": "catalog:",
-    "@modelcontextprotocol/client": "2.5.0",
-    "@modelcontextprotocol/inspector": "2.19.0",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/inspector": "2.20.0",
     "@types/bun": "catalog:",
     "oxlint": "catalog:",
     "typescript": "catalog:",
@@ -26,8 +27,8 @@
     "yaml": "2.9.1"
   },
   "dependencies": {
-    "@hono/zod-openapi": "1.6.4",
-    "@modelcontextprotocol/server": "2.5.0",
+    "@hono/zod-openapi": "1.6.5",
+    "@modelcontextprotocol/server": "2.6.0",
     "hono": "catalog:",
     "zod": "catalog:"
   }

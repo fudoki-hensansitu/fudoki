@@ -5,24 +5,34 @@ sidebar:
   icon: /icons/cursor.svg
 ---
 
-## plugin で入れる（おすすめ）
+## plugin をインストールする（おすすめ）
 
-Customize の Plugins で「From GitHub Repository」を選び、次の URL を入れて marketplace を追加します。表示された風土記の plugin を、プロジェクトかユーザーの scope に Install します。歳出を比べるときの手順（skill `compare-expenditure`）も入ります。更新は marketplace を Refresh します。
+MCP の接続に加えて、歳出を比べるときの手順（skill `compare-expenditure`）も入ります。
 
-```text title="リポジトリの URL"
-https://github.com/fudoki-hensansitu/fudoki
-```
+1. **Customize** の **Plugins** で **From GitHub Repository** を選びます。
+2. 次の URL を入力して、marketplace を追加します。
+
+   ```text title="リポジトリの URL"
+   https://github.com/fudoki-hensansitu/fudoki
+   ```
+
+3. 表示された風土記の plugin を、プロジェクトかユーザーの scope に **Install** します。
+
+plugin を更新するときは、marketplace を **Refresh** します。
 
 ## MCP だけ登録する
 
-`~/.cursor/mcp.json`（プロジェクトだけなら `.cursor/mcp.json`）に、既存の設定を残して `fudoki` を足します。
+1. `~/.cursor/mcp.json` に、既存の設定を残して `fudoki` を足します。1つのプロジェクトだけで使うなら、`.cursor/mcp.json` に足します。
 
-```json title="~/.cursor/mcp.json"
-{
-  "mcpServers": {
-    "fudoki": { "url": "https://api.fudoki.dev/mcp" }
-  }
-}
-```
+   ```json title="~/.cursor/mcp.json"
+   {
+     "mcpServers": {
+       "fudoki": { "url": "https://api.fudoki.dev/mcp" }
+     }
+   }
+   ```
 
-Customize で有効になっていることを確かめます。初めてつなぐと Google のログインが開きます。画面が変わっていたら [Cursor の手順](https://cursor.com/docs/mcp)に従ってください。
+2. **Customize** で、風土記が有効になっていることを確かめます。
+3. 初めて繋ぐとログインの画面が開くので、ログインします。
+
+画面がこの手順と違うときは、[Cursor の手順](https://cursor.com/docs/mcp)に従ってください。

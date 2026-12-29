@@ -35,6 +35,10 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: 0.02em; }
 .prose :where(h2) { font-weight: 500; }
 .prose { line-height: 1.8; letter-spacing: 0.03em; line-break: strict; }
 
+[data-blume-callout] :is(ul, ol) { padding-inline-start: 1.25rem; }
+[data-blume-callout] ul { list-style: disc; }
+[data-blume-callout] ol { list-style: decimal; }
+
 @media (min-width: 64rem) {
   [data-blume-header] {
     background: linear-gradient(to right, var(--fudoki-sidebar) calc(17.5rem - 1px), var(--blume-border) calc(17.5rem - 1px) 17.5rem, color-mix(in srgb, var(--blume-background) 90%, transparent) 17.5rem);
@@ -67,6 +71,7 @@ img[src="/icons/brackets-curly.svg"] { mask: url(/icons/brackets-curly.svg) cent
 img[src="/icons/code.svg"] { mask: url(/icons/code.svg) center / contain no-repeat; }
 img[src="/icons/cursor.svg"] { mask: url(/icons/cursor.svg) center / contain no-repeat; }
 img[src="/icons/file-text.svg"] { mask: url(/icons/file-text.svg) center / contain no-repeat; }
+img[src="/icons/gauge.svg"] { mask: url(/icons/gauge.svg) center / contain no-repeat; }
 img[src="/icons/house.svg"] { mask: url(/icons/house.svg) center / contain no-repeat; }
 img[src="/icons/lifebuoy.svg"] { mask: url(/icons/lifebuoy.svg) center / contain no-repeat; }
 img[src="/icons/open-ai-logo.svg"] { mask: url(/icons/open-ai-logo.svg) center / contain no-repeat; }

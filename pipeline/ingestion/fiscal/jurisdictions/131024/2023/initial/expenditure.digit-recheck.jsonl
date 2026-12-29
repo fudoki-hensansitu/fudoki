@@ -8,7 +8,6 @@
 {"fp":"20af27c9cffd3bffd90c2b72551374bd","p":0.04,"t":"elderly-medical-initial"}
 {"fp":"f574adeab953d2467d927406e9d3dd83","p":0.04,"t":"elderly-medical-initial"}
 {"fp":"00c16e78cb5396768b3eb4cf26a91878","p":0.04,"t":"general-initial-1"}
-{"fp":"0274d40742aa67dae28a3c609e34595a","p":0.04,"t":"general-initial-1"}
 {"fp":"04c134484cb429003224e6e945d97902","p":0.05,"t":"general-initial-1"}
 {"fp":"08954a530fdbcef73fd2ab5d3a248699","p":0.04,"t":"general-initial-1"}
 {"fp":"08f6fb967e506585d2023cab1131aaf8","p":0.05,"t":"general-initial-1"}
@@ -23,7 +22,6 @@
 {"fp":"144e0090f39a56ff7b9dda9b0a857ad7","p":0.05,"t":"general-initial-1"}
 {"fp":"1691cdc76995d09ba46187e153f2d544","p":0.04,"t":"general-initial-1"}
 {"fp":"16b7bc87fea8159873e3a53bf3836461","p":0.04,"t":"general-initial-1"}
-{"fp":"179ef54bc6650c7fcc9530f56cd75ae9","p":0.05,"t":"general-initial-1"}
 {"fp":"19dd6c25a2c71f3d359ed7f9c63b0058","p":0.04,"t":"general-initial-1"}
 {"fp":"19e90b628eff48349db13744beff81ac","p":0.04,"t":"general-initial-1"}
 {"fp":"1aed0893b524707dde17b30888dee33e","p":0.05,"t":"general-initial-1"}
@@ -31,16 +29,17 @@
 {"fp":"1bcf57ddca3b10ae0114ec55af1daf9f","p":0.04,"t":"general-initial-1"}
 {"fp":"1be5cb41211b69084b795d747d49da8e","p":0.04,"t":"general-initial-1"}
 {"fp":"1c0ddc77af4ed1a0d77185acf993b978","p":0.05,"t":"general-initial-1"}
+{"fp":"1df9291dcbfc5df4b53b0c3079e1203e","p":0.05,"t":"general-initial-1"}
 {"fp":"1e0f37c5070362efd41057c069e8306b","p":0.04,"t":"general-initial-1"}
 {"fp":"1e123b711b1d4752785114ffa456d958","p":0.05,"t":"general-initial-1"}
 {"fp":"1f4b45a682b01bbf2bc3521635436dd7","p":0.38,"t":"general-initial-1"}
 {"fp":"1fe91cc6ca15c640067916e04d2bc055","p":0.04,"t":"general-initial-1"}
-{"fp":"231af280627f29437ac9d4cf01c3e1e2","p":0.04,"t":"general-initial-1"}
 {"fp":"23eec2c8ea174275676d4b0b27c1f87a","p":0.04,"t":"general-initial-1"}
 {"fp":"245e65f93ddd59091c14ca966c17ba65","p":0.05,"t":"general-initial-1"}
 {"fp":"2474530903fd07c05b9924ed7ff23c34","p":0.04,"t":"general-initial-1"}
 {"fp":"262ee3036558d0bfef55100ea9fbc277","p":0.05,"t":"general-initial-1"}
 {"fp":"26ff289cee5f7f74d0e751cc205a0312","p":0.04,"t":"general-initial-1"}
+{"fp":"2762304393f9c5ad538bf0928e8ef423","p":0.05,"t":"general-initial-1"}
 {"fp":"28d1700a84f8cb7078657e833f2689a0","p":0.3,"t":"general-initial-1"}
 {"fp":"28f46affe57700d9a96dab35fe39c0c0","p":0.05,"t":"general-initial-1"}
 {"fp":"2991b785a480c1006461095b75a70469","p":0.06,"t":"general-initial-1"}
@@ -65,6 +64,7 @@
 {"fp":"463e82d7e80fab9714460946f9952b27","p":0.04,"t":"general-initial-1"}
 {"fp":"48474609a535c78730088a50c5ed8f33","p":0.04,"t":"general-initial-1"}
 {"fp":"48f115fa668e07de633f6abe421ffef6","p":0.24,"t":"general-initial-1"}
+{"fp":"49598123f9a44c883527ca5e96fcbfc7","p":0.05,"t":"general-initial-1"}
 {"fp":"496fb3afec4255dd0c8f100a920256d6","p":0.05,"t":"general-initial-1"}
 {"fp":"4972c789b8dfc9c0b64dc90b7f739b65","p":0.05,"t":"general-initial-1"}
 {"fp":"4dcc183f5a5c36a6ba081ab4683be896","p":0.05,"t":"general-initial-1"}
@@ -79,6 +79,7 @@
 {"fp":"5e3ffa4058fa8cf1bb514a3d52333159","p":0.04,"t":"general-initial-1"}
 {"fp":"6343396dbac88dc21de22871fb400986","p":0.04,"t":"general-initial-1"}
 {"fp":"64c46d8cd782798155457e650eaeafdf","p":0.04,"t":"general-initial-1"}
+{"fp":"650c96e38e87b30cf0f34cbb774989d7","p":0.05,"t":"general-initial-1"}
 {"fp":"6a85f90bdcf4fbded25e56d99b839623","p":0.28,"t":"general-initial-1"}
 {"fp":"6afd8f48a1759831af7d5e8b79a0d86c","p":0.05,"t":"general-initial-1"}
 {"fp":"6c878bba044bed76340c197bd55c9c7a","p":0.04,"t":"general-initial-1"}
@@ -94,7 +95,6 @@
 {"fp":"75d95c73d971c7607337addaa7ca6aee","p":0.05,"t":"general-initial-1"}
 {"fp":"778fff429cfed563138d6c445661cab2","p":0.04,"t":"general-initial-1"}
 {"fp":"77c3c01c20a02d1a61d16d85f2da0f0f","p":0.04,"t":"general-initial-1"}
-{"fp":"790a851741dda6900b816066d28cacac","p":0.05,"t":"general-initial-1"}
 {"fp":"7a2b679302a81e6b566f03d18404362d","p":0.05,"t":"general-initial-1"}
 {"fp":"7aea731dcbe709bd8b2a6fe2eeeba927","p":0.05,"t":"general-initial-1"}
 {"fp":"7c1021c4ab84898fa5634f8007f81bb2","p":0.04,"t":"general-initial-1"}
@@ -104,6 +104,7 @@
 {"fp":"817cc68e7469d9ccfc5a54a3c2ac1969","p":0.06,"t":"general-initial-1"}
 {"fp":"8190f0baa46e7a7110ebde6183336e52","p":0.16,"t":"general-initial-1"}
 {"fp":"821dabf33228fe98611ce374009f39ee","p":0.05,"t":"general-initial-1"}
+{"fp":"82c1ac6889a6740c5eaf35dfbe10cffb","p":0.04,"t":"general-initial-1"}
 {"fp":"8624ca6d3f09a27dbbfd64d649899eef","p":0.05,"t":"general-initial-1"}
 {"fp":"8a80349a3ad544f7d9d56a26469dee4e","p":0.05,"t":"general-initial-1"}
 {"fp":"8b6c77585557e2f696331cfa4e8e48ac","p":0.05,"t":"general-initial-1"}
@@ -119,7 +120,6 @@
 {"fp":"93025bc2aaf57e538a6aa49f337f542c","p":0.05,"t":"general-initial-1"}
 {"fp":"95f712c92791924739daf98c53dd1cae","p":0.04,"t":"general-initial-1"}
 {"fp":"9973405d8ffcc2cb5a86b6af8be10dc7","p":0.05,"t":"general-initial-1"}
-{"fp":"9d3b8e3eb7aa425eddec544fc5b58fe8","p":0.05,"t":"general-initial-1"}
 {"fp":"9df164b9db775a01e571b36849e8463c","p":0.04,"t":"general-initial-1"}
 {"fp":"9e328897c7c15b7c371d3d12221954cf","p":0.04,"t":"general-initial-1"}
 {"fp":"9e3bd44a03d21ad96257e13b8ca90dc5","p":0.05,"t":"general-initial-1"}
@@ -163,11 +163,14 @@
 {"fp":"cc8cce3f8e12db85d4840a4148f9239d","p":0.06,"t":"general-initial-1"}
 {"fp":"cd57ed51e1661a32f8c9fd68e615472a","p":0.05,"t":"general-initial-1"}
 {"fp":"cf1fb22b05547a346ebb2338b6f9c47e","p":0.04,"t":"general-initial-1"}
+{"fp":"cf22a9df79b8acf7632088d0db89f7b9","p":0.04,"t":"general-initial-1"}
+{"fp":"d0fdc3622cbff8a558b9bf29c5d59c68","p":0.05,"t":"general-initial-1"}
 {"fp":"d1a8d7587f6824a95a12011295fbcc5e","p":0.04,"t":"general-initial-1"}
 {"fp":"d61f1c9085f4b91bbed35166e8e1e832","p":0.04,"t":"general-initial-1"}
 {"fp":"da2f08312545cd16e8de73484413fb56","p":0.05,"t":"general-initial-1"}
 {"fp":"dbf16abf4d2211d877a15c47481f8cfd","p":0.04,"t":"general-initial-1"}
 {"fp":"dfeddfa1dc6b2aea07d4e96da0dc7b64","p":0.04,"t":"general-initial-1"}
+{"fp":"e0a6443c45691972d827701ebacf323f","p":0.06,"t":"general-initial-1"}
 {"fp":"e34ae7fb0f9c9bfd4fcb27f0cb3da0aa","p":0.2,"t":"general-initial-1"}
 {"fp":"e3998b4670c6d5f0cfcca7c46182d62d","p":0.05,"t":"general-initial-1"}
 {"fp":"e3e1d7c36875a2c678981ca3af7cd3a8","p":0.05,"t":"general-initial-1"}

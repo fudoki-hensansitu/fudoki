@@ -34,13 +34,21 @@ with settlement_nodes as (
       and not exists (select 1 from rows m where m.source_table_key = k.source_table_key
                       and m.parent_node_key = k.node_key and m.node_kind = '目')
     group by 1, 2, 3
+), kan_without_kou as (
+    select n.jurisdiction_code, n.fiscal_year, n.account_name, sum(n.amount_yen) as amount
+    from settlement_nodes n
+    where n.node_kind = '款'
+      and not exists (select 1 from settlement_nodes m
+                      where m.parent_node_id = n.node_id and m.node_kind = '項')
+    group by 1, 2, 3
 )
 select jurisdiction_code, fiscal_year, account_name, 'account_level_sums' as failure,
     kan_sum, kou_sum, moku_sum
 from account_sums
 left join division_kou_without_moku d using (jurisdiction_code, fiscal_year, account_name)
+left join kan_without_kou k using (jurisdiction_code, fiscal_year, account_name)
 left join declared_gaps g using (jurisdiction_code, fiscal_year, account_name)
-where case when moku_count > 0 then moku_sum + coalesce(d.amount, 0) + coalesce(g.moku_gap, 0)
-           else kou_sum + coalesce(g.kan_gap, 0) end is distinct from kan_sum
+where case when moku_count > 0 then moku_sum + coalesce(d.amount, 0) + coalesce(k.amount, 0) + coalesce(g.moku_gap, 0)
+           else kou_sum + coalesce(k.amount, 0) + coalesce(g.kan_gap, 0) end is distinct from kan_sum
   and kan_sum is not null
   and (moku_count > 0 or kou_sum is not null)

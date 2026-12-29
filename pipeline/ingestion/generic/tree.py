@@ -13,7 +13,7 @@ from ingestion.generic.notes import annotation_keyword, kind_of, reads_as_note
 from ingestion.lib.node_tables import amount_phase, phase_dictionary
 from shared.amount import number
 from ingestion.generic.layout import (SIGNS, SUBJECT_LEVELS, UNIT_CELL, Band, Glyph, Logical, is_amount, kind_heading, lines,
-                                      HEAD_COUNT_END, normalize, runs, text, unparen)
+                                      DAI_FOLLOW, DEPARTMENT_LINE, HEAD_COUNT_END, normalize, runs, text, unparen)
 
 OPENS_ITEM = re.compile(r'(?![0-9,]+人$|[0-9]+号線)[0-9]|[〇○●◎□■◇◆]')
 BRACKETED = re.compile(r'[(（][^()（）]*[)）]')
@@ -29,6 +29,7 @@ CALCULATION = re.compile(r'[0-9,]+円?[×✕]')
 FORMULA = re.compile(r'[0-9,]+円?[×✕]|円.*[×✕+＋]|[×✕][0-9]')
 ABOLISHED = re.compile(r'[(（]廃([款項目節])整理[)）]')
 CODE = re.compile(r'^[(（]?([0-9０-９]{1,4})(?:[)）](?:[.．](?=[^0-9０-９]|$))?|(?:[.．](?=[^0-9０-９]|$))?(?=[^0-9)）]|$))')
+DAI_CODE = re.compile(r'^第([0-9０-９]{1,4})[款項目節]' + DAI_FOLLOW)
 UNIT_NOTATION = re.compile(r'[(（]単位[:：][^()（）]*[)）]')
 BARE_CODE = re.compile(r'^[0-9０-９]{1,4}$')
 READING = re.compile(r'[(（][ァ-ヶー]+[)）]')
@@ -330,7 +331,12 @@ def _prolongs_katakana(before: list[Glyph], run: list[Glyph]) -> bool:
     return pitch is not None and abs(run[0].x0 - before[-1].x0 - pitch) <= 1
 
 
-def _split_code(line_text: str) -> tuple[str | None, str]:
+def _dai_run_matches(label: list[Glyph], prefix: str) -> bool:
+    first = runs(label)
+    return bool(first) and normalize(text(first[0])).strip('()（）[.．') == prefix
+
+
+def _split_code(line_text: str, label: list[Glyph] | None = None, *, dai: bool = True) -> tuple[str | None, str]:
     found = CODE.match(line_text)
     if found and line_text[found.end():found.end() + 1] in ('～', '〜', '~'):
         return None, line_text
@@ -340,6 +346,11 @@ def _split_code(line_text: str) -> tuple[str | None, str]:
         return None, line_text
     if found and READING.match(line_text, found.end()):
         return None, line_text
+    if not found and dai:
+        found_dai = DAI_CODE.match(line_text)
+        if found_dai and int(unicodedata.normalize('NFKC', found_dai.group(1))) != 0:
+            if label is None or _dai_run_matches(label, line_text[:found_dai.end()]):
+                return found_dai.group(1), line_text[found_dai.end():].strip()
     if found and int(unicodedata.normalize('NFKC', found.group(1))) == 0 and document_quirk('zero_codes') is not None:
         return found.group(1), line_text[found.end():].strip()
     if not found or int(unicodedata.normalize('NFKC', found.group(1))) == 0:
@@ -497,7 +508,7 @@ def code_margins(logicals: list[Logical]) -> dict[str, set[int]]:
             if group.subject:
                 continue
             labels = [label for label in (_split_line(line)[0] for line in lines([w for band in group.bands for w in band.words])) if label]
-            coded = [_split_code(normalize(text(label)))[0] is not None for label in labels]
+            coded = [_split_code(normalize(text(label)), dai=False)[0] is not None for label in labels]
             centre = lambda label: sum((g.y0 + g.y1) / 2 for g in label) / len(label)
             cells: dict[tuple, list[float]] = defaultdict(list)
             for label, numbered in zip(labels, coded):
@@ -560,7 +571,7 @@ def entries_of(group: Group, margins: set[int] | None = None, amount_brackets: b
         line_text = normalize(text(label))
         if label and not money and UNIT_NOTATION.fullmatch(line_text):
             continue
-        code, name = _split_code(line_text)
+        code, name = _split_code(line_text, label, dai=group.subject)
         gap = narrow.module.GAP if (narrow := document_quirk('narrow_number_gaps')) is not None else 2
         if (code is None and len(label) > 1 and margins is not None and margins & set(_margins(label))
                 and re.fullmatch(r'[0-9]{1,4}', normalize(label[0].text)) and label[1].x0 - label[0].x1 >= gap
@@ -962,7 +973,7 @@ def priced_rows(logicals: list[Logical], layout: dict | None = None) -> dict[str
             for line in lines([w for band in group.bands for w in band.words]):
                 label, money = _split_line(line, bool(settings.get('amount_brackets')), bool(settings.get('bare_amounts')))
                 if not UNIT_CELL.match(normalize(text(label))):
-                    rows.append((label, money, _split_code(normalize(text(label)))[0]))
+                    rows.append((label, money, _split_code(normalize(text(label)), dai=False)[0]))
             printed.append((group, rows))
             found[group.axis].end = max([found[group.axis].end, *(max(g.x1 for g in label) for label, money, _ in rows if label and money)])
     for group, rows in printed:
@@ -1016,7 +1027,8 @@ def text_edges(logicals: list[Logical]) -> dict[str, float]:
                 continue
             for line in lines([w for band in group.bands for w in band.words]):
                 label, money = _split_line(line)
-                if label and not UNIT_CELL.match(normalize(text(label))):
+                if label and not UNIT_CELL.match(normalize(text(label))) \
+                        and not DEPARTMENT_LINE.match(normalize(text(label))):
                     ends[group.axis].append(max(g.x1 for g in label))
     edges = {}
     for axis, values in ends.items():
@@ -1135,7 +1147,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         y = (anchor.y0 + anchor.y1) / 2
         cells[_union_cell(band_of(anchor), y)].append(index)
     marks = tuple((settings or {}).get('marks') or ())
-    breaks = quirk(settings, 'blank_line_breaks')
+    breaks = quirk(settings, 'blank_line_breaks') or document_quirk('blank_line_breaks')
 
     def wraps(index: int, ix: list[int]) -> bool:
         code = next(i for i in ix if entries[i][2] is not None)
@@ -1143,7 +1155,7 @@ def items(group: Group, header: str, margins: set[int] | None = None,
         if not label:
             return True
         raw = normalize(''.join(g.text for g in label))
-        found = CODE.match(raw)
+        found = CODE.match(raw) or DAI_CODE.match(raw)
         start, consumed, name_start = label[0].x0, 0, label[-1].x1
         for glyph in label:
             if found and consumed + len(glyph.text) > found.end():
@@ -1462,7 +1474,7 @@ def _measure(item: Item, label: list[Glyph], code: str | None, joined: bool = Fa
     if code is not None:
         consumed, offset = 0, None
         raw = ''.join(g.text for g in label)
-        found = CODE.match(normalize(raw))
+        found = CODE.match(normalize(raw)) or DAI_CODE.match(normalize(raw))
         length = found.end() if found else 0
         length = code_length(label, length)
         for glyph in label:
@@ -1725,7 +1737,7 @@ def subject_items(group: Group, marked=None, dropped=None) -> list[Item]:
             if nearest is not None and (found := nearest.module.owner(tokens, piece, centre)) is not None:
                 owner_of[position] = found
         for index, (band, piece) in enumerate(tokens):
-            code, name = _split_code(normalize(text(piece)))
+            code, name = _split_code(normalize(text(piece)), piece, dai=group.subject)
             own = [piece]
             mine = [names[p] for p, i in owner_of.items() if i == index] + extra.get((cell, index), [])
             if mine:

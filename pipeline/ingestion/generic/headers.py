@@ -80,6 +80,13 @@ def canonical(path: str, axis: str | None, known: set[str], kind_by_characters: 
         merged = SEPARATOR.join([*segments[:start], segments[-1]])
         if segments[-1].startswith(segments[start]) and merged in known:
             return merged
+    if segments[0]:
+        matches = [candidate for candidate in known
+                   if (parts := candidate.split(SEPARATOR)) and len(parts) == len(segments)
+                   and parts[1:] == segments[1:] and parts[0] != segments[0]
+                   and parts[0].startswith(segments[0])]
+        if len(matches) == 1:
+            return matches[0]
     if segments[-1] == '金額' and axis and f'{axis}{SEPARATOR}金額' in known:
         return f'{axis}{SEPARATOR}金額'
     for index in range(len(segments) - 1, -1, -1):

@@ -22,6 +22,8 @@ PAREN_LABEL = re.compile(r'^[（(][^()（）]+[)）]$')
 HEADER_UNIT = re.compile(r'[(（](?:百万円|千円|円)[)）]$')
 FOLIO = re.compile(r'[-－―][0-9]+[-－―]')
 HEAD_COUNT_END = re.compile(r'(?<![0-9,(])[0-9]+(?:,[0-9]{3})*人(?:\([0-9]+(?:,[0-9]{3})*人\))?※?$')
+DEPARTMENT_LINE = re.compile(r'^(?:【[^【】]+】|】)(?:<[0-9,]+>)?$')
+DAI_FOLLOW = r'(?![款項目節のはをがでともやかへよまに第]|及び|並びに|又は|若しくは|ないし|乃至|または|あるいは|或いは|もしくは)(?=\S)'
 
 
 def unparen(label: str) -> str | None:
@@ -431,6 +433,8 @@ def page_bands(page: Page, spread: dict | None = None,
         elif carry is not None and header_cells:
             carry.append((edges, header_bottom - top, header_cells,
                           {normalize(w.text) for ws in cells.values() for w in ws}))
+        if (diagonal := document_quirk('diagonal_header_cells')) is not None:
+            header_cells = diagonal.module.adjust(header_cells, page, frame, header_bottom)
         covering_of = lambda middle: [(key, text) for key, text in header_cells if key[0] - 1 <= middle <= key[1] + 1 and text]
         subject = [bool(c) and c[-1][1] in SUBJECT_LEVELS
                    for c in (covering_of((left + right) / 2) for left, right in zip(edges, edges[1:]))]

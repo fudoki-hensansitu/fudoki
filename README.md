@@ -13,10 +13,10 @@
 
 ## QuickStart
 
-MCP に対応した AI に `https://api.fudoki.dev/mcp` を登録します。初めてつなぐと Google のログインが開きます。Claude Code なら次のとおり登録し、`/mcp` からログインします。
+MCP に対応した AI に `https://api.fudoki.dev/mcp` を登録します。初めてつなぐとログインの画面が開きます。Claude Code なら次のとおり登録し、`/mcp` からログインします。
 
 ```bash
-claude mcp add --transport http fudoki https://api.fudoki.dev/mcp
+claude mcp add --transport http --scope user fudoki https://api.fudoki.dev/mcp
 ```
 
 ChatGPT とそのデスクトップアプリの Codex は [plugin ディレクトリの風土記](https://chatgpt.com/plugins/plugin_asdk_app_6ad87dc03a608191a13bba05310ea5d9)から入れます。ほかは[ドキュメント](https://docs.fudoki.dev/)にあります。

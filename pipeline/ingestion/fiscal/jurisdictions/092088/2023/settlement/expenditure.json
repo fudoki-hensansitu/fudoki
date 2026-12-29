@@ -104,6 +104,1351 @@
           "table_id": "general-expenditure"
         }
       ]
+    },
+    {
+      "id": "national-health-insurance-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a"
+        }
+      ],
+      "options": {
+        "account": "国民健康保険特別会計",
+        "table_id": "national-health-insurance-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "facing_pages",
+            "options": {
+              "columns": {
+                "予算現額／当初予算額": {
+                  "kind": "amount",
+                  "heading": "当初予算額"
+                },
+                "予算現額／補正予算額": {
+                  "kind": "amount",
+                  "heading": "予算現額／補正予算額"
+                },
+                "予算現額／継続費及び繰越事業費繰越額": {
+                  "kind": "amount",
+                  "heading": "予算現額／継続費及び繰越事業費繰越額"
+                },
+                "予算現額／予備費支出及び流用増減": {
+                  "kind": "amount",
+                  "heading": "予算現額／予備費支出及び流用増減"
+                },
+                "予算現額／計": {
+                  "kind": "amount",
+                  "heading": "予算現額計"
+                },
+                "節／金額": {
+                  "kind": "amount",
+                  "heading": "節／金額"
+                },
+                "支出済額": {
+                  "kind": "amount",
+                  "heading": "支出済額"
+                },
+                "翌年度繰越額／継続費逓次繰越": {
+                  "kind": "amount",
+                  "heading": "翌年度繰越額／継続費逓次繰越額"
+                },
+                "翌年度繰越額／明許繰越費": {
+                  "kind": "amount",
+                  "heading": "明許繰越費"
+                },
+                "翌年度繰越額／事故繰越": {
+                  "kind": "amount",
+                  "heading": "事故繰越"
+                },
+                "不用額": {
+                  "kind": "amount",
+                  "heading": "不用額"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent",
+              "codes": "right"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "shape"
+              },
+              "説明": {
+                "pattern": "indent",
+                "options": {
+                  "bare_amounts": true,
+                  "wrap": "amount_on_last_line"
+                }
+              }
+            }
+          }
+        },
+        "pages": [
+          [
+            126,
+            135
+          ]
+        ]
+      },
+      "expected_tables": [
+        {
+          "table_id": "national-health-insurance-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "long-term-care-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a"
+        }
+      ],
+      "options": {
+        "account": "介護保険特別会計",
+        "table_id": "long-term-care-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "facing_pages",
+            "options": {
+              "columns": {
+                "予算現額／当初予算額": {
+                  "kind": "amount",
+                  "heading": "当初予算額"
+                },
+                "予算現額／補正予算額": {
+                  "kind": "amount",
+                  "heading": "予算現額／補正予算額"
+                },
+                "予算現額／継続費及び繰越事業費繰越額": {
+                  "kind": "amount",
+                  "heading": "予算現額／継続費及び繰越事業費繰越額"
+                },
+                "予算現額／予備費支出及び流用増減": {
+                  "kind": "amount",
+                  "heading": "予算現額／予備費支出及び流用増減"
+                },
+                "予算現額／計": {
+                  "kind": "amount",
+                  "heading": "予算現額計"
+                },
+                "節／金額": {
+                  "kind": "amount",
+                  "heading": "節／金額"
+                },
+                "支出済額": {
+                  "kind": "amount",
+                  "heading": "支出済額"
+                },
+                "翌年度繰越額／継続費逓次繰越": {
+                  "kind": "amount",
+                  "heading": "翌年度繰越額／継続費逓次繰越額"
+                },
+                "翌年度繰越額／明許繰越費": {
+                  "kind": "amount",
+                  "heading": "明許繰越費"
+                },
+                "翌年度繰越額／事故繰越": {
+                  "kind": "amount",
+                  "heading": "事故繰越"
+                },
+                "不用額": {
+                  "kind": "amount",
+                  "heading": "不用額"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent",
+              "codes": "right"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "shape"
+              },
+              "説明": {
+                "pattern": "indent",
+                "options": {
+                  "bare_amounts": true,
+                  "wrap": "amount_on_last_line"
+                }
+              }
+            }
+          }
+        },
+        "pages": [
+          [
+            152,
+            167
+          ]
+        ]
+      },
+      "expected_tables": [
+        {
+          "table_id": "long-term-care-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "late-stage-medical-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a"
+        }
+      ],
+      "options": {
+        "account": "後期高齢者医療特別会計",
+        "table_id": "late-stage-medical-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "facing_pages",
+            "options": {
+              "columns": {
+                "予算現額／当初予算額": {
+                  "kind": "amount",
+                  "heading": "当初予算額"
+                },
+                "予算現額／補正予算額": {
+                  "kind": "amount",
+                  "heading": "予算現額／補正予算額"
+                },
+                "予算現額／継続費及び繰越事業費繰越額": {
+                  "kind": "amount",
+                  "heading": "予算現額／継続費及び繰越事業費繰越額"
+                },
+                "予算現額／予備費支出及び流用増減": {
+                  "kind": "amount",
+                  "heading": "予算現額／予備費支出及び流用増減"
+                },
+                "予算現額／計": {
+                  "kind": "amount",
+                  "heading": "予算現額計"
+                },
+                "節／金額": {
+                  "kind": "amount",
+                  "heading": "節／金額"
+                },
+                "支出済額": {
+                  "kind": "amount",
+                  "heading": "支出済額"
+                },
+                "翌年度繰越額／継続費逓次繰越": {
+                  "kind": "amount",
+                  "heading": "翌年度繰越額／継続費逓次繰越額"
+                },
+                "翌年度繰越額／明許繰越費": {
+                  "kind": "amount",
+                  "heading": "明許繰越費"
+                },
+                "翌年度繰越額／事故繰越": {
+                  "kind": "amount",
+                  "heading": "事故繰越"
+                },
+                "不用額": {
+                  "kind": "amount",
+                  "heading": "不用額"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent",
+              "codes": "right"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "shape"
+              },
+              "説明": {
+                "pattern": "indent",
+                "options": {
+                  "bare_amounts": true,
+                  "wrap": "amount_on_last_line"
+                }
+              }
+            }
+          }
+        },
+        "pages": [
+          [
+            178,
+            181
+          ]
+        ]
+      },
+      "expected_tables": [
+        {
+          "table_id": "late-stage-medical-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "hospital-bond-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a"
+        }
+      ],
+      "options": {
+        "account": "病院事業債管理事業特別会計",
+        "table_id": "hospital-bond-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "facing_pages",
+            "options": {
+              "columns": {
+                "予算現額／当初予算額": {
+                  "kind": "amount",
+                  "heading": "当初予算額"
+                },
+                "予算現額／補正予算額": {
+                  "kind": "amount",
+                  "heading": "予算現額／補正予算額"
+                },
+                "予算現額／継続費及び繰越事業費繰越額": {
+                  "kind": "amount",
+                  "heading": "予算現額／継続費及び繰越事業費繰越額"
+                },
+                "予算現額／予備費支出及び流用増減": {
+                  "kind": "amount",
+                  "heading": "予算現額／予備費支出及び流用増減"
+                },
+                "予算現額／計": {
+                  "kind": "amount",
+                  "heading": "予算現額計"
+                },
+                "節／金額": {
+                  "kind": "amount",
+                  "heading": "節／金額"
+                },
+                "支出済額": {
+                  "kind": "amount",
+                  "heading": "支出済額"
+                },
+                "翌年度繰越額／継続費逓次繰越": {
+                  "kind": "amount",
+                  "heading": "翌年度繰越額／継続費逓次繰越額"
+                },
+                "翌年度繰越額／明許繰越費": {
+                  "kind": "amount",
+                  "heading": "明許繰越費"
+                },
+                "翌年度繰越額／事故繰越": {
+                  "kind": "amount",
+                  "heading": "事故繰越"
+                },
+                "不用額": {
+                  "kind": "amount",
+                  "heading": "不用額"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent",
+              "codes": "right"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "shape"
+              },
+              "説明": {
+                "pattern": "indent",
+                "options": {
+                  "bare_amounts": true,
+                  "wrap": "amount_on_last_line"
+                }
+              }
+            }
+          }
+        },
+        "pages": [
+          [
+            190,
+            191
+          ]
+        ]
+      },
+      "expected_tables": [
+        {
+          "table_id": "hospital-bond-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "cemetery-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a"
+        }
+      ],
+      "options": {
+        "account": "墓園やすらぎの森事業特別会計",
+        "table_id": "cemetery-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "facing_pages",
+            "options": {
+              "columns": {
+                "予算現額／当初予算額": {
+                  "kind": "amount",
+                  "heading": "当初予算額"
+                },
+                "予算現額／補正予算額": {
+                  "kind": "amount",
+                  "heading": "予算現額／補正予算額"
+                },
+                "予算現額／継続費及び繰越事業費繰越額": {
+                  "kind": "amount",
+                  "heading": "予算現額／継続費及び繰越事業費繰越額"
+                },
+                "予算現額／予備費支出及び流用増減": {
+                  "kind": "amount",
+                  "heading": "予算現額／予備費支出及び流用増減"
+                },
+                "予算現額／計": {
+                  "kind": "amount",
+                  "heading": "予算現額計"
+                },
+                "節／金額": {
+                  "kind": "amount",
+                  "heading": "節／金額"
+                },
+                "支出済額": {
+                  "kind": "amount",
+                  "heading": "支出済額"
+                },
+                "翌年度繰越額／継続費逓次繰越": {
+                  "kind": "amount",
+                  "heading": "翌年度繰越額／継続費逓次繰越額"
+                },
+                "翌年度繰越額／明許繰越費": {
+                  "kind": "amount",
+                  "heading": "明許繰越費"
+                },
+                "翌年度繰越額／事故繰越": {
+                  "kind": "amount",
+                  "heading": "事故繰越"
+                },
+                "不用額": {
+                  "kind": "amount",
+                  "heading": "不用額"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent",
+              "codes": "right"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "shape"
+              },
+              "説明": {
+                "pattern": "indent",
+                "options": {
+                  "bare_amounts": true,
+                  "wrap": "amount_on_last_line"
+                }
+              }
+            }
+          }
+        },
+        "pages": [
+          [
+            200,
+            201
+          ]
+        ]
+      },
+      "expected_tables": [
+        {
+          "table_id": "cemetery-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "market-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a"
+        }
+      ],
+      "options": {
+        "account": "栃木県南地方卸売市場特別会計",
+        "table_id": "market-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "facing_pages",
+            "options": {
+              "columns": {
+                "予算現額／当初予算額": {
+                  "kind": "amount",
+                  "heading": "当初予算額"
+                },
+                "予算現額／補正予算額": {
+                  "kind": "amount",
+                  "heading": "予算現額／補正予算額"
+                },
+                "予算現額／継続費及び繰越事業費繰越額": {
+                  "kind": "amount",
+                  "heading": "予算現額／継続費及び繰越事業費繰越額"
+                },
+                "予算現額／予備費支出及び流用増減": {
+                  "kind": "amount",
+                  "heading": "予算現額／予備費支出及び流用増減"
+                },
+                "予算現額／計": {
+                  "kind": "amount",
+                  "heading": "予算現額計"
+                },
+                "節／金額": {
+                  "kind": "amount",
+                  "heading": "節／金額"
+                },
+                "支出済額": {
+                  "kind": "amount",
+                  "heading": "支出済額"
+                },
+                "翌年度繰越額／継続費逓次繰越": {
+                  "kind": "amount",
+                  "heading": "翌年度繰越額／継続費逓次繰越額"
+                },
+                "翌年度繰越額／明許繰越費": {
+                  "kind": "amount",
+                  "heading": "明許繰越費"
+                },
+                "翌年度繰越額／事故繰越": {
+                  "kind": "amount",
+                  "heading": "事故繰越"
+                },
+                "不用額": {
+                  "kind": "amount",
+                  "heading": "不用額"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent",
+              "codes": "right"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "shape"
+              },
+              "説明": {
+                "pattern": "indent",
+                "options": {
+                  "bare_amounts": true,
+                  "wrap": "amount_on_last_line"
+                }
+              }
+            }
+          }
+        },
+        "pages": [
+          [
+            210,
+            211
+          ]
+        ]
+      },
+      "expected_tables": [
+        {
+          "table_id": "market-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "yoragawa-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a"
+        }
+      ],
+      "options": {
+        "account": "与良川水系湛水防除事業特別会計",
+        "table_id": "yoragawa-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "facing_pages",
+            "options": {
+              "columns": {
+                "予算現額／当初予算額": {
+                  "kind": "amount",
+                  "heading": "当初予算額"
+                },
+                "予算現額／補正予算額": {
+                  "kind": "amount",
+                  "heading": "予算現額／補正予算額"
+                },
+                "予算現額／継続費及び繰越事業費繰越額": {
+                  "kind": "amount",
+                  "heading": "予算現額／継続費及び繰越事業費繰越額"
+                },
+                "予算現額／予備費支出及び流用増減": {
+                  "kind": "amount",
+                  "heading": "予算現額／予備費支出及び流用増減"
+                },
+                "予算現額／計": {
+                  "kind": "amount",
+                  "heading": "予算現額計"
+                },
+                "節／金額": {
+                  "kind": "amount",
+                  "heading": "節／金額"
+                },
+                "支出済額": {
+                  "kind": "amount",
+                  "heading": "支出済額"
+                },
+                "翌年度繰越額／継続費逓次繰越": {
+                  "kind": "amount",
+                  "heading": "翌年度繰越額／継続費逓次繰越額"
+                },
+                "翌年度繰越額／明許繰越費": {
+                  "kind": "amount",
+                  "heading": "明許繰越費"
+                },
+                "翌年度繰越額／事故繰越": {
+                  "kind": "amount",
+                  "heading": "事故繰越"
+                },
+                "不用額": {
+                  "kind": "amount",
+                  "heading": "不用額"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent",
+              "codes": "right"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "shape"
+              },
+              "説明": {
+                "pattern": "indent",
+                "options": {
+                  "bare_amounts": true,
+                  "wrap": "amount_on_last_line"
+                }
+              }
+            }
+          }
+        },
+        "pages": [
+          [
+            220,
+            221
+          ]
+        ]
+      },
+      "expected_tables": [
+        {
+          "table_id": "yoragawa-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "technopark-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a"
+        }
+      ],
+      "options": {
+        "account": "テクノパーク小山南部造成事業特別会計",
+        "table_id": "technopark-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "facing_pages",
+            "options": {
+              "columns": {
+                "予算現額／当初予算額": {
+                  "kind": "amount",
+                  "heading": "当初予算額"
+                },
+                "予算現額／補正予算額": {
+                  "kind": "amount",
+                  "heading": "予算現額／補正予算額"
+                },
+                "予算現額／継続費及び繰越事業費繰越額": {
+                  "kind": "amount",
+                  "heading": "予算現額／継続費及び繰越事業費繰越額"
+                },
+                "予算現額／予備費支出及び流用増減": {
+                  "kind": "amount",
+                  "heading": "予算現額／予備費支出及び流用増減"
+                },
+                "予算現額／計": {
+                  "kind": "amount",
+                  "heading": "予算現額計"
+                },
+                "節／金額": {
+                  "kind": "amount",
+                  "heading": "節／金額"
+                },
+                "支出済額": {
+                  "kind": "amount",
+                  "heading": "支出済額"
+                },
+                "翌年度繰越額／継続費逓次繰越": {
+                  "kind": "amount",
+                  "heading": "翌年度繰越額／継続費逓次繰越額"
+                },
+                "翌年度繰越額／明許繰越費": {
+                  "kind": "amount",
+                  "heading": "明許繰越費"
+                },
+                "翌年度繰越額／事故繰越": {
+                  "kind": "amount",
+                  "heading": "事故繰越"
+                },
+                "不用額": {
+                  "kind": "amount",
+                  "heading": "不用額"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent",
+              "codes": "right"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "shape"
+              },
+              "説明": {
+                "pattern": "indent",
+                "options": {
+                  "bare_amounts": true,
+                  "wrap": "amount_on_last_line"
+                }
+              }
+            }
+          }
+        },
+        "pages": [
+          [
+            230,
+            231
+          ]
+        ]
+      },
+      "expected_tables": [
+        {
+          "table_id": "technopark-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "public-land-settlement",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a"
+        }
+      ],
+      "options": {
+        "account": "公共用地先行取得事業特別会計",
+        "table_id": "public-land-expenditure",
+        "workflow": {
+          "layout": {
+            "pattern": "facing_pages",
+            "options": {
+              "columns": {
+                "予算現額／当初予算額": {
+                  "kind": "amount",
+                  "heading": "当初予算額"
+                },
+                "予算現額／補正予算額": {
+                  "kind": "amount",
+                  "heading": "予算現額／補正予算額"
+                },
+                "予算現額／継続費及び繰越事業費繰越額": {
+                  "kind": "amount",
+                  "heading": "予算現額／継続費及び繰越事業費繰越額"
+                },
+                "予算現額／予備費支出及び流用増減": {
+                  "kind": "amount",
+                  "heading": "予算現額／予備費支出及び流用増減"
+                },
+                "予算現額／計": {
+                  "kind": "amount",
+                  "heading": "予算現額計"
+                },
+                "節／金額": {
+                  "kind": "amount",
+                  "heading": "節／金額"
+                },
+                "支出済額": {
+                  "kind": "amount",
+                  "heading": "支出済額"
+                },
+                "翌年度繰越額／継続費逓次繰越": {
+                  "kind": "amount",
+                  "heading": "翌年度繰越額／継続費逓次繰越額"
+                },
+                "翌年度繰越額／明許繰越費": {
+                  "kind": "amount",
+                  "heading": "明許繰越費"
+                },
+                "翌年度繰越額／事故繰越": {
+                  "kind": "amount",
+                  "heading": "事故繰越"
+                },
+                "不用額": {
+                  "kind": "amount",
+                  "heading": "不用額"
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent",
+              "codes": "right"
+            },
+            "breakdown": {
+              "節": {
+                "pattern": "shape"
+              },
+              "説明": {
+                "pattern": "indent",
+                "options": {
+                  "bare_amounts": true,
+                  "wrap": "amount_on_last_line"
+                }
+              }
+            }
+          }
+        },
+        "pages": [
+          [
+            240,
+            241
+          ]
+        ]
+      },
+      "expected_tables": [
+        {
+          "table_id": "public-land-expenditure"
+        }
+      ]
+    },
+    {
+      "id": "suido-shihon-expenditure",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a"
+        }
+      ],
+      "options": {
+        "account": "水道事業会計",
+        "table_id": "suido-shihon-expenditure",
+        "pages": [
+          [
+            246,
+            247
+          ]
+        ],
+        "workflow": {
+          "layout": {
+            "pattern": "titled_table",
+            "options": {
+              "spread": {
+                "gutter": 0.5
+              },
+              "columns": {
+                "区分": {
+                  "heading": "項目"
+                },
+                "予算／当初予算額": {
+                  "kind": "amount"
+                },
+                "予算／補正予算額": {
+                  "kind": "amount"
+                },
+                "予算／流用増減額": {
+                  "kind": "amount"
+                },
+                "予算／小計": {
+                  "kind": "amount"
+                },
+                "予算／地方公営企業法第26条の規定による繰越額": {
+                  "kind": "amount"
+                },
+                "予算／継続費逓次繰越額": {
+                  "kind": "amount"
+                },
+                "額／合計": {
+                  "kind": "amount",
+                  "within": "予算"
+                },
+                "決算額": {
+                  "kind": "amount"
+                },
+                "翌年度繰越額／地方公営企業法第26条の規定による繰越額": {
+                  "kind": "amount"
+                },
+                "翌年度繰越額／継続費逓次繰越額": {
+                  "kind": "amount"
+                },
+                "翌年度繰越額／合計": {
+                  "kind": "amount"
+                },
+                "不用額": {
+                  "kind": "amount"
+                },
+                "備考": {
+                  "excluded": {
+                    "kind": "経費内訳",
+                    "reason": "仮払消費税の注記を取り込まない。決算額で科目の和が合うため。"
+                  }
+                }
+              },
+              "header": {
+                "section": {
+                  "title": "支出",
+                  "continued": [
+                    247
+                  ],
+                  "table": 2
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "blank_line_breaks": true
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "suido-shihon-expenditure"
+        }
+      ],
+      "statement_kind": "public-enterprise"
+    },
+    {
+      "id": "gesuidou-shihon-expenditure",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a"
+        }
+      ],
+      "options": {
+        "account": "下水道事業会計",
+        "table_id": "gesuidou-shihon-expenditure",
+        "pages": [
+          [
+            286,
+            287
+          ]
+        ],
+        "workflow": {
+          "layout": {
+            "pattern": "titled_table",
+            "options": {
+              "spread": {
+                "gutter": 0.5
+              },
+              "columns": {
+                "区分": {
+                  "heading": "項目"
+                },
+                "予算／当初予算額": {
+                  "kind": "amount"
+                },
+                "予算／補正予算額": {
+                  "kind": "amount"
+                },
+                "予算／流用増減額": {
+                  "kind": "amount"
+                },
+                "予算／小計": {
+                  "kind": "amount"
+                },
+                "予算／地方公営企業法第26条の規定による繰越額": {
+                  "kind": "amount"
+                },
+                "予算／継続費逓次繰越額": {
+                  "kind": "amount"
+                },
+                "額／合計": {
+                  "kind": "amount",
+                  "within": "予算"
+                },
+                "決算額": {
+                  "kind": "amount"
+                },
+                "翌年度繰越額／地方公営企業法第26条の規定による繰越額": {
+                  "kind": "amount"
+                },
+                "翌年度繰越額／継続費逓次繰越額": {
+                  "kind": "amount"
+                },
+                "翌年度繰越額／合計": {
+                  "kind": "amount"
+                },
+                "不用額": {
+                  "kind": "amount"
+                },
+                "備考": {
+                  "excluded": {
+                    "kind": "経費内訳",
+                    "reason": "仮払消費税の注記を取り込まない。決算額で科目の和が合うため。"
+                  }
+                }
+              },
+              "header": {
+                "section": {
+                  "title": "支出",
+                  "continued": [
+                    287
+                  ],
+                  "table": 2
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "blank_line_breaks": true
+          }
+        }
+      },
+      "expected_tables": [
+        {
+          "table_id": "gesuidou-shihon-expenditure"
+        }
+      ],
+      "statement_kind": "public-enterprise"
+    },
+    {
+      "id": "gesuidou-shueki-expenditure",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a"
+        }
+      ],
+      "options": {
+        "account": "下水道事業会計",
+        "table_id": "gesuidou-shueki-expenditure",
+        "pages": [
+          [
+            284,
+            285
+          ]
+        ],
+        "workflow": {
+          "layout": {
+            "pattern": "titled_table",
+            "options": {
+              "spread": {
+                "gutter": 0.5
+              },
+              "columns": {
+                "区分": {
+                  "heading": "項目"
+                },
+                "予算／当初予算額": {
+                  "kind": "amount"
+                },
+                "予算／補正予算額": {
+                  "kind": "amount"
+                },
+                "予算／予備費支出額": {
+                  "kind": "amount"
+                },
+                "予算／流用増減額": {
+                  "kind": "amount"
+                },
+                "予算／地方公営企業法第24条第3項の規定による支出額": {
+                  "kind": "amount"
+                },
+                "予算／小計": {
+                  "kind": "amount"
+                },
+                "予算／地方公営企業法第26条第2項の規定による繰越額": {
+                  "kind": "amount"
+                },
+                "額／合計": {
+                  "kind": "amount",
+                  "within": "予算"
+                },
+                "決算額": {
+                  "kind": "amount"
+                },
+                "地方公営企業法第26条第2項の規定による繰越額": {
+                  "kind": "amount"
+                },
+                "不用額": {
+                  "kind": "amount"
+                },
+                "備考": {
+                  "excluded": {
+                    "kind": "経費内訳",
+                    "reason": "仮払消費税の注記を取り込まない。決算額で科目の和が合うため。"
+                  }
+                }
+              },
+              "header": {
+                "section": {
+                  "title": "支出",
+                  "continued": [
+                    285
+                  ],
+                  "table": 2
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "blank_line_breaks": true
+          }
+        },
+        "excluded_boxes": [
+          {
+            "id": "p285-heading-article-26",
+            "page": 285,
+            "bbox": [
+              292.77,
+              442.69,
+              301.65,
+              451.53
+            ],
+            "kind": "本文",
+            "reason": "繰越額の欄の見出し「地方公営企業法第26条第2項の規定による繰越額」の条の番号（26）。金額ではなく法令の条番号で、Jev も金額ではないと答えた（p 0.07）。欄が広く見出しの字間が開いているため、共通の notation 連結では「第26条」と読めず、網羅の検査が金額帯の内側の数字として止める。"
+          },
+          {
+            "id": "p285-heading-item-2",
+            "page": 285,
+            "bbox": [
+              284.0,
+              452.65,
+              288.44,
+              461.49
+            ],
+            "kind": "本文",
+            "reason": "繰越額の欄の見出し「地方公営企業法第26条第2項の規定による繰越額」の項の番号（2）。金額ではなく法令の項番号で、Jev も金額ではないと答えた（p 0.05）。欄が広く見出しの字間が開いているため、共通の notation 連結では「第2項」と読めず、網羅の検査が金額帯の内側の数字として止める。"
+          }
+        ]
+      },
+      "expected_tables": [
+        {
+          "table_id": "gesuidou-shueki-expenditure"
+        }
+      ],
+      "statement_kind": "public-enterprise"
+    },
+    {
+      "id": "suido-shueki-expenditure",
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "inputs": [
+        {
+          "sha256": "3ece3c367f5f309f7b580553cae5df10e0fb8a26c82a0c5374be19c1c6d8b02a"
+        }
+      ],
+      "options": {
+        "account": "水道事業会計",
+        "table_id": "suido-shueki-expenditure",
+        "pages": [
+          [
+            244,
+            245
+          ]
+        ],
+        "workflow": {
+          "layout": {
+            "pattern": "titled_table",
+            "options": {
+              "spread": {
+                "gutter": 0.5
+              },
+              "columns": {
+                "区分": {
+                  "heading": "項目"
+                },
+                "予算／当初予算額": {
+                  "kind": "amount"
+                },
+                "予算／補正予算額": {
+                  "kind": "amount"
+                },
+                "予算／予備費支出額": {
+                  "kind": "amount"
+                },
+                "予算／流用増減額": {
+                  "kind": "amount"
+                },
+                "予算／地方公営企業法第24条第3項の規定による支出額": {
+                  "kind": "amount"
+                },
+                "予算／小計": {
+                  "kind": "amount"
+                },
+                "予算／地方公営企業法第26条第2項の規定による繰越額": {
+                  "kind": "amount"
+                },
+                "額／合計": {
+                  "kind": "amount",
+                  "within": "予算"
+                },
+                "決算額": {
+                  "kind": "amount"
+                },
+                "地方公営企業法第26条第2項の規定による繰越額": {
+                  "kind": "amount"
+                },
+                "不用額": {
+                  "kind": "amount"
+                },
+                "備考": {
+                  "excluded": {
+                    "kind": "経費内訳",
+                    "reason": "仮払消費税の注記を取り込まない。決算額で科目の和が合うため。"
+                  }
+                }
+              },
+              "header": {
+                "section": {
+                  "title": "支出",
+                  "continued": [
+                    245
+                  ],
+                  "table": 2
+                }
+              }
+            }
+          },
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "subject": {
+              "pattern": "indent"
+            },
+            "breakdown": {}
+          },
+          "quirks": {
+            "blank_line_breaks": true,
+            "diagonal_header_cells": true
+          }
+        },
+        "excluded_boxes": [
+          {
+            "id": "p245-heading-article-26",
+            "page": 245,
+            "bbox": [
+              300.99,
+              462.93,
+              310.52,
+              472.37
+            ],
+            "kind": "本文",
+            "reason": "繰越額の欄の見出し「地方公営企業法第26条第2項の規定による繰越額」の条の番号（26）。金額ではなく法令の条番号。欄が広く見出しの字間が開いているため、共通の notation 連結では「第26条」と読めず、網羅の検査が金額帯の内側の数字として止める。"
+          },
+          {
+            "id": "p245-heading-item-2",
+            "page": 245,
+            "bbox": [
+              291.62,
+              473.49,
+              296.36,
+              482.93
+            ],
+            "kind": "本文",
+            "reason": "繰越額の欄の見出し「地方公営企業法第26条第2項の規定による繰越額」の項の番号（2）。金額ではなく法令の項番号。欄が広く見出しの字間が開いているため、共通の notation 連結では「第2項」と読めず、網羅の検査が金額帯の内側の数字として止める。"
+          }
+        ]
+      },
+      "expected_tables": [
+        {
+          "table_id": "suido-shueki-expenditure"
+        }
+      ],
+      "statement_kind": "public-enterprise"
     }
   ]
 }

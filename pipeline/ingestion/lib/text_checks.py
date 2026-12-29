@@ -17,6 +17,12 @@ TOP_MARGIN = .1
 BOTTOM_MARGIN = .08
 PAGE_NUMBER = re.compile(r'^[-‐－―(（]*[0-9]+[-‐－―)）]*(?:[-‐－―][0-9]+[-‐－―]*)?頁?$')
 FRAME_WORDS = re.compile(r'単位|予算|決算|明細書|説明書|会計|附属書|ページ|頁|歳出|歳入')
+
+
+def _frame_word_split(before: str, after: str) -> bool:
+    before = re.sub(r'[-‐－―(（]*[0-9]+[-‐－―)）]*$', '', before)
+    joined = before + after
+    return any(match.start() < len(before) < match.end() for match in FRAME_WORDS.finditer(joined))
 UNIT_CHARS = frozenset('千円')
 UNIT_WORDS = ('百万円', '千円', '円', '単位')
 TOTAL_WORDS = ('歳出合計', '歳入合計', '合計')
@@ -40,7 +46,7 @@ HEADING_WORDS = (
     '節', '千円', '円', '本年度', '前年度', '繰越', '流用', '充用', '翌年度', '事業', '内容', '摘要', '所属', '課',
     '支出負担行為額', '未済額', '執行率', '割合', '構成比', '計上', '当初', '補正', '継続費', '予備費', '支出', '及び',
     '繰越事業費', '繰越額', '現額', '逓次', '明許', '事故', '一部', '計', '歳出', '歳入', '予算', '流計', '比', '較', '減', '△',
-    '主管', '財源', '主', '管', '事業名', '所属名', '事業説明', '単位', '内訳', '科', '増減率')
+    '主管', '財源', '主', '管', '事業名', '所属名', '事業説明', '単位', '内訳', '科', '増減率', '充当')
 
 
 @dataclass(eq=False, slots=True)
@@ -479,7 +485,7 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
                     id(other) in reprinted and abs(other[0].y - line[0].y) <= 2 * max(line[0].height, 4.)
                     for other in lines[max(index - 2, 0):index + 3]):
                 reprinted.add(id(line))
-        for line in lines:
+        for index, line in enumerate(lines):
             text = ''.join(c.char for c in line)
             y = line[0].y
             if id(line) in reprinted:
@@ -489,8 +495,24 @@ def conserve(chars: list[Char], nodes: list[dict], amounts: list[dict], *, page_
             below = page in last_row and y > last_row[page] + 1
             margin = (height and y < height * TOP_MARGIN) or y > bottom - height * BOTTOM_MARGIN
             plain_number = not ''.join(c for c in text if not c.isdigit() and c not in SYMBOLS)
-            if (margin or above or below) and (PAGE_NUMBER.fullmatch(text) or plain_number) \
-                    or margin and FRAME_WORDS.search(text) or repeated[(round(y / 4), text)] >= often:
+            frame = (margin or above or below) and (PAGE_NUMBER.fullmatch(text) or plain_number) \
+                or margin and FRAME_WORDS.search(text) or repeated[(round(y / 4), text)] >= often
+            if not frame and margin and index:
+                previous = lines[index - 1]
+                previous_text = ''.join(c.char for c in previous)
+                previous_y = previous[0].y
+                previous_above = page in first_row and previous_y < first_row[page] - 1
+                previous_below = page in last_row and previous_y > last_row[page] + 1
+                previous_margin = (height and previous_y < height * TOP_MARGIN) \
+                    or previous_y > bottom - height * BOTTOM_MARGIN
+                previous_plain = not ''.join(c for c in previous_text if not c.isdigit() and c not in SYMBOLS)
+                previous_frame = (previous_margin or previous_above or previous_below) \
+                    and (PAGE_NUMBER.fullmatch(previous_text) or previous_plain) \
+                    or previous_margin and FRAME_WORDS.search(previous_text) \
+                    or repeated[(round(previous_y / 4), previous_text)] >= often
+                frame = previous_frame and 0 < y - previous_y <= 2 * max(previous[0].height, line[0].height, 4.) \
+                    and _frame_word_split(previous_text, text)
+            if frame:
                 rules['頁の枠'] += len(line)
                 continue
             if any(word in text for word in TOTAL_WORDS) and not _residue(text, [*TOTAL_WORDS, *UNIT_WORDS], digits=True):
