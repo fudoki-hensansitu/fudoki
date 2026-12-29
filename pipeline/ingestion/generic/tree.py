@@ -3070,6 +3070,10 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     wrapped := quirk((layout or {}).get(item.group.axis), 'wrapped_departments')) is not None \
                     and (split := wrapped.module.split(item)) is not None:
                 item.name, item.department = split
+            if not item.group.subject and item.name and (
+                    parenthesized := quirk((layout or {}).get(item.group.axis), 'parenthesized_departments')) is not None \
+                    and (split := parenthesized.module.split(item)) is not None:
+                item.name, item.department = split
             if not item.group.subject and (counts := quirk((layout or {}).get(item.group.axis), 'trailing_head_counts')) is not None:
                 item.name, counted = counts.module.split(item)
                 head_counts += counted

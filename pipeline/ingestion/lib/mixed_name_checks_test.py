@@ -35,6 +35,11 @@ class MixedNamesTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '1頁 '):
             self.check('0126000日中一時支援事業', '132128')
 
+    def test_the_code_exemption_is_per_fiscal_year(self):
+        self.check('0100100議員報酬等に要する経費', '132276', year=2025)
+        with self.assertRaisesRegex(ValueError, '1頁 '):
+            self.check('0100100議員報酬等に要する経費', '132276', year=2026)
+
     def test_the_exemption_is_per_fiscal_year(self):
         self.check('職員人件費52人', '132128', year=2025)
         with self.assertRaisesRegex(ValueError, '1頁 '):
