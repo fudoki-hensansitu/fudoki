@@ -1,0 +1,31 @@
+name: zz-links
+on:
+  push:
+    branches: [claude/project-links-hamura-hachioji-tle6d4]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/pipeline-setup
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: tables-*
+          merge-multiple: true
+          path: pipeline/.cache/tables
+          run-id: 52527721075
+          github-token: ${{ github.token }}
+      - working-directory: zz_links
+        run: |
+          { uv run --project ../pipeline python run.py
+            while read -r base new; do echo "## $base -> $new"; uv run --project ../pipeline python cmp.py "$base" "$new" out/*.parquet; done < pairs
+          } > result.txt 2>&1 || true
+          tail -c 3000 result.txt
+      - run: |
+          git config user.name ci && git config user.email ci@invalid
+          git add -f zz_links/result.txt zz_links/cut-*.json 2>/dev/null || git add -f zz_links/result.txt
+          git commit -qm "zz-links result [skip ci]" && git push origin HEAD:claude/project-links-hamura-hachioji-tle6d4
