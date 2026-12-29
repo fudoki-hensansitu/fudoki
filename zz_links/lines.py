@@ -24,13 +24,13 @@ def main():
                 if spec['jurisdiction'] not in codes or spec['direction'] != 'expenditure': continue
                 key = prepare.document_key(spec)
                 if key not in seen:
-                    try: prepare.load_document({}, spec); seen[key] = True
+                    try: prepare.load_document({}, spec, remote=True); seen[key] = True
                     except tables.Missing: seen[key] = False; print('missing', *key)
                 if seen[key]: kept.append(t)
             source['tables'] = kept
         return declared
     prepare.fiscal_inputs.declarations = available
-    prepare.prepare(warehouse, jurisdictions=set(codes))
+    prepare.prepare(warehouse, remote=True, jurisdictions=set(codes))
     done = subprocess.run(['dbt', 'build', '--exclude-resource-type', 'test', '--exclude-resource-type', 'unit_test', '--project-dir', str(prepare.DBT), '--profiles-dir', str(prepare.DBT),
         '--target-path', str(out / 'dbt'), '--log-path', str(out / 'logs'), '--select', '+int_project__lines',
         '--vars', json.dumps({'only_jurisdictions': sorted(codes)})], cwd=prepare.DBT,

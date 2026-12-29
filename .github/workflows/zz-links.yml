@@ -20,12 +20,21 @@ jobs:
           run-id: 52527721075
           github-token: ${{ github.token }}
       - working-directory: zz_links
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: uv run --project ../pipeline python run.py > build.txt 2>&1 || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lines
+          path: zz_links/out/*.parquet
+          retention-days: 2
+      - working-directory: zz_links
         run: |
-          { uv run --project ../pipeline python run.py
+          { cat build.txt; uv run --project ../pipeline python probe.py out/*.parquet
             while read -r base new; do echo "## $base -> $new"; uv run --project ../pipeline python cmp.py "$base" "$new" out/*.parquet; done < pairs
           } > result.txt 2>&1 || true
           tail -c 3000 result.txt
       - run: |
           git config user.name ci && git config user.email ci@invalid
-          git add -f zz_links/result.txt zz_links/cut-*.json 2>/dev/null || git add -f zz_links/result.txt
+          git add -f zz_links/result.txt zz_links/cut-*.json
           git commit -qm "zz-links result [skip ci]" && git push origin HEAD:claude/project-links-hamura-hachioji-tle6d4
