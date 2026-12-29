@@ -215,7 +215,19 @@
             },
             "pattern": "running_titles"
           }
-        }
+        },
+        "parent_corrections": [
+          {
+            "code": null,
+            "id": "kokuhoken-shippei-teatekin",
+            "name": "(傷病手当金)",
+            "page": 240,
+            "parent_code": "2",
+            "parent_name": "保険給付費",
+            "parent_page": 235,
+            "reason": "物理240頁の項「(傷病手当金)」は番号の無い項で、本年度 0千円・前年度 168千円。番号の無い行を直前の項5 葬祭諸費の目に読むが、原画では款2 保険給付費の項で、項の欄に「(傷病手当金)」と印字されている。総括には本年度 0 のため載らない。"
+          }
+        ]
       }
     },
     {
@@ -323,8 +335,29 @@
               }
             },
             "pattern": "running_titles"
+          },
+          "quirks": {
+            "codeless_titles": true
           }
-        }
+        },
+        "name_corrections": [
+          {
+            "id": "kouki-hoken-jigyouhi-kan",
+            "page": 270,
+            "code": null,
+            "observed_name": "(款)(保健事業費)",
+            "corrected_name": "(保健事業費)",
+            "reason": "物理270頁の款の見出しは「(款) (保健事業費)」と印字され、番号が無い。codeless_titles で款のノードにしたが、見出しの「(款)」まで名前に入ったため、款の名前「(保健事業費)」だけに直す。"
+          },
+          {
+            "id": "kouki-hoken-jigyouhi-kou",
+            "page": 270,
+            "code": null,
+            "observed_name": "(項)(保健事業費)",
+            "corrected_name": "(保健事業費)",
+            "reason": "物理270頁の項の見出しは「(項) (保健事業費)」と印字され、番号が無い。codeless_titles で項のノードにしたが、見出しの「(項)」まで名前に入ったため、項の名前「(保健事業費)」だけに直す。"
+          }
+        ]
       }
     }
   ],
