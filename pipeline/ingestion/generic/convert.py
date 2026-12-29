@@ -636,6 +636,9 @@ def receipt_notes(table: Table) -> list[str]:
     corrected = [n['text'] for n in table.built.notes if n.get('kind') == 'name correction']
     if corrected:
         notes.append(f'原画で確かめた名称の誤読 {len(corrected)} 件を、管理 JSON の name_corrections で印字に直した: {"・".join(corrected)}。')
+    removed = [n['text'] for n in table.built.notes if n.get('kind') == 'head count removal']
+    if removed:
+        notes.append(f'名前に付いた職員の人数 {len(removed)} 件を、管理 JSON の staff_counts で名前から外し、数量表に職員として回した: {"・".join(removed)}。')
     variants = [n['text'] for n in table.built.notes if n.get('kind') == 'variant characters']
     if variants:
         notes.append(f'Paddle が中国語の字形で読む字を、字形の対応表（ocr_variant_chars.json）で日本の字形に置き換えた: {"・".join(variants)}。')

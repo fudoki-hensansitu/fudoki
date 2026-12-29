@@ -6,6 +6,7 @@ import sys
 import time
 from pathlib import Path
 
+from ingestion.generic.patterns import load as load_pattern
 from ingestion.lib import node_tables, ocr_lookalikes, text_checks
 
 OCR_READING_CONVERTERS = frozenset({'fiscal/layouts/generic_scan/convert.py'})
@@ -35,10 +36,15 @@ def write_text_conservation(file: Path, inputs: list[dict], conversion: dict, ta
         read_pages |= {word['page'] for word in scope.get('words', ()) if word.get('page') is not None}
         reading = conservation_reading(conversion['converter'], inputs[0])
         chars, sizes, ocr_pages = text_checks.printed_chars(inputs[0], conversion['options'], sorted(read_pages), reading)
+        workflow = conversion['options'].get('workflow') or {}
+        staff = load_pattern('quirks', 'staff_counts') if any(
+            'staff_counts' in ((axis or {}).get('quirks') or {})
+            for axis in (workflow.get('hierarchy') or {}).get('breakdown', {}).values()) else None
         result = text_checks.conserve(
             chars, tables.nodes, tables.amounts, page_sizes=sizes, regions=scope.get('excluded_regions', ()),
             corrections=[rule for rule in conversion['options'].get('name_corrections', ())
-                         if reading == 'text' or 'observation_id' not in rule],
+                         if reading == 'text' or 'observation_id' not in rule]
+                        + (staff.as_corrections(workflow) if staff is not None else []),
             headings=[entry.get('header') or '' for entry in scope.get('amount_columns', ())],
             agreed={kind for entry in declared for kind in entry.get('unread_text', ())},
             respell=lambda page, text: ocr_lookalikes.read_as_printed(text) if page in ocr_pages else text)

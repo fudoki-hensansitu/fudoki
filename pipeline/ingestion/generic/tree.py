@@ -3074,6 +3074,11 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
                     parenthesized := quirk((layout or {}).get(item.group.axis), 'parenthesized_departments')) is not None \
                     and (split := parenthesized.module.split(item)) is not None:
                 item.name, item.department = split
+            if not item.group.subject and (staff := quirk((layout or {}).get(item.group.axis), 'staff_counts')) is not None:
+                item.name, counted, stripped = staff.module.strip(item, staff.value)
+                head_counts += counted
+                if stripped is not None:
+                    notes.append({'kind': 'head count removal', 'page': item.page, 'text': stripped})
             if not item.group.subject and (counts := quirk((layout or {}).get(item.group.axis), 'trailing_head_counts')) is not None:
                 item.name, counted = counts.module.split(item)
                 head_counts += counted
@@ -3379,6 +3384,9 @@ def build(logicals: list[Logical], judge=None, pattern: str = 'bands', detail: s
     repeated_amounts = repeated_parent_rows(nodes, amounts, unowned, unowned_runs)
     if (cells := document_quirk('repeated_breakdown_cells')) is not None:
         repeated_amounts += cells.module.take(nodes, amounts)
+    for settings in (layout or {}).values():
+        if (staff := quirk(settings, 'staff_counts')) is not None:
+            staff.module.check_applied_rules(staff.value, notes)
     return Built(nodes, _dedupe(amounts, unowned), unowned, notes, marked, skipped, repeated_codes, repeated_amounts, unpaid_rounds,
                  head_counts)
 

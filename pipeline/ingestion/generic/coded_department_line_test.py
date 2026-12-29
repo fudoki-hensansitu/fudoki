@@ -1,6 +1,9 @@
 import unittest
+from types import SimpleNamespace
 
 from ingestion.generic.detail_groups_test import details, note, subject
+from ingestion.generic.observe import Word
+from ingestion.generic.patterns.quirks import staff_counts
 
 SETTINGS = {'amount_brackets': True, 'bare_amounts': True, 'wrap': 'amount_on_last_line', 'hang_chars': 1}
 
@@ -74,6 +77,87 @@ class TrailingHeadCountsTest(unittest.TestCase):
             *subject('1', '民生費', 110, '900'), *note('審議会委員 10人', 110),
             *note('評価員 4人', 122), *note('職員給与費 3人', 134, '300')],
             quirks={'trailing_head_counts': True})], ['職員給与費'])
+
+
+def chars(text: str, y: float = 110) -> list:
+    return [Word(char, 240 + 9 * i, y, 249 + 9 * i, y + 9) for i, char in enumerate(text)]
+
+
+def staff_item(name: str, page: int = 1, y: float = 110, code: str = '1'):
+    return SimpleNamespace(page=page, code=code, name=name, y0=y, lines=[chars(name, y)])
+
+
+class StaffCountsTest(unittest.TestCase):
+    QUIRKS = {'trailing_head_counts': True, 'staff_counts': [
+        {'page': 1, 'code': '1', 'y': 110, 'observed_name': '職員費特別職3人一般職465人再任用職等25人',
+         'stripped_name': '職員費', 'reason': 'p1'},
+        {'page': 2, 'code': '1', 'observed_name': '職員費一般職17人[労務課]',
+         'stripped_name': '職員費[労務課]', 'reason': 'p2'},
+    ]}
+    SHORT_QUIRKS = {'trailing_head_counts': True, 'staff_counts': [
+        {'page': 1, 'code': '1', 'y': 110, 'observed_name': '職員費一般職10人再任用2人',
+         'stripped_name': '職員費', 'reason': 'p1'},
+        {'page': 2, 'code': '1', 'observed_name': '職員費一般職17人[労務課]',
+         'stripped_name': '職員費[労務課]', 'reason': 'p2'},
+    ]}
+
+    def test_the_staff_numbers_in_the_middle_of_a_name_are_not_part_of_it(self):
+        self.assertEqual([name for _, _, name, _ in read([
+            *subject('1', '民生費', 110, '900'),
+            *note('1', 110, x=240), *note('職員費一般職10人再任用2人', 110, '300', x=254)],
+            [*subject('1', '民生費', 110, '900'),
+            *note('1', 110, x=240), *note('職員費一般職17人[労務課]', 110, '300', x=254)],
+            quirks=self.SHORT_QUIRKS)], ['職員費', '職員費[労務課]'])
+
+    def test_a_name_with_no_declaration_keeps_the_numbers_in_the_middle(self):
+        self.assertEqual([name for _, _, name, _ in read([
+            *subject('1', '民生費', 110, '900'), *note('1 職員費一般職17人[労務課]', 110, '300'),
+            *note('街路事業費(補助)', 122, '300')],
+            quirks={'trailing_head_counts': True})], ['職員費一般職17人[労務課]', '街路事業費(補助)'])
+
+    def test_the_removed_staff_numbers_are_returned_as_glyphs(self):
+        name, counted, note_text = staff_counts.strip(
+            staff_item('職員費特別職3人一般職465人再任用職等25人'), self.QUIRKS['staff_counts'])
+        self.assertEqual(name, '職員費')
+        self.assertEqual(''.join(glyph.text for glyph in counted), '3人465人25人')
+        self.assertEqual(note_text, '1頁 職員費特別職3人一般職465人再任用職等25人→職員費')
+
+    def test_the_removed_staff_numbers_before_a_department_note_are_returned(self):
+        name, counted, _ = staff_counts.strip(
+            staff_item('職員費一般職17人[労務課]', page=2), self.QUIRKS['staff_counts'])
+        self.assertEqual((name, ''.join(glyph.text for glyph in counted)), ('職員費[労務課]', '17人'))
+
+    def test_an_undeclared_name_is_left_alone(self):
+        item = staff_item('街路事業費(補助)')
+        self.assertEqual(staff_counts.strip(item, self.QUIRKS['staff_counts']), (item.name, [], None))
+
+    def test_a_declaration_that_is_not_a_span_removal_fails(self):
+        with self.assertRaises(ValueError):
+            staff_counts.strip(staff_item('職員費特別職3人'), [
+                {'page': 1, 'observed_name': '職員費特別職3人', 'stripped_name': '職員課', 'reason': 'r'}])
+
+    def test_a_rule_whose_y_is_far_from_the_row_does_not_match(self):
+        item = staff_item('職員費特別職3人一般職465人再任用職等25人', y=200)
+        self.assertEqual(staff_counts.strip(item, self.QUIRKS['staff_counts']), (item.name, [], None))
+
+    def test_two_rules_for_the_same_row_fail(self):
+        with self.assertRaises(ValueError):
+            staff_counts.strip(staff_item('職員費特別職3人一般職465人再任用職等25人'), [
+                {'page': 1, 'observed_name': '職員費特別職3人一般職465人再任用職等25人',
+                 'stripped_name': '職員費', 'reason': 'r'},
+                {'page': 1, 'code': '1', 'observed_name': '職員費特別職3人一般職465人再任用職等25人',
+                 'stripped_name': '職員費', 'reason': 'r'}])
+
+    def test_a_declaration_with_no_matching_row_fails_the_check(self):
+        with self.assertRaises(ValueError):
+            staff_counts.check_applied(
+                {'hierarchy': {'breakdown': {'説明': {'quirks': {'staff_counts': [
+                    {'page': 1, 'observed_name': '職員費特別職3人', 'stripped_name': '職員費', 'reason': 'r'}]}}}}},
+                [])
+        staff_counts.check_applied(
+            {'hierarchy': {'breakdown': {'説明': {'quirks': {'staff_counts': [
+                {'page': 1, 'observed_name': '職員費特別職3人', 'stripped_name': '職員費', 'reason': 'r'}]}}}}},
+            [{'kind': 'head count removal', 'page': 1, 'text': '1頁 職員費特別職3人→職員費'}])
 
 
 if __name__ == '__main__':
