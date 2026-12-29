@@ -235,13 +235,8 @@ def link_children(linked: list[Year]) -> None:
 
 def link_previous(current: list[Year], previous: list[Year]) -> None:
     roots = [y for y in current if y.parent is None]
-    linked = pair(roots, [y for y in previous if y.parent is None], lambda x, name: (x.scope, name))
-    link_children(linked)
-    used = {id(y.previous) for y in current if y.previous}
-    linked_more = pair([y for y in current if y.parent is not None and y.parent.previous is None],
-                       [y for y in previous if y.parent is not None and id(y.parent) not in used],
-                       lambda x, name: (x.scope, x.names[:-1], name, department_of(x)))
-    link_children(linked_more)
+    link_children(pair(roots, [y for y in previous if y.parent is None], lambda x, name: (x.scope, name)))
+    link_children(pair(current, previous, lambda x, name: (x.scope, x.names[:-1], name, department_of(x))))
 
 
 def project_id(line: Line, *salt: object) -> str:
