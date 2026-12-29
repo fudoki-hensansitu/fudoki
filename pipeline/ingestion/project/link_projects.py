@@ -23,6 +23,9 @@ KEY = ('jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'kan
 COUNT = re.compile(r'(?<![第0-9,.])(?:延べ?|約|定員)?[0-9][0-9,.]*(?:か所|箇所|ヶ所|カ所|世帯|施設|団体|園|人|件|校|名|回|台|戸|床|室|館|個|点|冊|枚|日|か月|ヶ月|月|年|千円|万円|円|kW|t|%)')
 
 
+STAFF_COUNTS = re.compile(r'(?:(?:特別職|一般職|再任用職等?|議員)[0-9][0-9,.]*人(?:\([0-9][0-9,.]*人\))?)+(?:特別職|一般職|再任用職等?|議員)?(?=$|\[[^\[\]]*\]$)')
+
+
 TRAILING_NUMBERS = re.compile(r'(?<![第0-9,.])[0-9][0-9,.×=\s]*$')
 
 
@@ -233,10 +236,34 @@ def link_children(linked: list[Year]) -> None:
         queue += pair(parent.children, parent.previous.children, lambda x, name: name)
 
 
+def staff_out_printed(line: Line) -> str:
+    name = printed(line.name)
+    return STAFF_COUNTS.sub('', name) or name
+
+
+def staff_out_counted(line: Line) -> str:
+    name = normalize(line.name)
+    return loose(STAFF_COUNTS.sub('', name) or name)
+
+
+def link_staff(current: list[Year], previous: list[Year], name) -> None:
+    used = {id(y.previous) for y in current if y.previous}
+    found = unique_pairs([y for y in current if not y.previous], [p for p in previous if id(p) not in used],
+                         lambda y: (y.line.key[2], y.line.scope, y.line.names[:-1], name(y.line)))
+    linked = []
+    for y, p in found:
+        if any(STAFF_COUNTS.search(printed(x.line.name)) for x in (y, p)):
+            y.previous = p
+            linked.append(y)
+    link_children(linked)
+
+
 def link_previous(current: list[Year], previous: list[Year]) -> None:
+    link_staff(current, previous, staff_out_printed)
     roots = [y for y in current if y.parent is None]
     link_children(pair(roots, [y for y in previous if y.parent is None], lambda x, name: (x.scope, name)))
     link_children(pair(current, previous, lambda x, name: (x.scope, x.names[:-1], name, department_of(x))))
+    link_staff(current, previous, staff_out_counted)
 
 
 def project_id(line: Line, *salt: object) -> str:

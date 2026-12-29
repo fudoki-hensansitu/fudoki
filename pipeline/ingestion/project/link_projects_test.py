@@ -48,6 +48,14 @@ class LinkPreviousTest(unittest.TestCase):
         ])
         self.assertNotEqual(ids['a1'], ids['b1'])
 
+    def test_役職語と人数だけの名前は役職語を残して前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2025, ['人件費']), row('a1', 2025, ['人件費', '一般職96人'], 'a'), row('a2', 2025, ['人件費', '給料一般職145人'], 'a'),
+            row('b', 2026, ['人件費']), row('b1', 2026, ['人件費', '一般職'], 'b'), row('b2', 2026, ['人件費', '給料一般職'], 'b'),
+        ])
+        self.assertEqual(ids['a1'], ids['b1'])
+        self.assertEqual(ids['a2'], ids['b2'])
+
     def test_所管課の括弧が付く人数付きの名前は括弧の付く前の年度と結ぶ(self):
         ids = self.ids([
             row('a1', 2025, ['議員報酬及び期末手当等'], kind='settlement'),
