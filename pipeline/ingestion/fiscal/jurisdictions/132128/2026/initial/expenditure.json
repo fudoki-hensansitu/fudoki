@@ -58,7 +58,8 @@
                   "amount_brackets": true
                 },
                 "quirks": {
-                  "unit_marked": "千円"
+                  "unit_marked": "千円",
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -129,7 +130,8 @@
                   "amount_brackets": true
                 },
                 "quirks": {
-                  "unit_marked": "千円"
+                  "unit_marked": "千円",
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -201,7 +203,8 @@
                   "amount_brackets": true
                 },
                 "quirks": {
-                  "unit_marked": "千円"
+                  "unit_marked": "千円",
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -272,7 +275,8 @@
                   "amount_brackets": true
                 },
                 "quirks": {
-                  "unit_marked": "千円"
+                  "unit_marked": "千円",
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -343,7 +347,8 @@
                   "amount_brackets": true
                 },
                 "quirks": {
-                  "unit_marked": "千円"
+                  "unit_marked": "千円",
+                  "trailing_head_counts": true
                 }
               }
             }
