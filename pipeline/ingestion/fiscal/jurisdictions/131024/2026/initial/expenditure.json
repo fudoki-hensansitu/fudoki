@@ -81,7 +81,16 @@
                   "office_departments": true,
                   "wrapped_departments": true,
                   "amount_first_wraps": 250,
-                  "kana_set_apart": true
+                  "kana_set_apart": true,
+                  "staff_counts": [
+                    {
+                      "id": "p36-staff-counts",
+                      "page": 36,
+                      "observed_name": "障害者相談員8人",
+                      "stripped_name": "障害者相談員",
+                      "reason": "歳出 p.36 の「障害者相談員」の内訳は相談員 8人の報酬（305千円）で、委嘱された相談員の人数である。積算の数量ではないため名前から外し、「障害者相談員」だけにする。"
+                    }
+                  ]
                 }
               }
             }
