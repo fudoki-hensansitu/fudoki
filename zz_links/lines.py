@@ -12,6 +12,24 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     warehouse = out / 'warehouse.duckdb'
     warehouse.unlink(missing_ok=True)
+    from ingestion.fiscal import tables
+    whole = prepare.fiscal_inputs.declarations
+    def available():
+        declared, seen, found = whole(), {}, []
+        for source in declared:
+            if source['name'] not in ('fiscal_pdf', 'fiscal_csv'): continue
+            kept = []
+            for t in source['tables']:
+                spec = t['meta']
+                if spec['jurisdiction'] not in codes or spec['direction'] != 'expenditure': continue
+                key = prepare.document_key(spec)
+                if key not in seen:
+                    try: prepare.load_document({}, spec); seen[key] = True
+                    except tables.Missing: seen[key] = False; print('missing', *key)
+                if seen[key]: kept.append(t)
+            source['tables'] = kept
+        return declared
+    prepare.fiscal_inputs.declarations = available
     prepare.prepare(warehouse, jurisdictions=set(codes))
     done = subprocess.run(['dbt', 'build', '--exclude-resource-type', 'test', '--exclude-resource-type', 'unit_test', '--project-dir', str(prepare.DBT), '--profiles-dir', str(prepare.DBT),
         '--target-path', str(out / 'dbt'), '--log-path', str(out / 'logs'), '--select', '+int_project__lines',
