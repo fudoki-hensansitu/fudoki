@@ -1,0 +1,212 @@
+ Traceback (most recent call last):
+  File "/home/runner/work/fudoki/fudoki/zz_links/lines.py", line 28, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/fudoki/fudoki/zz_links/lines.py", line 15, in main
+    prepare.prepare(warehouse, jurisdictions=set(codes))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 146, in prepare
+    with duckdb.connect(str(warehouse)) as con:
+         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 155, in prepare
+    document, directory = load_document(documents, spec, remote=remote)
+                          ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 99, in load_document
+    document['tables'], directory = tables.load(document, remote=remote)
+                                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/ingestion/fiscal/tables.py", line 173, in load
+    raise Missing(f'変換した表が無い: {name}（手元では ingestion:convert で作る）')
+ingestion.fiscal.tables.Missing: 変換した表が無い: 131024/2023/settlement/expenditure-95702da36d0fea78449dc43d7dfd2e18（手元では ingestion:convert で作る）
+
+ Traceback (most recent call last):
+  File "/home/runner/work/fudoki/fudoki/zz_links/lines.py", line 28, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/fudoki/fudoki/zz_links/lines.py", line 15, in main
+    prepare.prepare(warehouse, jurisdictions=set(codes))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 146, in prepare
+    with duckdb.connect(str(warehouse)) as con:
+         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 155, in prepare
+    document, directory = load_document(documents, spec, remote=remote)
+                          ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 99, in load_document
+    document['tables'], directory = tables.load(document, remote=remote)
+                                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/ingestion/fiscal/tables.py", line 173, in load
+    raise Missing(f'変換した表が無い: {name}（手元では ingestion:convert で作る）')
+ingestion.fiscal.tables.Missing: 変換した表が無い: 133639/2023/initial/revenue-5e7c4c6f312400115104ac16c1f49f5e（手元では ingestion:convert で作る）
+
+02 (65274, 6)
+ 
+03 (69569, 7)
+ 
+04 (152605, 7)
+ 
+ Traceback (most recent call last):
+  File "/home/runner/work/fudoki/fudoki/zz_links/lines.py", line 28, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/fudoki/fudoki/zz_links/lines.py", line 15, in main
+    prepare.prepare(warehouse, jurisdictions=set(codes))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 146, in prepare
+    with duckdb.connect(str(warehouse)) as con:
+         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 155, in prepare
+    document, directory = load_document(documents, spec, remote=remote)
+                          ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 99, in load_document
+    document['tables'], directory = tables.load(document, remote=remote)
+                                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/ingestion/fiscal/tables.py", line 173, in load
+    raise Missing(f'変換した表が無い: {name}（手元では ingestion:convert で作る）')
+ingestion.fiscal.tables.Missing: 変換した表が無い: 131156/2023/settlement/expenditure-c0ebf4369507aa9ca21f115db657c966（手元では ingestion:convert で作る）
+
+ Traceback (most recent call last):
+  File "/home/runner/work/fudoki/fudoki/zz_links/lines.py", line 28, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/fudoki/fudoki/zz_links/lines.py", line 15, in main
+    prepare.prepare(warehouse, jurisdictions=set(codes))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 146, in prepare
+    with duckdb.connect(str(warehouse)) as con:
+         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 155, in prepare
+    document, directory = load_document(documents, spec, remote=remote)
+                          ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 99, in load_document
+    document['tables'], directory = tables.load(document, remote=remote)
+                                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/ingestion/fiscal/tables.py", line 173, in load
+    raise Missing(f'変換した表が無い: {name}（手元では ingestion:convert で作る）')
+ingestion.fiscal.tables.Missing: 変換した表が無い: 072052/2023/settlement/revenue-5d239fffc8a8a16104b45a1c72babbc0（手元では ingestion:convert で作る）
+
+ Traceback (most recent call last):
+  File "/home/runner/work/fudoki/fudoki/zz_links/lines.py", line 28, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/fudoki/fudoki/zz_links/lines.py", line 15, in main
+    prepare.prepare(warehouse, jurisdictions=set(codes))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 146, in prepare
+    with duckdb.connect(str(warehouse)) as con:
+         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 155, in prepare
+    document, directory = load_document(documents, spec, remote=remote)
+                          ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 99, in load_document
+    document['tables'], directory = tables.load(document, remote=remote)
+                                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/ingestion/fiscal/tables.py", line 173, in load
+    raise Missing(f'変換した表が無い: {name}（手元では ingestion:convert で作る）')
+ingestion.fiscal.tables.Missing: 変換した表が無い: 132021/2025/settlement/expenditure-415849048594b55d97609cd36a5dedea（手元では ingestion:convert で作る）
+
+ Traceback (most recent call last):
+  File "/home/runner/work/fudoki/fudoki/zz_links/lines.py", line 28, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/fudoki/fudoki/zz_links/lines.py", line 15, in main
+    prepare.prepare(warehouse, jurisdictions=set(codes))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 146, in prepare
+    with duckdb.connect(str(warehouse)) as con:
+         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 155, in prepare
+    document, directory = load_document(documents, spec, remote=remote)
+                          ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/dbt/scripts/prepare.py", line 99, in load_document
+    document['tables'], directory = tables.load(document, remote=remote)
+                                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/fudoki/fudoki/pipeline/ingestion/fiscal/tables.py", line 173, in load
+    raise Missing(f'変換した表が無い: {name}（手元では ingestion:convert で作る）')
+ingestion.fiscal.tables.Missing: 変換した表が無い: 131105/2023/initial/expenditure-ecec813d8cafc2abfc411b666b95aecd（手元では ingestion:convert で作る）
+
+## v_main@pub -> v_hamura_old
+132276 renamed 533
+code	行	ID変化	切れる	うち同じ	戻る	消えるID	増えるID
+132080	26886	408	55	55	324	295	55
+132276	47416	216	0	0	175	216	41
+計	287448	624	55	55	499	511	96	自治体20
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["地区整備事業費","中心市街地区画道路等整備費"] |  | 0dadb3b3-19b0-54c2-b599-934bf8ffeea0 | 2287fdd1-35ea-57ba-b28a-807731bd359d | 9a379ba1-97e5-566b-8215-537880db9434
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["地区整備事業費","中心市街地鉄道敷地等整備費"] |  | 7e3bd3ae-ec35-5350-bbf1-889bbdc144b0 | 169652a5-8b73-5c1f-893c-78cdc0a07723 | 02fbc9ae-cf82-5699-8635-f71ee2473eb5
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["地区整備事業費","中心市街地駅前広場等整備費"] |  | 92d18acc-73d3-54f6-9c83-81dd156f6170 | 7682ddaa-8c0c-59a5-96f5-c88b5bf147ab | 289d8a27-aebb-5508-a2e4-7e2d02f2ab5f
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["地区整備事業費","地区整備計画図書作成等事業費"] |  | d0928d63-0dfe-5706-9685-4538ea6d6eda | fadf0cf4-59fc-5d85-a307-96afd981549f | fed556ea-cd40-5b24-b49a-cf56937e9939
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["地区整備事業費","東部地区整備事業費"] |  | e892244a-e2b9-5883-8b8e-183bc2682648 | c2600380-2859-54e8-b3fb-48d2a0abe83d | c3041119-bfce-5a84-a2d7-37e9af0367ba
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["地区整備事業費","測量等委託料"] |  | 99e779f4-f0b7-54c2-8749-62af22820059 | 86d2592c-bc45-530d-a4bf-8d913fb24c56 | daf37653-1822-5f08-ae8e-a5e3153e7bad
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","事業促進委託料"] |  | 251df63c-a0b8-5d91-b922-10f9d7cbc1fc | f8935619-433f-5597-9c4a-3327d7730c91 | ee611097-6e69-52b2-ad79-f6761c397f0f
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","光ディスク入力委託料"] |  | 9b8b3ea2-0d66-566c-bd00-90526638d3c6 | edb4fb21-7c9a-5731-925a-fea67150dd4c | 72608af1-b051-58e3-bf82-21fa9c35f9ea
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","公共サイン整備事業費"] |  | 59bf9323-37dd-51ab-a887-29df2291460a | ea57aa08-b2bd-5782-a0a9-9b60114aa675 | dec0da6f-1aa2-5ec5-8e2b-fee9dbe830b8
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","景観アドバイザー謝礼"] |  | e60e3606-d9a1-5807-83d3-ef629042dff3 | a560c026-8b3a-5c89-8397-508491800460 | c648c558-850f-53d2-b94d-beec69ffd62b
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","景観審議会委員報酬"] |  | 34193e81-2a77-5838-af66-bc16d4079c83 | 24488273-53eb-5c60-af8a-af417e295481 | becccd94-eb18-5044-81d0-ecca3c1356bf
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","景観計画等検討調査費"] |  | 96862a72-f444-5853-bd8a-860c139b4ca5 | 7c1b4287-144d-5d40-bdb7-ba8965a7dd23 | a2ae5ae3-a908-546b-8621-ae0278b9f97e
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","機器借上料"] |  | b95aa77b-fab5-5c7a-9018-b5fd3d2c9479 | bbb9b1b0-fabf-572d-9275-351eec487c81 | 791b6f97-5927-55e7-ab5a-e085b83630d3
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","機器等借上料"] |  | 897e4493-9d51-50a5-8694-1f128cb79c6a | 0f8f06f8-461b-5809-b9a3-d87f9feb5782 | 66df9a08-11ea-5210-999c-9c1b3cf9ffc2
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","生産緑地地区図書等作成委託料"] |  | f12abc81-b79f-5394-bef1-e171c6b88ca1 | df5d5809-3e64-57b7-bd64-c486ce143055 | bdf1902b-6e3f-5c67-9364-4394c591b20a
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","生産緑地看板管理費"] |  | 18cccda9-dae4-56a7-a4eb-18b72e878dfe | 276a3380-224a-5939-8a5d-65c0919b1051 | b82357c2-812a-5f19-923b-5885fe622523
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","街づくり専門員報酬等"] |  | 67a83d72-5257-54c6-a658-035098727966 | ea90b4e4-e6e6-5b17-90ee-7768ec57dd3f | a7d420e8-2159-5d14-809e-35e27d5d3cc3
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","街づくり専門員旅費"] |  | a6cfb580-d233-544b-b407-62136484b8bc | 3da62319-1f95-58d5-93c6-74540264ac3c | 91b250f3-9d91-517e-a27d-bce68b09821b
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","街区表示板表示費"] |  | 6419b107-497e-508e-805b-0a994fec7f3a | 6ec49cff-6a60-5d3b-a6fd-ebbb90db7145 | ea51eed3-dd22-59d9-b2ee-872ebabe25e2
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","都市計画マスタープラン策定等検討調査費"] |  | d5d1afab-cbd4-5bcf-ab3c-eae9eb9da9ee | 4059525c-fe6e-544c-ba24-bc97dcfb24cb | 0e60e1c6-03c5-5841-a7f2-71ad25adf22a
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","都市計画審議会委員等報酬"] |  | 2184acf5-b9be-589a-9d5b-d604154cb295 | 5ee5fe03-f78f-50d5-9b6b-9b9a0559bc46 | 46739e83-90cb-5f0e-9134-1d0ce0d4e790
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","都市計画情報管理システム費"] |  | fe2adf17-1bf5-541c-b760-eba01c6e810e | d61e68fa-aa36-5ad9-81ca-5a5133ceb420 | 6f219a18-9960-5652-b9a4-56fbaf101cbc
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","都市計画情報管理費"] |  | bcd90dce-97a2-53a2-a73d-289f89e6fa67 | 16d556eb-5ce4-55a7-93f5-96d94e109f7b | 71492829-e94e-5ca8-ae4f-7378c702fbc7
+True | 132080 | 2024 | settlement | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費#2","交通計画等策定費"] |  | 2aa8e7a8-54bc-5d52-b73d-16a19502d50d | a8b40449-b25b-517a-b2e1-97fdd5c27d08 | a7376ff1-e24f-53cb-ab74-4bb37951451f
+True | 132080 | 2024 | settlement | 一般会計 | 民生費 | 児童福祉費 | 児童福祉総務費 | ["児童福祉総務事務費#4","車両管理費","・自動車重量税"] |  | 0ae697a6-4adc-5652-b5e1-07ac5031906a | a8731575-1e43-5061-8fb9-4bec4b79a6bd | fe005948-67ac-5d23-bcef-4e77c3571411
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["地区整備事業費","・中心市街地区画道路等整備費"] |  | d7ebf5c3-4aba-54de-9e1f-0c29ab1ab6fe | 25196b9f-8830-5235-b276-c1a7d5c505de | 5a3c4ddc-ddae-5ee9-85d2-9abb8780ff18
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["地区整備事業費","・中心市街地鉄道敷地等整備費"] |  | 92e9ee4f-7df3-55d8-b866-cc8e71051e04 | d692f9fb-cd44-50dd-a2e1-ea623ef56d15 | f056e5d9-a0d8-5253-95a9-2dd6b2da28f8
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["地区整備事業費","・中心市街地駅前広場等整備費"] |  | 3cd2d361-0f05-5e54-ba13-c45ae3d5b153 | 49de39a8-ab2d-5fd2-96d3-9d26047f7043 | eab14a3d-0371-5673-9696-c9b6d3d11346
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["地区整備事業費","・中心市街地駅前広場等整備費(債務負担解消分)"] |  | dd459891-abce-5bbb-a308-36188eec677c | 7729b73d-3f98-5d58-894a-558dea73a9b1 | 725f050d-9258-53fd-a53d-0a2f4164446d
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["地区整備事業費","・地区整備計画図書作成等事業費"] |  | 78d90280-85b6-5fe4-8e60-334e0000ec29 | e4313d59-e925-5f2c-b6eb-099f8df9dc31 | f807de88-13ba-5311-99c5-d9a2be888ed3
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["地区整備事業費","・東部地区整備事業費"] |  | 6b43269d-ad21-5b7e-9b86-3cc2a3250a1d | afe3581f-74cb-520d-babc-666b78dea20c | 66cf5ba7-ba75-5ca1-b4f4-fd3339ae9315
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["地区整備事業費","・測量等委託料"] |  | 4ca9087f-c186-58f6-a831-e765aa0cd37e | 07e4b47f-ba4b-5355-bb8a-9add267b8561 | f111dfe1-20cb-57ac-8ab1-0c9113c83f62
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・事業促進委託料"] |  | 580df70f-3b8c-58d0-bff2-9663be70d820 | b7722cec-9542-5361-9140-e7cf372cb928 | 95c3dcca-2985-5f20-a987-2b581e2164f8
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・光ディスク入力委託料"] |  | fbedb810-0ac3-507a-8c90-5921f042c28a | 4e83e417-e1b1-501b-b56d-7a08826f5af7 | 6290244b-953f-54bb-8213-af54e479c876
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・公共サイン整備事業費"] |  | 2faf10d6-46b2-5fc6-bde8-3caa331d462b | 53d45d8e-533b-5897-a92e-d41ed3f14ee8 | 1b9d3615-f70a-54c8-8fa0-a4b3b4688f1d
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・印刷製本費"] |  | 20b5de53-03c0-50e1-89a7-6c1faa57f4a7 | 3b4991d6-da5b-5dd8-ad92-7d4b3b3f60e9 | d45d4aa1-f20d-5176-b741-bf5dd8417466
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・景観アドバイザー謝礼"] |  | 5403e9bd-af03-54b1-88c1-a2861504d898 | 44fe8d6f-045d-56c7-a228-862c28f6ccbe | d70cd847-69a9-542d-8c45-660b831905bf
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・景観審議会委員報酬10人"] |  | 028b7e55-0c60-5b8b-ac1e-ab21f0cdf0ff | e2349654-fc5f-5503-bcde-5417ae85da35 | 767db9b2-a2d9-5250-b9ff-7cfa626ec77b
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・景観計画等検討調査費"] |  | 32402e9c-5ba1-557a-ae69-b1c485a92aaf | 8770fc65-d2ac-5327-b5ae-1a04b05dcd49 | 7c44c2a0-d700-5889-bb48-a3cae40796f4
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・機器借上料"] |  | 531127c7-81a8-5a47-b9a9-21ab62a72281 | b57e66d6-7749-5fe9-a4da-43a8e4a31cf4 | 60996f0f-9f70-59a0-805e-8c0186f43f92
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・機器等借上料"] |  | fe91ac6b-c101-59d2-9ee7-dd5f6dff7f05 | 9bbef836-f12a-5fef-8d4d-4a92f9e930ac | 324482ad-cbee-5a90-87bb-61e66aa4810c
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・生産緑地地区図書等作成委託料"] |  | a4e75b7f-104b-5e5f-a323-64303ba5adb4 | d22cf8e5-e0ae-5dae-ac3c-e9bf3c40f0d0 | ab3ecc5f-7a63-5cb4-97e1-fd374b2a250c
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・生産緑地看板管理費"] |  | 6371aeb3-0434-52e3-aff9-69296907eb25 | 2ded8715-8ecc-5026-88d5-28a31859afa3 | f04f8a77-0b72-59dc-96e6-e426c4f5f587
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・街づくり専門員報酬等"] |  | 4db209e4-3fac-5797-b3dd-67e82176342b | 0d951753-70c3-5291-9216-d334a7f46e5a | 3f852789-4391-5b59-bad9-7b4a55ad113f
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・街づくり専門員旅費"] |  | 93f3169f-ee31-53aa-bf12-6448799aaee3 | f186da73-a886-53a2-90e6-68e39cdb6a3f | 2c8a2cff-5548-569f-9234-ed99e7058cde
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・街区表示板表示費"] |  | 8efd686a-727a-5a36-ab80-d76dc0210542 | a82067f5-7cf8-5725-b686-586d373749f3 | 4388959a-343a-5a16-8dd4-518e0edef79e
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・都市計画マスタープラン策定等検討調査費"] |  | c31f180a-7291-53d3-b5e3-6543c5cd0615 | 044a24c9-209b-5d55-a896-72ec50cf8f54 | a4970d02-87bd-5ac6-b433-8d73ac85b287
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・都市計画審議会委員等報酬12人"] |  | 03ddfb4c-2dee-5e0c-bc52-c46a8f6a63ea | 7f6375bb-e85d-5055-804b-4efcf6d01b33 | a6739b1c-98fa-5e6a-97c5-39ac3febe32a
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・都市計画情報管理システム費"] |  | a3d801c0-2ba1-54b7-aad0-2ec51c36a50d | 055a09b8-aafa-571f-9162-ea9d7b1a2b15 | 34a82554-7471-51b4-afec-e28e53115de3
+True | 132080 | 2025 | initial | 一般会計 | 土木費 | 都市計画費 | 都市計画総務費 | ["都市計画管理事務費","・都市計画情報管理費"] |  | ed18584f-e499-5b10-bf0c-b1bc47bcdb80 | c173de84-fe51-57a0-933c-9f46fe50cea8 | cfc112a7-2bed-57ca-b14b-e13b32523a1e
+True | 132080 | 2026 | initial | 一般会計 | 民生費 | 児童福祉費 | 児童福祉総務費 | ["児童福祉総務事業費#2","・ヤングケアラー支援事業費"] |  | dab3f449-ea1c-532d-a7f8-7e153293c061 | 801ef704-ea1a-59a6-9344-457b2a397e78 | 1496265e-c303-5bea-90e0-25c14237afc6
+True | 132080 | 2026 | initial | 一般会計 | 民生費 | 児童福祉費 | 児童福祉総務費 | ["子育て支援事業費#2","・子どもショートステイ事業費"] |  | f74d0e5c-4384-50d6-8989-2958ca396b18 | 327666cb-761f-53f7-b1e3-61f3a56bcb6e | 3891f4bd-6405-5f12-ab7a-a018af0b3d0c
+True | 132080 | 2026 | initial | 一般会計 | 民生費 | 社会福祉費 | 高齢者福祉費 | ["介護保険事務費","・介護人材確保対策事業費"] |  | 4a4d518d-0222-5481-8bb4-bd5f6292fa38 | a382c736-8b08-5407-8b93-8bc1676840bb | 8c5323d7-5695-58cb-957b-8d4494d4affa
+True | 132080 | 2026 | initial | 一般会計 | 衛生費 | 保健衛生費 | 予防費 | ["予防対策費","・医薬材料費"] |  | 82077baa-720d-50af-8cd0-e009fc9179eb | 911d200d-6940-5d23-8a73-aae06994ec36 | e4a33a9c-228a-5857-bd40-8ca39345040d
+True | 132080 | 2026 | initial | 一般会計 | 衛生費 | 保健衛生費 | 保健衛生総務費 | ["保健衛生管理事務費","・東京都医療費助成等事務費"] |  | 5077be14-1752-5f4e-933a-e58552322d16 | 47414c1a-e544-5162-8532-6b10472f2526 | 6389996a-df98-5dd6-a74b-64c248008583
+## v_main@pub -> v_hamura_mu
+132276 renamed 533
+code	行	ID変化	切れる	うち同じ	戻る	消えるID	増えるID
+132080	26886	333	0	0	324	295	0
+132276	47416	216	0	0	175	216	41
+計	287448	549	0	0	499	511	41	自治体20
+## v_main@pub -> v_hamura
+132276 renamed 533
+code	行	ID変化	切れる	うち同じ	戻る	消えるID	増えるID
+132080	26886	333	0	0	324	295	0
+132276	47416	216	0	0	175	216	41
+計	287448	549	0	0	499	511	41	自治体20
+## v_hamura -> v_hachi
+code	行	ID変化	切れる	うち同じ	戻る	消えるID	増えるID
+132080	26886	4	0	0	2	2	0
+計	287448	4	0	0	2	2	0	自治体20
+## v_hamura -> v_hachi@staff
+132012 renamed 0
+code	行	ID変化	切れる	うち同じ	戻る	消えるID	増えるID
+132080	26886	4	0	0	2	2	0
+計	287448	4	0	0	2	2	0	自治体20
+## v_hamura -> v_hamura@staff
+132012 renamed 0
+code	行	ID変化	切れる	うち同じ	戻る	消えるID	増えるID
+計	287448	0	0	0	0	0	0	自治体20
