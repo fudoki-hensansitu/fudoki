@@ -73,6 +73,9 @@ class MixedNamesTest(unittest.TestCase):
         self.check('職員人件費52人', '131237', year=2025)
         with self.assertRaisesRegex(ValueError, '1頁 '):
             self.check('職員人件費52人', '131237', year=2026)
+        self.check('職員人件費52人', '132047', year=2025)
+        with self.assertRaisesRegex(ValueError, '1頁 '):
+            self.check('職員人件費52人', '132047', year=2026)
 
 
 if __name__ == '__main__':
