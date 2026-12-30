@@ -41,7 +41,7 @@ export const ListInputSchema = z.strictObject({ ...filters, page_size: pageSize(
 
 const listDescription =
   'List municipality names and codes. Use it to turn a municipality name or code into the name (jurisdictions/{jurisdiction_code}, six digits) that other tools take as parent. ' +
-  'A listed municipality may have no data. To find the municipalities that have data, call list_expenditures, list_revenues or list_evaluations with parent "jurisdictions/-". For council minutes, call list_assembly_meetings for one municipality at a time. ' +
+  'A listed municipality may have no data. To find the municipalities that have data, call each of list_expenditures, list_revenues and list_evaluations with parent "jurisdictions/-" and follow next_page_token to the last page; account_name "一般会計" shortens the first two. For council minutes, call list_assembly_meetings for one municipality at a time. ' +
   'Filters are combined with AND. Results are ordered by code; with display_name, names that start with it come first.'
 
 export const jurisdictionTools = {
