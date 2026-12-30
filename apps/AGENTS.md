@@ -1,12 +1,12 @@
 # apps
 
-公開面。api（api.fudoki.dev）と docs（docs.fudoki.dev）の2つの Cloudflare Workers。web と samples は [apps の repo](https://github.com/fudoki-hensansitu/apps) にある。運用のハマりどころは `.agents/skills/cloudflare-api-ops/`。
+公開面。api（api.fudoki.dev）と docs（docs.fudoki.dev）の2つの Cloudflare Workers。fiscal と samples は [apps の repo](https://github.com/fudoki-hensansitu/apps) にある。運用のハマりどころは `.agents/skills/cloudflare-api-ops/`。
 
 ## api（`@fudoki/api`）
 
 - 集約ごとの dir に domain・repository・usecase の層を切り、依存は下向きだけ。集約の間は domain だけを import する（lint が見る）
 - REST の route は tool の定義から作るので手で書かない。公開の形を変えたら `bun run --cwd apps/api openapi openapi.json` で書き直し、差を PR で見せる
-- web は別の repo から出る。内部の RPC の操作や項目は、api に足す → web を直して出す → api から消す、の順に変える。web だけの操作は足さない
+- fiscal は別の repo から出る。内部の RPC の操作や項目は、api に足す → fiscal を直して出す → api から消す、の順に変える。fiscal だけの操作は足さない
 - 列の契約は dbt の yml だけが持つ。D1 の表と索引の形は `migrations/` と `migrations-assembly/` だけが決め、deploy の前に当たる
 - api の D1 は公開が既定。出さない表は dbt の yml の `meta.d1.private` に理由を書く
 - 著作権は自治体にある。事業評価の頁の文字には必ず出典を付け、予算書・決算書の頁は配らない。出典の PDF は中継せず、公式の URL を案内する

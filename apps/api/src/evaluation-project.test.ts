@@ -3,7 +3,7 @@ import type { Database } from 'bun:sqlite'
 import type { Db } from './shared/repository/db'
 import { Evaluation, EvaluationSheet } from './evaluation/domain'
 import { EvaluationList, SheetCountOutput, SheetList, SheetSearchOutput } from './evaluation/usecase'
-import { callWebOp } from './web-ops'
+import { callFiscalOp } from './fiscal-ops'
 import { Project, type ProjectYear } from './project/domain'
 import { ProjectList, ProjectYearList, ProjectYearSearchOutput } from './project/usecase'
 import { authedApp, charId, insertDetail, insertJurisdiction, insertSubject, testAssemblyDb, testDb, testId } from './testing'
@@ -24,7 +24,7 @@ const SHN = (sheetId: string, e = EV) => `${EVN(e)}/sheets/${sheetId}`
 const PN = (p: string) => `jurisdictions/${J}/projects/${p}`
 const SHEETS_SEARCH = '/v1/jurisdictions/-/evaluations/-/sheets:search'
 const SHEETS_COUNT = '/v1/jurisdictions/-/evaluations/-/sheets:count'
-const count = (input: unknown) => callWebOp({ DB: db, ASSEMBLY_DB: testAssemblyDb().db }, 'count_evaluation_sheets', input)
+const count = (input: unknown) => callFiscalOp({ DB: db, ASSEMBLY_DB: testAssemblyDb().db }, 'count_evaluation_sheets', input)
 
 const insert = (table: string, row: Record<string, string | number | null>) => {
   const keys = Object.keys(row)

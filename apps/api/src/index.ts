@@ -1,5 +1,5 @@
 import { createApp } from './app'
 export { FreeTierCounter } from './free-tier'
-export { Web } from './web-entrypoint'
+export { Fiscal, Web } from './fiscal-entrypoint'
 
 export default createApp()

@@ -8,7 +8,7 @@ import { jurisdictionTools } from './jurisdiction/usecase'
 import { projectTools } from './project/usecase'
 import { revenueTools } from './revenue/usecase'
 import { TOOLS } from './tools'
-import { assistantTools, callWebOp } from './web-ops'
+import { assistantTools, callFiscalOp } from './fiscal-ops'
 
 const rpcBody = async (res: Response) => {
   const text = await res.text()
@@ -22,11 +22,11 @@ const setup = () => {
   return { env: { DB: db, ASSEMBLY_DB: testAssemblyDb().db }, sqlite }
 }
 
-test('web の内部の口は自治体を引ける', async () => {
+test('fiscal の内部の口は自治体を引ける', async () => {
   const { env } = setup()
-  const list = await callWebOp(env, 'list_jurisdictions', { display_name: '品川' })
+  const list = await callFiscalOp(env, 'list_jurisdictions', { display_name: '品川' })
   expect(list.ok && (list.value as { jurisdictions: { display_name: string }[] }).jurisdictions.map((j) => j.display_name)).toEqual(['品川区'])
-  const one = await callWebOp(env, 'get_jurisdiction', { name: 'jurisdictions/131091' })
+  const one = await callFiscalOp(env, 'get_jurisdiction', { name: 'jurisdictions/131091' })
   expect(one.ok && (one.value as { name: string; display_name: string })).toMatchObject({ name: 'jurisdictions/131091', display_name: '品川区' })
 })
 
@@ -38,17 +38,17 @@ test('tool の表の鍵は、集約が持つ全部の tool の名前と同じ', 
 
 test('無い操作・形の違う入力・収録の無い自治体は投げずに公開の REST と同じ status で返す', async () => {
   const { env } = setup()
-  expect(await callWebOp(env, 'drop_tables', {})).toMatchObject({ ok: false, status: 404 })
-  expect(await callWebOp(env, '__proto__', {})).toMatchObject({ ok: false, status: 404 })
-  expect(await callWebOp(env, 'list_jurisdictions', { unknown: 1 })).toMatchObject({ ok: false, status: 400, code: 'INVALID_ARGUMENT' })
-  expect(await callWebOp(env, 'get_jurisdiction', { name: 'jurisdictions/131016' })).toMatchObject({ ok: false, status: 404, code: 'NOT_FOUND' })
-  expect(await callWebOp(env, 'get_expenditure_subject', { name: `jurisdictions/131091/expenditures/${charId('b')}/subjects/${charId('a')}` })).toMatchObject({ ok: false, status: 404, code: 'NOT_FOUND' })
+  expect(await callFiscalOp(env, 'drop_tables', {})).toMatchObject({ ok: false, status: 404 })
+  expect(await callFiscalOp(env, '__proto__', {})).toMatchObject({ ok: false, status: 404 })
+  expect(await callFiscalOp(env, 'list_jurisdictions', { unknown: 1 })).toMatchObject({ ok: false, status: 400, code: 'INVALID_ARGUMENT' })
+  expect(await callFiscalOp(env, 'get_jurisdiction', { name: 'jurisdictions/131016' })).toMatchObject({ ok: false, status: 404, code: 'NOT_FOUND' })
+  expect(await callFiscalOp(env, 'get_expenditure_subject', { name: `jurisdictions/131091/expenditures/${charId('b')}/subjects/${charId('a')}` })).toMatchObject({ ok: false, status: 404, code: 'NOT_FOUND' })
 })
 
 test('kill switch が off なら内部の口も止める', async () => {
   const { env, sqlite } = setup()
   sqlite.query(`UPDATE control SET value = 'off' WHERE key = 'serving'`).run()
-  expect(await callWebOp(env, 'list_jurisdictions', {})).toMatchObject({ ok: false, status: 503 })
+  expect(await callFiscalOp(env, 'list_jurisdictions', {})).toMatchObject({ ok: false, status: 503 })
 })
 
 test('アシスタントの tool は公開の /mcp の tool と同じ名前・説明・入力', async () => {
