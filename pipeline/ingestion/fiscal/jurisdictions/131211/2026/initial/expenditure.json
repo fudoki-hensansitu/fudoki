@@ -75,7 +75,15 @@
                   }
                 },
                 "quirks": {
-                  "kana_set_apart": true
+                  "kana_set_apart": true,
+                  "staff_counts": [
+                    {
+                      "page": 160,
+                      "observed_name": "ア委員報酬4人月額240千円",
+                      "stripped_name": "ア委員報酬月額240千円",
+                      "reason": "教育委員会の委員4人の報酬の人数。月額240千円は委員1人あたりの月額"
+                    }
+                  ]
                 }
               }
             }
