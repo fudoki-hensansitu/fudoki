@@ -56,6 +56,42 @@ class LinkPreviousTest(unittest.TestCase):
         self.assertEqual(ids['a1'], ids['b1'])
         self.assertEqual(ids['a2'], ids['b2'])
 
+    def test_給の付く役職語と再任用の人数を外した事業は前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2025, ['人事管理経費']), row('a1', 2025, ['人事管理経費', '一般職給26人再任用3人'], 'a'),
+            row('b', 2026, ['人事管理経費']), row('b1', 2026, ['人事管理経費', '一般職給'], 'b'),
+        ])
+        self.assertEqual(ids['a1'], ids['b1'])
+
+    def test_特別職給の人数を外した事業は前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2025, ['人事管理経費']), row('a1', 2025, ['人事管理経費', '特別職給2人'], 'a'),
+            row('b', 2026, ['人事管理経費']), row('b1', 2026, ['人事管理経費', '特別職給'], 'b'),
+        ])
+        self.assertEqual(ids['a1'], ids['b1'])
+
+    def test_再任用の人数だけが増えた事業は前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2025, ['人事管理経費']), row('a1', 2025, ['人事管理経費', '一般職給10人'], 'a'),
+            row('b', 2026, ['人事管理経費']), row('b1', 2026, ['人事管理経費', '一般職給10人再任用1人'], 'b'),
+        ])
+        self.assertEqual(ids['a1'], ids['b1'])
+
+    def test_給の付く役職語の事業は目ごとに前の年度と結ぶ(self):
+        ids = self.ids([
+            row('a', 2025, ['人事管理経費'], moku='総務管理費'),
+            row('a1', 2025, ['人事管理経費', '一般職給10人再任用1人'], 'a', moku='総務管理費'),
+            row('c', 2025, ['人事管理経費'], moku='戸籍住民基本台帳費'),
+            row('c1', 2025, ['人事管理経費', '一般職給21人再任用1人'], 'c', moku='戸籍住民基本台帳費'),
+            row('b', 2026, ['人事管理経費'], moku='総務管理費'),
+            row('b1', 2026, ['人事管理経費', '一般職給'], 'b', moku='総務管理費'),
+            row('d', 2026, ['人事管理経費'], moku='戸籍住民基本台帳費'),
+            row('d1', 2026, ['人事管理経費', '一般職給'], 'd', moku='戸籍住民基本台帳費'),
+        ])
+        self.assertEqual(ids['a1'], ids['b1'])
+        self.assertEqual(ids['c1'], ids['d1'])
+        self.assertNotEqual(ids['b1'], ids['d1'])
+
     def test_所管課の括弧が付く人数付きの名前は括弧の付く前の年度と結ぶ(self):
         ids = self.ids([
             row('a1', 2025, ['議員報酬及び期末手当等'], kind='settlement'),

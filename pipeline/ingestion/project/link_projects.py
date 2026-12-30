@@ -23,7 +23,9 @@ KEY = ('jurisdiction_code', 'fiscal_year', 'document_kind', 'account_name', 'kan
 COUNT = re.compile(r'(?<![第0-9,.])(?:延べ?|約|定員)?[0-9][0-9,.]*(?:か所|箇所|ヶ所|カ所|世帯|施設|団体|園|人|件|校|名|回|台|戸|床|室|館|個|点|冊|枚|日|か月|ヶ月|月|年|千円|万円|円|kW|t|%)')
 
 
-STAFF_COUNTS = re.compile(r'(?:(?:特別職|一般職|再任用職等?|議員)[0-9][0-9,.]*人(?:\([0-9][0-9,.]*人\))?)+(?:特別職|一般職|再任用職等?|議員)?(?=$|\[[^\[\]]*\]$)')
+STAFF_WORD = r'(?:特別職給?|一般職給?|再任用(?:職等?)?|議員)'
+STAFF_COUNTS = re.compile(r'(?:' + STAFF_WORD + r'[0-9][0-9,.]*人(?:\([0-9][0-9,.]*人\))?)+(?:' + STAFF_WORD + r')?(?=$|\[[^\[\]]*\]$)')
+STAFF_WORD_RE = re.compile(STAFF_WORD)
 
 
 TRAILING_NUMBERS = re.compile(r'(?<![第0-9,.])[0-9][0-9,.×=\s]*$')
@@ -238,12 +240,27 @@ def link_children(linked: list[Year]) -> None:
 
 def staff_out_printed(line: Line) -> tuple[str, str]:
     name = printed(line.name)
-    return STAFF_COUNTS.sub('', name) or name, department_of(line)
+    stripped = STAFF_COUNTS.sub('', name)
+    if not stripped:
+        match = STAFF_COUNTS.search(name)
+        if match:
+            head = STAFF_WORD_RE.match(name[match.start():])
+            if head:
+                stripped = head.group(0)
+    return stripped or name, department_of(line)
 
 
 def staff_out_counted(line: Line) -> str:
     name = normalize(line.name)
-    return loose(STAFF_COUNTS.sub('', name)) or loose(name)
+    stripped = loose(STAFF_COUNTS.sub('', name))
+    if stripped:
+        return stripped
+    match = STAFF_COUNTS.search(name)
+    if match:
+        head = STAFF_WORD_RE.match(name[match.start():])
+        if head:
+            return head.group(0)
+    return loose(name)
 
 
 def link_staff(current: list[Year], previous: list[Year], name) -> None:
