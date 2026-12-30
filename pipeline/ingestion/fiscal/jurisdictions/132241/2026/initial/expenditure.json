@@ -83,12 +83,1072 @@
                   "bare_amounts": true
                 },
                 "quirks": {
-                  "column_edge": true
+                  "column_edge": true,
+                  "staff_counts": [
+                    {
+                      "page": 151,
+                      "observed_name": "一般職給10人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 151,
+                      "observed_name": "議員報酬26人",
+                      "stripped_name": "議員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 155,
+                      "observed_name": "一般職給178人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 155,
+                      "observed_name": "再任用職員給7人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 155,
+                      "observed_name": "多摩市長等政治倫理審査会委員報酬7人",
+                      "stripped_name": "多摩市長等政治倫理審査会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 155,
+                      "observed_name": "特別職給3人",
+                      "stripped_name": "特別職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 157,
+                      "observed_name": "行政不服審査会委員報酬5人",
+                      "stripped_name": "行政不服審査会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 157,
+                      "observed_name": "表彰審査会委員報酬4人",
+                      "stripped_name": "表彰審査会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 157,
+                      "observed_name": "顧問弁護士報酬1人",
+                      "stripped_name": "顧問弁護士報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 159,
+                      "observed_name": "公契約審議会委員報酬5人",
+                      "stripped_name": "公契約審議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 159,
+                      "observed_name": "委員報酬3人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 159,
+                      "observed_name": "特別職報酬等審議会委員報酬10人",
+                      "stripped_name": "特別職報酬等審議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 161,
+                      "observed_name": "専門スタッフ再雇用職員報酬2人",
+                      "stripped_name": "専門スタッフ再雇用職員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 161,
+                      "observed_name": "専門スタッフ業務専任職員報酬2人",
+                      "stripped_name": "専門スタッフ業務専任職員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 161,
+                      "observed_name": "総合オンブズマン報酬2人",
+                      "stripped_name": "総合オンブズマン報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 161,
+                      "observed_name": "補助スタッフ(短期)報酬207人",
+                      "stripped_name": "補助スタッフ(短期)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 161,
+                      "observed_name": "補助スタッフ(通年)報酬290人",
+                      "stripped_name": "補助スタッフ(通年)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 165,
+                      "observed_name": "専門スタッフ保健師(人事課)報酬1人",
+                      "stripped_name": "専門スタッフ保健師(人事課)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 169,
+                      "observed_name": "心のテレホンサービス相談員報酬3人",
+                      "stripped_name": "心のテレホンサービス相談員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 171,
+                      "observed_name": "情報公開・個人情報保護運営審議会委員報酬5人",
+                      "stripped_name": "情報公開・個人情報保護運営審議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 173,
+                      "observed_name": "専門スタッフデジタル化推進支援員報酬2人",
+                      "stripped_name": "専門スタッフデジタル化推進支援員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 175,
+                      "observed_name": "専門スタッフ庁舎管理員報酬15人",
+                      "stripped_name": "専門スタッフ庁舎管理員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 175,
+                      "observed_name": "専門スタッフ業務専任職員報酬1人",
+                      "stripped_name": "専門スタッフ業務専任職員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 183,
+                      "observed_name": "専門スタッフ業務専任職員報酬1人",
+                      "stripped_name": "専門スタッフ業務専任職員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 185,
+                      "observed_name": "多摩市男女平等参画推進審議会委員報酬8人",
+                      "stripped_name": "多摩市男女平等参画推進審議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 185,
+                      "observed_name": "多摩市男女平等参画苦情処理委員報酬3人",
+                      "stripped_name": "多摩市男女平等参画苦情処理委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 185,
+                      "observed_name": "自治推進委員会委員報酬6人",
+                      "stripped_name": "自治推進委員会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 187,
+                      "observed_name": "専門スタッフ女性センター相談員報酬2人",
+                      "stripped_name": "専門スタッフ女性センター相談員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 187,
+                      "observed_name": "総合計画審議会委員報酬15人",
+                      "stripped_name": "総合計画審議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 189,
+                      "observed_name": "青少年問題協議会委員報酬21人",
+                      "stripped_name": "青少年問題協議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 193,
+                      "observed_name": "多摩市交通安全対策会議委員報酬1人",
+                      "stripped_name": "多摩市交通安全対策会議委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 193,
+                      "observed_name": "専門スタッフ交通教育指導員A報酬3人",
+                      "stripped_name": "専門スタッフ交通教育指導員A報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 199,
+                      "observed_name": "多摩市文化芸術推進委員会委員報酬7人",
+                      "stripped_name": "多摩市文化芸術推進委員会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 207,
+                      "observed_name": "専門スタッフ業務専任職員報酬8人",
+                      "stripped_name": "専門スタッフ業務専任職員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 209,
+                      "observed_name": "安全安心まちづくり推進協議会委員報酬11人",
+                      "stripped_name": "安全安心まちづくり推進協議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 209,
+                      "observed_name": "特定空家等認定審査会委員報酬2人",
+                      "stripped_name": "特定空家等認定審査会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 213,
+                      "observed_name": "一般職給46人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 213,
+                      "observed_name": "再任用職員給2人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 213,
+                      "observed_name": "固定資産評価審査委員会委員報酬3人",
+                      "stripped_name": "固定資産評価審査委員会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 213,
+                      "observed_name": "専門スタッフ犯罪被害者等相談支援員報酬2人",
+                      "stripped_name": "専門スタッフ犯罪被害者等相談支援員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 221,
+                      "observed_name": "一般職給22人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 221,
+                      "observed_name": "再任用職員給6人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 221,
+                      "observed_name": "専門スタッフ業務専任職員報酬4人",
+                      "stripped_name": "専門スタッフ業務専任職員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 223,
+                      "observed_name": "補助スタッフ(短期)報酬4人",
+                      "stripped_name": "補助スタッフ(短期)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 223,
+                      "observed_name": "補助スタッフ(通年)報酬31人",
+                      "stripped_name": "補助スタッフ(通年)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 225,
+                      "observed_name": "一般職給4人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 225,
+                      "observed_name": "選挙管理委員報酬4人",
+                      "stripped_name": "選挙管理委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 227,
+                      "observed_name": "補助スタッフ(短期)報酬11人",
+                      "stripped_name": "補助スタッフ(短期)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 227,
+                      "observed_name": "選挙立会人報酬10人",
+                      "stripped_name": "選挙立会人報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 229,
+                      "observed_name": "投票立会人報酬151人",
+                      "stripped_name": "投票立会人報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 229,
+                      "observed_name": "投票管理者報酬44人",
+                      "stripped_name": "投票管理者報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 229,
+                      "observed_name": "補助スタッフ(短期)報酬36人",
+                      "stripped_name": "補助スタッフ(短期)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 229,
+                      "observed_name": "選挙立会人報酬10人",
+                      "stripped_name": "選挙立会人報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 229,
+                      "observed_name": "選挙長報酬1人",
+                      "stripped_name": "選挙長報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 233,
+                      "observed_name": "一般職給3人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 233,
+                      "observed_name": "一般職給4人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 233,
+                      "observed_name": "令和8年経済センサス-活動調査指導員報酬4人",
+                      "stripped_name": "令和8年経済センサス-活動調査指導員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 233,
+                      "observed_name": "令和8年経済センサス-活動調査調査員報酬40人",
+                      "stripped_name": "令和8年経済センサス-活動調査調査員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 233,
+                      "observed_name": "補助スタッフ(短期)報酬2人",
+                      "stripped_name": "補助スタッフ(短期)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 235,
+                      "observed_name": "一般職給66人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 235,
+                      "observed_name": "再任用職員給2人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 235,
+                      "observed_name": "監査委員報酬2人",
+                      "stripped_name": "監査委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 237,
+                      "observed_name": "民生委員推薦会委員報酬4人",
+                      "stripped_name": "民生委員推薦会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 239,
+                      "observed_name": "福祉委員報酬100人",
+                      "stripped_name": "福祉委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 241,
+                      "observed_name": "専門スタッフ受験生チャレンジ支援貸付事業相談員報酬2人",
+                      "stripped_name": "専門スタッフ受験生チャレンジ支援貸付事業相談員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 243,
+                      "observed_name": "多摩市障がい者差別解消支援地域協議会委員報酬15人",
+                      "stripped_name": "多摩市障がい者差別解消支援地域協議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 247,
+                      "observed_name": "専門スタッフ発達支援担当相談員報酬7人",
+                      "stripped_name": "専門スタッフ発達支援担当相談員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 251,
+                      "observed_name": "専門スタッフ障害福祉相談員報酬4人",
+                      "stripped_name": "専門スタッフ障害福祉相談員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 251,
+                      "observed_name": "障害支援区分認定審査会委員報酬10人",
+                      "stripped_name": "障害支援区分認定審査会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 267,
+                      "observed_name": "一般職給4人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 267,
+                      "observed_name": "再任用職員給2人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 269,
+                      "observed_name": "一般職給51人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 269,
+                      "observed_name": "再任用職員給2人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 269,
+                      "observed_name": "専門スタッフ業務専任職員報酬1人",
+                      "stripped_name": "専門スタッフ業務専任職員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 271,
+                      "observed_name": "子ども・若者・子育て会議委員報酬9人",
+                      "stripped_name": "子ども・若者・子育て会議委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 283,
+                      "observed_name": "一般職給52人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 283,
+                      "observed_name": "再任用職員給6人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 283,
+                      "observed_name": "専門スタッフ児童館専門員報酬18人",
+                      "stripped_name": "専門スタッフ児童館専門員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 289,
+                      "observed_name": "嘱託医報酬2人",
+                      "stripped_name": "嘱託医報酬",
+                      "reason": "委嘱された医師等の人数"
+                    },
+                    {
+                      "page": 289,
+                      "observed_name": "専門スタッフ看護師報酬2人",
+                      "stripped_name": "専門スタッフ看護師報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 291,
+                      "observed_name": "専門スタッフこども家庭センター専門相談員報酬2人",
+                      "stripped_name": "専門スタッフこども家庭センター専門相談員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 291,
+                      "observed_name": "専門スタッフ子ども家庭支援ワーカー報酬6人",
+                      "stripped_name": "専門スタッフ子ども家庭支援ワーカー報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 295,
+                      "observed_name": "一般職給36人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 297,
+                      "observed_name": "専門スタッフ生活保護就労促進指導員報酬2人",
+                      "stripped_name": "専門スタッフ生活保護就労促進指導員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 297,
+                      "observed_name": "専門スタッフ生活保護資産調査員報酬2人",
+                      "stripped_name": "専門スタッフ生活保護資産調査員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 297,
+                      "observed_name": "専門スタッフ生活保護面接相談員報酬3人",
+                      "stripped_name": "専門スタッフ生活保護面接相談員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 297,
+                      "observed_name": "社会福祉嘱託医報酬2人",
+                      "stripped_name": "社会福祉嘱託医報酬",
+                      "reason": "委嘱された医師等の人数"
+                    },
+                    {
+                      "page": 299,
+                      "observed_name": "専門スタッフ中国残留邦人等支援・相談員報酬1人",
+                      "stripped_name": "専門スタッフ中国残留邦人等支援・相談員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 299,
+                      "observed_name": "専門スタッフ中国残留邦人等自立支援通訳者報酬2人",
+                      "stripped_name": "専門スタッフ中国残留邦人等自立支援通訳者報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 301,
+                      "observed_name": "一般職給3人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 301,
+                      "observed_name": "一般職給46人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 301,
+                      "observed_name": "再任用職員給1人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 301,
+                      "observed_name": "専門スタッフ国民年金相談員報酬1人",
+                      "stripped_name": "専門スタッフ国民年金相談員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 303,
+                      "observed_name": "再任用職員給1人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 303,
+                      "observed_name": "専門スタッフ歯科衛生士報酬1人",
+                      "stripped_name": "専門スタッフ歯科衛生士報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 319,
+                      "observed_name": "多摩市みどりと環境審議会委員報酬13人",
+                      "stripped_name": "多摩市みどりと環境審議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 319,
+                      "observed_name": "補助スタッフ(通年)報酬2人",
+                      "stripped_name": "補助スタッフ(通年)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 323,
+                      "observed_name": "一般職給14人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 323,
+                      "observed_name": "再任用職員給1人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 323,
+                      "observed_name": "廃棄物減量等推進審議会委員報酬14人",
+                      "stripped_name": "廃棄物減量等推進審議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 325,
+                      "observed_name": "専門スタッフ業務専任職員報酬1人",
+                      "stripped_name": "専門スタッフ業務専任職員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 333,
+                      "observed_name": "一般職給4人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 333,
+                      "observed_name": "農業委員報酬13人",
+                      "stripped_name": "農業委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 337,
+                      "observed_name": "一般職給13人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 337,
+                      "observed_name": "専門スタッフ創業支援推進員報酬1人",
+                      "stripped_name": "専門スタッフ創業支援推進員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 343,
+                      "observed_name": "専門スタッフ消費生活相談員報酬4人",
+                      "stripped_name": "専門スタッフ消費生活相談員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 345,
+                      "observed_name": "一般職給25人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 345,
+                      "observed_name": "再任用職員給2人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 347,
+                      "observed_name": "一般職給14人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 355,
+                      "observed_name": "一般職給29人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 355,
+                      "observed_name": "再任用職員給5人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 355,
+                      "observed_name": "都市計画審議会委員等報酬11人",
+                      "stripped_name": "都市計画審議会委員等報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 357,
+                      "observed_name": "街づくり審査会・調整会委員報酬10人",
+                      "stripped_name": "街づくり審査会・調整会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 369,
+                      "observed_name": "消防団員出場報酬222人",
+                      "stripped_name": "消防団員出場報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 369,
+                      "observed_name": "消防団員報酬222人",
+                      "stripped_name": "消防団員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 369,
+                      "observed_name": "消防委員報酬10人",
+                      "stripped_name": "消防委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 373,
+                      "observed_name": "防災会議委員報酬3人",
+                      "stripped_name": "防災会議委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 377,
+                      "observed_name": "国民保護協議会委員報酬4人",
+                      "stripped_name": "国民保護協議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 379,
+                      "observed_name": "教育委員報酬4人",
+                      "stripped_name": "教育委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 379,
+                      "observed_name": "特別職給1人",
+                      "stripped_name": "特別職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 381,
+                      "observed_name": "一般職給48人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 381,
+                      "observed_name": "再任用職員給3人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 387,
+                      "observed_name": "多摩市いじめ問題対策連絡協議会委員報酬3人",
+                      "stripped_name": "多摩市いじめ問題対策連絡協議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 387,
+                      "observed_name": "多摩市教育委員会いじめ問題対策委員会委員報酬8人",
+                      "stripped_name": "多摩市教育委員会いじめ問題対策委員会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 387,
+                      "observed_name": "学校運営協議会委員報酬390人",
+                      "stripped_name": "学校運営協議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 387,
+                      "observed_name": "専門スタッフ副校長補佐職員報酬5人",
+                      "stripped_name": "専門スタッフ副校長補佐職員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 387,
+                      "observed_name": "専門スタッフ教育指導課専任職員報酬2人",
+                      "stripped_name": "専門スタッフ教育指導課専任職員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 387,
+                      "observed_name": "補助スタッフ(短期)エデュケーションアシスタント報酬21人",
+                      "stripped_name": "補助スタッフ(短期)エデュケーションアシスタント報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 387,
+                      "observed_name": "補助スタッフ(短期)スクール・サポート・スタッフ報酬61人",
+                      "stripped_name": "補助スタッフ(短期)スクール・サポート・スタッフ報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 387,
+                      "observed_name": "補助スタッフ(短期)教育活動指導員報酬191人",
+                      "stripped_name": "補助スタッフ(短期)教育活動指導員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 389,
+                      "observed_name": "専門スタッフ主任教育相談員報酬2人",
+                      "stripped_name": "専門スタッフ主任教育相談員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 389,
+                      "observed_name": "専門スタッフ教育センター専任所員報酬7人",
+                      "stripped_name": "専門スタッフ教育センター専任所員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 389,
+                      "observed_name": "専門スタッフ教育相談員報酬13人",
+                      "stripped_name": "専門スタッフ教育相談員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 389,
+                      "observed_name": "教育センター運営委員会委員報酬3人",
+                      "stripped_name": "教育センター運営委員会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 389,
+                      "observed_name": "補助スタッフ(短期)報酬1人",
+                      "stripped_name": "補助スタッフ(短期)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 397,
+                      "observed_name": "一般職給3人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 397,
+                      "observed_name": "再任用職員給3人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 397,
+                      "observed_name": "専門スタッフ(技能労務専任職員)報酬5人",
+                      "stripped_name": "専門スタッフ(技能労務専任職員)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 397,
+                      "observed_name": "専門スタッフ学校事務専任職員報酬17人",
+                      "stripped_name": "専門スタッフ学校事務専任職員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 403,
+                      "observed_name": "校医等報酬87人",
+                      "stripped_name": "校医等報酬",
+                      "reason": "委嘱された医師等の人数"
+                    },
+                    {
+                      "page": 407,
+                      "observed_name": "一般職給5人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 407,
+                      "observed_name": "再任用職員給2人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 407,
+                      "observed_name": "専門スタッフ(技能労務専任職員)報酬2人",
+                      "stripped_name": "専門スタッフ(技能労務専任職員)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 407,
+                      "observed_name": "専門スタッフ学校事務専任職員報酬9人",
+                      "stripped_name": "専門スタッフ学校事務専任職員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 413,
+                      "observed_name": "補助スタッフ(短期)部活動指導員報酬18人",
+                      "stripped_name": "補助スタッフ(短期)部活動指導員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 415,
+                      "observed_name": "校医等報酬45人",
+                      "stripped_name": "校医等報酬",
+                      "reason": "委嘱された医師等の人数"
+                    },
+                    {
+                      "page": 417,
+                      "observed_name": "一般職給16人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 421,
+                      "observed_name": "委員報酬9人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 423,
+                      "observed_name": "専門スタッフ旧多摩聖蹟記念館専門員報酬1人",
+                      "stripped_name": "専門スタッフ旧多摩聖蹟記念館専門員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 425,
+                      "observed_name": "専門スタッフ地域教育力支援コーディネーター報酬1人",
+                      "stripped_name": "専門スタッフ地域教育力支援コーディネーター報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 427,
+                      "observed_name": "委員報酬9人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 429,
+                      "observed_name": "一般職給12人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 429,
+                      "observed_name": "専門スタッフ文化財専門員報酬1人",
+                      "stripped_name": "専門スタッフ文化財専門員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 435,
+                      "observed_name": "一般職給34人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 435,
+                      "observed_name": "再任用職員給4人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 437,
+                      "observed_name": "図書館協議会委員報酬6人",
+                      "stripped_name": "図書館協議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 439,
+                      "observed_name": "専門スタッフ市立図書館奉仕員A報酬37人",
+                      "stripped_name": "専門スタッフ市立図書館奉仕員A報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 445,
+                      "observed_name": "スポーツ推進委員報酬22人",
+                      "stripped_name": "スポーツ推進委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 447,
+                      "observed_name": "スポーツ推進審議会委員報酬10人",
+                      "stripped_name": "スポーツ推進審議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 449,
+                      "observed_name": "一般職給9人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 449,
+                      "observed_name": "再任用職員給1人",
+                      "stripped_name": "再任用職員給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 451,
+                      "observed_name": "運営委員報酬9人",
+                      "stripped_name": "運営委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "excluded_boxes": [
+          {
+            "id": "321-p235-再任用職員給２人",
+            "page": 235,
+            "bbox": [
+              240.17,
+              534.18975,
+              315.05,
+              543.54975
+            ],
+            "kind": "職員",
+            "reason": "印字「再任用職員給２人」は staff_counts で人数を外した職員数の名前で、末尾の数字は職員の人数であり金額ではない。Jev は金額である確率 0.71 と判定したが、印字を見て誤判定と確かめたため、数字の検査の対象から外す。"
+          },
+          {
+            "id": "321-p269-専門スタッフ業務専任職員報酬１人",
+            "page": 269,
+            "bbox": [
+              240.17,
+              482.58975,
+              389.93,
+              491.94975
+            ],
+            "kind": "職員",
+            "reason": "印字「専門スタッフ業務専任職員報酬１人」は staff_counts で人数を外した職員数の名前で、末尾の数字は職員の人数であり金額ではない。Jev は金額である確率 0.74 と判定したが、印字を見て誤判定と確かめたため、数字の検査の対象から外す。"
+          },
+          {
+            "id": "321-p303-専門スタッフ歯科衛生士報酬１人",
+            "page": 303,
+            "bbox": [
+              240.17,
+              327.76975,
+              380.57,
+              337.12975
+            ],
+            "kind": "職員",
+            "reason": "印字「専門スタッフ歯科衛生士報酬１人」は staff_counts で人数を外した職員数の名前で、末尾の数字は職員の人数であり金額ではない。Jev は金額である確率 0.77 と判定したが、印字を見て誤判定と確かめたため、数字の検査の対象から外す。"
+          },
+          {
+            "id": "321-p325-専門スタッフ業務専任職員報酬１人",
+            "page": 325,
+            "bbox": [
+              240.17,
+              141.97975,
+              389.93,
+              151.33975
+            ],
+            "kind": "職員",
+            "reason": "印字「専門スタッフ業務専任職員報酬１人」は staff_counts で人数を外した職員数の名前で、末尾の数字は職員の人数であり金額ではない。Jev は金額である確率 0.72 と判定したが、印字を見て誤判定と確かめたため、数字の検査の対象から外す。"
+          },
+          {
+            "id": "321-p387-多摩市いじめ問題対策連絡協議会委員報酬３人",
+            "page": 387,
+            "bbox": [
+              240.17,
+              203.89975,
+              436.73,
+              213.25975
+            ],
+            "kind": "職員",
+            "reason": "印字「多摩市いじめ問題対策連絡協議会委員報酬３人」は staff_counts で人数を外した職員数の名前で、末尾の数字は職員の人数であり金額ではない。Jev は金額である確率 0.70 と判定したが、印字を見て誤判定と確かめたため、数字の検査の対象から外す。"
+          },
+          {
+            "id": "321-p387-多摩市教育委員会いじめ問題対策委員会委員報酬８人",
+            "page": 387,
+            "bbox": [
+              240.17,
+              224.53975,
+              464.81,
+              233.89975
+            ],
+            "kind": "職員",
+            "reason": "印字「多摩市教育委員会いじめ問題対策委員会委員報酬８人」は staff_counts で人数を外した職員数の名前で、末尾の数字は職員の人数であり金額ではない。Jev は金額である確率 0.73 と判定したが、印字を見て誤判定と確かめたため、数字の検査の対象から外す。"
+          },
+          {
+            "id": "321-p397-専門スタッフ学校事務専任職員報酬１７人",
+            "page": 397,
+            "bbox": [
+              240.17,
+              554.82975,
+              418.01,
+              564.18975
+            ],
+            "kind": "職員",
+            "reason": "印字「専門スタッフ学校事務専任職員報酬１７人」は staff_counts で人数を外した職員数の名前で、末尾の数字は職員の人数であり金額ではない。Jev は金額である確率 0.82 と判定したが、印字を見て誤判定と確かめたため、数字の検査の対象から外す。"
+          }
+        ]
       },
       "expected_tables": [
         {
@@ -162,12 +1222,76 @@
                   "bare_amounts": true
                 },
                 "quirks": {
-                  "column_edge": true
+                  "column_edge": true,
+                  "staff_counts": [
+                    {
+                      "page": 41,
+                      "observed_name": "一般職給23人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 41,
+                      "observed_name": "補助スタッフ(通年)報酬13人",
+                      "stripped_name": "補助スタッフ(通年)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 43,
+                      "observed_name": "補助スタッフ(通年)報酬2人",
+                      "stripped_name": "補助スタッフ(通年)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 45,
+                      "observed_name": "専門スタッフ収納推進員報酬1人",
+                      "stripped_name": "専門スタッフ収納推進員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 45,
+                      "observed_name": "専門スタッフ業務専任職員報酬1人",
+                      "stripped_name": "専門スタッフ業務専任職員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 45,
+                      "observed_name": "補助スタッフ(通年)報酬4人",
+                      "stripped_name": "補助スタッフ(通年)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 47,
+                      "observed_name": "委員報酬14人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 57,
+                      "observed_name": "補助スタッフ(短期)報酬1人",
+                      "stripped_name": "補助スタッフ(短期)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "excluded_boxes": [
+          {
+            "id": "321-p45-補助スタッフ（通年）報酬４人",
+            "page": 45,
+            "bbox": [
+              235.920926,
+              203.879432,
+              366.966176,
+              213.230447
+            ],
+            "kind": "職員",
+            "reason": "印字「補助スタッフ（通年）報酬４人」は staff_counts で人数を外した職員数の名前で、末尾の数字は職員の人数であり金額ではない。Jev は金額である確率 0.75 と判定したが、印字を見て誤判定と確かめたため、数字の検査の対象から外す。"
+          }
+        ]
       },
       "expected_tables": [
         {
@@ -241,12 +1365,106 @@
                   "bare_amounts": true
                 },
                 "quirks": {
-                  "column_edge": true
+                  "column_edge": true,
+                  "staff_counts": [
+                    {
+                      "page": 105,
+                      "observed_name": "一般職給17人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 105,
+                      "observed_name": "再任用職給1人",
+                      "stripped_name": "再任用職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 105,
+                      "observed_name": "専門スタッフ業務専任職員報酬1人",
+                      "stripped_name": "専門スタッフ業務専任職員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 105,
+                      "observed_name": "補助スタッフ(短期)報酬1人",
+                      "stripped_name": "補助スタッフ(短期)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 105,
+                      "observed_name": "補助スタッフ(通年)報酬3人",
+                      "stripped_name": "補助スタッフ(通年)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 107,
+                      "observed_name": "運営協議会委員報酬12人",
+                      "stripped_name": "運営協議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 109,
+                      "observed_name": "介護認定審査会委員報酬33人",
+                      "stripped_name": "介護認定審査会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 109,
+                      "observed_name": "専門スタッフ介護認定調査員報酬8人",
+                      "stripped_name": "専門スタッフ介護認定調査員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 119,
+                      "observed_name": "補助スタッフ(通年)報酬1人",
+                      "stripped_name": "補助スタッフ(通年)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    }
+                  ]
                 }
               }
             }
           }
-        }
+        },
+        "excluded_boxes": [
+          {
+            "id": "321-p105-再任用職給１人",
+            "page": 105,
+            "bbox": [
+              218.54,
+              221.41975,
+              284.06,
+              230.77975
+            ],
+            "kind": "職員",
+            "reason": "印字「再任用職給１人」は staff_counts で人数を外した職員数の名前で、末尾の数字は職員の人数であり金額ではない。Jev は金額である確率 0.81 と判定したが、印字を見て誤判定と確かめたため、数字の検査の対象から外す。"
+          },
+          {
+            "id": "321-p105-補助スタッフ（通年）報酬３人",
+            "page": 105,
+            "bbox": [
+              218.54,
+              407.20975,
+              349.58,
+              416.56975
+            ],
+            "kind": "職員",
+            "reason": "印字「補助スタッフ（通年）報酬３人」は staff_counts で人数を外した職員数の名前で、末尾の数字は職員の人数であり金額ではない。Jev は金額である確率 0.80 と判定したが、印字を見て誤判定と確かめたため、数字の検査の対象から外す。"
+          },
+          {
+            "id": "321-p119-補助スタッフ（通年）報酬１人",
+            "page": 119,
+            "bbox": [
+              218.54,
+              348.40975,
+              349.58,
+              357.76975
+            ],
+            "kind": "職員",
+            "reason": "印字「補助スタッフ（通年）報酬１人」は staff_counts で人数を外した職員数の名前で、末尾の数字は職員の人数であり金額ではない。Jev は金額である確率 0.81 と判定したが、印字を見て誤判定と確かめたため、数字の検査の対象から外す。"
+          }
+        ]
       },
       "expected_tables": [
         {
@@ -320,7 +1538,27 @@
                   "bare_amounts": true
                 },
                 "quirks": {
-                  "column_edge": true
+                  "column_edge": true,
+                  "staff_counts": [
+                    {
+                      "page": 157,
+                      "observed_name": "一般職給7人",
+                      "stripped_name": "一般職給",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 157,
+                      "observed_name": "専門スタッフ業務専任職員報酬1人",
+                      "stripped_name": "専門スタッフ業務専任職員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 157,
+                      "observed_name": "補助スタッフ(通年)報酬3人",
+                      "stripped_name": "補助スタッフ(通年)報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    }
+                  ]
                 }
               }
             }
