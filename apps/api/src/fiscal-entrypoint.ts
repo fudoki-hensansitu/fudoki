@@ -11,5 +11,3 @@ export class Fiscal extends WorkerEntrypoint<Env> {
     return assistantTools()
   }
 }
-
-export class Web extends Fiscal {}

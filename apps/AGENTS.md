@@ -5,6 +5,7 @@
 ## api（`@fudoki/api`）
 
 - 集約ごとの dir に domain・repository・usecase の層を切り、依存は下向きだけ。集約の間は domain だけを import する（lint が見る）
+- api の PR は、home repo の `verify-fudoki-api` skill で確かめる
 - REST の route は tool の定義から作るので手で書かない。公開の形を変えたら `bun run --cwd apps/api openapi openapi.json` で書き直し、差を PR で見せる
 - fiscal は別の repo から出る。内部の RPC の操作や項目は、api に足す → fiscal を直して出す → api から消す、の順に変える。fiscal だけの操作は足さない
 - 列の契約は dbt の yml だけが持つ。D1 の表と索引の形は `migrations/` と `migrations-assembly/` だけが決め、deploy の前に当たる
