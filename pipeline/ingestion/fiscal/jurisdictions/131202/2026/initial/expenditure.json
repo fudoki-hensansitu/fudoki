@@ -37,6 +37,376 @@
                 "pattern": "position",
                 "options": {
                   "bare_amounts": true
+                },
+                "quirks": {
+                  "staff_counts": [
+                    {
+                      "page": 1,
+                      "observed_name": "報酬50人",
+                      "stripped_name": "報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 3,
+                      "observed_name": "給料17人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 6,
+                      "observed_name": "報酬16人",
+                      "stripped_name": "報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 7,
+                      "observed_name": "行政不服審査会委員報酬3人",
+                      "stripped_name": "行政不服審査会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 13,
+                      "observed_name": "報酬18人",
+                      "stripped_name": "報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 15,
+                      "observed_name": "財産価格審議会委員報酬10人",
+                      "stripped_name": "財産価格審議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 19,
+                      "observed_name": "安全・安心協議会委員報酬43人",
+                      "stripped_name": "安全・安心協議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 19,
+                      "observed_name": "防災会議等委員報酬52人",
+                      "stripped_name": "防災会議等委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 28,
+                      "observed_name": "委員報酬4人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 28,
+                      "observed_name": "給料13人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 30,
+                      "observed_name": "投票管理者および投票立会人等報酬498人",
+                      "stripped_name": "投票管理者および投票立会人等報酬",
+                      "reason": "給料・報酬の支払先である職員・委員等の人数"
+                    },
+                    {
+                      "page": 32,
+                      "observed_name": "給料11人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 34,
+                      "observed_name": "委員報酬3人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 36,
+                      "observed_name": "給料234人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 41,
+                      "observed_name": "給料130人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 43,
+                      "observed_name": "給料8人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 44,
+                      "observed_name": "給料45人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 50,
+                      "observed_name": "委員報酬16人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 50,
+                      "observed_name": "給料24人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 54,
+                      "observed_name": "給料109人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 61,
+                      "observed_name": "給料34人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 63,
+                      "observed_name": "委員報酬6人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 65,
+                      "observed_name": "運営協議会委員報酬16人",
+                      "stripped_name": "運営協議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 67,
+                      "observed_name": "給料34人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 68,
+                      "observed_name": "報酬40人",
+                      "stripped_name": "報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 73,
+                      "observed_name": "給料472人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 74,
+                      "observed_name": "報酬10人",
+                      "stripped_name": "報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 78,
+                      "observed_name": "委員報酬240人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 80,
+                      "observed_name": "介護保険運営協議会委員報酬25人",
+                      "stripped_name": "介護保険運営協議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 84,
+                      "observed_name": "委員報酬州19人",
+                      "stripped_name": "委員報酬",
+                      "reason": "印字は「委員報酬 19人」。OCR が空白を「州」と誤読した。地域包括ケア推進協議会の委員 19人の報酬"
+                    },
+                    {
+                      "page": 88,
+                      "observed_name": "委員報酬50人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 96,
+                      "observed_name": "指導医報酬3人",
+                      "stripped_name": "指導医報酬",
+                      "reason": "給料・報酬の支払先である職員・委員等の人数"
+                    },
+                    {
+                      "page": 101,
+                      "observed_name": "嘱託医報酬8人",
+                      "stripped_name": "嘱託医報酬",
+                      "reason": "給料・報酬の支払先である職員・委員等の人数"
+                    },
+                    {
+                      "page": 101,
+                      "observed_name": "給料201人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 104,
+                      "observed_name": "給料267人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 104,
+                      "observed_name": "衛生統計調査員報酬28人",
+                      "stripped_name": "衛生統計調査員報酬",
+                      "reason": "給料・報酬の支払先である職員・委員等の人数"
+                    },
+                    {
+                      "page": 107,
+                      "observed_name": "感染症診査協議会委員報酬8人",
+                      "stripped_name": "感染症診査協議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 109,
+                      "observed_name": "審査会委員報酬5人",
+                      "stripped_name": "審査会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 114,
+                      "observed_name": "調査員報酬12人",
+                      "stripped_name": "調査員報酬",
+                      "reason": "給料・報酬の支払先である職員・委員等の人数"
+                    },
+                    {
+                      "page": 119,
+                      "observed_name": "給料67人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 120,
+                      "observed_name": "委員報酬22人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 122,
+                      "observed_name": "空家等および不良居住建築物等適正管理審議会委員報酬9人",
+                      "stripped_name": "空家等および不良居住建築物等適正管理審議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 126,
+                      "observed_name": "給料213人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 133,
+                      "observed_name": "給料186人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 134,
+                      "observed_name": "委員報酬23人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 134,
+                      "observed_name": "委員報酬4人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 134,
+                      "observed_name": "委員報酬5人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 140,
+                      "observed_name": "給料45人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 143,
+                      "observed_name": "給料112人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 147,
+                      "observed_name": "給料38人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 150,
+                      "observed_name": "給料5人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 152,
+                      "observed_name": "給料14人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 155,
+                      "observed_name": "委員報酬4人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 171,
+                      "observed_name": "給料37人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 187,
+                      "observed_name": "給料21人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 190,
+                      "observed_name": "給料1,112人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 195,
+                      "observed_name": "報酬15人",
+                      "stripped_name": "報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 200,
+                      "observed_name": "青少年問題協議会委員報酬25人",
+                      "stripped_name": "青少年問題協議会委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 201,
+                      "observed_name": "報酬65人",
+                      "stripped_name": "報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    },
+                    {
+                      "page": 204,
+                      "observed_name": "園医(園医、歯科医)118人",
+                      "stripped_name": "園医(園医、歯科医)",
+                      "reason": "委嘱された医師の人数"
+                    },
+                    {
+                      "page": 204,
+                      "observed_name": "産業医19人",
+                      "stripped_name": "産業医",
+                      "reason": "委嘱された医師の人数"
+                    }
+                  ]
                 }
               }
             }
@@ -646,6 +1016,22 @@
                 "pattern": "position",
                 "options": {
                   "bare_amounts": true
+                },
+                "quirks": {
+                  "staff_counts": [
+                    {
+                      "page": 1,
+                      "observed_name": "給料66人",
+                      "stripped_name": "給料",
+                      "reason": "職員の給料の支払先である職員の人数"
+                    },
+                    {
+                      "page": 2,
+                      "observed_name": "委員報酬23人",
+                      "stripped_name": "委員報酬",
+                      "reason": "委員・職員等の報酬の支払先の人数"
+                    }
+                  ]
                 }
               }
             }
