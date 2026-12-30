@@ -1121,6 +1121,83 @@
           }
         ]
       }
+    },
+    {
+      "converter": "fiscal/layouts/generic_text/convert.py",
+      "expected_tables": [
+        {
+          "table_id": "atami-revenue"
+        }
+      ],
+      "id": "atami-initial",
+      "inputs": [
+        {
+          "sha256": "c5a5b05ec7ba387d15326243fdb4a727f1d8675c58e32518d82083d91031f206"
+        }
+      ],
+      "options": {
+        "account": "熱海温泉事業特別会計",
+        "pages": [
+          [
+            453,
+            454
+          ]
+        ],
+        "table_id": "atami-revenue",
+        "workflow": {
+          "headers": {
+            "pattern": "standard"
+          },
+          "hierarchy": {
+            "breakdown": {
+              "節": {
+                "pattern": "shape",
+                "quirks": {
+                  "name_tails_over_pages": true
+                }
+              }
+            },
+            "subject": {
+              "pattern": "bands"
+            }
+          },
+          "layout": {
+            "options": {
+              "columns": {
+                "前年度": {
+                  "heading": "前年度",
+                  "kind": "amount"
+                },
+                "本年度": {
+                  "heading": "本年度",
+                  "kind": "amount"
+                },
+                "比較": {
+                  "kind": "amount"
+                },
+                "節／金額": {
+                  "kind": "amount"
+                },
+                "説明": {
+                  "excluded": {
+                    "kind": "歳入の説明",
+                    "reason": "歳入の説明の欄は節の額の算定の内訳（交付金・負担金などの内訳）で、節の額を分ける内訳として揃っていない。歳入は款・項・目・節で取り込む。"
+                  }
+                }
+              },
+              "header": {
+                "carried_names": true,
+                "staircase": true,
+                "title_amount": "本年度"
+              },
+              "text_layer": {
+                "crop_box": true
+              }
+            },
+            "pattern": "running_titles"
+          }
+        }
+      }
     }
   ],
   "direction": "revenue",
