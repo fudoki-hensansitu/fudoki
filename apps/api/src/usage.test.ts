@@ -5,7 +5,7 @@ import { MAX_KEY_LENGTH } from './auth'
 import type { Db } from './shared/repository/db'
 import { platformStub, TEST_API_KEY, TEST_FREE, TEST_RESET_AT, TEST_ORGANIZATION_ID, testAssemblyDb, testDb } from './testing'
 import { PLATFORM_TIMEOUT_MS, type UsageRpc } from './usage'
-import { callWebOp } from './web-ops'
+import { callFiscalOp } from './fiscal-ops'
 
 type ErrorResponse = { error: { code: number; message: string; status: string; details: Record<string, unknown>[] } }
 
@@ -170,9 +170,9 @@ describe('REST の API キーと残高', () => {
     })
   })
 
-  test('/v1/ の外（/health・/openapi.json・/・web の内部の口）は platform に聞かない', async () => {
+  test('/v1/ の外（/health・/openapi.json・/・fiscal の内部の口）は platform に聞かない', async () => {
     for (const path of ['/health', '/openapi.json', '/']) expect((await send(path, {})).status, path).toBe(200)
-    expect((await callWebOp({ DB: testDb().db, ASSEMBLY_DB: testAssemblyDb().db }, 'list_jurisdictions', {})).ok).toBe(true)
+    expect((await callFiscalOp({ DB: testDb().db, ASSEMBLY_DB: testAssemblyDb().db }, 'list_jurisdictions', {})).ok).toBe(true)
     expect(platform.counts).toEqual([])
     expect(platform.verified).toEqual([])
   })

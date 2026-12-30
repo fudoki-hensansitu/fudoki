@@ -5,7 +5,7 @@ import { unavailableReason } from './shared/repository/serving'
 import type { Ctx } from './shared/usecase'
 import { TOOLS, tools } from './tools'
 
-export type WebResult<T> = { ok: true; value: T } | { ok: false; status: number; code: string; message: string }
+export type FiscalResult<T> = { ok: true; value: T } | { ok: false; status: number; code: string; message: string }
 
 export interface AssistantTool {
   name: string
@@ -15,7 +15,7 @@ export interface AssistantTool {
 
 type Target = { input: z.ZodObject; run: (ctx: Ctx, input: never) => Promise<unknown> }
 
-export async function callWebOp(env: Env, name: string, input: unknown): Promise<WebResult<unknown>> {
+export async function callFiscalOp(env: Env, name: string, input: unknown): Promise<FiscalResult<unknown>> {
   const target: Target | undefined = Object.hasOwn(TOOLS, name) ? TOOLS[name as keyof typeof TOOLS] : undefined
   const fail = (status: number, code: string, message: string) => ({ ok: false as const, status, code, message })
   if (!target) return fail(404, 'NOT_FOUND', `存在しない操作です: ${name}`)
