@@ -564,7 +564,108 @@
                       "reason": "原画は「◎体育施設整備費」。OCR が前の欄の金額と1語に読み、◎を落として名前の始まりを1字右に置いた。ほかの事業の名前と同じく◎の位置から始まる。"
                     }
                   ],
-                  "department_above": true
+                  "department_above": true,
+                  "trailing_head_counts": true,
+                  "staff_counts": [
+                    {
+                      "id": "p6-short-time",
+                      "page": 6,
+                      "observed_name": "・一般職職員給120人(短時間勤務1人)",
+                      "stripped_name": "・一般職職員給",
+                      "reason": "印字は「・一般職職員給 120人（短時間勤務1人）」。120人が職員の人数で、（短時間勤務1人）も短時間勤務の職員の人数。どちらも人数なので名前から外す。trailing_head_counts の対象外（括弧の中に「短時間勤務」とあるため）なので staff_counts で宣言する。"
+                    },
+                    {
+                      "id": "p14-h4",
+                      "page": 14,
+                      "observed_name": "児童館児童補助員報酬H4人",
+                      "stripped_name": "児童館児童補助員報酬",
+                      "reason": "印字は「児童館児童補助員報酬 4人」。OCR が人数の前の空きを「H」と読んだ誤読で、原画にその字は無い。誤読の字ごと人数を外す。"
+                    },
+                    {
+                      "id": "p16-h4",
+                      "page": 16,
+                      "observed_name": "子育てひろば補助員報酬H4人",
+                      "stripped_name": "子育てひろば補助員報酬",
+                      "reason": "印字は「子育てひろば補助員報酬 4人」。OCR が人数の前の空きを「H」と読んだ誤読で、原画にその字は無い。誤読の字ごと人数を外す。"
+                    },
+                    {
+                      "id": "p18-short-time",
+                      "page": 18,
+                      "observed_name": "・一般職職員給147人(短時間勤務1人)",
+                      "stripped_name": "・一般職職員給",
+                      "reason": "印字は「・一般職職員給 147人（短時間勤務1人）」。147人が職員の人数で、（短時間勤務1人）も短時間勤務の職員の人数。どちらも人数なので名前から外す。trailing_head_counts の対象外（括弧の中に「短時間勤務」とあるため）なので staff_counts で宣言する。"
+                    },
+                    {
+                      "id": "p26-h1",
+                      "page": 26,
+                      "observed_name": "中国残留邦人等支援相談員報酬H1人",
+                      "stripped_name": "中国残留邦人等支援相談員報酬",
+                      "reason": "印字は「中国残留邦人等支援相談員報酬 1人」。OCR が人数の前の空きを「H」と読んだ誤読で、原画にその字は無い。誤読の字ごと人数を外す。"
+                    },
+                    {
+                      "id": "p34-short-time",
+                      "page": 34,
+                      "observed_name": "・一般職職員給61人(短時間勤務2人)",
+                      "stripped_name": "・一般職職員給",
+                      "reason": "印字は「・一般職職員給 61人（短時間勤務2人）」。61人が職員の人数で、（短時間勤務2人）も短時間勤務の職員の人数。どちらも人数なので名前から外す。trailing_head_counts の対象外（括弧の中に「短時間勤務」とあるため）なので staff_counts で宣言する。"
+                    },
+                    {
+                      "id": "p46-short-time",
+                      "page": 46,
+                      "observed_name": "・一般職職員給23人(短時間勤務2人)",
+                      "stripped_name": "・一般職職員給",
+                      "reason": "印字は「・一般職職員給 23人（短時間勤務2人）」。23人が職員の人数で、（短時間勤務2人）も短時間勤務の職員の人数。どちらも人数なので名前から外す。trailing_head_counts の対象外（括弧の中に「短時間勤務」とあるため）なので staff_counts で宣言する。"
+                    },
+                    {
+                      "id": "p64-short-time",
+                      "page": 64,
+                      "observed_name": "・一般職職員給27人(短時間勤務1人)",
+                      "stripped_name": "・一般職職員給",
+                      "reason": "印字は「・一般職職員給 27人（短時間勤務1人）」。27人が職員の人数で、（短時間勤務1人）も短時間勤務の職員の人数。どちらも人数なので名前から外す。trailing_head_counts の対象外（括弧の中に「短時間勤務」とあるため）なので staff_counts で宣言する。"
+                    },
+                    {
+                      "id": "p68-short-time",
+                      "page": 68,
+                      "observed_name": "・一般職職員給102人(短時間勤務1人)",
+                      "stripped_name": "・一般職職員給",
+                      "reason": "印字は「・一般職職員給 102人（短時間勤務1人）」。102人が職員の人数で、（短時間勤務1人）も短時間勤務の職員の人数。どちらも人数なので名前から外す。trailing_head_counts の対象外（括弧の中に「短時間勤務」とあるため）なので staff_counts で宣言する。"
+                    },
+                    {
+                      "id": "p84-short-time",
+                      "page": 84,
+                      "observed_name": "・一般職職員給63人(短時間勤務2人)",
+                      "stripped_name": "・一般職職員給",
+                      "reason": "印字は「・一般職職員給 63人（短時間勤務2人）」。63人が職員の人数で、（短時間勤務2人）も短時間勤務の職員の人数。どちらも人数なので名前から外す。trailing_head_counts の対象外（括弧の中に「短時間勤務」とあるため）なので staff_counts で宣言する。"
+                    },
+                    {
+                      "id": "p86-shu30",
+                      "page": 86,
+                      "observed_name": "学校事務専門員報酬州30人",
+                      "stripped_name": "学校事務専門員報酬",
+                      "reason": "印字は「学校事務専門員報酬 30人」。OCR が人数の前の空きを「州」と読んだ誤読で、原画にその字は無い。誤読の字ごと人数を外す。"
+                    },
+                    {
+                      "id": "p96-short-time",
+                      "page": 96,
+                      "observed_name": "・一般職職員給57人(短時間勤務2人)",
+                      "stripped_name": "・一般職職員給",
+                      "reason": "印字は「・一般職職員給 57人（短時間勤務2人）」。57人が職員の人数で、（短時間勤務2人）も短時間勤務の職員の人数。どちらも人数なので名前から外す。trailing_head_counts の対象外（括弧の中に「短時間勤務」とあるため）なので staff_counts で宣言する。"
+                    },
+                    {
+                      "id": "p110-short-time",
+                      "page": 110,
+                      "observed_name": "・一般職職員給86人(短時間勤務2人)",
+                      "stripped_name": "・一般職職員給",
+                      "reason": "印字は「・一般職職員給 86人（短時間勤務2人）」。86人が職員の人数で、（短時間勤務2人）も短時間勤務の職員の人数。どちらも人数なので名前から外す。trailing_head_counts の対象外（括弧の中に「短時間勤務」とあるため）なので staff_counts で宣言する。"
+                    },
+                    {
+                      "id": "p112-h1",
+                      "page": 112,
+                      "observed_name": "埋蔵文化財専門員報酬H1人",
+                      "stripped_name": "埋蔵文化財専門員報酬",
+                      "reason": "印字は「埋蔵文化財専門員報酬 1人」。OCR が人数の前の空きを「H」と読んだ誤読で、原画にその字は無い。誤読の字ごと人数を外す。"
+                    }
+                  ]
                 }
               }
             }
@@ -1062,7 +1163,38 @@
                       "reason": "原画は「◎社会福祉委員費」。OCR が前の欄の金額と1語に読み、◎を落として名前の始まりを1字右に置いた。ほかの事業の名前と同じく◎の位置から始まる。"
                     }
                   ],
-                  "department_above": true
+                  "department_above": true,
+                  "trailing_head_counts": true,
+                  "staff_counts": [
+                    {
+                      "id": "p97-short-time",
+                      "page": 97,
+                      "observed_name": "・一般職職員給173人(短時間勤務4人)",
+                      "stripped_name": "・一般職職員給",
+                      "reason": "印字は「・一般職職員給 173人（短時間勤務4人）」。173人が職員の人数で、（短時間勤務4人）も短時間勤務の職員の人数。どちらも人数なので名前から外す。trailing_head_counts の対象外（括弧の中に「短時間勤務」とあるため）なので staff_counts で宣言する。"
+                    },
+                    {
+                      "id": "p115-short-time",
+                      "page": 115,
+                      "observed_name": "・一般職職員給82人(短時間勤務1人)",
+                      "stripped_name": "・一般職職員給",
+                      "reason": "印字は「・一般職職員給 82人（短時間勤務1人）」。82人が職員の人数で、（短時間勤務1人）も短時間勤務の職員の人数。どちらも人数なので名前から外す。trailing_head_counts の対象外（括弧の中に「短時間勤務」とあるため）なので staff_counts で宣言する。"
+                    },
+                    {
+                      "id": "p119-gou48",
+                      "page": 119,
+                      "observed_name": "・一般職職員給合48人",
+                      "stripped_name": "・一般職職員給",
+                      "reason": "印字は「・一般職職員給 48人」。OCR が人数の前の空きを「合」と読んだ誤読で、原画にその字は無い。誤読の字ごと人数を外す。"
+                    },
+                    {
+                      "id": "p149-h4",
+                      "page": 149,
+                      "observed_name": "高齢者福祉相談員報酬H4人",
+                      "stripped_name": "高齢者福祉相談員報酬",
+                      "reason": "印字は「高齢者福祉相談員報酬 4人」。OCR が人数の前の空きを「H」と読んだ誤読で、原画にその字は無い。誤読の字ごと人数を外す。"
+                    }
+                  ]
                 }
               }
             }
@@ -1189,7 +1321,8 @@
                   }
                 },
                 "quirks": {
-                  "department_above": true
+                  "department_above": true,
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -1602,7 +1735,17 @@
                   }
                 },
                 "quirks": {
-                  "department_above": true
+                  "department_above": true,
+                  "trailing_head_counts": true,
+                  "staff_counts": [
+                    {
+                      "id": "p19-short-time",
+                      "page": 19,
+                      "observed_name": "・一般職職員給26人(短時間勤務1人)",
+                      "stripped_name": "・一般職職員給",
+                      "reason": "印字は「・一般職職員給 26人（短時間勤務1人）」。26人が職員の人数で、（短時間勤務1人）も短時間勤務の職員の人数。どちらも人数なので名前から外す。trailing_head_counts の対象外（括弧の中に「短時間勤務」とあるため）なので staff_counts で宣言する。"
+                    }
+                  ]
                 }
               }
             }
@@ -1862,7 +2005,8 @@
                       "reason": "原画は「◎高齢者保健事業・介護予防一体的実施事業費」。OCR が前の欄の金額と1語に読み、◎を落として名前の始まりを1字右に置いた。ほかの事業の名前と同じく◎の位置から始まる。"
                     }
                   ],
-                  "department_above": true
+                  "department_above": true,
+                  "trailing_head_counts": true
                 }
               }
             }
