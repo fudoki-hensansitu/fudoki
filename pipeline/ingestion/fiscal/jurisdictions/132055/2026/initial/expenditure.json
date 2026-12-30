@@ -90,6 +90,16 @@
                   "bare_amounts": true,
                   "name_start_slack": 10,
                   "amount_brackets": true
+                },
+                "quirks": {
+                  "staff_counts": [
+                    {
+                      "page": 2,
+                      "observed_name": "一般職給11人再任用1人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数。再任用の人数を含む"
+                    }
+                  ]
                 }
               }
             }
@@ -310,6 +320,142 @@
                   "bare_amounts": true,
                   "name_start_slack": 10,
                   "amount_brackets": true
+                },
+                "quirks": {
+                  "staff_counts": [
+                    {
+                      "page": 2,
+                      "observed_name": "一般職給10人再任用1人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数。再任用の人数を含む"
+                    },
+                    {
+                      "page": 2,
+                      "observed_name": "特別職給2人",
+                      "stripped_name": "特別職給",
+                      "reason": "特別職の職員数"
+                    },
+                    {
+                      "page": 4,
+                      "observed_name": "一般職給7人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 6,
+                      "observed_name": "一般職給8人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 8,
+                      "observed_name": "一般職給5人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 8,
+                      "observed_name": "一般職給8人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 10,
+                      "observed_name": "一般職給16人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 10,
+                      "observed_name": "一般職給2人再任用1人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数。再任用の人数を含む"
+                    },
+                    {
+                      "page": 14,
+                      "observed_name": "一般職給9人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 16,
+                      "observed_name": "一般職給22人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 20,
+                      "observed_name": "一般職給10人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 20,
+                      "observed_name": "一般職給17人再任用1人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数。再任用の人数を含む"
+                    },
+                    {
+                      "page": 24,
+                      "observed_name": "一般職給8人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 26,
+                      "observed_name": "一般職給52人再任用2人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数。再任用の人数を含む"
+                    },
+                    {
+                      "page": 36,
+                      "observed_name": "一般職給3人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 38,
+                      "observed_name": "一般職給9人再任用1人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数。再任用の人数を含む"
+                    },
+                    {
+                      "page": 40,
+                      "observed_name": "一般職給35人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 42,
+                      "observed_name": "一般職給19人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 44,
+                      "observed_name": "一般職給21人再任用1人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数。再任用の人数を含む"
+                    },
+                    {
+                      "page": 46,
+                      "observed_name": "一般職給4人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 48,
+                      "observed_name": "一般職給2人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 48,
+                      "observed_name": "一般職給4人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    }
+                  ]
                 }
               }
             }
@@ -1057,6 +1203,64 @@
                   "bare_amounts": true,
                   "name_start_slack": 10,
                   "amount_brackets": true
+                },
+                "quirks": {
+                  "staff_counts": [
+                    {
+                      "page": 2,
+                      "observed_name": "一般職給14人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 8,
+                      "observed_name": "一般職給8人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 10,
+                      "observed_name": "一般職給9人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 18,
+                      "observed_name": "一般職給20人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 24,
+                      "observed_name": "一般職給11人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 30,
+                      "observed_name": "一般職給17人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 36,
+                      "observed_name": "一般職給18人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 40,
+                      "observed_name": "一般職給26人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 42,
+                      "observed_name": "一般職給4人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    }
+                  ]
                 }
               }
             }
@@ -1539,6 +1743,28 @@
                   "bare_amounts": true,
                   "name_start_slack": 10,
                   "amount_brackets": true
+                },
+                "quirks": {
+                  "staff_counts": [
+                    {
+                      "page": 2,
+                      "observed_name": "一般職給12人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 10,
+                      "observed_name": "一般職給14人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 18,
+                      "observed_name": "一般職給24人再任用4人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数。再任用の人数を含む"
+                    }
+                  ]
                 }
               }
             }
@@ -2008,6 +2234,22 @@
                   "bare_amounts": true,
                   "name_start_slack": 10,
                   "amount_brackets": true
+                },
+                "quirks": {
+                  "staff_counts": [
+                    {
+                      "page": 2,
+                      "observed_name": "一般職給7人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 8,
+                      "observed_name": "一般職給3人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    }
+                  ]
                 }
               }
             }
@@ -2202,6 +2444,22 @@
                   "bare_amounts": true,
                   "name_start_slack": 10,
                   "amount_brackets": true
+                },
+                "quirks": {
+                  "staff_counts": [
+                    {
+                      "page": 2,
+                      "observed_name": "一般職給7人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 4,
+                      "observed_name": "一般職給5人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    }
+                  ]
                 }
               }
             }
@@ -2381,6 +2639,46 @@
                   "bare_amounts": true,
                   "name_start_slack": 10,
                   "amount_brackets": true
+                },
+                "quirks": {
+                  "staff_counts": [
+                    {
+                      "page": 2,
+                      "observed_name": "一般職給19人再任用1人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数。再任用の人数を含む"
+                    },
+                    {
+                      "page": 2,
+                      "observed_name": "一般職給26人再任用3人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数。再任用の人数を含む"
+                    },
+                    {
+                      "page": 8,
+                      "observed_name": "一般職給合10人",
+                      "stripped_name": "一般職給",
+                      "reason": "印字は「一般職給 10人」。OCR が空白を「合」と誤読した。一般職の職員数"
+                    },
+                    {
+                      "page": 10,
+                      "observed_name": "一般職給17人再任用2人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数。再任用の人数を含む"
+                    },
+                    {
+                      "page": 14,
+                      "observed_name": "一般職給7人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 16,
+                      "observed_name": "一般職給7人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    }
+                  ]
                 }
               }
             }
@@ -2709,6 +3007,16 @@
                   "bare_amounts": true,
                   "name_start_slack": 10,
                   "amount_brackets": true
+                },
+                "quirks": {
+                  "staff_counts": [
+                    {
+                      "page": 2,
+                      "observed_name": "一般職給9人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    }
+                  ]
                 }
               }
             }
@@ -2990,6 +3298,88 @@
                   "bare_amounts": true,
                   "name_start_slack": 10,
                   "amount_brackets": true
+                },
+                "quirks": {
+                  "staff_counts": [
+                    {
+                      "page": 2,
+                      "observed_name": "一般職給9人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 2,
+                      "observed_name": "特別職給1人",
+                      "stripped_name": "特別職給",
+                      "reason": "特別職の職員数"
+                    },
+                    {
+                      "page": 4,
+                      "observed_name": "一般職給9人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 6,
+                      "observed_name": "一般職給11人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 12,
+                      "observed_name": "一般職給27人再任用6人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数。再任用の人数を含む"
+                    },
+                    {
+                      "page": 16,
+                      "observed_name": "一般職給17人再任用2人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数。再任用の人数を含む"
+                    },
+                    {
+                      "page": 24,
+                      "observed_name": "一般職給9人再任用1人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数。再任用の人数を含む"
+                    },
+                    {
+                      "page": 32,
+                      "observed_name": "一般職給8人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 36,
+                      "observed_name": "一般職給6人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 40,
+                      "observed_name": "一般職給4人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 42,
+                      "observed_name": "一般職給2人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 44,
+                      "observed_name": "一般職給4人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 46,
+                      "observed_name": "一般職給7人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    }
+                  ]
                 }
               }
             }
@@ -3563,6 +3953,16 @@
                   "bare_amounts": true,
                   "name_start_slack": 10,
                   "amount_brackets": true
+                },
+                "quirks": {
+                  "staff_counts": [
+                    {
+                      "page": 15,
+                      "observed_name": "一般職給19人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    }
+                  ]
                 }
               }
             }
@@ -3734,6 +4134,16 @@
                   "bare_amounts": true,
                   "name_start_slack": 10,
                   "amount_brackets": true
+                },
+                "quirks": {
+                  "staff_counts": [
+                    {
+                      "page": 13,
+                      "observed_name": "一般職給7人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    }
+                  ]
                 }
               }
             }
@@ -3842,6 +4252,28 @@
                   "bare_amounts": true,
                   "name_start_slack": 10,
                   "amount_brackets": true
+                },
+                "quirks": {
+                  "staff_counts": [
+                    {
+                      "page": 17,
+                      "observed_name": "一般職給14人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 43,
+                      "observed_name": "一般職給4人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    },
+                    {
+                      "page": 45,
+                      "observed_name": "一般職給1人",
+                      "stripped_name": "一般職給",
+                      "reason": "一般職の職員数"
+                    }
+                  ]
                 }
               }
             }
