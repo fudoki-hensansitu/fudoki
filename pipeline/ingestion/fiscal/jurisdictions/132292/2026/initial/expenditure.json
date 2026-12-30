@@ -230,6 +230,9 @@
                     "健康増進支援": "積算",
                     "事務費21,956": "積算"
                   }
+                },
+                "quirks": {
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -349,6 +352,9 @@
                     "健康増進支援": "積算",
                     "事務費21,956": "積算"
                   }
+                },
+                "quirks": {
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -587,6 +593,9 @@
                     "健康増進支援": "積算",
                     "事務費21,956": "積算"
                   }
+                },
+                "quirks": {
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -825,6 +834,9 @@
                     "健康増進支援": "積算",
                     "事務費21,956": "積算"
                   }
+                },
+                "quirks": {
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -1063,6 +1075,9 @@
                     "健康増進支援": "積算",
                     "事務費21,956": "積算"
                   }
+                },
+                "quirks": {
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -1308,7 +1323,8 @@
                     "成人": "積算",
                     "児童": "積算"
                   },
-                  "amount_over_page": true
+                  "amount_over_page": true,
+                  "trailing_head_counts": true
                 }
               }
             }
