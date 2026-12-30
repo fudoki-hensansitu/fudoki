@@ -5,6 +5,7 @@
 ## 全体
 
 - 自治体ごとの差は宣言に置き、取得・変換のコードは自治体・年度・会計で複製しない
+- pipeline の PR は、home repo の `verify-fudoki-pipeline` skill で確かめる
 - schema・宣言は最小の形から始め、必須化や汎用の枠は実例が出てから足す
 - 生成物には生成手段を残す。観測と provenance ファイルは commit しない
 - ネットワークを叩く script は CI で回さない（例外は、選定した出典を R2 に置く `source_selection/archive.ts`）
