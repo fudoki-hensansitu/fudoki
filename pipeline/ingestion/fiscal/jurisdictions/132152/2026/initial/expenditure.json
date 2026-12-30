@@ -96,7 +96,8 @@
                   "wrap": "amount_on_last_line"
                 },
                 "quirks": {
-                  "department_line": true
+                  "department_line": true,
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -214,7 +215,8 @@
                   "wrap": "amount_on_last_line"
                 },
                 "quirks": {
-                  "department_line": true
+                  "department_line": true,
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -389,7 +391,8 @@
                   "wrap": "amount_on_last_line"
                 },
                 "quirks": {
-                  "department_line": true
+                  "department_line": true,
+                  "trailing_head_counts": true
                 }
               }
             }
@@ -531,7 +534,8 @@
                   "wrap": "amount_on_last_line"
                 },
                 "quirks": {
-                  "department_line": true
+                  "department_line": true,
+                  "trailing_head_counts": true
                 }
               }
             }
